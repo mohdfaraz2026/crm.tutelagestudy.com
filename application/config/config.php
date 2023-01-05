@@ -24,7 +24,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 */
 //$config['base_url'] = 'https://www.tutelagestudy.com/crm/';
-$config['base_url'] = 'http://localhost/tutelagecrm/';
+$config['base_url'] = 'http://localhost/crm.tutelagestudy.com/';
 
 /*
 |--------------------------------------------------------------------------
