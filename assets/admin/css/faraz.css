@@ -1,0 +1,39 @@
+.hidden-btn {
+	display: none;
+}
+.sbarlist {
+	font-weight: bold !important;
+	color: #fff !important;
+}
+div.ex3 {
+	/* background-color: lightblue; */
+	height: 555px;
+	overflow: auto;
+}
+.tabh {
+	font-size: 18px;
+	color: #450f0f;
+	font-weight: bold;
+}
+.w100 {
+	width: 100%;
+}
+.float-left {
+	float: left;
+}
+.card {
+	margin-bottom: 1rem !important;
+}
+
+.sts-approved {
+	color: #fff;
+	background-color: #00c853;
+}
+.sts-rejected {
+	color: #fff;
+	background-color: #ff1744;
+}
+.sts-applied {
+	color: #fff;
+	background-color: #ff9100;
+}
