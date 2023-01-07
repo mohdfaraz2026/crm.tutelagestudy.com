@@ -55,7 +55,7 @@
                     <select name="empid" id="empid" class="form-control select2" required>
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['id!=' => '0'], 'tbl_admin');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->loginid; ?>"
@@ -114,11 +114,25 @@
                     <select name="asign_to" id="asign_to" class="form-control select2">
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['id!=' => '0'], 'tbl_admin');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->loginid; ?>"
                         <?php echo $_GET['asign_to'] == $emp->loginid ? 'Selected' : ''; ?>><?php echo $emp->name; ?> (
+                        <?php echo $emp->role; ?> )</option>
+                      <?php } ?>
+                    </select>
+                  </div>
+                  <div class="form-group col-md-3 col-sm-12">
+                    <label class="form-label sr-onl" for="asign_by">Asign By</label>
+                    <select name="asign_by" id="asign_by" class="form-control select2">
+                      <option value="">Select</option>
+                      <?php
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
+                      foreach ($emp as $emp) {
+                      ?>
+                      <option value="<?php echo $emp->id; ?>"
+                        <?php echo $_GET['asign_by'] == $emp->id ? 'Selected' : ''; ?>><?php echo $emp->name; ?> (
                         <?php echo $emp->role; ?> )</option>
                       <?php } ?>
                     </select>

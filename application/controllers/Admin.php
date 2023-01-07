@@ -3260,6 +3260,9 @@ class Admin extends CI_Controller
 		if(isset($_GET['asign_to']) && $_GET['asign_to']!=''){
 			$whr['empid'] = $_GET['asign_to'];
 		}
+		if(isset($_GET['asign_by']) && $_GET['asign_by']!=''){
+			$whr['asign_by'] = $_GET['asign_by'];
+		}
 		if(isset($_GET['due_date']) && $_GET['due_date']!=''){
 			$whr['task_date'] = $_GET['due_date'];
 		}
