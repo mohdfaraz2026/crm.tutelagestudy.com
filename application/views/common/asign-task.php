@@ -8,9 +8,9 @@
 } */
 
 .asign-to b {
-  color: #3b50fb;
+  color: #000;
   background: #ceecfd;
-  border-radius: 20px;
+  /* border-radius: 20px; */
   padding: 5px 15px
 }
 
@@ -19,9 +19,9 @@
 } */
 
 .asign-by b {
-  color: #9d00d0;
+  color: #000;
   background: #f2dcf5;
-  border-radius: 20px;
+  /* border-radius: 20px; */
   padding: 5px 15px
 }
 
