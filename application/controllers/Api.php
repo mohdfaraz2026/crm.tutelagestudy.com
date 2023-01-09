@@ -8,6 +8,7 @@ class Api extends CI_Controller
 	{
 		parent::__construct();
 		$this->load->model('api_model');
+		$this->load->model('MasterModel', 'mm');
 		$this->load->library('form_validation');
 	}
 
@@ -107,8 +108,10 @@ class Api extends CI_Controller
 
 		echo json_encode($array, true);
 	}
+	
 	function submitInquiryFromTutelageWeb()
 	{
+		$tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
 		$data = [
 			'name' => $_POST['name'],
 			'email' => $_POST['email'],
@@ -119,6 +122,17 @@ class Api extends CI_Controller
 			'event' => 'Tutelage Study',
 		];
 		$done = $this->api_model->submitTSWLead($data);
+		$last_id = $this->db->insert_id();
+		if ($tids == true) {
+			foreach ($tids as $tid) {
+				$arr = [
+					'std_id' => $last_id,
+					'clr_id' => $tid->id,
+					'status' => '1',
+				];
+				$this->mm->addData($arr, 'tbl_asignlead');
+			}
+		}
 		if ($done == true) {
 			$array = ['success'  => true];
 		} else {

@@ -331,7 +331,7 @@ class Admin extends CI_Controller
 		$tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
 		//printArray($tids);die;
 		$tbl = 'tbl_users';
-		$arr = array(
+		$arr = [
 			'name' => $this->input->post('name'),
 			'father' => $this->input->post('father'),
 			'mother' => $this->input->post('mother'),
@@ -350,17 +350,17 @@ class Admin extends CI_Controller
 			'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
 			'status' => '1',
 			'created_on' => date('Y-m-d H:i:s'),
-		);
+		];
 		$this->mm->addData($arr, $tbl);
 		$last_id = $this->db->insert_id();
 		if ($tids == true) {
 			foreach ($tids as $tid) {
-				$arr = array(
+				$arr = [
 					'std_id' => $last_id,
 					'clr_id' => $tid->id,
 					'status' => '1',
 					'created_on' => date('Y-m-d H:i:s'),
-				);
+				];
 				$this->mm->addData($arr, 'tbl_asignlead');
 			}
 		}
