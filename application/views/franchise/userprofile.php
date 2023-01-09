@@ -1,5 +1,5 @@
 <?php
-	$logger = $this->mm->getDataById($this->session->userdata('userid'),'tbl_admin');
+	$logger = $this->mm->getDataById($this->session->userdata('userid'),'users');
 	if($logger->role=='franchise'){
 		$aaa = array(
 			'clr_id' => $this->session->userdata('userid'),
@@ -501,7 +501,7 @@
 						$allCommenor = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_comment',$gbycmnt);
 						foreach($allCommenor as $allCommenor){
 							$usrid = $allCommenor->userid;
-							$cnsl = $this->mm->getDataById($usrid,'tbl_admin');
+							$cnsl = $this->mm->getDataById($usrid,'users');
 					?>
 					<div class="card-header">
 						<h5 class="card-title mb-0">Comments by <?php echo $cnsl->name; ?></h5>

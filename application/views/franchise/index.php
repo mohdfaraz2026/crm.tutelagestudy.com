@@ -73,7 +73,7 @@
 							<div class="col-8">
 								<h3 class="mb-2">
 									<?php
-									$tbl = 'tbl_admin';
+									$tbl = 'users';
 									$where3 = array(
 										'created_by' => $this->session->userdata('userid')
 									);

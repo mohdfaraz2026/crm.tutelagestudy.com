@@ -1,7 +1,7 @@
 <?php error_reporting(0); ?>
 <?php
 $project = $this->mm->getUserDetails('1');
-$profile = $this->mm->getAllData3('id', $this->session->userdata('empid'), 'tbl_admin');
+$profile = $this->mm->getAllData3('id', $this->session->userdata('empid'), 'users');
 ?>
 <!DOCTYPE html>
 <html lang="en">

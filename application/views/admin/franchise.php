@@ -173,8 +173,7 @@
 <script>
 	function onOffAjax(id, val) {
 		//alert(id+' , '+val);
-		var tbl = 'tbl_admin';
-		var col = 'ub';
+		var tbl = '	var col = 'ub';
 		if (id != '') {
 			$.ajax({
 				url: "<?php echo base_url(); ?>Common/onOffAjax",
@@ -206,8 +205,7 @@
 
 	function onOffAjax2(id, val) {
 		//alert(id+' , '+val);
-		var tbl = 'tbl_admin';
-		var col = 'automatic_asign_lead';
+		var tbl = '	var col = 'automatic_asign_lead';
 		if (id != '') {
 			$.ajax({
 				url: "<?php echo base_url(); ?>Admin/onOffAjax",
@@ -239,8 +237,7 @@
 
 	function changeStatus(id, val) {
 		//alert(id+' , '+val);
-		var tbl = 'tbl_admin';
-		var col = 'status';
+		var tbl = '	var col = 'status';
 		if (id != '') {
 			$.ajax({
 				url: "<?php echo base_url(); ?>Admin/onOffAjax",

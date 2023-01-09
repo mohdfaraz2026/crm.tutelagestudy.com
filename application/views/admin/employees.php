@@ -123,8 +123,7 @@
 <script>
 	function DeleteAjax(id) {
 		//alert(id);
-		var tbl = 'tbl_admin';
-		//var deleteConfirm = confirm("Are you sure?");
+		var tbl = '	//var deleteConfirm = confirm("Are you sure?");
 		//if (deleteConfirm == true) {
 		if (id != '') {
 			$.ajax({
@@ -144,8 +143,7 @@
 
 	function onOff(id, col, val) {
 		//alert(id+' , '+col+' , '+val);
-		var tbl = 'tbl_admin';
-		if (id != '') {
+		var tbl = '	if (id != '') {
 			$.ajax({
 				url: "<?php echo base_url(); ?>Common/OnOff",
 				method: "POST",

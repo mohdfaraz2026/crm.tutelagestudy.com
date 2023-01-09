@@ -227,14 +227,14 @@ class Admin extends CI_Controller
 	public function Profile()
 	{
 		$id = $this->session->userdata('userid');
-		$data['profile'] = $this->mm->getAllData3('id', $id, 'tbl_admin');
+		$data['profile'] = $this->mm->getAllData3('id', $id, 'users');
 		$this->load->view('admin/header');
 		$this->load->view('admin/profile', $data);
 		$this->load->view('admin/footer');
 	}
 	public function UpdateProfile()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->session->userdata('userid');
 		$arr = array(
 			'name' => $this->input->post('name'),
@@ -1305,7 +1305,7 @@ class Admin extends CI_Controller
 
 	public function Counsellor()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		//$whr = array('role' => 'counsellor');
 		$whr = '(role = "counsellor" or role = "employee")';
 		$data['counsellor'] = $this->mm->getAllData7($whr, $tbl);
@@ -1319,11 +1319,11 @@ class Admin extends CI_Controller
 	public function addCounsellor()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$loginid = '';
 		$password = $this->generatePass(8);
 		while ($loginid == '') {
-			$loginid = $this->generateId2('EMP', 'tbl_admin');
+			$loginid = $this->generateId2('EMP', 'users');
 		}
 		$arr = array(
 			'role' => $this->input->post('role'),
@@ -1361,7 +1361,7 @@ class Admin extends CI_Controller
 	}
 	public function updateCounsellor()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$arr = array(
 			'role' => $this->input->post('role'),
 			'password' => $this->input->post('password'),
@@ -1376,7 +1376,7 @@ class Admin extends CI_Controller
 	}
 	public function deleteCounsellor()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->uri->segment('3');
 		$res = $this->mm->deleteData($id, $tbl);
 		$this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -2126,7 +2126,7 @@ class Admin extends CI_Controller
 				$val = 1;
 			}
 			$arr = array('ub' => $val);
-			echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_admin');
+			echo $this->mm->updateData($arr, $this->input->post('id'), 'users');
 		}
 	}
 	public function Agent()
@@ -2536,7 +2536,7 @@ class Admin extends CI_Controller
 
 	public function Employees()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$data['employees'] = $this->mm->getAllData7(array('role' => 'employee'), $tbl);
 		if ($this->uri->segment(2) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(3), $tbl);
@@ -2548,11 +2548,11 @@ class Admin extends CI_Controller
 	public function addEmployees()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$loginid = '';
 		$password = $this->generatePass(8);
 		while ($loginid == '') {
-			$loginid = $this->generateId2('EMP', 'tbl_admin');
+			$loginid = $this->generateId2('EMP', 'users');
 		}
 		$arr = array(
 			'loginid' => $loginid,
@@ -2589,7 +2589,7 @@ class Admin extends CI_Controller
 	}
 	public function updateEmployees()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$arr = array(
 			'name' => $this->input->post('name'),
 			'email' => $this->input->post('email'),
@@ -3014,7 +3014,7 @@ class Admin extends CI_Controller
 
 	public function franchise()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$whr['role'] = 'franchise';
 		$data['franchise'] = $this->mm->getAllData7($whr, $tbl);
 		if ($this->uri->segment(3) == 'update') {
@@ -3027,11 +3027,11 @@ class Admin extends CI_Controller
 	public function addfranchise()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$loginid = '';
 		$password = $this->generatePass(8);
 		while ($loginid == '') {
-			$loginid = $this->generateId2('FRCHS', 'tbl_admin');
+			$loginid = $this->generateId2('FRCHS', 'users');
 		}
 		$arr = array(
 			'role' => 'franchise',
@@ -3068,7 +3068,7 @@ class Admin extends CI_Controller
 	}
 	public function updatefranchise()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$arr = array(
 			'password' => $this->input->post('password'),
 			'branch' => $this->input->post('branch'),
@@ -3275,7 +3275,7 @@ class Admin extends CI_Controller
 		$data['rows'] = $this->mm->getDataByOW('id', 'DESC', $whr, $tbl);
 
 
-		$data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'tbl_admin');
+		$data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'users');
 		if ($this->uri->segment(3) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
 		}

@@ -291,7 +291,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 														$nameofc = '';
 														foreach ($asnl as $altc) {
 															$cid = $altc->clr_id;
-															$clr = $this->mm->getAllData3('id', $cid, 'tbl_admin');
+															$clr = $this->mm->getAllData3('id', $cid, 'users');
 															$nameofc .= $clr->name;
 															if ($atc > 1) {
 																$nameofc .= ' , ';
@@ -467,7 +467,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 													$lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
 													if ($lc != false) {
 														$usrid = $lc->userid;
-														$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+														$cnsl = $this->mm->getDataById($usrid, 'users');
 													?>
 														<small>
 															<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -488,7 +488,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 													$lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
 													if ($lr != false) {
 														$usrid = $lr->userid;
-														$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+														$cnsl = $this->mm->getDataById($usrid, 'users');
 													?>
 														<small>
 															<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -523,7 +523,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 													$lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
 													if ($lr != false) {
 														$usrid = $lr->userid;
-														$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+														$cnsl = $this->mm->getDataById($usrid, 'users');
 													?>
 														<small>
 															<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -633,7 +633,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								<hr>
 								<h3 class="text-info">Counsellor</h3>
 								<?php
-								$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1), 'tbl_admin');
+								$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1), 'users');
 								foreach ($cnslr as $cnslr) {
 								?>
 									<a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
@@ -643,12 +643,12 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								<hr>
 								<h3 class="text-info">Franchisor</h3>
 								<?php
-								$frnchs = $this->mm->getAllData7(array('role' => 'franchise', 'status' => 1), 'tbl_admin');
+								$frnchs = $this->mm->getAllData7(array('role' => 'franchise', 'status' => 1), 'users');
 								foreach ($frnchs as $frnchs) {
 								?>
 									<a onclick="ajaxAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a>
 									<?php
-									$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1), 'tbl_admin');
+									$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1), 'users');
 									foreach ($cnslr as $cnslr) {
 									?>
 										<a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
@@ -659,7 +659,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								<hr>
 								<h3 class="text-info">Counsellor</h3>
 								<?php
-								$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1), 'tbl_admin');
+								$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1), 'users');
 								foreach ($cnslr as $cnslr) {
 								?>
 									<a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
@@ -669,12 +669,12 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								<hr>
 								<h3 class="text-info">Franchisor</h3>
 								<?php
-								$frnchs = $this->mm->getAllData7(array('role' => 'franchise', 'status' => 1), 'tbl_admin');
+								$frnchs = $this->mm->getAllData7(array('role' => 'franchise', 'status' => 1), 'users');
 								foreach ($frnchs as $frnchs) {
 								?>
 									<a onclick="ajaxUnAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="uns<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a>
 									<?php
-									$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1), 'tbl_admin');
+									$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1), 'users');
 									foreach ($cnslr as $cnslr) {
 									?>
 										<a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>

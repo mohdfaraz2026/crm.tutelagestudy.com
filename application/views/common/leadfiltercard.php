@@ -1,5 +1,5 @@
 <?php
-$logger = $this->mm->getDataById($this->session->userdata('userid'), 'tbl_admin');
+$logger = $this->mm->getDataById($this->session->userdata('userid'), 'users');
 $tbl = 'tbl_users';
 if ($logger->role != 'admin') {
 	$whr = array('clr_id' => $this->session->userdata('userid'));
@@ -29,7 +29,7 @@ if (isset($_SESSION['af'])) {
         data-toggle="tooltip" class="btn btn-sm btn-outline-ahmed">
         <?php
 							if ($key == 'asigned') {
-								$cb = $this->mm->getAllData3('id', $value, 'tbl_admin');
+								$cb = $this->mm->getAllData3('id', $value, 'users');
 								echo $cb->name;
 							} else if ($key == 'flag_send' || $key == 'flag_rcv') {
 								echo 'Flag';
@@ -198,7 +198,7 @@ if (isset($_SESSION['af'])) {
             <optgroup label="Franchise">
               <?php
 								$where = '(role = "franchise")';
-								$program = $this->mm->getAllData7($where, 'tbl_admin');
+								$program = $this->mm->getAllData7($where, 'users');
 								foreach ($program as $row) {
 								?>
               <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>
@@ -207,9 +207,9 @@ if (isset($_SESSION['af'])) {
             <optgroup label="Counselor">
               <?php
 								$where = '(role = "counsellor")';
-								$program = $this->mm->getAllData7($where, 'tbl_admin');
+								$program = $this->mm->getAllData7($where, 'users');
 								foreach ($program as $row) {
-									$cb = $this->mm->getAllData3('id', $row->created_by, 'tbl_admin');
+									$cb = $this->mm->getAllData3('id', $row->created_by, 'users');
 								?>
               <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?> <b>(<?php echo $cb->name; ?>)</b>
               </option>
@@ -224,7 +224,7 @@ if (isset($_SESSION['af'])) {
             <option value="">Select Users</option>
             <?php
 							$where = '(role = "counsellor" and created_by = "' . $logger->id . '")';
-							$program = $this->mm->getAllData7($where, 'tbl_admin');
+							$program = $this->mm->getAllData7($where, 'users');
 							foreach ($program as $row) {
 							?>
             <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>

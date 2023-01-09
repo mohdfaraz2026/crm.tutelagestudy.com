@@ -50,7 +50,7 @@ class FranchiseLogin extends CI_Controller
 			// $MAC = exec('getmac');
 			// $MAC = strtok($MAC, ' ');
 			// $data['mac'] = $MAC;
-			$this->mm->updateData($data, $res->id, 'tbl_admin');
+			$this->mm->updateData($data, $res->id, 'users');
 			$data['loggerid'] = $res->loginid;
 			$this->mm->addData($data, 'tbl_logindetail');
 			redirect(base_url('Franchise'));

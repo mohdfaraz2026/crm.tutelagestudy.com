@@ -509,7 +509,7 @@ if (isset($_SESSION['limit_per_page'])) {
 											$asnl = $this->mm->getDataByGroup2($wr3, $ord, $t3, $groupby);
 											foreach ($asnl as $asnl) {
 												$clr_id = $asnl->clr_id;
-												$clr = $this->mm->getAllData3('id', $clr_id, 'tbl_admin');
+												$clr = $this->mm->getAllData3('id', $clr_id, 'users');
 											?>
 												<span title="Asigned to <?= $clr->name; ?> (<?= $clr->loginid; ?>)" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="user-plus"></i></span>
 											<?php } ?>
@@ -587,7 +587,7 @@ if (isset($_SESSION['limit_per_page'])) {
 											foreach ($allCommenor as $allCommenor) {
 												$usrid = $allCommenor->userid;
 												if ($usrid != 'admin') {
-													$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+													$cnsl = $this->mm->getDataById($usrid, 'users');
 												}
 											?>
 												<small><b class="text-danger"><?php if ($usrid != 'admin') {
@@ -673,7 +673,7 @@ if (isset($_SESSION['limit_per_page'])) {
 																	foreach ($allCommenor as $allCommenor) {
 																		$usrid = $allCommenor->userid;
 																		if ($usrid != 'admin') {
-																			$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+																			$cnsl = $this->mm->getDataById($usrid, 'users');
 																		}
 																	?>
 																		<div class="card flex-fill w-100">
@@ -799,7 +799,7 @@ if (isset($_SESSION['limit_per_page'])) {
 						</div>
 						<div style="display:none;float:left;" class="mb-3" id="CnslrBtnDiv">
 							<?php
-							$cnslr = $this->mm->getAllData7(array('role' => 'counsellor'), 'tbl_admin');
+							$cnslr = $this->mm->getAllData7(array('role' => 'counsellor'), 'users');
 							foreach ($cnslr as $cnslr) {
 							?>
 								<a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> <?php echo ucwords($cnslr->name); ?></a>

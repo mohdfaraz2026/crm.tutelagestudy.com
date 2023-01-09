@@ -66,7 +66,7 @@ class Franchise extends CI_Controller
 	}
 	public function UpdateProfile()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->session->userdata('userid');
 		$arr = array(
 			'name' => $this->input->post('name'),
@@ -627,7 +627,7 @@ class Franchise extends CI_Controller
 		}
 		$loginid = getName($n);
 		$where = array('loginid' => $loginid,);
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$loginidc = $this->mm->getCount($where, $tbl);
 		if ($loginidc == 1) {
 			redirect(base_url() . 'franchise/franchise/');
@@ -1555,7 +1555,7 @@ class Franchise extends CI_Controller
 	}
 	public function Employees()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$whr = array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid'));
 		$data['counsellor'] = $this->mm->getAllData7($whr, $tbl);
 		if ($this->uri->segment(3) == 'update') {
@@ -1568,11 +1568,11 @@ class Franchise extends CI_Controller
 	public function addCounsellor()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$loginid = '';
 		$password = $this->generatePass(8);
 		while ($loginid == '') {
-			$loginid = $this->generateId2('EMP', 'tbl_admin');
+			$loginid = $this->generateId2('EMP', 'users');
 		}
 		$arr = array(
 			'created_by' => $this->session->userdata('userid'),
@@ -1609,7 +1609,7 @@ class Franchise extends CI_Controller
 	}
 	public function updateCounsellor()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$arr = array(
 			'password' => $this->input->post('password'),
 			'name' => $this->input->post('name'),
@@ -1832,7 +1832,7 @@ class Franchise extends CI_Controller
 		$tbl = 'tbl_emptodolist';
 		$whr = array('asign_by=' => $this->session->userdata('userid'));
 		$data['rows'] = $this->mm->getDataByOW('id', 'DESC', $whr, $tbl);
-		$data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'tbl_admin');
+		$data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'users');
 		if ($this->uri->segment(3) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
 		}

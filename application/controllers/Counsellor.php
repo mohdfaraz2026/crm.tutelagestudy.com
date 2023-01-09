@@ -32,7 +32,7 @@ class Counsellor extends CI_Controller
 	}
 	public function Profile()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->session->userdata('loginid');
 		$data['profile'] = $this->mm->getUserDetails2($id);
 
@@ -42,7 +42,7 @@ class Counsellor extends CI_Controller
 	}
 	public function UpdateProfile()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->session->userdata('userid');
 		$arr = array(
 			'name' => $this->input->post('name'),
@@ -878,7 +878,7 @@ class Counsellor extends CI_Controller
 	public function addCounsellor()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$arr = array(
 			'loginid' => $this->input->post('loginid'),
 			'password' => $this->input->post('password'),
@@ -914,7 +914,7 @@ class Counsellor extends CI_Controller
 	}
 	public function updateCounsellor()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$arr = array(
 			'password' => $this->input->post('password'),
 			'name' => $this->input->post('name'),
@@ -928,7 +928,7 @@ class Counsellor extends CI_Controller
 	}
 	public function deleteCounsellor()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->uri->segment('3');
 		$res = $this->mm->deleteData($id, $tbl);
 		$this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -1870,7 +1870,7 @@ class Counsellor extends CI_Controller
 			'leave_type' => $this->input->post('leave_type'),
 			'created_on' => date('Y-m-d H:i:s')
 		);
-		$emp = $this->mm->getDataById($this->session->userdata('userid'), 'tbl_admin');
+		$emp = $this->mm->getDataById($this->session->userdata('userid'), 'users');
 		$reult = $this->mm->addData($arr, $tbl2);
 		if ($reult) {
 			// send mail
@@ -1925,7 +1925,7 @@ class Counsellor extends CI_Controller
 		$tbl = 'tbl_emptodolist';
 		$whr = array('asign_by=' => $this->session->userdata('userid'));
 		$data['rows'] = $this->mm->getDataByOW('id', 'DESC', $whr, $tbl);
-		$data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'tbl_admin');
+		$data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'users');
 		if ($this->uri->segment(3) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
 		}

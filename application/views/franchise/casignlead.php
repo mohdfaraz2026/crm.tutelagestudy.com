@@ -1,7 +1,7 @@
 <?php
 $col1 = 'loginid';
 $val1 = $this->uri->segment(3);
-$tbl1 = 'tbl_admin';
+$tbl1 = 'users';
 $counsellor = $this->mm->getAllData3($col1, $val1, $tbl1);
 
 if (isset($_SESSION['cl_leadtype'])) {

@@ -127,7 +127,7 @@
 <script>
 	function onOffAjax(id, val) {
 		//alert(id+' , '+val);
-		var tbl = 'tbl_admin';
+		var tbl = 'users';
 		var col = 'ub';
 		if (id != '') {
 			$.ajax({

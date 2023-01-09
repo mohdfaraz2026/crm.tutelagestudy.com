@@ -1,7 +1,7 @@
 <?php
 $col1 = 'loginid';
 $val1 = $this->uri->segment(2);
-$tbl1 = 'tbl_admin';
+$tbl1 = 'users';
 $tutor = $this->mm->getAllData3($col1, $val1, $tbl1);
 // if($tutor->tp==0){
 // 	redirect(base_url('employee-dashboard'));
@@ -82,7 +82,7 @@ if (isset($_SESSION['emp_page_tab'])) {
 				<div class="card ex3">
 					<?php
 					$empw = array('tp' => 0);
-					$alexl = $this->mm->getAllData7($empw, 'tbl_admin');
+					$alexl = $this->mm->getAllData7($empw, 'users');
 					foreach ($alexl as $alexl) {
 					?>
 						<div class="list-group" style="font-weight:bold;color:#fff!important">

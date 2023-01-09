@@ -49,7 +49,7 @@ $qs = http_build_query($url_arr);
 						<?php
 							//$where = '(role = "franchise")';
 							$where = ['role'=>'franchise','status'=>1];
-							$program = $this->mm->getAllData7($where, 'tbl_admin');
+							$program = $this->mm->getAllData7($where, 'users');
 							foreach ($program as $row) {
 							?>
 							<option value="<?php echo $row->id; ?>" <?php echo isset($_GET['user']) && $_GET['user']==$row->id?'Selected':''; ?>><?php echo $row->name; ?></option>
@@ -59,9 +59,9 @@ $qs = http_build_query($url_arr);
 						<?php
 							//$where = '(role = "counsellor")';
 							$where = ['role'=>'counsellor','status'=>1];
-							$program = $this->mm->getAllData7($where, 'tbl_admin');
+							$program = $this->mm->getAllData7($where, 'users');
 							foreach ($program as $row) {
-							$cb = $this->mm->getAllData3('id', $row->created_by, 'tbl_admin');
+							$cb = $this->mm->getAllData3('id', $row->created_by, 'users');
 							?>
 							<option value="<?php echo $row->id; ?>" <?php echo isset($_GET['user']) && $_GET['user']==$row->id?'Selected':''; ?>><?php echo $row->name; ?> <b>(<?php echo $cb->name; ?>)</b></option>
 						<?php }?>
@@ -142,7 +142,7 @@ $qs = http_build_query($url_arr);
 
                 foreach ($sl as $row) {
                   $std = $this->mm->getDataById($row->std_id, 'tbl_users');
-									$user = $this->mm->getDataById($row->userid, 'tbl_admin');
+									$user = $this->mm->getDataById($row->userid, 'users');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
 									<td><?php echo $i; $i++; ?></td>

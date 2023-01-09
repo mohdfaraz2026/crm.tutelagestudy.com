@@ -47,7 +47,7 @@ class EmployeeLogin extends CI_Controller
 			$data['os'] = $this->agent->platform();
 			$data['ip_address'] = $this->input->ip_address();
 			$data['last_login'] = date('Y-m-d H:i:s');
-			$this->mm->updateData($data, $res->id, 'tbl_admin');
+			$this->mm->updateData($data, $res->id, 'users');
 			$data['loggerid'] = $res->loginid;
 			$this->mm->addData($data, 'tbl_logindetail');
 			redirect(base_url('employee-dashboard'));

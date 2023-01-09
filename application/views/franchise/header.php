@@ -1,6 +1,6 @@
 <?php error_reporting(0);?>
 <?php
-$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'tbl_admin');
+$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
 ?>
 <!DOCTYPE html>
 <html lang="en">

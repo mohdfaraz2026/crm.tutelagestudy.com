@@ -5,7 +5,7 @@ class LoginModel extends CI_Model
 	public function validateLogin($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$this->db->where('loginid', $username);
 		$this->db->where('password', $password);
 		$res = $this->db->get();
@@ -26,7 +26,7 @@ class LoginModel extends CI_Model
 	public function validateLogin2($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$where = '(loginid="' . $username . '" or email = "' . $username . '")';
 		$this->db->where($where);
 		$this->db->where('password', $password);
@@ -40,7 +40,7 @@ class LoginModel extends CI_Model
 	public function ccount($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$where = '(loginid="' . $username . '" or email = "' . $username . '")';
 		$this->db->where($where);
 		$this->db->where('password', $password);
@@ -69,7 +69,7 @@ class LoginModel extends CI_Model
 	public function validateEmpLogin($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$where = '(loginid="' . $username . '" or email = "' . $username . '")';
 		$this->db->where($where);
 		$this->db->where('role', 'employee');
@@ -83,7 +83,7 @@ class LoginModel extends CI_Model
 	public function EmpCount($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$where = '(loginid="' . $username . '" or email = "' . $username . '")';
 		$this->db->where($where);
 		$this->db->where('role', 'employee');
@@ -99,7 +99,7 @@ class LoginModel extends CI_Model
 	public function validatefranchiseLogin($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$where = '(loginid="' . $username . '" or email = "' . $username . '" or mobile = "' . $username . '")';
 		$this->db->where($where);
 		$this->db->where('password', $password);
@@ -114,7 +114,7 @@ class LoginModel extends CI_Model
 	public function countFranchise($username, $password)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$where = '(loginid="' . $username . '" or email = "' . $username . '" or mobile = "' . $username . '")';
 		$this->db->where($where);
 		$this->db->where('password', $password);

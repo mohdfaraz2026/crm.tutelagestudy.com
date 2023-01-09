@@ -535,7 +535,7 @@ $leadtype = $this->mm->getLeadtype();
 											$lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
 											if ($lc != false) {
 												$usrid = $lc->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+												$cnsl = $this->mm->getDataById($usrid, 'users');
 											?>
 												<small>
 													<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -556,7 +556,7 @@ $leadtype = $this->mm->getLeadtype();
 											$lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
 											if ($lr != false) {
 												$usrid = $lr->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+												$cnsl = $this->mm->getDataById($usrid, 'users');
 											?>
 												<small>
 													<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -594,7 +594,7 @@ $leadtype = $this->mm->getLeadtype();
 											$lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
 											if ($lr != false) {
 												$usrid = $lr->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+												$cnsl = $this->mm->getDataById($usrid, 'users');
 											?>
 												<small>
 													<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -690,7 +690,7 @@ $leadtype = $this->mm->getLeadtype();
 						</div>
 						<div style="display:none;float:left;" class="mb-3" id="CnslrBtnDiv">
 							<?php
-							$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'tbl_admin');
+							$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
 							foreach ($cnslr as $cnslr) {
 							?>
 								<a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning loaderClass"> <?php echo ucwords($cnslr->name); ?></a>
@@ -698,7 +698,7 @@ $leadtype = $this->mm->getLeadtype();
 						</div>
 						<div style="display:none;float:left;" class="mb-3" id="CnslrBtnDiv2">
 							<?php
-							$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'tbl_admin');
+							$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
 							foreach ($cnslr as $cnslr) {
 							?>
 								<a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>

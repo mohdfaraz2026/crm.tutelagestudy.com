@@ -24,7 +24,7 @@ class Employe extends CI_Controller
 	}
 	public function Profile()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->session->userdata('empid');
 		$data['profile'] = $this->mm->getDataById($id, $tbl);
 		$this->load->view('employee/header');
@@ -33,7 +33,7 @@ class Employe extends CI_Controller
 	}
 	public function UpdateProfile()
 	{
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$id = $this->session->userdata('empid');
 		$arr = array(
 			//'name'=>$this->input->post('name'),

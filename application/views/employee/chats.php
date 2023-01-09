@@ -127,7 +127,7 @@ $user = $this->uri->segment(3);
 						</a>
 					</div>
 					<?php
-					$alexl = $this->mm->getAllData('tbl_admin');
+					$alexl = $this->mm->getAllData('users');
 					foreach ($alexl as $alexl) {
 						if ($this->session->userdata('loginid') != $alexl->loginid) {
 					?>

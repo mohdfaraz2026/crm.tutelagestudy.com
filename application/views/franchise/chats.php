@@ -131,7 +131,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
 					</div>
 					<div class="crad-body">
 						<?php
-						$alluser = $this->mm->getAllData('tbl_admin');
+						$alluser = $this->mm->getAllData('users');
 						foreach ($alluser as $userd) {
 							$where = '(sender="' . $me . '" AND receiver = "' . $userd->id . '") or (sender="' . $userd->id . '" AND receiver = "' . $me . '")';
 							$ifUsersChatExist = $this->mm->getCount($where, 'tbl_allchats');
@@ -167,7 +167,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
 					</div>
 					<div class="crad-body">
 						<?php
-						$alluser = $this->mm->getAllData('tbl_admin');
+						$alluser = $this->mm->getAllData('users');
 						foreach ($alluser as $userd) {
 						?>
 							<div class="list-group" style="font-weight:bold;color:#fff!important">

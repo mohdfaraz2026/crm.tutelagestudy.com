@@ -72,8 +72,8 @@ if (isset($_SESSION['todo_tab'])) {
                 //$list = $this->mm->getAllData7($where, 'tbl_emptodolist');
                 $list = $this->mm->getDataByOW($oc, $ov, $where, 'tbl_emptodolist');
                 foreach ($list as $row) {
-                  $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'tbl_admin');
-                  //$asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'tbl_admin');
+                  $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'users');
+                  //$asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'users');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;

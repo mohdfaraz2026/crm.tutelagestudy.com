@@ -319,7 +319,7 @@ $leadtype = $this->mm->getLeadtype();
 											$lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
 											if ($lc != false) {
 												$usrid = $lc->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+												$cnsl = $this->mm->getDataById($usrid, 'users');
 											?>
 												<small>
 													<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -340,7 +340,7 @@ $leadtype = $this->mm->getLeadtype();
 											$lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
 											if ($lr != false) {
 												$usrid = $lr->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+												$cnsl = $this->mm->getDataById($usrid, 'users');
 											?>
 												<small>
 													<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -378,7 +378,7 @@ $leadtype = $this->mm->getLeadtype();
 											$lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
 											if ($lr != false) {
 												$usrid = $lr->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+												$cnsl = $this->mm->getDataById($usrid, 'users');
 											?>
 												<small>
 													<b class="text-danger"><?php echo $cnsl->name; ?></b>

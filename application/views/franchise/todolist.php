@@ -67,7 +67,7 @@ if (isset($_SESSION['todo_tab'])) {
                 }
                 $list = $this->mm->getAllData7($where, 'tbl_emptodolist');
                 foreach ($list as $row) {
-                  $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'tbl_admin');
+                  $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'users');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;

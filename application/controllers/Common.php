@@ -158,9 +158,9 @@ class Common extends CI_Controller
 	{
 		$me = $this->input->post('me');
 		$waa = array('id !=' => 0,);
-		$alluser = $this->mm->getAllData('tbl_admin');
+		$alluser = $this->mm->getAllData('users');
 		//printArray($alluser);
-		//$alluser = $this->mm->getAllDataBywhereOrder($waa, 'senddate', 'DESC', 'tbl_admin');
+		//$alluser = $this->mm->getAllDataBywhereOrder($waa, 'senddate', 'DESC', 'users');
 		//$alldata[] = '';
 		foreach ($alluser as $userd) {
 			$where = '(sender="' . $me . '" AND receiver = "' . $userd->id . '") or (sender="' . $userd->id . '" AND receiver = "' . $me . '")';
@@ -253,7 +253,7 @@ class Common extends CI_Controller
 	public function fetchChatDetail()
 	{
 		$_SESSION['youid'] = $you = $this->input->post('you');
-		$tbl = 'tbl_admin';
+		$tbl = 'users';
 		$row = $this->mm->getAllData3('id', $you, $tbl);
 		$name = $row->name;
 		$role = $row->role;
@@ -365,7 +365,7 @@ class Common extends CI_Controller
 			$output = '';
 			foreach ($allCommenor as $allCommenor) {
 				$usrid = $allCommenor->userid;
-				$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+				$cnsl = $this->mm->getDataById($usrid, 'users');
 
 				$output .= '<div class="card flex-fill w-100"><div class="card-header"><h5 class="card-title mb-0">' . $cnsl->name . '</h5></div><div class="card-body"><ul class="timeline">';
 
@@ -394,7 +394,7 @@ class Common extends CI_Controller
 			$lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
 			if ($lr != false) {
 				$usrid = $lr->userid;
-				$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+				$cnsl = $this->mm->getDataById($usrid, 'users');
 				$cron = getFormattedDate($lr->created_on, 'd M , Y - h:i A');
 				$fupdate = getFormattedDate($lr->created_on, 'd M , Y');
 
@@ -422,7 +422,7 @@ class Common extends CI_Controller
 			if ($lc != false) {
 				$cron = getFormattedDate($lc->created_on, 'd M , Y - h:i A');
 				$usrid = $lc->userid;
-				$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+				$cnsl = $this->mm->getDataById($usrid, 'users');
 
 				$output = '<small>
 					<b class="text-danger">' . $cnsl->name . '</b>
@@ -446,7 +446,7 @@ class Common extends CI_Controller
 			if ($lc != false) {
 				$cron = getFormattedDate($lc->created_on, 'd M , Y - h:i A');
 				$usrid = $lc->userid;
-				$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+				$cnsl = $this->mm->getDataById($usrid, 'users');
 
 				$output = '<small>
 					<b class="text-danger">' . $cnsl->name . '</b>
@@ -472,7 +472,7 @@ class Common extends CI_Controller
 			$output = '';
 			foreach ($allCommenor as $allCommenor) {
 				$usrid = $allCommenor->userid;
-				$cnsl = $this->mm->getDataById($usrid, 'tbl_admin');
+				$cnsl = $this->mm->getDataById($usrid, 'users');
 
 				$output .= '<div class="card flex-fill w-100"><div class="card-header"><h5 class="card-title mb-0">' . $cnsl->name . '</h5></div><div class="card-body"><ul class="timeline">';
 
@@ -572,7 +572,7 @@ class Common extends CI_Controller
 	public function AddFlag()
 	{
 		//print_r($_POST);die();
-		$user = $this->mm->getDataById($this->session->userdata('userid'), 'tbl_admin');
+		$user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
 		if ($user->role == 'admin') {
 			$flag_send = 1;
 			$flag_rcv = 0;

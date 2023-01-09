@@ -31,7 +31,7 @@ class AdminLogin extends CI_Controller
 		$password = $this->input->post('password');
 		$res = $this->LoginModel->validateLogin($username, $password);
 		$where = array('loginid' => $username, 'password' => $password, 'role' => 'admin');
-		$count = $this->LoginModel->getCount($where, 'tbl_admin');
+		$count = $this->LoginModel->getCount($where, 'users');
 		if ($count > 0) {
 			$newdata = array(
 				'username'  => $res->loginid,

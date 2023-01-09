@@ -1,7 +1,7 @@
 <?php
 $col1 = 'loginid';
 $val1 = $this->uri->segment(3);
-$tbl1 = 'tbl_admin';
+$tbl1 = 'users';
 $counsellor = $this->mm->getAllData3($col1, $val1, $tbl1);
 
 if (isset($_SESSION['cl_leadtype'])) {
@@ -27,7 +27,7 @@ if (isset($_SESSION['c_page_tab'])) {
 								<select class="form-control select2 mb-2 mr-sm-2" id="empid" onchange="goToEmpProfile()">
 									<?php
 									$whr = array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid'));
-									$alexl = $this->mm->getAllData7($whr, 'tbl_admin');
+									$alexl = $this->mm->getAllData7($whr, 'users');
 									foreach ($alexl as $alexl) {
 									?>
 										<option value="<?php echo $alexl->loginid; ?>" <?php echo $this->uri->segment(3) == $alexl->loginid ? 'Selected' : ''; ?>><?php echo ucwords($alexl->name); ?> (<?php echo ucwords($alexl->loginid); ?>)</option>

@@ -134,7 +134,7 @@ class TestController extends CI_Controller
 		// die;
 		$c = 0;
 		foreach ($app as $row) {
-			$std = $this->mm->getDataById($row->userid, 'tbl_admin');
+			$std = $this->mm->getDataById($row->userid, 'users');
 			if ($std == false) {
 				$this->mm->deleteByWhere(['userid' => $row->userid], 'tbl_followup');
 				$c++;
@@ -144,7 +144,7 @@ class TestController extends CI_Controller
 	}
 	public function unasign()
 	{
-		$app = $this->mm->getAllData7(['status' => '0'], 'tbl_admin');
+		$app = $this->mm->getAllData7(['status' => '0'], 'users');
 		// printArray($app);
 		// die;
 		$c = 0;

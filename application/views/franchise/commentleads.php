@@ -298,7 +298,7 @@
 												$asnl = $this->mm->getDataByGroup2($wr3,$ord,$t3,$groupby);
 												foreach($asnl as $asnl){
 													$clr_id = $asnl->clr_id;
-													$clr = $this->mm->getAllData3('id',$clr_id,'tbl_admin');
+													$clr = $this->mm->getAllData3('id',$clr_id,'users');
 											?>
 											<span title="Asigned to <?=$clr->name;?> (<?=$clr->loginid;?>)" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="user-plus"></i></span>
 											<?php } ?>
@@ -418,7 +418,7 @@
 												$lc = $this->mm->getAllData10($wcmnt,'tbl_comment');
 												if($lc!=false){
 													$usrid = $lc->userid;
-													$cnsl = $this->mm->getDataById($usrid,'tbl_admin');
+													$cnsl = $this->mm->getDataById($usrid,'users');
 											?>
 											<small>
 												<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -438,7 +438,7 @@
 												$lr = $this->mm->getAllData10($wcmnt,'tbl_reminder');
 												if($lr!=false){
 													$usrid = $lr->userid;
-													$cnsl = $this->mm->getDataById($usrid,'tbl_admin');
+													$cnsl = $this->mm->getDataById($usrid,'users');
 											?>
 											<small>
 												<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -458,7 +458,7 @@
 												$lr = $this->mm->getAllData10($wcmnt,'tbl_followup');
 												if($lr!=false){
 													$usrid = $lr->userid;
-													$cnsl = $this->mm->getDataById($usrid,'tbl_admin');
+													$cnsl = $this->mm->getDataById($usrid,'users');
 											?>
 											<small>
 												<b class="text-danger"><?php echo $cnsl->name; ?></b>
@@ -494,7 +494,7 @@
 																		foreach($allCommenor as $allCommenor){
 																			$usrid = $allCommenor->userid;
 																			if($usrid!='admin'){
-																			$cnsl = $this->mm->getDataById($usrid,'tbl_admin');
+																			$cnsl = $this->mm->getDataById($usrid,'users');
 																			}
 																	?>
 																	<div class="card flex-fill w-100">
@@ -549,7 +549,7 @@
 																		$allCommenor = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_followup',$gbycmnt);
 																		foreach($allCommenor as $allCommenor){
 																			$usrid = $allCommenor->userid;
-																			$cnsl = $this->mm->getDataById($usrid,'tbl_admin');
+																			$cnsl = $this->mm->getDataById($usrid,'users');
 																	?>
 																	<div class="card flex-fill w-100">
 																		<div class="card-header">
@@ -673,7 +673,7 @@
 	            </div>
 	            <div style="display:none;float:left;" class="mb-3" id="CnslrBtnDiv">
 	            	<?php
-									$cnslr=$this->mm->getAllData7(array('role'=>'counsellor'),'tbl_admin');
+									$cnslr=$this->mm->getAllData7(array('role'=>'counsellor'),'users');
 						    	foreach($cnslr as $cnslr){
 								?>
 					    	<a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()"  data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> <?php echo ucwords($cnslr->name); ?></a>
@@ -681,7 +681,7 @@
 	            </div>
 							<div style="display:none;float:left;" class="mb-3" id="UniBtnDiv">
 	            	<?php
-									$cnslr = $this->mm->getAllData7(array('role'=>'uni-admin'),'tbl_admin');
+									$cnslr = $this->mm->getAllData7(array('role'=>'uni-admin'),'users');
 						    	foreach($cnslr as $cnslr){
 								?>
 					    	<a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','uni-admin','<?php echo $cnslr->email; ?>')" href="javascript:void()"  data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> <?php echo ucwords($cnslr->name); ?></a>

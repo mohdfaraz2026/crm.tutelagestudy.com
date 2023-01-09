@@ -72,7 +72,7 @@ class MasterModel extends CI_Model
 	public function getUserDetails($id)
 	{
 		$this->db->where('id', $id);
-		$query = $this->db->get('tbl_admin');
+		$query = $this->db->get('users');
 		if ($query->num_rows() > 0) {
 			return $query->row();
 		} else {
@@ -82,7 +82,7 @@ class MasterModel extends CI_Model
 	public function getUserDetails2($id)
 	{
 		$this->db->where('loginid', $id);
-		$query = $this->db->get('tbl_admin');
+		$query = $this->db->get('users');
 		if ($query->num_rows() > 0) {
 			return $query->row();
 		} else {
@@ -584,7 +584,7 @@ class MasterModel extends CI_Model
 	public function getTeamIdsByWhr($whr)
 	{
 		$this->db->select('id');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$this->db->where($whr);
 		$query = $this->db->get();
 		if ($query->num_rows() > 0) {
@@ -1051,7 +1051,7 @@ class MasterModel extends CI_Model
 		if ($query->num_rows() > 0) {
 			$output = '';
 			foreach ($query->result() as $row) {
-				$user = $this->getDataById($row->userid, 'tbl_admin');
+				$user = $this->getDataById($row->userid, 'users');
 				$output .= '<li class="timeline-item"><strong>' . $user->name . '</strong><br><small data-toggle="tooltip" title="Created on ' . $row->userid . '">' . date("d M , Y h:i A", strtotime($row->created_on)) . '</small><br><p>' . $row->comment . '</p></li>';
 			}
 		} else {
@@ -1237,7 +1237,7 @@ class MasterModel extends CI_Model
 		$this->db->where('role', 'franchise');
 		$this->db->or_where('role', 'counsellor');
 		$this->db->where('status', '1');
-		$this->db->from('tbl_admin');
+		$this->db->from('users');
 		$query = $this->db->get();
 		if ($query->num_rows() > 0) {
 			return $query->result();
@@ -1299,9 +1299,9 @@ class MasterModel extends CI_Model
 	}
 	public function leadAsignedTo($std_id, $clr_id = null)
 	{
-		$this->db->select('tbl_admin.name');
+		$this->db->select('users.name');
 		$this->db->from('tbl_asignlead');
-		$this->db->join('tbl_admin', 'tbl_asignlead.clr_id = tbl_admin.id');
+		$this->db->join('users', 'tbl_asignlead.clr_id = users.id');
 		$this->db->where('tbl_asignlead.std_id', $std_id);
 		if ($clr_id != null) {
 			$this->db->where('tbl_asignlead.clr_id !=', $clr_id);
