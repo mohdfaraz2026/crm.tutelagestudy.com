@@ -209,7 +209,9 @@
                   <table id="datatables-basic" class="table table-striped">
                     <thead>
                       <tr>
-                        <th width="30">S.No.</th>
+                        <th width="20">S.No.</th>
+                        <th>Asign To</th>
+                        <th>Asign By</th>
                         <th>Task</th>
                         <th>Due Date</th>
                         <th>Priority</th>
@@ -224,24 +226,38 @@
                         $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'tbl_admin');
                         $asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'tbl_admin');
                       ?>
-
                       <tr id="row<?php echo $row->id; ?>">
-
                         <td><?php echo $i; ?><?php $i++; ?></td>
                         <td>
-                          <div class="task-td">
-                            <div>
-                              <span class="float-left">
-                                Asign To : <b><?php echo $asto->name; ?></b>
-                              </span>
-                              <span class="float-right">
-                                Asign By : <b><?php echo $asby->name; ?></b>
-                              </span>
+                          <span class="float-left"><b><?php echo $asto->name; ?></b></span>
+                        </td>
+                        <td>
+                          <span class="float-left"><b><?php echo $asby->name; ?></b></span>
+                        </td>
+                        <td>
+                          <?php echo $row->title; ?><br>
+                          <button type="button" class="btn btn-info btn-sm" data-toggle="modal" title="Click to view"
+                            data-target="#courseOverview<?php echo $row->id; ?>">
+                            view
+                          </button>
+                          <div class="modal fade" id="courseOverview<?php echo $row->id; ?>" tabindex="-1" role="dialog"
+                            aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered" role="document">
+                              <div class="modal-content">
+                                <div class="modal-header">
+                                  <h5 class="modal-title">Task Description</h5>
+                                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                  </button>
+                                </div>
+                                <div class="modal-body m-3">
+                                  <p class="mb-0"><?php echo $row->task; ?></p>
+                                </div>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                </div>
+                              </div>
                             </div>
-                            <br>
-                            <hr>
-                            <b><?php echo $row->title; ?></b>
-                            <p style="text-align:justify;text-justify:inter-word;"><?php echo $row->task; ?></p>
                           </div>
                         </td>
                         <td><?php echo date('d M Y', strtotime($row->task_date)); ?></td>
@@ -284,12 +300,11 @@
                               class="align-middle" data-feather="edit"></i></a>
                           <?php } ?>
                           <?php if ($row->status == 1) { ?>
-                          Done On : <?php echo date('d M Y, h:i A', strtotime($row->updated_on)); ?>
+                          Done at : <br><small><?php echo date('d M Y', strtotime($row->updated_on)); ?></small>
+                          <br><small><?php echo date('h:i A', strtotime($row->updated_on)); ?></small>
                           <?php } ?>
                         </td>
-
                       </tr>
-
                       <?php } ?>
                     </tbody>
                   </table>
