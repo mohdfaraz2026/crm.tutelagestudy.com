@@ -1,16 +1,39 @@
 <style>
+.task-td {
+  width: 90% !important
+}
+
 .float-left {
   float: left;
+}
+
+.float-left b {
+  color: #3b50fb;
+  background: #ceecfd;
+  border-radius: 20px;
+  padding: 5px 15px
 }
 
 .float-right {
   float: right;
 }
 
-.task-td {
-  width: 60% !important
+.float-right b {
+  color: #9d00d0;
+  background: #f2dcf5;
+  border-radius: 20px;
+  padding: 5px 15px
+}
+
+.table>tbody>tr>td {
+  vertical-align: top !important
+}
+
+.table>tbody>tr>td p {
+  margin-bottom: 10px
 }
 </style>
+
 <main class="content">
   <div class="container-fluid p-0">
     <?php if ($this->session->flashdata('smsg')) { ?>
@@ -55,7 +78,7 @@
                     <select name="empid" id="empid" class="form-control select2" required>
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'users');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->loginid; ?>"
@@ -114,7 +137,7 @@
                     <select name="asign_to" id="asign_to" class="form-control select2">
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'users');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->loginid; ?>"
@@ -128,7 +151,7 @@
                     <select name="asign_by" id="asign_by" class="form-control select2">
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'users');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->id; ?>"
@@ -186,7 +209,7 @@
                   <table id="datatables-basic" class="table table-striped">
                     <thead>
                       <tr>
-                        <th>S.No.</th>
+                        <th width="30">S.No.</th>
                         <th>Task</th>
                         <th>Due Date</th>
                         <th>Priority</th>
@@ -198,10 +221,12 @@
                       <?php
                       $i = 1;
                       foreach ($rows as $row) {
-                        $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'users');
-                        $asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'users');
+                        $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'tbl_admin');
+                        $asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'tbl_admin');
                       ?>
+
                       <tr id="row<?php echo $row->id; ?>">
+
                         <td><?php echo $i; ?><?php $i++; ?></td>
                         <td>
                           <div class="task-td">
@@ -215,9 +240,7 @@
                             </div>
                             <br>
                             <hr>
-                            <b>
-                              <?php echo $row->title; ?>
-                            </b>
+                            <b><?php echo $row->title; ?></b>
                             <p style="text-align:justify;text-justify:inter-word;"><?php echo $row->task; ?></p>
                           </div>
                         </td>
@@ -264,7 +287,9 @@
                           Done On : <?php echo date('d M Y, h:i A', strtotime($row->updated_on)); ?>
                           <?php } ?>
                         </td>
+
                       </tr>
+
                       <?php } ?>
                     </tbody>
                   </table>
@@ -272,6 +297,17 @@
               </div>
             </div>
           </div>
+
+          <!-- THIS SECTION IS FOR SHAHABUDDIN AAMIR START-->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="color:#cd2122" class="card-title">Task List</h3>
+            </div>
+            <div class="card-body">
+              HELLO THERE
+            </div>
+          </div>
+          <!-- THIS SECTION IS FOR SHAHABUDDIN AAMIR END-->
         </div>
       </div>
     </div>
