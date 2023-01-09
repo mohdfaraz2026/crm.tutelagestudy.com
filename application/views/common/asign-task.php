@@ -3,31 +3,31 @@
   width: 90% !important
 }
 
-.float-left {
+/* .float-left {
   float: left;
-}
+} */
 
-.float-left b {
+.asign-to b {
   color: #3b50fb;
   background: #ceecfd;
   border-radius: 20px;
   padding: 5px 15px
 }
 
-.float-right {
+/* .float-right {
   float: right;
-}
+} */
 
-.float-right b {
+.asign-by b {
   color: #9d00d0;
   background: #f2dcf5;
   border-radius: 20px;
   padding: 5px 15px
 }
 
-.table>tbody>tr>td {
+/* .table>tbody>tr>td {
   vertical-align: top !important
-}
+} */
 
 .table>tbody>tr>td p {
   margin-bottom: 10px
@@ -206,7 +206,7 @@
             <div class="card-body">
               <div class="row">
                 <div class="col-md-12 col-lg-12 col-xl-12">
-                  <table id="datatables-basic" class="table table-striped">
+                  <table style="font-size:11px" id="datatables-basic" class="table table-sm table-striped">
                     <thead>
                       <tr>
                         <th width="20">S.No.</th>
@@ -229,12 +229,12 @@
                       <tr id="row<?php echo $row->id; ?>">
                         <td><?php echo $i; ?><?php $i++; ?></td>
                         <td>
-                          <span class="float-left"><b><?php echo $asto->name; ?></b></span>
+                          <span class="asign-to"><b><?php echo $asto->name; ?></b></span>
                         </td>
                         <td>
-                          <span class="float-left"><b><?php echo $asby->name; ?></b></span>
+                          <span class="asign-by"><b><?php echo $asby->name; ?></b></span>
                         </td>
-                        <td>
+                        <td style="font-size:12px">
                           <?php echo $row->title; ?><br>
                           <button type="button" class="btn btn-info btn-sm" data-toggle="modal" title="Click to view"
                             data-target="#courseOverview<?php echo $row->id; ?>">
