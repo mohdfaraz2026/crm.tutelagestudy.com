@@ -46,7 +46,7 @@ if (isset($_SESSION['cl_leadtype'])) {
 
         </tbody>
       </table>
-      <table class="table table-striped table-hover" id="hisTbl" style="display:none;">
+      <table class="table table-striped table-hover" id="datatable-basic" style="display:none;">
         <thead>
           <tr>
             <th>Date</th>
@@ -59,7 +59,7 @@ if (isset($_SESSION['cl_leadtype'])) {
         <tbody>
           <?php
 					$where = array('loggerid' => $counsellor->loginid);
-					$order = array('created_on' => 'desc');
+					$order = "'created_on','desc'";
 					$lhis = $this->mm->getAllData11($where, $order, 'tbl_logindetail');
 					foreach ($lhis as $lhis) {
 					?>

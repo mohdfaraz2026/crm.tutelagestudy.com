@@ -427,7 +427,7 @@ function showForm() {
 }
 
 function showLoginHis() {
-  $('#hisTbl').toggle();
+  $('#datatable-basic').toggle();
   $('#llTbl').toggle();
   $('#hisbtn').toggle();
   $('#llbtn').toggle();
