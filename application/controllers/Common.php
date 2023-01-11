@@ -1293,7 +1293,6 @@ class Common extends CI_Controller
 			$comment_arr = array(
 				'userid' => $this->session->userdata('userid'),
 				'std_id' => $this->input->post('id'),
-				'followup' => date('Y-m-d H:i:s'),
 				'comment' => $this->input->post('comment'),
 				'status' => '0',
 				'created_on' => date('Y-m-d H:i:s')
