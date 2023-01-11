@@ -158,10 +158,15 @@ class Counsellor extends CI_Controller
 	}
 	public function StudentLeads()
 	{
-
-		$this->load->view('counsellor/header');
-		$this->load->view('counsellor/studentleads');
-		$this->load->view('counsellor/footer');
+		$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+		$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'tbl_asignlead');
+		if($leadcount>0){
+			$this->load->view('counsellor/header');
+			$this->load->view('counsellor/studentleads');
+			$this->load->view('counsellor/footer');
+		}else{
+			redirect(base_url('Counsellor/'));
+		}
 	}
 	public function StudentLeads2()
 	{
@@ -1802,6 +1807,7 @@ class Counsellor extends CI_Controller
 	public function	addStudentLeads()
 	{
 		//print_r($_POST);die;
+		//die;
 		$tbl = 'tbl_users';
 		$arr = array(
 			'name' => $this->input->post('name'),
@@ -1935,8 +1941,14 @@ class Counsellor extends CI_Controller
 	}
 	public function addLeads()
 	{
-		$this->load->view('counsellor/header');
-		$this->load->view('counsellor/add-leads');
-		$this->load->view('counsellor/footer');
+		$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+		$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'tbl_asignlead');
+		if($leadcount>0){
+			$this->load->view('counsellor/header');
+			$this->load->view('counsellor/add-leads');
+			$this->load->view('counsellor/footer');
+		}else{
+			redirect(base_url('Counsellor/'));
+		}
 	}
 }

@@ -314,14 +314,14 @@
           </div>
 
           <!-- THIS SECTION IS FOR SHAHABUDDIN AAMIR START-->
-          <div class="card">
+          <!-- <div class="card">
             <div class="card-header">
               <h3 style="color:#cd2122" class="card-title">Task List</h3>
             </div>
             <div class="card-body">
               HELLO THERE
             </div>
-          </div>
+          </div> -->
           <!-- THIS SECTION IS FOR SHAHABUDDIN AAMIR END-->
         </div>
       </div>
