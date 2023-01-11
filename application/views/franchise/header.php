@@ -149,19 +149,23 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
             </a>
           </li>
           <li class="sidebar-item active">
-            <a href="#task" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+            <a href="#taskToDo" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
               <i style="color:#ff05a8" class="align-middle mr-2 fas fa-fw fa-school"></i> <span class="align-middle">
                 Task</span>
             </a>
-            <ul id="task" class="sidebar-dropdown list-unstyled collapse ">
+            <ul id="taskToDo" class="sidebar-dropdown list-unstyled collapse">
 
               <li class="sidebar-item <?php echo $this->uri->segment(2) == 'AsignTask' ? 'active' : ''; ?>">
                 <a class="sidebar-link" href="<?php echo base_url('Franchise/AsignTask'); ?>"
-                  style="color:<?php echo $this->uri->segment(2) == 'AsignTask' ? '#e62e00' : ''; ?>">Asign Task</a>
+                  style="color:<?php echo $this->uri->segment(2) == 'AsignTask' ? '#e62e00' : ''; ?>">
+                  Asign Task
+                </a>
               </li>
               <li class="sidebar-item <?php echo $this->uri->segment(1) == 'franchise-task' ? 'active' : ''; ?>">
                 <a class="sidebar-link" href="<?php echo base_url('franchise-task'); ?>"
-                  style="color:<?php echo $this->uri->segment(1) == 'franchise-task' ? '#e62e00' : ''; ?>">My Task</a>
+                  style="color:<?php echo $this->uri->segment(1) == 'franchise-task' ? '#e62e00' : ''; ?>">
+                  My Task
+                </a>
               </li>
 
             </ul>
