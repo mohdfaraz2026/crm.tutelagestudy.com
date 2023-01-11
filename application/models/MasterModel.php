@@ -565,7 +565,7 @@ class MasterModel extends CI_Model
 	public function getAsignLead($clr_id)
 	{
 		$this->db->select("std_id");
-		$this->db->from('tbl_asignlead');
+		$this->db->from('asigned_leads');
 		$this->db->where('clr_id', $clr_id);
 		$query = $this->db->get();
 		return $query->result();
@@ -1300,11 +1300,11 @@ class MasterModel extends CI_Model
 	public function leadAsignedTo($std_id, $clr_id = null)
 	{
 		$this->db->select('users.name');
-		$this->db->from('tbl_asignlead');
-		$this->db->join('users', 'tbl_asignlead.clr_id = users.id');
-		$this->db->where('tbl_asignlead.std_id', $std_id);
+		$this->db->from('asigned_leads');
+		$this->db->join('users', 'asigned_leads.clr_id = users.id');
+		$this->db->where('asigned_leads.std_id', $std_id);
 		if ($clr_id != null) {
-			$this->db->where('tbl_asignlead.clr_id !=', $clr_id);
+			$this->db->where('asigned_leads.clr_id !=', $clr_id);
 		}
 		$query = $this->db->get();
 		if ($query->num_rows() > 0) {
@@ -1316,11 +1316,11 @@ class MasterModel extends CI_Model
 	public function getTotalLeadCount($whr, $wc)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_asignlead');
-		$this->db->join('tbl_users', 'tbl_asignlead.std_id = tbl_users.id');
+		$this->db->from('asigned_leads');
+		$this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
 
 		foreach ($whr as $key => $value) {
-			$this->db->where('tbl_asignlead.' . $key, $value);
+			$this->db->where('asigned_leads.' . $key, $value);
 		}
 		foreach ($wc as $key => $value) {
 			$this->db->where('tbl_users.' . $key, $value);
@@ -1337,12 +1337,12 @@ class MasterModel extends CI_Model
 	{
 		$this->db->limit($limit, $start);
 
-		$this->db->select('tbl_users.*,tbl_asignlead.called as c_called,tbl_asignlead.wapp as c_wapp,tbl_asignlead.created_on as lead_asigned_at');
-		$this->db->from('tbl_asignlead');
-		$this->db->join('tbl_users', 'tbl_asignlead.std_id = tbl_users.id');
+		$this->db->select('tbl_users.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
+		$this->db->from('asigned_leads');
+		$this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
 
 		foreach ($whr as $key => $value) {
-			$this->db->where('tbl_asignlead.' . $key, $value);
+			$this->db->where('asigned_leads.' . $key, $value);
 		}
 		foreach ($wd as $key => $value) {
 			$this->db->where('tbl_users.' . $key, $value);
@@ -1359,11 +1359,11 @@ class MasterModel extends CI_Model
 	public function getTotalLeadCountBySearch($whr, $wc)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_asignlead');
-		$this->db->join('tbl_users', 'tbl_asignlead.std_id = tbl_users.id');
+		$this->db->from('asigned_leads');
+		$this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
 
 		foreach ($whr as $key => $value) {
-			$this->db->where('tbl_asignlead.' . $key, $value);
+			$this->db->where('asigned_leads.' . $key, $value);
 		}
 
 		$this->db->where($wc);
@@ -1381,12 +1381,12 @@ class MasterModel extends CI_Model
 	{
 		$this->db->limit($limit, $start);
 
-		$this->db->select('tbl_users.*,tbl_asignlead.called as c_called,tbl_asignlead.wapp as c_wapp,tbl_asignlead.created_on as lead_asigned_at');
-		$this->db->from('tbl_asignlead');
-		$this->db->join('tbl_users', 'tbl_asignlead.std_id = tbl_users.id');
+		$this->db->select('tbl_users.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
+		$this->db->from('asigned_leads');
+		$this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
 
 		foreach ($whr as $key => $value) {
-			$this->db->where('tbl_asignlead.' . $key, $value);
+			$this->db->where('asigned_leads.' . $key, $value);
 		}
 		$this->db->where($wd);
 		$this->db->where('tbl_users.lead_type !=', 'trash');
@@ -1403,10 +1403,10 @@ class MasterModel extends CI_Model
 	public function getCountWithJoin($user_id, $today)
 	{
 		$this->db->select('*');
-		$this->db->from('tbl_asignlead');
-		$this->db->join('tbl_users', 'tbl_asignlead.std_id = tbl_users.id');
+		$this->db->from('asigned_leads');
+		$this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
 
-		$this->db->where('tbl_asignlead.clr_id', $user_id);
+		$this->db->where('asigned_leads.clr_id', $user_id);
 
 		$this->db->where('tbl_users.followup_date', $today);
 

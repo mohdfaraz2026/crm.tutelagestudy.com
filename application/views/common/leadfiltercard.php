@@ -3,7 +3,7 @@ $logger = $this->mm->getDataById($this->session->userdata('userid'), 'users');
 $tbl = 'tbl_users';
 if ($logger->role != 'admin') {
 	$whr = array('clr_id' => $this->session->userdata('userid'));
-	$tbllead = 'tbl_asignlead';
+	$tbllead = 'asigned_leads';
 	$al = $this->mm->getAllData7($whr, $tbllead);
 	$room_id = array();
 	foreach ($al as $row1) {

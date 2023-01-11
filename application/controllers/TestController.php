@@ -149,7 +149,7 @@ class TestController extends CI_Controller
 		// die;
 		$c = 0;
 		foreach ($app as $row) {
-			$this->mm->deleteByWhere(['clr_id' => $row->id], 'tbl_asignlead');
+			$this->mm->deleteByWhere(['clr_id' => $row->id], 'asigned_leads');
 			$c++;
 		}
 		echo $c;
@@ -191,7 +191,7 @@ class TestController extends CI_Controller
 					'std_id' => $lead->id
 				);
 				//printArray($web);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead == 0) {
 					$arr = array(
 						'std_id' => $lead->id,
@@ -200,7 +200,7 @@ class TestController extends CI_Controller
 						'created_on' => $lead->created_on
 					);
 					//printArray($arr);
-					$this->mm->addData($arr, 'tbl_asignlead');
+					$this->mm->addData($arr, 'asigned_leads');
 					$c++;
 				}
 			}

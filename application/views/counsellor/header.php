@@ -1,7 +1,7 @@
 <?php
 error_reporting(0);
 $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'tbl_asignlead');
+$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
 ?>
 <!DOCTYPE html>
 <html lang="en">

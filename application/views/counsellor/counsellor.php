@@ -149,7 +149,7 @@
 																							<div class="form-group col-md-12 col-sm-12">
 																								<select name="students[]" class="form-control" size="20" multiple>
 																							  	<?php
-																							  		$tbla = 'tbl_asignlead';
+																							  		$tbla = 'asigned_leads';
 																										$wherea = array('clr_id' =>$row->id );
 																										$existAsign = $this->mm->getAllData7($wherea,$tbla);
 																										$room_id= array();

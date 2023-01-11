@@ -84,7 +84,7 @@
 									<?php
 										$i=1;
 										foreach($leadtype as $row){
-											$tbl2d = 'tbl_asignlead';
+											$tbl2d = 'asigned_leads';
 											$where = array(
 												'lead_type' => $row->slug,
 												'clr_id' => $this->session->userdata('userid')

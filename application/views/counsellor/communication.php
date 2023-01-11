@@ -6,7 +6,7 @@
 
 	$col2 = 'std_id';
 	$val2 = $this->uri->segment(3);
-	$tbl2 = 'tbl_asignlead';
+	$tbl2 = 'asigned_leads';
 	$asstd = $this->mm->getAllData3($col2,$val2,$tbl2);
 ?>
 <?php
@@ -199,7 +199,7 @@
 						$whr = array(
 							'clr_id' => $this->session->userdata('userid')
 						);
-						$tbllead = 'tbl_asignlead';
+						$tbllead = 'asigned_leads';
 						$al = $this->mm->getAllData7($whr,$tbllead);
 						$room_id= array();
 				  	foreach($al as $row1){

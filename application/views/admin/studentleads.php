@@ -24,7 +24,7 @@ if (isset($_SESSION['ls']['asigned'])) {
 		'clr_id' => $_SESSION['ls']['asigned'],
 		// 'lead_type' => $row->slug
 	);
-	$tbllead = 'tbl_asignlead';
+	$tbllead = 'asigned_leads';
 	$al = $this->mm->getAllData7($whr, $tbllead);
 	if ($al != null) {
 		$room_id = array();
@@ -285,7 +285,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 													<?php
 													$wr3 = ['std_id' => $row->id];
 													$ord = ['id' => 'ASC'];
-													$asnl = $this->mm->getDataByGroup2($wr3, $ord, 'tbl_asignlead', 'clr_id');
+													$asnl = $this->mm->getDataByGroup2($wr3, $ord, 'asigned_leads', 'clr_id');
 													if ($asnl != false) {
 														$atc = count($asnl);
 														$nameofc = '';

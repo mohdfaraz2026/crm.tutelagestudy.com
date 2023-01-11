@@ -1152,7 +1152,7 @@ class Common extends CI_Controller
 					'std_id' => $lead->id
 				);
 				//printArray($web);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead == 0) {
 					$arr = array(
 						'std_id' => $lead->id,
@@ -1161,7 +1161,7 @@ class Common extends CI_Controller
 						'created_on' => $lead->created_on
 					);
 					//printArray($arr);
-					$this->mm->addData($arr, 'tbl_asignlead');
+					$this->mm->addData($arr, 'asigned_leads');
 				}
 			}
 		}
@@ -1280,7 +1280,7 @@ class Common extends CI_Controller
 				$arrr['lead_sub_status'] = $lead_sub_status;
 				if ($ldss->move_to != '') {
 					$arrr['lead_type'] = $ldss->move_to;
-					$this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $ldss->move_to], 'tbl_asignlead');
+					$this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $ldss->move_to], 'asigned_leads');
 				}
 				$this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_users');
 
@@ -1677,9 +1677,9 @@ class Common extends CI_Controller
 					'clr_id' => $this->input->post('clr_id'),
 					'std_id' => $id[$count]
 				);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead >= 0) {
-					$tbl = 'tbl_asignlead';
+					$tbl = 'asigned_leads';
 					$where = array(
 						'std_id' => $id[$count],
 						'clr_id' => $this->input->post('clr_id')

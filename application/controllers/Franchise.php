@@ -168,7 +168,7 @@ class Franchise extends CI_Controller
 			'status' => 1,
 			'created_on ' => date('Y-m-d H:i:s')
 		);
-		$this->mm->addData($arr3, 'tbl_asignlead');
+		$this->mm->addData($arr3, 'asigned_leads');
 		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
 		redirect($this->input->post('retpath'));
 	}
@@ -305,7 +305,7 @@ class Franchise extends CI_Controller
 			$arr2 = array(
 				'lead_type' => 'ongoing'
 			);
-			$this->mm->updateData2($arr2, $this->uri->segment(3), 'tbl_asignlead');
+			$this->mm->updateData2($arr2, $this->uri->segment(3), 'asigned_leads');
 		}
 		$arr3 = array(
 			'program' => $this->input->post('sg'),
@@ -365,7 +365,7 @@ class Franchise extends CI_Controller
 	public function MoveTo()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_asignlead';
+		$tbl = 'asigned_leads';
 		if ($this->input->post('lead_type')) {
 			$arr = array(
 				'lead_type' => $this->input->post('lead_type')
@@ -384,7 +384,7 @@ class Franchise extends CI_Controller
 	public function MoveTo3()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_asignlead';
+		$tbl = 'asigned_leads';
 
 		$arr = array(
 			'lead_type' => $this->uri->segment(5)
@@ -464,9 +464,9 @@ class Franchise extends CI_Controller
 				'clr_id' => $this->session->userdata('userid'),
 				'std_id' => $row->id
 			);
-			$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+			$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 			if ($checkAsignedLead == 0) {
-				$tbl = 'tbl_asignlead';
+				$tbl = 'asigned_leads';
 				$arr = array(
 					'std_id' => $row->id,
 					'clr_id' => $this->session->userdata('userid'),
@@ -474,7 +474,7 @@ class Franchise extends CI_Controller
 					'status' => '1',
 					'created_on' => date('Y-m-d H:i:s')
 				);
-				$this->mm->addData($arr, 'tbl_asignlead');
+				$this->mm->addData($arr, 'asigned_leads');
 			}
 			$this->mm->updateData(array('asign' => 0), $row->id, 'tbl_users');
 		}
@@ -578,7 +578,7 @@ class Franchise extends CI_Controller
 				'lead_type' => $oldltype,
 				'clr_id' => $this->session->userdata('userid')
 			);
-			$this->mm->updateDataWhere($whr, $arr2, 'tbl_asignlead');
+			$this->mm->updateDataWhere($whr, $arr2, 'asigned_leads');
 		}
 		$this->session->set_flashdata('smsg', 'Record updated Sucessfully');
 		redirect(base_url() . 'franchise/leadtype/');
@@ -659,7 +659,7 @@ class Franchise extends CI_Controller
 	public function Asign()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_asignlead';
+		$tbl = 'asigned_leads';
 		foreach ($this->input->post('students') as $std) {
 			$arr = array(
 				'clr_id' => $this->input->post('id'),
@@ -890,7 +890,7 @@ class Franchise extends CI_Controller
 		//print_r($id);die();
 		foreach ($id as $rowid) {
 			$rowid = $rowid;
-			$tbl = 'tbl_asignlead';
+			$tbl = 'asigned_leads';
 			$arr = array(
 				'std_id' => $rowid,
 				'clr_id' => $this->input->post('clr_id'),
@@ -912,7 +912,7 @@ class Franchise extends CI_Controller
 		//print_r($id);die();
 		foreach ($id as $rowid) {
 			$rowid = $rowid;
-			$tbl = 'tbl_asignlead';
+			$tbl = 'asigned_leads';
 			$arr = array(
 				'lead_type' => $this->input->post('lead_type')
 			);
@@ -1318,7 +1318,7 @@ class Franchise extends CI_Controller
 	public function exp()
 	{
 		$whr = array('clr_id' => $this->session->userdata('userid'));
-		$leads = $this->mm->getAllData7($whr, 'tbl_asignlead');
+		$leads = $this->mm->getAllData7($whr, 'asigned_leads');
 		$tf = 0;
 		$today = date("Y-m-d");
 		foreach ($leads as $row) {
@@ -1675,16 +1675,16 @@ class Franchise extends CI_Controller
 					'clr_id' => $this->input->post('clr_id'),
 					'std_id' => $id[$count]
 				);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead == 0) {
-					$tbl = 'tbl_asignlead';
+					$tbl = 'asigned_leads';
 					$arr = array(
 						'std_id' => $id[$count],
 						'clr_id' => $this->input->post('clr_id'),
 						'status' => '1',
 						'created_on' => date('Y-m-d H:i:s')
 					);
-					$this->mm->addData($arr, 'tbl_asignlead');
+					$this->mm->addData($arr, 'asigned_leads');
 				}
 			}
 		}

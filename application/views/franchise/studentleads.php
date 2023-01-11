@@ -963,7 +963,7 @@ $this->load->view('common/view-app-notes');
 
 	function ajaxMoveLead(col, val) {
 		//alert(id+' '+val);
-		var tbl = 'tbl_asignlead';
+		var tbl = 'asigned_leads';
 		var id = moveToModelId;
 		//alert(id+' '+col+' '+val);
 		if (id != '') {
@@ -985,7 +985,7 @@ $this->load->view('common/view-app-notes');
 
 	function ajaxMarkAsCall(id, col, val) {
 		//alert(id+' '+val);
-		var tbl = 'tbl_asignlead';
+		var tbl = 'asigned_leads';
 		if (id != '') {
 			$.ajax({
 				url: "<?php echo base_url(); ?>Franchise/ajaxUpdate",
@@ -1040,7 +1040,7 @@ $this->load->view('common/view-app-notes');
 			var deleteConfirm = true;
 		}
 		if (deleteConfirm == true) {
-			var tbl = 'tbl_asignlead';
+			var tbl = 'asigned_leads';
 			var users_arr = [];
 			$(".checkbox:checked").each(function() {
 				var userid = $(this).val();

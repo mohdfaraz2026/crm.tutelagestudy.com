@@ -130,7 +130,7 @@ class Api extends CI_Controller
 					'clr_id' => $tid->id,
 					'status' => '1',
 				];
-				$this->mm->addData($arr, 'tbl_asignlead');
+				$this->mm->addData($arr, 'asigned_leads');
 			}
 		}
 		if ($done == true) {

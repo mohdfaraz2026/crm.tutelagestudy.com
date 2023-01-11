@@ -22,7 +22,7 @@
 							<div class="col-8">
 								<h3 class="mb-2">
 									<?php
-									$tbl = 'tbl_asignlead';
+									$tbl = 'asigned_leads';
 									$where = array(
 										'lead_type' => 'new',
 										'clr_id' => $this->session->userdata('userid'),
@@ -48,7 +48,7 @@
 							<div class="col-8">
 								<h3 class="mb-2">
 									<?php
-									$tbl = 'tbl_asignlead';
+									$tbl = 'asigned_leads';
 									$where2 = array(
 										'clr_id' => $this->session->userdata('userid'),
 									);

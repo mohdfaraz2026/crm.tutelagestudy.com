@@ -206,7 +206,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								if (isset($_SESSION['ls']['end_date'])) {
 									$whr['created_on <='] = $_SESSION['ls']['end_date'];
 								}
-								$tbllead = 'tbl_asignlead';
+								$tbllead = 'asigned_leads';
 								$al = $this->mm->getAllData7($whr, $tbllead);
 								//print_r($al);die();
 								$room_id = array();
@@ -294,7 +294,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								if (isset($_SESSION['ls']['end_date'])) {
 									$whr['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
 								}
-								$tbllead = 'tbl_asignlead';
+								$tbllead = 'asigned_leads';
 								$al = $this->mm->getAllData7($whr, $tbllead);
 								$room_id = array();
 								foreach ($al as $row1) {
@@ -343,7 +343,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 									$t2 = 'tbl_mails';
 									$wr2 = array('std_id' => $row->id);
 									$mailsent = $this->mm->getCount($wr2, $t2);
-									$t3 = 'tbl_asignlead';
+									$t3 = 'asigned_leads';
 									$wr3 = array(
 										'std_id' => $row->id,
 										'clr_id' => $clrid
@@ -438,7 +438,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 												'clr_id' => $clrid,
 												'std_id' => $row->id
 											);
-											$ld = $this->mm->getAllData10($whld, 'tbl_asignlead');
+											$ld = $this->mm->getAllData10($whld, 'asigned_leads');
 											echo date('d M Y', strtotime($ld->created_on));
 											?>
 											<span data-toggle="tooltip" title="Click to edit" id="crstd<?php echo $row->id; ?>" onclick="showcrsformtd('<?php echo $row->id; ?>')" style="display:block;">
@@ -967,7 +967,7 @@ $this->load->view('common/view-app-notes');
 
 	function ajaxMoveLead(col, val) {
 		//alert(id+' '+val);
-		var tbl = 'tbl_asignlead';
+		var tbl = 'asigned_leads';
 		var id = moveToModelId;
 		//alert(id+' '+col+' '+val);
 		if (id != '') {
@@ -989,7 +989,7 @@ $this->load->view('common/view-app-notes');
 
 	function ajaxMarkAsCall(id, col, val) {
 		//alert(id+' '+val);
-		var tbl = 'tbl_asignlead';
+		var tbl = 'asigned_leads';
 		if (id != '') {
 			$.ajax({
 				url: "<?php echo base_url(); ?>Franchise/ajaxUpdate",
@@ -1044,7 +1044,7 @@ $this->load->view('common/view-app-notes');
 			var deleteConfirm = true;
 		}
 		if (deleteConfirm == true) {
-			var tbl = 'tbl_asignlead';
+			var tbl = 'asigned_leads';
 			var users_arr = [];
 			$(".checkbox:checked").each(function() {
 				var userid = $(this).val();

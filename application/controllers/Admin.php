@@ -361,7 +361,7 @@ class Admin extends CI_Controller
 					'status' => '1',
 					'created_on' => date('Y-m-d H:i:s'),
 				];
-				$this->mm->addData($arr, 'tbl_asignlead');
+				$this->mm->addData($arr, 'asigned_leads');
 			}
 		}
 		if (!empty($this->input->post('comment'))) {
@@ -1126,9 +1126,9 @@ class Admin extends CI_Controller
 						'clr_id' => $tid->id,
 						'std_id' => $row->id,
 					);
-					$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+					$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 					if ($checkAsignedLead == 0) {
-						$tbl = 'tbl_asignlead';
+						$tbl = 'asigned_leads';
 						$arr = array(
 							'std_id' => $row->id,
 							'clr_id' => $tid->id,
@@ -1136,7 +1136,7 @@ class Admin extends CI_Controller
 							'status' => '1',
 							'created_on' => date('Y-m-d H:i:s'),
 						);
-						$this->mm->addData($arr, 'tbl_asignlead');
+						$this->mm->addData($arr, 'asigned_leads');
 					}
 				}
 				$this->mm->updateData(['asign' => 0], $row->id, 'tbl_users');
@@ -1386,7 +1386,7 @@ class Admin extends CI_Controller
 	public function Asign()
 	{
 		//print_r($_POST);die();
-		$tbl = 'tbl_asignlead';
+		$tbl = 'asigned_leads';
 		foreach ($this->input->post('students') as $std) {
 			$arr = array(
 				'clr_id' => $this->input->post('id'),
@@ -1927,9 +1927,9 @@ class Admin extends CI_Controller
 				'clr_id' => $this->input->post('clr_id'),
 				'std_id' => $rowid,
 			);
-			$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+			$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 			if ($checkAsignedLead == 0) {
-				$tbl = 'tbl_asignlead';
+				$tbl = 'asigned_leads';
 				$arr = array(
 					'std_id' => $rowid,
 					'clr_id' => $this->input->post('clr_id'),
@@ -2409,16 +2409,16 @@ class Admin extends CI_Controller
 					'clr_id' => $this->input->post('clr_id'),
 					'std_id' => $id[$count],
 				);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead == 0) {
-					$tbl = 'tbl_asignlead';
+					$tbl = 'asigned_leads';
 					$arr = array(
 						'std_id' => $id[$count],
 						'clr_id' => $this->input->post('clr_id'),
 						'status' => '1',
 						'created_on' => date('Y-m-d H:i:s'),
 					);
-					$this->mm->addData($arr, 'tbl_asignlead');
+					$this->mm->addData($arr, 'asigned_leads');
 				}
 			}
 		}
@@ -2434,16 +2434,16 @@ class Admin extends CI_Controller
 					'clr_id' => $this->input->post('clr_id'),
 					'std_id' => $id[$count],
 				);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead == 0) {
-					$tbl = 'tbl_asignlead';
+					$tbl = 'asigned_leads';
 					$arr = array(
 						'std_id' => $id[$count],
 						'clr_id' => $this->input->post('clr_id'),
 						'status' => '1',
 						'created_on' => date('Y-m-d H:i:s'),
 					);
-					$this->mm->addData($arr, 'tbl_asignlead');
+					$this->mm->addData($arr, 'asigned_leads');
 				}
 			}
 		}
@@ -2459,9 +2459,9 @@ class Admin extends CI_Controller
 					'clr_id' => $this->input->post('clr_id'),
 					'std_id' => $id[$count],
 				);
-				$checkAsignedLead = $this->mm->getCount($web, 'tbl_asignlead');
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
 				if ($checkAsignedLead >= 0) {
-					$tbl = 'tbl_asignlead';
+					$tbl = 'asigned_leads';
 					$where = array(
 						'std_id' => $id[$count],
 						'clr_id' => $this->input->post('clr_id'),

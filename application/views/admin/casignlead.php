@@ -157,7 +157,7 @@ if (isset($_SESSION['cl_leadtype'])) {
 					if (isset($_SESSION['cl_end_date'])) {
 						$whr['created_on <='] = $_SESSION['cl_end_date'];
 					}
-					$tbllead = 'tbl_asignlead';
+					$tbllead = 'asigned_leads';
 					$al = $this->mm->getAllData7($whr, $tbllead);
 					//print_r($al);die();
 					$room_id = array();
@@ -204,7 +204,7 @@ if (isset($_SESSION['cl_leadtype'])) {
 					if (isset($_SESSION['cl_end_date'])) {
 						$whr['created_on <='] = $_SESSION['cl_end_date'];
 					}
-					$tbllead = 'tbl_asignlead';
+					$tbllead = 'asigned_leads';
 					//$al = $this->mm->getAllData7($whr,$tbllead);
 					$al = $this->mm->getAllData7($whr, $tbllead);
 					//print_r($al);die();
@@ -303,7 +303,7 @@ if (isset($_SESSION['cl_leadtype'])) {
 					if (isset($_SESSION['cl_end_date'])) {
 						$whr['created_on <='] = $_SESSION['cl_end_date'];
 					}
-					$tbllead = 'tbl_asignlead';
+					$tbllead = 'asigned_leads';
 					$al = $this->mm->getAllData7($whr, $tbllead);
 					$room_id = array();
 					foreach ($al as $row1) {
@@ -361,7 +361,7 @@ if (isset($_SESSION['cl_leadtype'])) {
 						$t2 = 'tbl_mails';
 						$wr2 = array('std_id' => $row->id);
 						$mailsent = $this->mm->getCount($wr2, $t2);
-						$t3 = 'tbl_asignlead';
+						$t3 = 'asigned_leads';
 						$wr3 = array(
 							'std_id' => $row->id,
 							'clr_id' => $counsellor->id
@@ -390,7 +390,7 @@ if (isset($_SESSION['cl_leadtype'])) {
                   data-feather="mail"></i></span>
               <?php } ?>
               <?php
-								$t3 = 'tbl_asignlead';
+								$t3 = 'asigned_leads';
 								$wr3 = array('std_id' => $row->id);
 								$ord = array('id' => 'ASC');
 								$groupby = 'clr_id';
@@ -726,7 +726,7 @@ function ajaxAsignLeads(clr_id, role, email_to) {
 
 function DeleteAjax(id) {
   //alert(id);
-  var tbl = 'tbl_asignlead';
+  var tbl = 'asigned_leads';
   var clr_id = '<?php echo $counsellor->id; ?>';
   //var deleteConfirm = confirm("Are you sure?");
   //if (deleteConfirm == true) {
@@ -752,7 +752,7 @@ function ajaxBulkDelete() {
   var clr_id = '<?php echo $counsellor->id; ?>';
   if (deleteConfirm == true) {
     $('#deleteBulkBtn').html('Deleting...');
-    var tbl = 'tbl_asignlead';
+    var tbl = 'asigned_leads';
     var users_arr = [];
     $(".checkbox:checked").each(function() {
       var userid = $(this).val();

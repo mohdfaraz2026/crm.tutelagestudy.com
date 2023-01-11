@@ -254,7 +254,7 @@ div.userBox {
 						$t2 = 'tbl_chats';
 						$wr2 = array('enq_id' => $alexl->id);
 						$mailsent = $this->mm->getCount($wr2, $t2);
-						$t3 = 'tbl_asignlead';
+						$t3 = 'asigned_leads';
 						$wr3 = array('std_id' => $alexl->id);
 						$asnl = $this->mm->getCount($wr3, $t3);
 						$asnl2 = $this->mm->getAllData3('std_id', $alexl->id, $t3);

@@ -7,7 +7,7 @@ if ($logger->role !== 'admin') {
 		'clr_id' => $this->session->userdata('userid'),
 		'std_id' => $this->uri->segment(3)
 	);
-	$alc = $this->mm->getCount($aaa, 'tbl_asignlead');
+	$alc = $this->mm->getCount($aaa, 'asigned_leads');
 	if ($alc == 0) {
 		redirect(base_url($this->uri->segment(1) . '/StudentLeads/new/'));
 	}

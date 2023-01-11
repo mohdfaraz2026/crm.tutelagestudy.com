@@ -239,7 +239,7 @@
 											<span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
 											<?php } ?>
 											<?php
-												$t3 = 'tbl_asignlead';
+												$t3 = 'asigned_leads';
 												$wr3 = array('std_id' => $row->id );
 												$ord = array('id' => 'ASC' );
 												$groupby = 'clr_id';
