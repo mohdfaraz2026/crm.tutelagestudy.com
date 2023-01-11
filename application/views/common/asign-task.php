@@ -78,7 +78,7 @@
                     <select name="empid" id="empid" class="form-control select2" required>
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'users');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->loginid; ?>"
@@ -137,7 +137,7 @@
                     <select name="asign_to" id="asign_to" class="form-control select2">
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'users');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->loginid; ?>"
@@ -151,7 +151,7 @@
                     <select name="asign_by" id="asign_by" class="form-control select2">
                       <option value="">Select</option>
                       <?php
-                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'tbl_admin');
+                      $emp = $this->mm->getDataByOW('id', 'ASC', ['status' => '1'], 'users');
                       foreach ($emp as $emp) {
                       ?>
                       <option value="<?php echo $emp->id; ?>"
@@ -223,8 +223,8 @@
                       <?php
                       $i = 1;
                       foreach ($rows as $row) {
-                        $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'tbl_admin');
-                        $asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'tbl_admin');
+                        $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'users');
+                        $asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'users');
                       ?>
                       <tr id="row<?php echo $row->id; ?>">
                         <td><?php echo $i; ?><?php $i++; ?></td>
