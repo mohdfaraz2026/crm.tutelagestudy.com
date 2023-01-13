@@ -156,7 +156,6 @@ class Franchise extends CI_Controller
 				'userid' => $this->session->userdata('userid'),
 				'std_id' => $last_id,
 				'comment' => $this->input->post('comment'),
-				'followup' => date('Y-m-d'),
 				'created_on ' => date('Y-m-d H:i:s')
 			);
 			$this->mm->addData($arr2, 'tbl_comment');
