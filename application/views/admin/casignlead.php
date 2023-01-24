@@ -35,7 +35,7 @@ if (isset($_SESSION['cl_leadtype'])) {
             <div style="float:left;" class="mb-3">
               <a onclick="deleteAllLead()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Click to delete" id="unAsignBtn"><i class="align-middle" data-feather="trash-2"></i> Un Asign All Lead</a>
 
-              <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Click to delete" id="AsignBtn">
+              <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Asign all leads to other counsellor" id="AsignBtn">
                 Asign
               </a>
 
