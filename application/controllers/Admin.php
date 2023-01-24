@@ -3359,4 +3359,35 @@ class Admin extends CI_Controller
 		$this->load->view('admin/add_leads');
 		$this->load->view('admin/footer');
 	}
+	public function DeleteAllAsignLead()
+  {
+    echo $this->mm->deleteByWhere(['clr_id' => $this->input->post('clr_id')], 'asigned_leads');
+  }
+  public function cAsignLeadCount()
+  {
+    echo $this->mm->getCount(['clr_id' => $this->input->post('clr_id')], 'asigned_leads');
+  }
+  public function AsignAllLead()
+  {
+    $from = $this->input->post('from');
+    $to = $this->input->post('to');
+    $leads = $this->mm->getAllData7(['clr_id' => $from], 'asigned_leads');
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $to, 'std_id' => $row->std_id], 'asigned_leads');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->std_id,
+          'clr_id' => $to,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+        $ir++;
+      }
+    }
+    echo $ir;
+  }
 }
