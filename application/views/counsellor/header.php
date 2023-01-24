@@ -44,6 +44,9 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
     font-size: 16px;
     text-shadow: 1px 1px;
   }
+  .hide-this {
+    display: none;
+  }
   </style>
 </head>
 
@@ -120,6 +123,13 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
               style="color:<?php echo $this->uri->segment(1) == 'counsellor-report' ? '#e62e00' : ''; ?>"
               class="font-weight-bold sidebar-link"><i style="color:#c7271c" class="align-middle"
                 data-feather="edit-3"></i> <span class="align-middle">Daily Report</span>
+            </a>
+          </li>
+          <li class="sidebar-item active">
+            <a href="<?php echo base_url('Counsellor/upload_document'); ?>"
+              style="color:<?php echo $this->uri->segment(2) == 'upload_document' ? '#e62e00' : ''; ?>"
+              class="font-weight-bold sidebar-link"><i style="color:#c7271c" class="align-middle"
+                data-feather="edit-3"></i> <span class="align-middle">Upload Docs</span>
             </a>
           </li>
           <li class="sidebar-item active">
