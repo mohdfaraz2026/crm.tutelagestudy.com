@@ -1688,4 +1688,13 @@ class Common extends CI_Controller
 			}
 		}
 	}
+  public function getLeadStatus()
+	{
+    $leadss = $this->mm->getAllData('tbl_leadstatus');
+    $output = '<option value="">Select</option>';
+    foreach ($leadss as $row) {
+      $output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
+    }
+    echo $output;
+	}
 }
