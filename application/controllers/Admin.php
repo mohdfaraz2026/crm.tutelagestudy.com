@@ -3399,4 +3399,39 @@ class Admin extends CI_Controller
 		$this->load->view('admin/userprofile/profile');
 		$this->load->view('admin/footer');
 	}
+	public function addDocument()
+	{
+		$insert = 0;
+		$tbl2 = 'user_documents';
+		if (!empty($_FILES['upload_Files']['name'])) {
+			$filesCount = count($_FILES['upload_Files']['name']);
+			for ($i = 0; $i < $filesCount; $i++) {
+				$_FILES['upload_File']['name'] = $_FILES['upload_Files']['name'][$i];
+				$_FILES['upload_File']['type'] = $_FILES['upload_Files']['type'][$i];
+				$_FILES['upload_File']['tmp_name'] = $_FILES['upload_Files']['tmp_name'][$i];
+				$_FILES['upload_File']['error'] = $_FILES['upload_Files']['error'][$i];
+				$_FILES['upload_File']['size'] = $_FILES['upload_Files']['size'][$i];
+				$uploadPath = './uploads/empdocument/';
+				$config['upload_path'] = $uploadPath;
+				$config['allowed_types'] = 'gif|jpg|png|jpeg|pdf|doc|docx|mp4|xlsm|xlsb|xltx|xltm|csv|xlsx';
+				$this->load->library('upload', $config);
+				$this->upload->initialize($config);
+				if ($this->upload->do_upload('upload_File')) {
+					$fileData = $this->upload->data();
+					$uploadData[$i]['file_name'] = $fileData['file_name'];
+					$uploadData[$i]['file_path'] = 'uploads/empdocument/' . $fileData['file_name'];
+					$uploadData[$i]['user_id'] = $this->input->post('user_id');
+					$uploadData[$i]['document_name'] = $this->input->post('document_name');
+				}
+			}
+			if (!empty($uploadData)) {
+				//Insert file information into the database
+				$insert = $this->mm->insert2($uploadData, $tbl2);
+
+				$statusMsg = $insert ? 'Files uploaded.' : 'Some problem occurred, please try again.';
+				$this->session->set_flashdata('smsg', $statusMsg);
+			}
+		}
+		redirect(base_url($this->input->post('retpath')));
+	}
 }

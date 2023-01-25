@@ -29,17 +29,20 @@ if ($this->uri->segment(4)) {
                 <a data-toggle="tooltip" onclick="setPageTab('info')" href="javascript:void()"
                   class="btn <?php echo $emp_page_tab == 'info' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" title="View Details" id="info">Personal Info</a>
 
+                <a data-toggle="tooltip" onclick="setPageTab('document')" href="javascript:void()"
+                  class="btn <?php echo $emp_page_tab == 'document' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Document</a>
+
                 <a data-toggle="tooltip" onclick="setPageTab('login-detail')" href="javascript:void()"
-                  class="btn <?php echo $emp_page_tab == 'login-detail' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" title="" >Login Detail</a>
+                  class="btn <?php echo $emp_page_tab == 'login-detail' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Login Detail</a>
 
                 <a data-toggle="tooltip" onclick="setPageTab('manage-leads')" href="javascript:void()"
-                  class="btn <?php echo $emp_page_tab == 'manage-leads' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" >Manage Lead</a>
+                  class="btn <?php echo $emp_page_tab == 'manage-leads' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Manage Lead</a>
 
                 <a data-toggle="tooltip" onclick="setPageTab('task')" href="javascript:void()"
-                  class="btn <?php echo $emp_page_tab == 'task' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" >Task</a>
+                  class="btn <?php echo $emp_page_tab == 'task' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Task</a>
 
                 <a data-toggle="tooltip" onclick="setPageTab('daily-report')" href="javascript:void()"
-                  class="btn <?php echo $emp_page_tab == 'daily-report' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" >Daily Report</a>
+                  class="btn <?php echo $emp_page_tab == 'daily-report' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Daily Report</a>
               </div>
             </div>
           </div>
@@ -65,7 +68,8 @@ function setPageTab(val) {
 }
 
 function DeleteAjax(id, tbl) {
-  if (id != '') {
+  var deleteConfirm = confirm("Are you sure?");
+  if (deleteConfirm == true) {
     $.ajax({
       url: "<?php echo base_url(); ?>Admin/DeleteAjax",
       method: "POST",
@@ -74,7 +78,7 @@ function DeleteAjax(id, tbl) {
         tbl: tbl
       },
       success: function(data) {
-        $('#row' + id).fadeOut(500);
+        $('#row' + id).remove();
       }
     });
   }

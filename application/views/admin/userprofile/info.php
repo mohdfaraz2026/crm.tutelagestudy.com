@@ -4,7 +4,7 @@
       <h5 class="card-title mb-0">Personal info</h5>
     </div>
     <div class="card-body">
-      <table class="table" id="dtlF">
+      <table class="table table-striped table-sm" id="dtlF">
         <tbody>
           <tr>
             <td><b>Name</b></td>
