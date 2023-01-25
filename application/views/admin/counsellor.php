@@ -196,10 +196,10 @@
                     <?php } ?>
                   </td>
                   <td>
-                    <a href="<?php echo base_url("Admin/counsellorProfile/") ?><?php echo $row->loginid; ?>"
-                      data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to Profile"><i
-                        class="align-middle" data-feather="user"></i></a>
-                    <!-- <a onclick="return confirm('Are you sure?')" href="<?php echo base_url("Admin/deleteCounsellor/") ?><?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a> -->
+                    <a href="<?php echo base_url("Admin/emp/".$row->id); ?>" data-toggle="tooltip" class="btn btn-outline-info btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a>
+
+                    <!-- <a href="<?php echo base_url("Admin/counsellorProfile/") ?><?php echo $row->loginid; ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a> -->
+
                     <a href="<?php echo base_url("Admin/Counsellor") ?>/update/<?php echo $row->id; ?>"
                       data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle"
                         data-feather="edit"></i></a>

@@ -22,12 +22,12 @@
       <div class="col-md-12">
         <div class="card">
           <div class="card-header" style="background-color:#fff">
-            <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"><?php 
+            <h5 style="font-size:20px;color:#cd2122" class="card-title"><?php 
                 echo $this->uri->segment(3)=='update'? 'Update' :'Add';
               ?> Banner </h5>
-            <div style="display:inline-block;float:right;" class="mb-3">
+            <div style="float:right;" class="mb-3">
               <button style="display:none;" id="show" data-toggle="tooltip" class="btn btn-outline-danger plus" title="Maximize"><i class="align-middle" data-feather="plus"></i></button>
-              <button style="display:;" id="hide" data-toggle="tooltip" class="btn btn-outline-danger minus" title="Minimize"><i class="align-middle" data-feather="minus"></i></button>
+              <button  id="hide" data-toggle="tooltip" class="btn btn-outline-danger minus" title="Minimize"><i class="align-middle" data-feather="minus"></i></button>
             </div>
           </div>
           <div class="card-body mydiv">
@@ -64,7 +64,7 @@
       <div class="col-12">
         <div class="card">
           <div class="card-header">
-            <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">Email Header</h5>
+            <h5 style="font-size:20px;color:#cd2122" class="card-title">Email Header</h5>
           </div>
           <div class="card-body">
             <table id="datatables-basic" class="table table-striped" style="width:100%">

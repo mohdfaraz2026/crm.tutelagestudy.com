@@ -3390,4 +3390,13 @@ class Admin extends CI_Controller
     }
     echo $ir;
   }
+	public function emp()
+	{
+		$id = $this->uri->segment(3);
+		$tbl = 'users';
+		$data['emp'] = $this->mm->getDataById($id, $tbl);
+		$this->load->view('admin/header',$data);
+		$this->load->view('admin/userprofile/profile');
+		$this->load->view('admin/footer');
+	}
 }
