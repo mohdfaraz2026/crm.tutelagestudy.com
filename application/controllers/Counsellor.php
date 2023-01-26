@@ -326,10 +326,12 @@ class Counsellor extends CI_Controller
 			$atf = explode(',', $this->input->post('pattachfile'));
 			// send mail
 			$config = array(
-				'mailtype' => 'html',
-				'charset'  => 'utf-8',
-				'priority' => '1'
-			);
+          'protocol' => 'sendmail',
+          'mailtype' => 'html',
+          'charset' => 'utf-8',
+          'wordwrap' => TRUE,
+          'priority' => '1'
+        );
 
 			$dataMail = $arr3;
 
@@ -1880,8 +1882,10 @@ class Counsellor extends CI_Controller
 		if ($reult) {
 			// send mail
 			$config = array(
+				'protocol' => 'sendmail',
 				'mailtype' => 'html',
-				'charset'  => 'utf-8',
+				'charset' => 'utf-8',
+				'wordwrap' => TRUE,
 				'priority' => '1'
 			);
 			$data = [
@@ -1894,8 +1898,8 @@ class Counsellor extends CI_Controller
 				'leave_type' => $this->input->post('leave_type'),
 			];
 			$dataMail = $data;
-			$to = 'amanahlawat1918@gmail.com';
-			//$to = 'farazahmad280@gmail.com';
+			//$to = 'amanahlawat1918@gmail.com';
+			$to = 'farazahmad280@gmail.com';
 			$this->email->initialize($config);
 			$this->email->from('info@tutelagestudy.com', 'Tutelage Study');
 			$this->email->to($to);
