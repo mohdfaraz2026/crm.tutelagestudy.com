@@ -242,4 +242,168 @@ class TestController extends CI_Controller
     }
     echo count($rows);
   }
+  public function asignLeadToT()
+  {
+    $clr_id = '69';
+
+    $where = '(created_on >= "2021-01-01 00:00:00" and created_on < "2021-02-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2021-04-01 00:00:00" and created_on < "2021-05-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2021-07-01 00:00:00" and created_on < "2021-08-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2021-10-01 00:00:00" and created_on < "2021-11-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2022-01-01 00:00:00" and created_on < "2022-02-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2022-04-01 00:00:00" and created_on < "2022-05-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2022-07-01 00:00:00" and created_on < "2022-08-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+
+    $where = '(created_on >= "2022-10-01 00:00:00" and created_on < "2022-11-01 00:00:00")';
+    $leads = $this->mm->getLead($where);
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $clr_id, 'std_id' => $row->id], 'tbl_asignlead');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $clr_id,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'tbl_asignlead');
+        $ir++;
+      }
+    }
+    echo $ir . '<br>';
+  }
 }

@@ -66,6 +66,7 @@ $project = $this->mm->getUserDetails($id);
 							<i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
 						</a>
 						<ul id="student" class="sidebar-dropdown list-unstyled collapse ">
+							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
 							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
 
 							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads</a></li>

@@ -1,3 +1,10 @@
+<?php
+$col1 = 'id';
+$val1 = $this->uri->segment(3);
+$tbl1 = 'users';
+$counsellor = $this->mm->getAllData3($col1, $val1, $tbl1);
+$lc = $this->mm->getCount(['clr_id' => $counsellor->id], 'asigned_leads');
+?>
 <div class="tab-pane fade show active" id="asignlead" role="tabpanel">
   <div class="card">
     <div class="card-header">
@@ -16,7 +23,7 @@
             <div style="float:left;" class="mb-3">
               <a onclick="deleteAllLead()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Click to delete" id="unAsignBtn"><i class="align-middle" data-feather="trash-2"></i> Un Asign All Lead</a>
 
-              <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Asign all leads to other counsellor" id="AsignBtn">
+              <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Asign all leads to other emp" id="AsignBtn">
                 Asign
               </a>
 
@@ -24,9 +31,9 @@
 
             <div class="hidden-btn w100 float-left sbmtBtndiv" id="allEmpList">
               <hr>
-              <h3 class="text-info">Counsellor</h3>
+              <h3 class="text-info">emp</h3>
               <?php
-              $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'id !=' => $counsellor->id], 'users');
+              $cnslr = $this->mm->getAllData7(['role' => 'emp', 'status' => 1, 'id !=' => $emp->id], 'users');
               foreach ($cnslr as $cnslr) {
               ?>
                 <a onclick="AsignLeads('<?php echo $cnslr->id; ?>')" href="javascript:void()" id="empBtn<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($cnslr->name); ?></a>
@@ -35,7 +42,7 @@
               <hr>
               <h3 class="text-info">Franchisor</h3>
               <?php
-              $frnchs = $this->mm->getAllData7(['role' => 'franchise', 'status' => 1, 'id !=' => $counsellor->id], 'users');
+              $frnchs = $this->mm->getAllData7(['role' => 'franchise', 'status' => 1, 'id !=' => $emp->id], 'users');
               foreach ($frnchs as $frnchs) {
               ?>
                 <a onclick="AsignLeads('<?php echo $frnchs->id; ?>')" href="javascript:void()" id="empBtn<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($frnchs->name); ?></a>
@@ -53,7 +60,7 @@
   }
 
   function AsignLeads(to) {
-    var from = '<?php echo $counsellor->id; ?>';
+    var from = '<?php echo $emp->id; ?>';
     //alert(`${from} ${to}`);
     var deleteConfirm = confirm("Are you sure? All leads will be assigned.");
     if (deleteConfirm == true) {
@@ -82,7 +89,7 @@
   }
 
   function deleteAllLead() {
-    var clr_id = '<?php echo $counsellor->id; ?>';
+    var clr_id = '<?php echo $emp->id; ?>';
     var deleteConfirm = confirm("Are you sure? All lead will un-asign.");
     if (deleteConfirm == true) {
       return new Promise(function(resolve, reject) {
@@ -109,7 +116,7 @@
   }
 
   function getLeadCount() {
-    var clr_id = '<?php echo $counsellor->id; ?>';
+    var clr_id = '<?php echo $emp->id; ?>';
     return new Promise(function(resolve, reject) {
       $.ajax({
         url: "<?php echo base_url('Admin/cAsignLeadCount'); ?>",
@@ -126,6 +133,7 @@
     });
 
   }
+  
   getLeadCount();
 
 </script>

@@ -57,7 +57,7 @@ $(document).ready(function() {
   $('#empid').change(function() {
     var empid = $('#empid').val();
     if (empid != '') {
-      window.location.href = "<?php echo base_url('Admin/emp/');  ?>" + empid;
+      window.location.href = "<?php echo base_url('Admin/emp/');  ?>" + empid+"/<?php echo $this->uri->segment(4); ?>";
     }
   });
 });

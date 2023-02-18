@@ -3434,4 +3434,38 @@ class Admin extends CI_Controller
 		}
 		redirect(base_url($this->input->post('retpath')));
 	}
+	public function asign_lead_by_date()
+	{
+		$this->load->view('admin/header');
+		$this->load->view('admin/asign-lead-by-date');
+		$this->load->view('admin/footer');
+	}
+	public function AsignAllLeadByDate()
+  {
+    $start_date = $this->input->post('start_date');
+    $end_date = $this->input->post('end_date');
+    $to = $this->input->post('to');
+		
+		$wd['created_on >='] = $start_date;
+		$wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+		
+    $leads = $this->mm->getAllData7($wd, 'tbl_users');
+    $tr = 0;
+    $ir = 0;
+    foreach ($leads as $row) {
+      $tr++;
+      $chk = $this->mm->getCount(['clr_id' => $to, 'std_id' => $row->id], 'asigned_leads');
+      if ($chk == 0) {
+        $arr = [
+          'std_id' => $row->id,
+          'clr_id' => $to,
+          'lead_type' => $row->lead_type,
+          'status' => $row->status,
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+        $ir++;
+      }
+    }
+    echo $msg = "$ir out of $tr leads asigned.";
+  }
 }

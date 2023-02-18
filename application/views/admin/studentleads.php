@@ -80,7 +80,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 								foreach ($leadtype as $row) {
 									$tbl2d = 'tbl_users';
 									if (isset($_SESSION['ls']['start_date'])) {
-										$wc['created_on >'] = $_SESSION['ls']['start_date'];
+										$wc['created_on >='] = $_SESSION['ls']['start_date'];
 										//$wc['created_on >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
 									}
 									if (isset($_SESSION['ls']['end_date'])) {

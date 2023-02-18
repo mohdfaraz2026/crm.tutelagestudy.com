@@ -1898,8 +1898,8 @@ class Counsellor extends CI_Controller
 				'leave_type' => $this->input->post('leave_type'),
 			];
 			$dataMail = $data;
-			//$to = 'amanahlawat1918@gmail.com';
-			$to = 'farazahmad280@gmail.com';
+			$to = 'amanahlawat1918@gmail.com';
+			//$to = 'farazahmad280@gmail.com';
 			$this->email->initialize($config);
 			$this->email->from('info@tutelagestudy.com', 'Tutelage Study');
 			$this->email->to($to);
