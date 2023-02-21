@@ -1312,9 +1312,15 @@ class Admin extends CI_Controller
 	public function Counsellor()
 	{
 		$tbl = 'users';
-		//$whr = array('role' => 'counsellor');
-		$whr = '(role = "counsellor" or role = "employee")';
+		if (isset($_GET['status']) && $_GET['status'] != '') {
+      $sts = $_GET['status'] == 'active' ? '1' : '0';
+    } else {
+      $sts = '1';
+    }
+		
+		$whr = '(role = "counsellor" or role = "employee") and (status="' . $sts . '")';
 		$data['counsellor'] = $this->mm->getAllData7($whr, $tbl);
+		$data['sts'] = $sts;
 		if ($this->uri->segment(3) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
 		}
@@ -1342,6 +1348,14 @@ class Admin extends CI_Controller
 			'created_on' => date('Y-m-d H:i:s'),
 		);
 		$this->mm->addData($arr, $tbl);
+		$last_id = $this->db->insert_id();
+		$depts = $this->input->post('department_id');
+    for ($i = 0; $i < count($depts); $i++) {
+      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      if ($chk == 0) {
+        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      }
+    }
 		if ($this->input->post('sendemail')) {
 			if (!empty($this->input->post('email'))) {
 				// send mail
@@ -1368,17 +1382,24 @@ class Admin extends CI_Controller
 	public function updateCounsellor()
 	{
 		$tbl = 'users';
-		$arr = array(
+		$arr = [
 			'role' => $this->input->post('role'),
 			'password' => $this->input->post('password'),
 			'name' => $this->input->post('name'),
 			'email' => $this->input->post('email'),
 			'mobile' => $this->input->post('mobile'),
-		);
-
+		];
 		$this->mm->updateData($arr, $this->input->post('id'), $tbl);
+		$last_id = $this->input->post('id');
+    $depts = $this->input->post('department_id');
+    for ($i = 0; $i < count($depts); $i++) {
+      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      if ($chk == 0) {
+        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      }
+    }
 		$this->session->set_flashdata('smsg', 'Record updated Sucessfully');
-		redirect(base_url() . 'Admin/counsellor/');
+		redirect(base_url('Admin/counsellor/'));
 	}
 	public function deleteCounsellor()
 	{
@@ -1386,7 +1407,7 @@ class Admin extends CI_Controller
 		$id = $this->uri->segment('3');
 		$res = $this->mm->deleteData($id, $tbl);
 		$this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
-		redirect(base_url() . 'Admin/counsellor');
+		redirect(base_url('Admin/counsellor'));
 	}
 
 	public function Asign()
@@ -3021,8 +3042,15 @@ class Admin extends CI_Controller
 	public function franchise()
 	{
 		$tbl = 'users';
+		if (isset($_GET['status']) && $_GET['status'] != '') {
+      $sts = $_GET['status'] == 'active' ? '1' : '0';
+    } else {
+      $sts = '1';
+    }
 		$whr['role'] = 'franchise';
+    $whr['status'] = $sts;
 		$data['franchise'] = $this->mm->getAllData7($whr, $tbl);
+		$data['sts'] = $sts;
 		if ($this->uri->segment(3) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
 		}
@@ -3051,6 +3079,14 @@ class Admin extends CI_Controller
 			'created_on' => date('Y-m-d H:i:s'),
 		);
 		$this->mm->addData($arr, $tbl);
+		$last_id = $this->db->insert_id();
+    $depts = $this->input->post('department_id');
+    for ($i = 0; $i < count($depts); $i++) {
+      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      if ($chk == 0) {
+        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      }
+    }
 		if (!empty($this->input->post('email'))) {
 			// send mail
 			$config = array(
@@ -3083,6 +3119,14 @@ class Admin extends CI_Controller
 			'mobile' => $this->input->post('mobile'),
 		);
 		$this->mm->updateData($arr, $this->input->post('id'), $tbl);
+		$last_id = $this->db->insert_id();
+    $depts = $this->input->post('department_id');
+    for ($i = 0; $i < count($depts); $i++) {
+      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      if ($chk == 0) {
+        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+      }
+    }
 		$this->session->set_flashdata('smsg', 'Record updated Sucessfully');
 		redirect(base_url('Admin/franchise/'));
 	}

@@ -30,9 +30,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="card-body">
-                <form
-                  action="<?php echo base_url($this->uri->segment(3) == 'update' ? 'Admin/updatefranchise/' : 'Admin/addfranchise/'); ?>"
-                  method="post" enctype="multipart/form-data">
+                <form action="<?php echo base_url($this->uri->segment(3) == 'update' ? 'Admin/updatefranchise/' : 'Admin/addfranchise/'); ?>" method="post" enctype="multipart/form-data">
                   <?php
 									if ($this->uri->segment(3) == 'update') {
 									?>
@@ -40,22 +38,22 @@
                   <?php } ?>
                   <div class="row">
                     <div class="form-group col-md-4 col-sm-12">
-                      <label class="form-label sr-only" for="branch"></label>
+                      <label class="form-label sr-onl" for="branch">Branch Name</label>
                       <input name="branch" placeholder="Enter branch Name" class="form-control" type="text" id="branch"
                         value="<?php echo $this->uri->segment(3) == 'update' ? $rec->branch : ''; ?>">
                     </div>
                     <div class="form-group col-md-4 col-sm-12">
-                      <label class="form-label sr-only" for="name"></label>
+                      <label class="form-label sr-onl" for="name">Name</label>
                       <input name="name" placeholder="Enter name" class="form-control" type="text" id="name"
                         value="<?php echo $this->uri->segment(3) == 'update' ? $rec->name : ''; ?>">
                     </div>
                     <div class="form-group col-md-4 col-sm-12">
-                      <label class="form-label sr-only" for="email"></label>
+                      <label class="form-label sr-onl" for="email">Email</label>
                       <input name="email" placeholder="Enter email" class="form-control" type="email" id="email"
                         value="<?php echo $this->uri->segment(3) == 'update' ? $rec->email : ''; ?>">
                     </div>
                     <div class="form-group col-md-4 col-sm-12">
-                      <label class="form-label sr-only" for="mobile"></label>
+                      <label class="form-label sr-onl" for="mobile">Mobile</label>
                       <input name="mobile" placeholder="Enter mobile" class="form-control" type="text" id="mobile"
                         value="<?php echo $this->uri->segment(3) == 'update' ? $rec->mobile : ''; ?>">
                     </div>
@@ -63,11 +61,23 @@
 										if ($this->uri->segment(3) == 'update') {
 										?>
                     <div class="form-group col-md-4 col-sm-12">
-                      <label class="form-label sr-only" for="password"></label>
+                      <label class="form-label sr-onl" for="password">Password</label>
                       <input name="password" placeholder="Enter password" class="form-control" type="text" id="password"
                         value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
                     </div>
                     <?php } ?>
+                    <div class="form-group col-md-3 col-sm-12">
+                      <label class="form-label sr-onl" for="department_id">Department</label>
+                      <select name="department_id[]" id="department_id" class="form-control select2"
+                        data-toggle="select2" multiple required>
+                        <?php
+                          $depart = $this->mm->getByWO(['status'=>1],'position','ASC','lead_departments');
+                          foreach ($depart as $row) {
+                        ?>
+                        <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
 
                     <div class="form-group col-md-12 col-sm-12">
                       <button type="submit" class="btn btn-primary mb-2">
@@ -91,9 +101,10 @@
           <div class="card-header">
             <h5 style="font-size:20px;color:#cd2122" class="card-title">Franchise
               <div class="float-right">
-                <a href="<?php echo base_url('Admin/franchise'); ?>" class="btn btn-sm btn-outline-success">Active</a>
+                <a href="<?php echo base_url('Admin/franchise'); ?>"
+                  class="btn btn-sm <?php echo $sts == 1 ? 'btn-success' : 'btn-outline-info' ?>">Active</a>
                 <a href="<?php echo base_url('Admin/franchise'); ?>?status=inactive"
-                  class="btn btn-sm btn-outline-danger">Inactive</a>
+                  class="btn btn-sm <?php echo $sts == 0 ? 'btn-success' : 'btn-outline-info' ?>">Inactive</a>
               </div>
             </h5>
           </div>
@@ -104,20 +115,16 @@
                   <th>S.No.</th>
                   <th>Login Details</th>
                   <th>Contact</th>
-                  <th>Setting</th>
+                  <th>Permission</th>
+                  <th>Department</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 <?php
 								$i = 1;
-								if (isset($_GET['status'])) {
-									$sts = 0;
-								} else {
-									$sts = 1;
-								}
 								foreach ($franchise as $row) {
-									if ($row->status == $sts) {
+									$department = $this->mm->getUserDepartment($row->id);
 								?>
                 <tr id="row<?php echo $row->id; ?>">
                   <td><?php echo $i;
@@ -134,53 +141,65 @@
                     Mobile : <b><?php echo $row->mobile; ?></b>
                   </td>
                   <td>
-                    Brochure :
-                    <?php if ($row->ub == 1) { ?>
-                    <a id="hvperon<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','0')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge badge-success">On</span></a>
-                    <?php } ?>
-                    <?php if ($row->ub == 0) { ?>
-                    <a id="hvperoff<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','1')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge badge-danger">Off</span></a>
-                    <?php } ?>
-                    <a id="hvtempon<?php echo $row->id; ?>" style="display:none;"
-                      onclick="onOffAjax('<?php echo $row->id; ?>','0')" data-toggle="tooltip"
-                      title="Click to Change Status"><span class="badge badge-success">On</span></a>
-                    <a id="hvtempoff<?php echo $row->id; ?>" style="display:none;"
-                      onclick="onOffAjax('<?php echo $row->id; ?>','1')" data-toggle="tooltip"
-                      title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                    <br>
-                    Auto Asign Lead :
-                    <?php if ($row->automatic_asign_lead == 1) { ?>
-                    <a id="aalperon<?php echo $row->id; ?>" onclick="onOffAjax2('<?php echo $row->id; ?>','0')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge badge-success">On</span></a>
-                    <?php } ?>
-                    <?php if ($row->automatic_asign_lead == 0) { ?>
-                    <a id="aalperoff<?php echo $row->id; ?>" onclick="onOffAjax2('<?php echo $row->id; ?>','1')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge badge-danger">Off</span></a>
-                    <?php } ?>
-                    <a id="aaltempon<?php echo $row->id; ?>" style="display:none;"
-                      onclick="onOffAjax2('<?php echo $row->id; ?>','0')" data-toggle="tooltip"
-                      title="Click to Change Status"><span class="badge badge-success">On</span></a>
-                    <a id="aaltempoff<?php echo $row->id; ?>" style="display:none;"
-                      onclick="onOffAjax2('<?php echo $row->id; ?>','1')" data-toggle="tooltip"
-                      title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                    <br>
-                    Status :
-                    <?php if ($row->status == 1) { ?>
-                    <a id="dfsdfs<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','0')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge badge-success">ACtive</span></a>
-                    <?php } ?>
-                    <?php if ($row->status == 0) { ?>
-                    <a id="sdfsdf<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','1')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge badge-danger">Inactive</span></a>
-                    <?php } ?>
+                    <table class="table table-sm">
+                      <thead>
+                        <tr>
+                          <th>Module</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Login</td>
+                          <td>
+                            <span>
+                              <?php if ($row->status == 1) { ?>
+                                <a id="hvperon<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
+                              <?php } ?>
+                              <?php if ($row->status == 0) { ?>
+                                <a id="hvperoff<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                              <?php } ?>
+                            </span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Brochure</td>
+                          <td>
+                            <span>
+                              <a class="<?php echo $row->ub == 1 ? '' : 'hidden-btn'; ?>" id="bpon<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
+
+                              <a class="<?php echo $row->ub == 0 ? '' : 'hidden-btn'; ?>" id="bpoff<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                            </span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Auto Asign Leads</td>
+                          <td>
+                            <span>
+                              <a class="<?php echo $row->automatic_asign_lead == 1 ? '' : 'hidden-btn'; ?>" id="aalpon<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
+
+                              <a class="<?php echo $row->automatic_asign_lead == 0 ? '' : 'hidden-btn'; ?>" id="aalpoff<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                  <td>
+                    <table class="table table-sm">
+                      <tbody>
+                        <?php foreach ($department as $dep) { ?>
+                          <tr id="ur<?php echo $dep->id; ?>">
+                            <td><?php echo $dep->name; ?></td>
+                            <td>
+                              <a onclick="deleteAjax('<?php echo $dep->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
+                                <i class="align-middle text-danger" data-feather="x"></i>
+                              </a>
+                            </td>
+                          </tr>
+                        <?php } ?>
+                      </tbody>
+                    </table>
                   </td>
                   <td>
                     <a href="<?php echo base_url("Admin/emp/".$row->id); ?>" data-toggle="tooltip" class="btn btn-outline-info btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a>
@@ -193,8 +212,7 @@
                       data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
                   </td>
                 </tr>
-                <?php }
-								} ?>
+                <?php } ?>
               </tbody>
             </table>
           </div>
@@ -204,91 +222,108 @@
   </div>
 </main>
 <script>
-function onOffAjax(id, val) {
-  //alert(id+' , '+val);
-  var tbl = 'users';
-  var col = 'ub';
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Common/onOffAjax",
-      method: "POST",
-      data: {
-        id: id,
-        tbl: tbl,
-        col: col,
-        val: val
-      },
-      success: function(data) {
-        //location.reload(true);
-        if (val == 0) {
-          $('#hvperon' + id).hide();
-          $('#hvperoff' + id).hide();
-          $('#hvtempon' + id).hide();
-          $('#hvtempoff' + id).show();
+  function deleteAjax(id) {
+    //alert(id);
+    var tbl = 'asign_departments';
+    //var deleteConfirm = confirm("Are you sure?");
+    //if (deleteConfirm == true) {
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/DeleteAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl
+        },
+        success: function(data) {
+          $('#ur' + id).remove();
         }
-        if (val == 1) {
-          $('#hvperon' + id).hide();
-          $('#hvperoff' + id).hide();
-          $('#hvtempon' + id).show();
-          $('#hvtempoff' + id).hide();
-        }
-      }
-    });
+      });
+    }
+    //}
   }
-}
 
-function onOffAjax2(id, val) {
-  //alert(id+' , '+val);
-  var tbl = 'users';
-  var col = 'automatic_asign_lead';
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Admin/onOffAjax",
-      method: "POST",
-      data: {
-        id: id,
-        tbl: tbl,
-        col: col,
-        val: val
-      },
-      success: function(data) {
-        //location.reload(true);
-        if (val == 0) {
-          $('#aalperon' + id).hide();
-          $('#aalperoff' + id).hide();
-          $('#aaltempon' + id).hide();
-          $('#aaltempoff' + id).show();
+  function onOffAjax(id, val) {
+    //alert(id+' , '+val);
+    var tbl = 'users';
+    var col = 'ub';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          if (val == 0) {
+            $('#bpon' + id).hide();
+            $('#bpoff' + id).show();
+          }
+          if (val == 1) {
+            $('#bpon' + id).show();
+            $('#bpoff' + id).hide();
+          }
         }
-        if (val == 1) {
-          $('#aalperon' + id).hide();
-          $('#aalperoff' + id).hide();
-          $('#aaltempon' + id).show();
-          $('#aaltempoff' + id).hide();
-        }
-      }
-    });
+      });
+    }
   }
-}
 
-function changeStatus(id, val) {
-  //alert(id+' , '+val);
-  var tbl = 'users';
-  var col = 'status';
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Admin/onOffAjax",
-      method: "POST",
-      data: {
-        id: id,
-        tbl: tbl,
-        col: col,
-        val: val
-      },
-      success: function(data) {
-        //location.reload(true);
-        $('#row' + id).remove();
-      }
-    });
+  function onOffAjax3(id, val) {
+    //alert(id+' , '+val);
+    var tbl = 'users';
+    var col = 'automatic_asign_lead';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          if (val == 0) {
+            $('#aalpon' + id).hide();
+            $('#aalpoff' + id).show();
+          }
+          if (val == 1) {
+            $('#aalpon' + id).show();
+            $('#aalpoff' + id).hide();
+          }
+        }
+      });
+    }
   }
-}
+
+  function changeStatus(id, val) {
+    //alert(id+' , '+val);
+    if(val==0){
+      onOffAjax(id, '0');
+      onOffAjax3(id, '0');
+    }
+    var tbl = 'users';
+    var col = 'status';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          $('#row' + id).remove();
+        }
+      });
+    }
+  }
 </script>
