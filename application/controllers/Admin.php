@@ -1187,12 +1187,12 @@ class Admin extends CI_Controller
 		$this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
 		redirect(base_url() . 'Admin/' . $this->uri->segment(3) . '/' . $this->uri->segment(4));
 	}
-	public function Comment()
-	{
-		$this->load->view('admin/header');
-		$this->load->view('admin/comment');
-		$this->load->view('admin/footer');
-	}
+	// public function Comment()
+	// {
+	// 	$this->load->view('admin/header');
+	// 	$this->load->view('admin/comment');
+	// 	$this->load->view('admin/footer');
+	// }
 	public function deleteComment()
 	{
 		$tbl = 'tbl_comment';
@@ -1203,56 +1203,63 @@ class Admin extends CI_Controller
 	}
 
 	public function leadtype()
-	{
-		$tbl = 'tbl_leadtype';
-		$whr = array('userid' => $this->session->userdata('userid'));
-		//$data['leadtype'] = $this->mm->getAllData7($whr, $tbl);
-		$data['leadtype'] = $this->mm->getAllDataByWO('order_weight', 'asc', $whr,  $tbl);
-		if ($this->uri->segment(3) == 'update') {
-			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
-		}
-		$this->load->view('admin/header');
-		$this->load->view('admin/leadtype', $data);
-		$this->load->view('admin/footer');
-	}
-	public function addleadtype()
-	{
+  {
+    $data['departments'] = $this->mm->getAllData('lead_departments');
+    $tbl = 'tbl_leadtype';
+    $whr = ['userid' => $_SESSION['userid']];
+    $data['leadtype'] = $this->mm->getAllDataByWO('order_weight', 'asc', $whr,  $tbl);
+    if ($this->uri->segment(3) == 'update') {
+      $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
+    }
+    $this->load->view('admin/header', $data);
+    $this->load->view('admin/leadtype');
+    $this->load->view('admin/footer');
+  }
+  public function addleadtype()
+  {
+    $tbl = 'tbl_leadtype';
+    $chk = $this->mm->getCount(['title' => $this->input->post('title')], $tbl);
+    $arr = [
+      'userid' => $_SESSION['userid'],
+      'title' => $this->input->post('title'),
+      'slug' => slugify($this->input->post('title')),
+      'department_id' => $this->input->post('department_id'),
+      'status' => '1',
+    ];
+    if ($chk == 0) {
+      $this->mm->addData($arr, $tbl);
+      $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
+    } else {
+      $this->session->set_flashdata('emsg', 'Record already exist.');
+    }
+    redirect(base_url('Admin/leadtype/'));
+  }
+  public function updateleadtype()
+  {
+    $oldlt = $this->mm->getDataById($this->input->post('id'), 'tbl_leadtype');
+    $oldltype = $oldlt->slug;
+    $slug = slugify($this->input->post('title'));
+    $tbl = 'tbl_leadtype';
+    $arr = [
+      'title' => $this->input->post('title'),
+      'slug' => slugify($this->input->post('title')),
+      'department_id' => $this->input->post('department_id'),
+    ];
+    $chk = $this->mm->getCount(['title' => $this->input->post('title'), 'id !=' => $this->input->post('id')], $tbl);
 
-		$slug = $this->slugify($this->input->post('title'));
-		$tbl = 'tbl_leadtype';
-		$arr = array(
-			'userid' => $this->session->userdata('userid'),
-			'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
-			'slug' => $slug,
-			'status' => '1',
-			'created_on' => date('Y-m-d H:i:s'),
-		);
-		$this->mm->addData($arr, $tbl);
-		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
-		redirect(base_url() . 'Admin/leadtype/');
-	}
-	public function updateleadtype()
-	{
-		$oldlt = $this->mm->getDataById($this->input->post('id'), 'tbl_leadtype');
-		$oldltype = $oldlt->slug;
-		$slug = $this->slugify($this->input->post('title'));
-		$tbl = 'tbl_leadtype';
-		$arr = array(
-			'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
-			'slug' => $slug,
-		);
-
-		$upd = $this->mm->updateData($arr, $this->input->post('id'), $tbl);
-		if ($upd == true) {
-			$arr2 = array('lead_type' => $slug);
-			$whr = array(
-				'lead_type' => $oldltype,
-			);
-			$this->mm->updateDataWhere($whr, $arr2, 'tbl_users');
-		}
-		$this->session->set_flashdata('smsg', 'Record updated Sucessfully');
-		redirect(base_url() . 'Admin/leadtype/');
-	}
+    if ($chk == 0) {
+      $upd = $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+      if ($upd == true) {
+        $arr2 = ['lead_type' => $slug];
+        $whr = ['lead_type' => $oldltype];
+        $this->mm->updateDataWhere($whr, $arr2, 'tbl_users');
+        $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+      }
+    } else {
+      $this->session->set_flashdata('emsg', 'Record already exist.');
+    }
+    redirect(base_url('Admin/leadtype/'));
+  }
 	public function deleteleadtype()
 	{
 		$tbl = 'tbl_leadtype';
@@ -3166,43 +3173,46 @@ class Admin extends CI_Controller
 		$this->load->view('admin/footer');
 	}
 	public function leadstatus()
-	{
-		$tbl = 'tbl_leadstatus';
-		$whr = array('id !=' => 0);
-		$data['leadstatus'] = $this->mm->getDataByOW('priority', 'ASC', $whr, $tbl);
-		if ($this->uri->segment(3) == 'update') {
-			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
-		}
-		$this->load->view('admin/header');
-		$this->load->view('admin/leadstatus', $data);
-		$this->load->view('admin/footer');
-	}
-	public function addleadstatus()
-	{
-		$slug = slugify($this->input->post('title'));
-		$tbl = 'tbl_leadstatus';
-		$arr = array(
-			'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
-			'slug' => $slug,
-			'move_to' => $this->input->post('move_to'),
-		);
-		$this->mm->addData($arr, $tbl);
-		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
-		redirect(base_url('Admin/leadstatus/'));
-	}
-	public function updateleadstatus()
-	{
-		$slug = slugify($this->input->post('title'));
-		$tbl = 'tbl_leadstatus';
-		$arr = array(
-			'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
-			'slug' => $slug,
-			'move_to' => $this->input->post('move_to'),
-		);
-		$this->mm->updateData($arr, $this->input->post('id'), $tbl);
-		$this->session->set_flashdata('smsg', 'Record updated Sucessfully');
-		redirect(base_url('Admin/leadstatus/'));
-	}
+  {
+    $data['departments'] = $this->mm->getAllData('lead_departments');
+    $tbl = 'tbl_leadstatus';
+    $whr = array('id !=' => 0);
+    $data['leadstatus'] = $this->mm->getDataByOW('priority', 'ASC', $whr, $tbl);
+    if ($this->uri->segment(3) == 'update') {
+      $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
+    }
+    $this->load->view('admin/header', $data);
+    $this->load->view('admin/leadstatus');
+    $this->load->view('admin/footer');
+  }
+  public function addleadstatus()
+  {
+    $slug = slugify($this->input->post('title'));
+    $tbl = 'tbl_leadstatus';
+    $arr = array(
+      'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
+      'slug' => $slug,
+      'department_id' => $this->input->post('department_id'),
+      'move_to' => $this->input->post('move_to')
+    );
+    $this->mm->addData($arr, $tbl);
+    $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
+    redirect(base_url('Admin/leadstatus/'));
+  }
+  public function updateleadstatus()
+  {
+    $slug = slugify($this->input->post('title'));
+    $tbl = 'tbl_leadstatus';
+    $arr = array(
+      'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
+      'slug' => $slug,
+      'department_id' => $this->input->post('department_id'),
+      'move_to' => $this->input->post('move_to'),
+    );
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url('Admin/leadstatus/'));
+  }
 	public function leadsubstatus()
 	{
 		$tbl = 'tbl_leadsubstatus';
@@ -3467,5 +3477,51 @@ class Admin extends CI_Controller
       }
     }
     echo $msg = "$ir out of $tr leads asigned.";
+  }
+
+	public function Departments()
+  {
+    $tbl = 'lead_departments';
+    $data['rows'] = $this->mm->getAllDataByWO('position', 'ASC', ['id !=' => 0],  $tbl);
+    if ($this->uri->segment(3) == 'update') {
+      $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
+    }
+    $this->load->view('admin/header', $data);
+    $this->load->view('admin/lead-departments');
+    $this->load->view('admin/footer');
+  }
+  public function addDepartment()
+  {
+    $tbl = 'lead_departments';
+    $chk = $this->mm->getCount(['name' => $this->input->post('name')], $tbl);
+    $arr = [
+      'name' => $this->input->post('name'),
+      'slug' => slugify($this->input->post('name')),
+      'position' => $this->input->post('position'),
+    ];
+    if ($chk == 0) {
+      $this->mm->addData($arr, $tbl);
+      $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
+    } else {
+      $this->session->set_flashdata('emsg', 'Already exist.');
+    }
+    redirect(base_url('Admin/Departments/'));
+  }
+  public function updateDepartment()
+  {
+    $tbl = 'lead_departments';
+    $chk = $this->mm->getCount(['name' => $this->input->post('name'), 'id !=' => $this->input->post('id')], $tbl);
+    $arr = [
+      'name' => $this->input->post('name'),
+      'slug' => slugify($this->input->post('name')),
+      'position' => $this->input->post('position'),
+    ];
+    if ($chk == 0) {
+      $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+      $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    } else {
+      $this->session->set_flashdata('emsg', 'Already exist.');
+    }
+    redirect(base_url('Admin/Departments/'));
   }
 }

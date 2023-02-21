@@ -49,6 +49,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
+//ADMIN
+$route['admin/leads'] = 'AdminStudentLeads/leads';
+$route['admin/leads/(:any)'] = 'AdminStudentLeads/leads/$1';
+$route['admin/leads/(:any)/(:any)'] = 'AdminStudentLeads/leads/$1/$2';
+
 // Agent
 $route['agent-login']='AgentLogin/login';
 $route['agent-signup']='AgentLogin/Signup';
@@ -79,7 +84,15 @@ $route['counsellor-task'] = 'Counsellor/Task';
 $route['counsellor-report'] = 'Counsellor/report';
 $route['counsellor-report/(:any)/(:any)'] = 'Counsellor/report/$1/$2';
 
+$route['staff/leads'] = 'StaffStudentLeads/leads';
+$route['staff/leads/(:any)'] = 'StaffStudentLeads/leads/$1';
+$route['staff/leads/(:any)/(:any)'] = 'StaffStudentLeads/leads/$1/$2';
+
 //FRANCHISE
+$route['franchise/leads'] = 'FranchiseStudentLeads/leads';
+$route['franchise/leads/(:any)'] = 'FranchiseStudentLeads/leads/$1';
+$route['franchise/leads/(:any)/(:any)'] = 'FranchiseStudentLeads/leads/$1/$2';
+
 $route['franchise/track/comments'] = 'Franchise/TrackComment';
 $route['franchise-task'] = 'Franchise/task';
 $route['franchise-report'] = 'Franchise/report';

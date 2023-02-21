@@ -275,6 +275,17 @@ class MasterModel extends CI_Model
 			return false;
 		}
 	}
+	public function getByWO($where, $oc, $ov, $tbl)
+  {
+    $this->db->order_by($oc, $ov);
+    $this->db->where($where);
+    $query = $this->db->get($tbl);
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
 	public function getByWOG($where, $oc, $ov, $tbl, $groupby)
 	{
 		$this->db->order_by($oc, $ov);
@@ -1427,4 +1438,190 @@ class MasterModel extends CI_Model
 		$response = $q->result_array();
 		return $response;
 	}
+
+	public function getLeadsByCondition($oc, $ov, $limit, $start, $wd, $clr_id = null)
+  {
+    $this->db->select('tbl_users.*');
+    $this->db->from('tbl_users');
+    if ($clr_id != null) {
+      $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+      $this->db->where('asigned_leads.clr_id', $clr_id);
+    }
+    $this->db->order_by('tbl_users.' . $oc, $ov);
+    foreach ($wd as $key => $value) {
+      $this->db->where('tbl_users.' . $key, $value);
+    }
+    $this->db->limit($limit, $start);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountLeadsByCondition($wd, $clr_id = null)
+  {
+    $this->db->select('tbl_users.*');
+    $this->db->from('tbl_users');
+    if ($clr_id != null) {
+      $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+      $this->db->where('asigned_leads.clr_id', $clr_id);
+    }
+    foreach ($wd as $key => $value) {
+      $this->db->where('tbl_users.' . $key, $value);
+    }
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+  public function getLeadsBySearch($oc, $ov, $limit, $start, $department_id, $key)
+  {
+    $this->db->select('tbl_users.*');
+    $this->db->from('tbl_users');
+    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->like('tbl_users.name', $key);
+    $this->db->or_like('tbl_users.email', $key);
+    $this->db->or_like('tbl_users.mobile', $key);
+    $this->db->or_like('tbl_users.id', $key);
+    $this->db->limit($limit, $start);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountLeadsBySearch($department_id, $key)
+  {
+    $this->db->select('tbl_users.*');
+    $this->db->from('tbl_users');
+    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->like('tbl_users.name', $key);
+    $this->db->or_like('tbl_users.email', $key);
+    $this->db->or_like('tbl_users.mobile', $key);
+    $this->db->or_like('tbl_users.id', $key);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+
+  public function getUserDepartment($user_id)
+  {
+    $this->db->select('asign_departments.id,lead_departments.name,lead_departments.position,asign_departments.status,asign_departments.department_id');
+    $this->db->from('asign_departments');
+    $this->db->join('lead_departments', 'lead_departments.id = asign_departments.department_id');
+    $this->db->where('lead_departments.status', '1');
+    $this->db->where('asign_departments.user_id', $user_id);
+    $this->db->order_by('lead_departments.position', 'ASC');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+
+  public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
+  {
+    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->from('tbl_users');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+
+    $this->db->order_by('tbl_users.' . $oc, $ov);
+    foreach ($wd as $key => $value) {
+      $this->db->where('tbl_users.' . $key, $value);
+    }
+    $this->db->limit($limit, $start);
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountStaffLeadsByCondition($wd, $staff_id)
+  {
+    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->from('tbl_users');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+
+    foreach ($wd as $key => $value) {
+      $this->db->where('tbl_users.' . $key, $value);
+    }
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+  public function getStaffLeadsBySearch($oc, $ov, $limit, $start, $department_id, $key, $staff_id)
+  {
+    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->from('asigned_leads');
+    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
+    $this->db->order_by('tbl_users.' . $oc, $ov);
+    // $this->db->like('tbl_users.name', $key);
+    // $this->db->or_like('tbl_users.email', $key);
+    // $this->db->or_like('tbl_users.mobile', $key);
+    // $this->db->or_like('tbl_users.id', $key);
+    $this->db->limit($limit, $start);
+    $this->db->group_by('asigned_leads.std_id');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountStaffLeadsBySearch($department_id, $key, $staff_id)
+  {
+    $this->db->from('asigned_leads');
+    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
+    // $this->db->like('tbl_users.name', $key);
+    // $this->db->or_like('tbl_users.email', $key);
+    // $this->db->or_like('tbl_users.mobile', $key);
+    // $this->db->or_like('tbl_users.id', $key);
+    $this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+
+  public function getLead($where)
+  {
+    $this->db->where($where);
+    $this->db->from('tbl_users');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+      //return $query->num_rows();
+    } else {
+      return false;
+    }
+  }
 }

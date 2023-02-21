@@ -8,6 +8,7 @@ class Franchise extends CI_Controller
 	{
 		parent::__construct();
 		$this->load->model('MasterModel', 'mm');
+		$this->load->model('FranchiseModel', 'fm');
 		$this->load->helper('url');
 		$this->load->library('session');
 		$this->load->library('csvimport');

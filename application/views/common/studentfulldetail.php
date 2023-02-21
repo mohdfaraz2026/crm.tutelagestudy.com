@@ -92,7 +92,7 @@
                       </tr>
                       <tr>
                         <th>Intrested Subject/Course</th>
-                        <td><?php echo ucwords($student->intrested_subject	); ?></td>
+                        <td><?php echo ucwords($student->intrested_course	); ?></td>
                         <th>Intrested University</th>
                         <td><?php echo ucwords($student->intrested_university); ?></td>
                       </tr>

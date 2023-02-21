@@ -265,7 +265,7 @@
 								</tr>
 								<tr>
 									<th>Intrested Subject/Course</th>
-									<td><input type="text" id="intrested_subject" value="<?php echo ucwords($student->intrested_subject	); ?>" class="form-control std-bsk-info" readonly></td>
+									<td><input type="text" id="intrested_course" value="<?php echo ucwords($student->intrested_course	); ?>" class="form-control std-bsk-info" readonly></td>
 									<th>Intrested University</th>
 									<td><input type="text" id="intrested_university" value="<?php echo ucwords($student->intrested_university); ?>" class="form-control std-bsk-info" readonly></td>
 								</tr>
@@ -1015,7 +1015,7 @@
 		var email = $('#email').val();
 		var c_code = $('#c_code').val();
 		var mobile = $('#mobile').val();
-		var intrested_subject = $('#intrested_subject').val();
+		var intrested_course = $('#intrested_course').val();
 		var intrested_university = $('#intrested_university').val();
 		var nationality = $('#nationality').val();
 		var passport_number = $('#passport_number').val();
@@ -1034,7 +1034,7 @@
 	  $.ajax({
     	url:"<?php echo base_url(); ?>Common/updateStdInfo",
     	method:"POST",
-    	data:{id:id,name:name,email:email,c_code:c_code,mobile:mobile,intrested_subject:intrested_subject,intrested_university:intrested_university,nationality:nationality,passport_number:passport_number,home_address:home_address,home_contact_number:home_contact_number,gender:gender,dob:dob,religion:religion,father:father,father_mobile:father_mobile,mother:mother,mother_mobile:mother_mobile,state:state,city:city},
+    	data:{id:id,name:name,email:email,c_code:c_code,mobile:mobile,intrested_course:intrested_course,intrested_university:intrested_university,nationality:nationality,passport_number:passport_number,home_address:home_address,home_contact_number:home_contact_number,gender:gender,dob:dob,religion:religion,father:father,father_mobile:father_mobile,mother:mother,mother_mobile:mother_mobile,state:state,city:city},
     	success:function(data)
     	{
     		location.reload(true);

@@ -31,9 +31,9 @@ $lc = $this->mm->getCount(['clr_id' => $counsellor->id], 'asigned_leads');
 
             <div class="hidden-btn w100 float-left sbmtBtndiv" id="allEmpList">
               <hr>
-              <h3 class="text-info">emp</h3>
+              <h3 class="text-info">Counsellor</h3>
               <?php
-              $cnslr = $this->mm->getAllData7(['role' => 'emp', 'status' => 1, 'id !=' => $emp->id], 'users');
+              $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'id !=' => $emp->id], 'users');
               foreach ($cnslr as $cnslr) {
               ?>
                 <a onclick="AsignLeads('<?php echo $cnslr->id; ?>')" href="javascript:void()" id="empBtn<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($cnslr->name); ?></a>

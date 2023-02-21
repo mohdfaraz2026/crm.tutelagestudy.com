@@ -1,6 +1,8 @@
 <?php error_reporting(0);?>
 <?php
 $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+//echo $consdet->id;
+//die;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -72,6 +74,23 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
                   style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">All leads</a>
               </li>
               <!-- <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadtype' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Franchise/leadtype'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadtype' ? '#e62e00' : ''; ?>">Leadtype</a></li> -->
+            </ul>
+          </li>
+          <li class="sidebar-item active">
+            <a href="#newleads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+              <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
+            </a>
+            <ul id="newleads" class="sidebar-dropdown list-unstyled collapse ">
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Franchise/add_leads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add leads</a>
+              </li>
+              <?php
+              $rows = $this->fm->getUserDepartment($consdet->id);
+              foreach ($rows as $row) {
+              ?>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->department_id ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('franchise/leads/' . $row->department_id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->department_id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
+                </li>
+              <?php } ?>
             </ul>
           </li>
           <li class="sidebar-item active">
@@ -215,9 +234,8 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
         <div class="navbar-collapse collapse">
           <ul class="navbar-nav ml-auto">
             <?php
-$flagCount = $this->mm->getCount(array('flag_send' => 1), 'tbl_users');
-
-?>
+              $flagCount = $this->mm->getCount(array('flag_send' => 1), 'tbl_users');
+            ?>
             <li class="nav-item dropdown">
               <a class="nav-icon dropdown-toggle ml-2" href="javascript:void()" onclick="viewFlag()">
                 <div class="position-relative" data-toggle="tooltip" title="Flags">

@@ -1697,4 +1697,14 @@ class Common extends CI_Controller
     }
     echo $output;
 	}
+	// NEW FILTERS CLEAR
+  public function remove_filter()
+  {
+    $key = $_GET['key'];
+    unset($_SESSION['ls'][$key]);
+  }
+  public function remove_all_filter()
+  {
+    unset($_SESSION['ls']);
+  }
 }

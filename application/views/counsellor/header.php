@@ -89,6 +89,24 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
                   style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">Leads</a></li>
             </ul>
           </li>
+          <li class="sidebar-item active">
+            <a href="#newleads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+              <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
+            </a>
+            <ul id="newleads" class="sidebar-dropdown list-unstyled collapse ">
+
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('counsellor/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
+
+              <?php
+              $rows = $this->mm->getUserDepartment($consdet->id);
+              foreach ($rows as $row) {
+              ?>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->department_id ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('staff/leads/' . $row->department_id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->department_id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
+                </li>
+              <?php } ?>
+            </ul>
+          </li>
           <?php } ?>
           <li class="sidebar-item active" style="display:<?php echo $consdet->ub == '1' ? 'block' : 'none'; ?>;">
             <a href="#University" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">

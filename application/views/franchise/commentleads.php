@@ -76,14 +76,14 @@
 											  <select name="program" class="form-control mb-2 mr-sm-2 select2" id="f_program" onchange="showFilterBtnDiv()">
 											  	<option value="">Select Program</option>
 											    <?php
-											    	$order = array('intrested_subject' => 'ASC', );
-											    	$where = array('intrested_subject !=' => '', );
+											    	$order = array('intrested_course' => 'ASC', );
+											    	$where = array('intrested_course !=' => '', );
 											    	$tbl = 'tbl_users';
-											    	$groupby = 'intrested_subject';
+											    	$groupby = 'intrested_course';
 														$program=$this->mm->getDataByGroup2($where,$order,$tbl,$groupby);
 											    	foreach($program as $row){ 
 													?>
-										    	<option value="<?php echo $row->intrested_subject; ?>"><?php echo ucwords($row->intrested_subject); ?></option>
+										    	<option value="<?php echo $row->intrested_course; ?>"><?php echo ucwords($row->intrested_course); ?></option>
 											    <?php } ?>
 											  </select>
 											</div>
@@ -210,7 +210,7 @@
 										$ids = explode(",", $room);
 										//print_r($ids);
 										if(isset($_SESSION['program'])){
-											$wd['intrested_subject'] = $_SESSION['program'];
+											$wd['intrested_course'] = $_SESSION['program'];
 										}
 										if(isset($_SESSION['country'])){
 											$wd['nationality'] = $_SESSION['country'];
@@ -398,11 +398,11 @@
 		                	</span>
 
 		                	<span data-toggle="tooltip" title="Click to edit" id="crstd<?php echo $row->id; ?>" onclick="showcrsformtd('<?php echo $row->id; ?>')" style="display:block;">
-		                		<?php if(empty($row->intrested_subject)){echo "empty";}else{echo $row->intrested_subject;} ?>
+		                		<?php if(empty($row->intrested_course)){echo "empty";}else{echo $row->intrested_course;} ?>
 		                	</span>
 		                	<span id="crsformtd<?php echo $row->id; ?>" style="display:none;">
 		                		<div class="input-field s12">
-						              <input type="text" class="validate" placeholder="Course" id="crsf<?php echo $row->id; ?>" value="<?php echo $row->intrested_subject; ?>" >&nbsp;
+						              <input type="text" class="validate" placeholder="Course" id="crsf<?php echo $row->id; ?>" value="<?php echo $row->intrested_course; ?>" >&nbsp;
 						              <a href="javascript:void()" onclick="updateCourse('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
 						              <a href="javascript:void()" onclick="showcrstd('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
 						            </div>

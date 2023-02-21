@@ -51,11 +51,11 @@ $leadtype = $this->mm->getLeadtype();
 									'clr_id' => $this->session->userdata('userid')
 								];
 								if (isset($_SESSION['ls']['start_date'])) {
-									$whr['created_on >='] = $_SESSION['ls']['start_date'];
+									$wc['created_on >='] = $_SESSION['ls']['start_date'];
 								}
 								if (isset($_SESSION['ls']['end_date'])) {
 									//$whr['created_on <='] = $_SESSION['ls']['end_date'];
-									$whr['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+									$wc['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
 								}
 
 								if (isset($_SESSION['ls'])) {
@@ -130,10 +130,10 @@ $leadtype = $this->mm->getLeadtype();
 								$whr = ['clr_id' => $this->session->userdata('userid')];
 
 								if (isset($_SESSION['ls']['start_date'])) {
-									$whr['created_on >='] = $_SESSION['ls']['start_date'];
+									$wd['created_on >='] = $_SESSION['ls']['start_date'];
 								}
 								if (isset($_SESSION['ls']['end_date'])) {
-									$whr['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+									$wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
 								}
 
 								$oc = $lead_oc;
@@ -257,7 +257,8 @@ $leadtype = $this->mm->getLeadtype();
 											</div>
 										</td>
 										<td>
-											<?php echo getFormattedDate($row->lead_asigned_at, 'd M Y'); ?>
+											Asigned At : <?php echo getFormattedDate($row->lead_asigned_at, 'd M Y'); ?> <br>
+											Lead Date : <?php echo getFormattedDate($row->created_on, 'd M Y'); ?>
 											<span data-toggle="tooltip" title="Click to edit" id="crstd<?php echo $row->id; ?>" onclick="showcrsformtd('<?php echo $row->id; ?>')" style="display:block;">
 												<?php if (empty($row->intrested_course)) {
 													echo "empty";
