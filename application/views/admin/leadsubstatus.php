@@ -52,6 +52,19 @@
                       id="sub_status" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->sub_status : ''; ?>">
                   </div>
                   <div class="form-group col-md-4">
+                    <label class="form-label sr-onl" for="move_to">Move Lead to (optional)</label>
+                    <select name="move_to" class="form-control select2" id="move_to">
+                      <option value="">Select</option>
+                      <?php
+                      $lt = $this->mm->getAllData('tbl_leadtype');
+                      foreach ($lt as $lt) {
+                      ?>
+                      <option value="<?php echo $lt->id; ?>"
+                        <?php echo $rec->move_to == $lt->id ? 'Selected' : ''; ?>><?php echo $lt->title; ?></option>
+                      <?php } ?>
+                    </select>
+                  </div>
+                  <div class="form-group col-md-4">
                     <button type="submit" class="btn btn-primary mb-2">
                       <?php echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save'; ?>
                     </button>
@@ -76,6 +89,7 @@
                   <th>S.No.</th>
                   <th>Status</th>
                   <th>Sub Status</th>
+                  <th>Move To</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -83,12 +97,14 @@
                 <?php
                 $i = 1;
                 foreach ($leadsubstatus as $row) {
+                  $lt = $this->mm->getDataById($row->move_to,'tbl_leadtype');
                 ?>
                 <tr id="row<?php echo $row->id; ?>">
                   <td><?php echo $i;
                         $i++; ?></td>
                   <td><?php echo $row->title; ?></td>
                   <td><?php echo $row->sub_status; ?></td>
+                  <td><?php echo $lt->title; ?></td>
                   <td>
                     <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip"
                       class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle"

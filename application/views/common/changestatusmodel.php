@@ -117,7 +117,7 @@ $(document).ready(function() {
     event.preventDefault();
     var std_id = $('#csId').val();
     $.ajax({
-      url: "<?php echo base_url(); ?>Common/changeStatusAjax",
+      url: "<?php echo base_url(); ?>Common/changeStatusAjaxNew",
       method: "POST",
       data: new FormData(this),
       contentType: false,

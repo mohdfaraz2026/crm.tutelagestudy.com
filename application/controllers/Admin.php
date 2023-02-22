@@ -3276,6 +3276,7 @@ class Admin extends CI_Controller
 			'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
 			'sub_status_slug' => $slug,
 			'status_id' => $this->input->post('status_id'),
+			'move_to' => $this->input->post('move_to')
 		);
 		$this->mm->addData($arr, $tbl);
 		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -3289,6 +3290,7 @@ class Admin extends CI_Controller
 			'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
 			'sub_status_slug' => $slug,
 			'status_id' => $this->input->post('status_id'),
+			'move_to' => $this->input->post('move_to')
 		);
 		$this->mm->updateData($arr, $this->input->post('id'), $tbl);
 		$this->session->set_flashdata('smsg', 'Record updated Sucessfully');

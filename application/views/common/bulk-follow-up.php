@@ -13,7 +13,7 @@
             <div class="card">
               <div class="card-body">
                 <form id="bulkFollowUpForm" method="post">
-                  <input type="hidden" id="csId" name="id" value="<?php echo $row->id; ?>">
+                  <!-- <input type="hidden" id="csId" name="id" value="<?php echo $row->id; ?>"> -->
                   <input type="hidden" name="retpath" value="<?php echo $this->uri->uri_string(); ?>">
                   <h5>Lead Status</h5>
                   <div class="row">
