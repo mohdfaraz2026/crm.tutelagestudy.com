@@ -1343,6 +1343,7 @@ class Common extends CI_Controller
 			if ($ad) {
 				$arrr['lead_status'] = $lead_status;
 				$arrr['lead_sub_status'] = $lead_sub_status;
+				$arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
 				if ($leadsubsts->move_to != null) {
 					$lt = $this->mm->getDataById($leadsubsts->move_to, 'tbl_leadtype');
 					$arrr['lead_type'] = $lt->slug;
@@ -1395,6 +1396,16 @@ class Common extends CI_Controller
 			$wcmnt = array('id' => $std_id);
 			$lc = $this->mm->getAllData10($wcmnt, 'tbl_users');
 			echo $lc->lead_status . ' | ' . $lc->lead_sub_status;
+		}
+	}
+	public function fetchLastLFS()
+	{
+		if ($this->input->post('std_id')) {
+			$std_id = $this->input->post('std_id');
+			$wcmnt = ['id' => $std_id];
+			$lc = $this->mm->getAllData10($wcmnt, 'tbl_users');
+			$lfs = $this->mm->getDataById($lc->lead_follow_status, 'lead_followup_statuses');
+			echo '<b class="badge badge-warning">'.$lfs->status.'</b>';
 		}
 	}
 	public function getLeadSubStatus()

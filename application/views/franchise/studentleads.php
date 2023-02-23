@@ -341,6 +341,7 @@ $leadtype = $this->mm->getLeadtype();
 
 									$wcmnt = ['student_id' => $row->id];
 									$ln = $this->mm->getAllData10($wcmnt, 'lead_notes');
+									$lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
 								?>
 									<tr id="row<?php echo $row->id; ?>">
 										<td><input type="checkbox" name="selected_id[]" class="checkbox" value="<?php echo $row->id; ?>" /></td>
@@ -527,25 +528,34 @@ $leadtype = $this->mm->getLeadtype();
 												</span>
 											</span>
 										</td>
-										<td id="commenttd<?php echo $row->id; ?>">
-											<?php
-											$wcmnt = array('std_id' => $row->id);
-											$oc = 'id';
-											$ov = 'DESC';
-											$lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
-											if ($lc != false) {
-												$usrid = $lc->userid;
-												$cnsl = $this->mm->getDataById($usrid, 'users');
-											?>
-												<small>
-													<b class="text-danger"><?php echo $cnsl->name; ?></b>
-												</small>
-												<br>
-												<small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
-												<br>
-												<p style="width:200px"><?php echo $lc->comment; ?></p>
-												<a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
-											<?php } ?>
+										<td>
+											<medium id="lfsb<?php echo $row->id; ?>">
+												<?php if($lfs->status != null){ ?>
+													<b class="badge badge-warning">
+														<?php echo $lfs->status??''; ?>
+													</b>
+												<?php } ?>
+											</medium>
+											<span id="commenttd<?php echo $row->id; ?>">
+												<?php
+												$wcmnt = array('std_id' => $row->id);
+												$oc = 'id';
+												$ov = 'DESC';
+												$lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+												if ($lc != false) {
+													$usrid = $lc->userid;
+													$cnsl = $this->mm->getDataById($usrid, 'users');
+												?>
+													<small>
+														<b class="text-danger"><?php echo $cnsl->name; ?></b>
+													</small>
+													<br>
+													<small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+													<br>
+													<p style="width:200px"><?php echo $lc->comment; ?></p>
+													<a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
+												<?php } ?>
+											</span>
 										</td>
 										<td id="followuptd<?php echo $row->id; ?>">
 											<?php

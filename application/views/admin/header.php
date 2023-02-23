@@ -79,11 +79,6 @@ $project = $this->mm->getUserDetails($id);
 									<a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/' . $lt->slug); ?>" style="color:<?php echo $this->uri->segment(3) == $lt->title ? '#e62e00' : ''; ?>"><?php echo ucwords($lt->title); ?></a>
 								</li>
 							<?php } ?>
-
-							<!-- <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Reminder' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Reminder'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Reminder' ? '#e62e00' : ''; ?>">Reminder</a></li> -->
-
-							<!-- <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Comment' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Comment'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Comment' ? '#e62e00' : ''; ?>">Comment</a></li> -->
-							
 							
 							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
 						</ul>
@@ -118,7 +113,10 @@ $project = $this->mm->getUserDetails($id);
 							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadtype' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadtype'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadtype' ? '#e62e00' : ''; ?>">Leadtype</a></li>
 
 							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadstatus' ? '#e62e00' : ''; ?>">Status</a></li>
+
 							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadsubstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadsubstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadsubstatus' ? '#e62e00' : ''; ?>">Sub Status</a></li>
+
+							<li class="sidebar-item <?php echo $this->uri->segment(2) == 'lead_followup_status' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/lead_followup_status'); ?>" style="color:<?php echo $this->uri->segment(2) == 'lead_followup_status' ? '#e62e00' : ''; ?>">Lead Followup Status</a></li>
 						</ul>
 					</li>
 					<li class="sidebar-item active">

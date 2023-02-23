@@ -3119,7 +3119,7 @@ class Admin extends CI_Controller
 			'mobile' => $this->input->post('mobile'),
 		);
 		$this->mm->updateData($arr, $this->input->post('id'), $tbl);
-		$last_id = $this->db->insert_id();
+		$last_id = $this->input->post('id');
     $depts = $this->input->post('department_id');
     for ($i = 0; $i < count($depts); $i++) {
       $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
@@ -3569,5 +3569,38 @@ class Admin extends CI_Controller
       $this->session->set_flashdata('emsg', 'Already exist.');
     }
     redirect(base_url('Admin/Departments/'));
+  }
+	public function lead_followup_status()
+  {
+    $tbl = 'lead_followup_statuses';
+    $data['rows'] = $this->mm->getDataByOW('id', 'ASC',['id !='=>0], $tbl);
+    if ($this->uri->segment(3) == 'update') {
+      $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
+    }
+    $this->load->view('admin/header', $data);
+    $this->load->view('admin/lead-followup-status');
+    $this->load->view('admin/footer');
+  }
+  public function addLFS()
+  {
+    $tbl = 'lead_followup_statuses';
+    $arr = [
+      'status' => $this->input->post('status'),
+      'shortnote' => $this->input->post('shortnote')
+		];
+    $this->mm->addData($arr, $tbl);
+    $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
+    redirect(base_url('Admin/lead_followup_status/'));
+  }
+  public function updLFS()
+  {
+    $tbl = 'lead_followup_statuses';
+		$arr = [
+      'status' => $this->input->post('status'),
+      'shortnote' => $this->input->post('shortnote')
+		];
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url('Admin/lead_followup_status/'));
   }
 }

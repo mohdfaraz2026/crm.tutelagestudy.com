@@ -30,6 +30,18 @@
                         <option value="">Select...</option>
                       </select>
                     </div>
+                    <div class="form-group col-md-6">
+                      <label class="form-label sr-onl" for="lead_follow_status">Lead Followup Status <span class="text-danger">*</span></label>
+                      <select name="lead_follow_status" id="lead_follow_status" class="form-control select2" required>
+                        <option value="">Select</option>
+                        <?php
+                        $lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
+                        foreach ($lfs as $row) {
+                        ?>
+                          <option value="<?php echo $row->id; ?>"><?php echo $row->status; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
                   </div>
                   <hr>
                   <h5>Follow Up</h5>
@@ -127,6 +139,7 @@ $(document).ready(function() {
         $('#leadStatusForm')[0].reset();
         $("#changeStatusModel").modal('hide');
         fetchLastStatus(std_id);
+        fetchLastLFS(std_id);
         fetchLastFollowup(std_id);
         fetchLastComment(std_id);
         if (result == 'success') {
@@ -181,6 +194,22 @@ function fetchLastStatus(id) {
       success: function(data) {
         //alert(data);
         $('#lsspan' + id).text(data);
+      }
+    });
+  }
+}
+function fetchLastLFS(id) {
+  //alert(id);
+  if (id != '') {
+    $.ajax({
+      url: "<?php echo base_url(); ?>Common/fetchLastLFS",
+      method: "POST",
+      data: {
+        std_id: id
+      },
+      success: function(data) {
+        //alert(data);
+        $('#lfsb' + id).html(data);
       }
     });
   }

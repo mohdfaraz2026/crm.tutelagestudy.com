@@ -150,6 +150,7 @@
                     $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                     $cntry = $this->mm->getAllData9(['iso3' => $row->website], 'tbl_country');
                     $ln = $this->mm->getAllData10(['student_id' => $row->id], 'lead_notes');
+                    $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
                   ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><input type="checkbox" name="selected_id[]" class="checkbox" value="<?php echo $row->id; ?>" /></td>
@@ -350,25 +351,34 @@
                         </span>
                       </span>
                     </td>
-                    <td id="commenttd<?php echo $row->id; ?>">
-                      <?php
-                      $wcmnt = array('std_id' => $row->id);
-                      $oc = 'id';
-                      $ov = 'DESC';
-                      $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
-                      if ($lc != false) {
-                        $usrid = $lc->userid;
-                        $cnsl = $this->mm->getDataById($usrid, 'users');
-                      ?>
-                        <small>
-                          <b class="text-danger"><?php echo $cnsl->name; ?></b>
-                        </small>
-                        <br>
-                        <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
-                        <br>
-                        <p style="width:200px"><?php echo $lc->comment; ?></p>
-                        <a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
-                      <?php } ?>
+                    <td>
+                      <medium id="lfsb<?php echo $row->id; ?>">
+                        <?php if($lfs->status != null){ ?>
+                          <b class="badge badge-warning">
+                            <?php echo $lfs->status??''; ?>
+                          </b>
+                        <?php } ?>
+                      </medium>
+                      <span id="commenttd<?php echo $row->id; ?>">
+                        <?php
+                        $wcmnt = array('std_id' => $row->id);
+                        $oc = 'id';
+                        $ov = 'DESC';
+                        $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+                        if ($lc != false) {
+                          $usrid = $lc->userid;
+                          $cnsl = $this->mm->getDataById($usrid, 'users');
+                        ?>
+                          <small>
+                            <b class="text-danger"><?php echo $cnsl->name; ?></b>
+                          </small>
+                          <br>
+                          <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                          <br>
+                          <p style="width:200px"><?php echo $lc->comment; ?></p>
+                          <a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
+                        <?php } ?>
+                      </span>
                     </td>
                     <td id="followuptd<?php echo $row->id; ?>">
                       <?php
@@ -671,17 +681,17 @@
   </div>
 </div>
 <?php
-$this->load->view('common/addcommentmodel');
+//$this->load->view('common/addcommentmodel');
 $this->load->view('common/addremindermodel');
-$this->load->view('common/addfollowupmodel');
+//$this->load->view('common/addfollowupmodel');
 $this->load->view('common/movetomodel');
 $this->load->view('common/changestatusmodel');
 $this->load->view('common/addflagmodel');
-$this->load->view('common/addbulkcommentmodel');
-$this->load->view('common/addbulkfollowup');
+//$this->load->view('common/addbulkcommentmodel');
+//$this->load->view('common/addbulkfollowup');
 $this->load->view('common/viewfollowupmodel');
 $this->load->view('common/viewcommentsmodel');
-$this->load->view('common/changestatusmodelbulk');
+//$this->load->view('common/changestatusmodelbulk');
 $this->load->view('common/add-app-notes');
 $this->load->view('common/view-app-notes');
 $this->load->view('common/bulk-follow-up');
