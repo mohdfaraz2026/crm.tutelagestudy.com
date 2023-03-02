@@ -729,12 +729,10 @@ class Common extends CI_Controller
 	public function DeleteDocument()
 	{
 		$tbl = 'tbl_studentdocument';
-		$id = $this->uri->segment('3');
-		$img = $this->uri->segment('5');
+		$id = $this->input->post('id');
+		$img = $this->input->post('img');
 		$path = 'assets/uploadFiles/document/';
 		$res = $this->mm->deleteStdDoc($id, $img, $tbl, $path);
-		$this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
-		redirect(base_url() . $this->uri->segment(6) . '/User/' . $this->uri->segment(4));
 	}
 	public function updatephoto()
 	{
@@ -764,7 +762,7 @@ class Common extends CI_Controller
 		//print_r($_POST);print_r($_FILES);die();
 		$tbl = 'tbl_studentdocument';
 		$arr = array(
-			'std_id' => $this->uri->segment(3),
+			'std_id' => $this->input->post('id'),
 			'doc_name' => $this->input->post('doc_name'),
 			'upload_by' => $this->session->userdata('userid'),
 			'status' => '1',
@@ -781,16 +779,14 @@ class Common extends CI_Controller
 				$data1 = array('upload_data' => $this->upload->data());
 				$arr['imgpath'] = base_url('assets/uploadFiles/document/') . $data1['upload_data']['file_name'];
 				$arr['imgname'] = $data1['upload_data']['file_name'];
-				//$this->load->library('image_lib', $c2);
-				//$this->image_lib->resize();
 			} else {
 				$this->session->set_flashdata('emsg', 'Corrupt file.');
-				redirect(base_url() . $this->uri->segment(4) . '/User/' . $this->uri->segment(3));
+				redirect(base_url($this->input->post('retpath')));
 			}
 		}
 		$this->mm->addData($arr, $tbl);
 		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
-		redirect(base_url() . $this->uri->segment(4) . '/User/' . $this->uri->segment(3));
+		redirect(base_url($this->input->post('retpath')));
 	}
 	public function addCourseToUser()
 	{
@@ -1861,5 +1857,156 @@ class Common extends CI_Controller
     }
     $this->session->set_flashdata('smsg', 'Record Updated.');
     echo $sc > 0 ? 'success' : 'failed';
+  }
+
+	public function updateStudentDetail()
+  {
+    $tbl = 'tbl_users';
+    $arr = array();
+    foreach ($_POST as $key => $value) {
+      $arr[$key] = $value;
+    }
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    //redirect(base_url());
+  }
+  public function addSchool()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'tbl_schoolattended';
+    $arr = [
+      'std_id' => $this->input->post('std_id'),
+      'country_of_institution' => $this->input->post('country_of_institution'),
+      'name_of_institution' => $this->input->post('name_of_institution'),
+      'level_of_education' => $this->input->post('level_of_education'),
+      'primary_language_of_instruction' => $this->input->post('primary_language_of_instruction'),
+      'attended_institution_from' => $this->input->post('attended_institution_from'),
+      'attended_institution_to' => $this->input->post('attended_institution_to'),
+      'degree_name' => $this->input->post('degree_name'),
+      'graduated_from_this' => $this->input->post('graduated_from_this'),
+      'graduation_date' => $this->input->post('graduation_date'),
+      'have_physical_certificate' => $this->input->post('have_physical_certificate'),
+      'address' => $this->input->post('address'),
+      'city' => $this->input->post('city'),
+      'state' => $this->input->post('state'),
+      'zipcode' => $this->input->post('zipcode'),
+      'created_on' => date('Y-m-d H:i:s')
+    ];
+    $this->mm->addData($arr, $tbl);
+    $this->session->set_flashdata('smsg', 'Record added Sucessfully');
+    redirect(base_url($this->input->post('retpath')));
+  }
+  public function updSchool()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'tbl_schoolattended';
+    $arr = [
+      'country_of_institution' => $this->input->post('country_of_institution'),
+      'name_of_institution' => $this->input->post('name_of_institution'),
+      'level_of_education' => $this->input->post('level_of_education'),
+      'primary_language_of_instruction' => $this->input->post('primary_language_of_instruction'),
+      'attended_institution_from' => $this->input->post('attended_institution_from'),
+      'attended_institution_to' => $this->input->post('attended_institution_to'),
+      'degree_name' => $this->input->post('degree_name'),
+      'graduated_from_this' => $this->input->post('graduated_from_this'),
+      'graduation_date' => $this->input->post('graduation_date'),
+      'have_physical_certificate' => $this->input->post('have_physical_certificate'),
+      'address' => $this->input->post('address'),
+      'city' => $this->input->post('city'),
+      'state' => $this->input->post('state'),
+      'zipcode' => $this->input->post('zipcode'),
+    ];
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url($this->input->post('retpath')));
+  }
+  public function updUcat()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'tbl_users';
+    if ($this->input->post('ucat') == 'on') {
+      $ucat = 1;
+    } else {
+      $ucat = 0;
+    }
+    $arr = [
+      'ucat' => $ucat,
+      'ucat_exam_date' => $this->input->post('ucat_exam_date'),
+      'ucat_v_score' => $this->input->post('ucat_v_score'),
+      'ucat_v_rank' => $this->input->post('ucat_v_rank'),
+      'ucat_q_score' => $this->input->post('ucat_q_score'),
+      'ucat_q_rank' => $this->input->post('ucat_q_rank'),
+      'ucat_w_score' => $this->input->post('ucat_w_score'),
+      'ucat_w_rank' => $this->input->post('ucat_w_rank'),
+    ];
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url($this->input->post('retpath')));
+  }
+  public function updDmat()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'tbl_users';
+    if ($this->input->post('dmat') == 'on') {
+      $dmat = 1;
+    } else {
+      $dmat = 0;
+    }
+    $arr = [
+      'dmat' => $dmat,
+      'dmat_exam_date' => $this->input->post('dmat_exam_date'),
+      'dmat_v_score' => $this->input->post('dmat_v_score'),
+      'dmat_v_rank' => $this->input->post('dmat_v_rank'),
+      'dmat_q_score' => $this->input->post('dmat_q_score'),
+      'dmat_q_rank' => $this->input->post('dmat_q_rank'),
+      'dmat_w_score' => $this->input->post('dmat_w_score'),
+      'dmat_w_rank' => $this->input->post('dmat_w_rank'),
+      'dmat_ir_score' => $this->input->post('dmat_ir_score'),
+      'dmat_ir_rank' => $this->input->post('dmat_ir_rank'),
+      'dmat_total_score' => $this->input->post('dmat_total_score'),
+      'dmat_total_rank' => $this->input->post('dmat_total_rank'),
+    ];
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url($this->input->post('retpath')));
+  }
+  public function updSat()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'tbl_users';
+    if ($this->input->post('sat') == 'on') {
+      $sat = 1;
+    } else {
+      $sat = 0;
+    }
+    $arr = [
+      'sat' => $sat,
+      'sat_exam_date' => $this->input->post('sat_exam_date'),
+      'sat_reasoning_point' => $this->input->post('sat_reasoning_point'),
+      'sat_subject_point' => $this->input->post('sat_subject_point'),
+    ];
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url($this->input->post('retpath')));
+  }
+
+  public function updBackInfo()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'tbl_users';
+    $arr = [
+      'refused_visa' => $this->input->post('refused_visa'),
+      'valid_study_permit' => $this->input->post('valid_study_permit'),
+      'visa_note' => $this->input->post('visa_note'),
+    ];
+    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    redirect(base_url($this->input->post('retpath')));
   }
 }

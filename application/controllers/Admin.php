@@ -3603,4 +3603,14 @@ class Admin extends CI_Controller
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
     redirect(base_url('Admin/lead_followup_status/'));
   }
+
+
+	public function student()
+  {
+    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
+    $data['userrole'] = 'admin';
+    $this->load->view('admin/header');
+    $this->load->view('common/studentprofile', $data);
+    $this->load->view('admin/footer');
+  }
 }

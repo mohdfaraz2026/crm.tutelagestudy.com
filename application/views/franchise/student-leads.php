@@ -150,6 +150,7 @@
                         </td>
                         <td>
                           <a target="blank" href="<?php echo base_url('Franchise/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
+                          
                           <a class="btn btn-outline-warning btn-sm loaderClass" href="https://api.whatsapp.com/send?phone=<?php echo $row->c_code != '' ? $row->c_code : ''; ?><?php echo $row->mobile; ?>&text=Hello" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
 
                           <div class="btn-group btn-group-sm">
@@ -181,8 +182,6 @@
                               <a onclick="flagModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-toggle="modal" data-target="#flagModel" class="dropdown-item"><i class="align-middle" data-feather="flag"></i> Add Flag</a>
                             </div>
                           </div>
-                          <!-- <a href="javascript:void()" data-toggle="modal" data-target="#commentListModel<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm" title="Comments"><i class="align-middle" data-feather="message-circle"></i></a>
-												<a href="javascript:void()" data-toggle="modal" data-target="#followupListModel<?php echo $row->id; ?>" class="btn btn-outline-umair btn-sm" title="Comments"><i class="align-middle" data-feather="trending-up"></i></a> -->
                         </td>
                         <td>
                           Asign Date : <?php echo date('d M Y', strtotime($row->asign_at)); ?><br>

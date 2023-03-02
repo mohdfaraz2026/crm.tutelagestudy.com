@@ -43,7 +43,7 @@ class Landing extends CI_Controller{
 		$this->load->view('landingpage/get-info');
 	}
 	public function submitFormGetInfo(){
-		$tbl = 'tbl_getinfo';
+		//$tbl = 'tbl_getinfo';
 		$tbl2 = 'tbl_users';
 		$arr=array(
 			'name'=>$this->input->post('name'),
@@ -62,7 +62,7 @@ class Landing extends CI_Controller{
 			'created_on'=>date('Y-m-d H:i:s')
 
 		);
-		$this->mm->addData($arr,$tbl);
+		//$this->mm->addData($arr,$tbl);
 		$this->mm->addData($arr,$tbl2);
 		$this->session->set_flashdata('smsg', 'Your information submitted successfully.');
 		redirect(base_url().'get-info');
@@ -71,7 +71,7 @@ class Landing extends CI_Controller{
 		$this->load->view('landingpage/migration-info');
 	}
 	public function submitFormMigrationInfo(){
-		$tbl = 'tbl_getinfo';
+		//$tbl = 'tbl_getinfo';
 		$tbl2 = 'tbl_users';
 		$arr=array(
 			'name'=>$this->input->post('name'),
@@ -91,7 +91,7 @@ class Landing extends CI_Controller{
 			'created_on'=>date('Y-m-d H:i:s')
 
 		);
-		$this->mm->addData($arr,$tbl);
+		//$this->mm->addData($arr,$tbl);
 		$this->mm->addData($arr,$tbl2);
 		$this->session->set_flashdata('smsg', 'Your information submitted successfully.');
 		redirect(base_url().'migration-info');

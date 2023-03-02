@@ -1,7 +1,7 @@
 <?php
 $logger = $this->mm->getDataById($this->session->userdata('userid'), 'users');
-$sc = $this->mm->getCount(array('userid' => $logger->id, 'defaultsign' => 1), 'tbl_signature');
-$sec = $this->mm->getCount(array('userid' => $logger->id, 'defaultaddrs' => 1), 'tbl_senderemail');
+$sc = $this->mm->getCount(['userid' => $logger->id, 'defaultsign' => 1], 'tbl_signature');
+$sec = $this->mm->getCount(['userid' => $logger->id, 'defaultaddrs' => 1], 'tbl_senderemail');
 if ($logger->role !== 'admin') {
 	$aaa = array(
 		'clr_id' => $this->session->userdata('userid'),
@@ -127,8 +127,7 @@ div.signBox {
               <a data-toggle="tooltip" onclick="updEmpTab('applications')" href="javascript:void()"
                 class="btn <?php echo $emp_page_tab == 'applications' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm"
                 title="View Details" id="applications"><i class="align-middle" data-feather="file"></i> Applications</a>
-              <!-- <a data-toggle="tooltip" onclick="updEmpTab('shortlist')" href="javascript:void()" class="btn <?php echo $emp_page_tab == 'shortlist' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" title="View Details" id="shortlist"><i class="align-middle" data-feather="list"></i> Shortlist</a> -->
-              <!-- <a data-toggle="tooltip" onclick="updEmpTab('courselist')" href="javascript:void()" class="btn <?php echo $emp_page_tab == 'courselist' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" title="View Details" id="courselist"><i class="align-middle" data-feather="book"></i> Applied Course</a> -->
+             
               <a data-toggle="tooltip" onclick="updEmpTab('commenttab')" href="javascript:void()"
                 class="hidden-bt btn <?php echo $emp_page_tab == 'commenttab' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm"
                 title="View Details" id="commenttab"><i class="align-middle" data-feather="edit"></i> Comments</a>

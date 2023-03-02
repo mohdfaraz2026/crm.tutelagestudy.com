@@ -134,7 +134,8 @@
                           <?php } ?>
                         </td>
                         <td>
-                          <a target="_blank" href="<?php echo base_url('Counsellor/User/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
+                          <a target="_blank" href="<?php echo base_url('Counsellor/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
+
                           <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
                             <span title="Whatsapp" data-toggle="tooltip"><i class="fa fa-phone" aria-hidden="true"></i></span>
                           </a>

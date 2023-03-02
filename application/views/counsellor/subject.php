@@ -38,7 +38,7 @@
 				<div class="col-md-12">
 					<div class="card">
 						<div class="card-header" style="background-color:#fff">
-							<h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"><?php 
+							<h5 style="font-size:20px;color:#cd2122" class="card-title"><?php 
 									echo $this->uri->segment(3)=='update'? 'Update' :'Add';
 								?> Specialization</h5>
 							<div style="display:<?php echo $this->uri->segment(3)=='update'?'none':'inline-block' ?>;float:right;" class="mb-3">
@@ -108,8 +108,8 @@
 				<div class="col-12">
 					<div class="card">
 						<div class="card-header">
-							<h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"> Specialization</h5>
-							<div style="display:inline-block;float:right;" class="mb-3">
+							<h5 style="font-size:20px;color:#cd2122" class="card-title"> Specialization</h5>
+							<div style="float:right;" class="mb-3">
 								<a onclick="return confirm('Are you sure?')" href="<?php echo base_url("Admin/Delete/tbl_subject/".$this->uri->segment(2)) ?>" data-toggle="tooltip" class="btn btn-outline-danger" title="Delete"><i class="fas fa-trash"></i> Empty Table</a>
 							</div>
 						</div>
