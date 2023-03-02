@@ -276,6 +276,44 @@
               </div>
             </div>
           </form>
+          <form id="neetscoreform" method="post">
+            <input type="hidden" name="id" value="<?php echo $student->id; ?>">
+            <hr>
+            <h4>Neet Scores</h4>
+            <hr>
+            <div class="row">
+              <div class="form-group col-md-3 col-sm-12">
+                <label class="form-label sr-onl" for="student_type">Student Type</label>
+                <select name="student_type" id="student_type" class="form-control pif select2">
+                  <option value="">Select</option>
+                  <option value="Indian" <?php echo $student->student_type == 'Indian' ? "Selected" : ''; ?>>Indian</option>
+                  <option value="Non-Indian" <?php echo $student->student_type == 'Non-Indian' ? "Selected" : ''; ?>>Non-Indian</option>
+                </select>
+              </div>
+              <div class="form-group col-md-3 col-sm-12 neetScoreField">
+                <label class="form-label sr-onl" for="neet_passing_year">Neet Passing Year</label>
+                <input type="text" class="form-control pif" name="neet_passing_year" id="neet_passing_year" value="<?php echo $student->neet_passing_year; ?>">
+              </div>
+              <div class="form-group col-md-3 col-sm-12 neetScoreField">
+                <label class="form-label sr-onl" for="neet_result">Neet Result/Score</label>
+                <input type="text" class="form-control pif" name="neet_result" id="neet_result" value="<?php echo $student->neet_result; ?>">
+              </div>
+              <div class="form-group col-md-3 col-sm-12 neetScoreField">
+                <label class="form-label sr-onl" for="neet_qualified">Neet Qualified ?</label>
+                <select name="neet_qualified" id="neet_qualified" class="form-control pif select2">
+                  <option value="">Select</option>
+                  <option value="yes" <?php echo $student->neet_qualified == 'yes' ? "Selected" : ''; ?>>Yes</option>
+                  <option value="no" <?php echo $student->neet_qualified == 'no' ? "Selected" : ''; ?>>No</option>
+                </select>
+              </div>
+              
+            </div>
+            <div class="row">
+              <div class="form-group col-md-12 col-sm-12">
+                <button style="float:right;" type="submit" class="btn btn-sm btn-primary tsubtn">Update</button>
+              </div>
+            </div>
+          </form>
           <form id="testscoreform" method="post">
             <input type="hidden" name="id" value="<?php echo $student->id; ?>">
             <hr>
@@ -883,213 +921,240 @@
   </div>
 </div>
 <script>
-$(document).ready(function() {
-  testScoreMagic();
-  $("#english_exam_type").on("change", function(event) {
+  $(document).ready(function() {
     testScoreMagic();
-  });
-  gradeSystem();
-  $("#grading_scheme").on("change", function(event) {
+    $("#english_exam_type").on("change", function(event) {
+      testScoreMagic();
+    });
     gradeSystem();
+    $("#grading_scheme").on("change", function(event) {
+      gradeSystem();
+    });
   });
-});
 
 
-function schItemTgl(id) {
-  $("#schitem" + id).toggle();
-  $("#schitemeditform" + id).toggle();
-}
+  function schItemTgl(id) {
+    $("#schitem" + id).toggle();
+    $("#schitemeditform" + id).toggle();
+  }
 
-function dltsch(id) {
-  var tbl = 'tbl_schoolattended';
-  var deleteConfirm = confirm("Are you sure?");
-  if (deleteConfirm == true) {
-    if (id != '') {
+  function dltsch(id) {
+    var tbl = 'tbl_schoolattended';
+    var deleteConfirm = confirm("Are you sure?");
+    if (deleteConfirm == true) {
+      if (id != '') {
+        $.ajax({
+          url: "<?php echo base_url('Common/DeleteAjax'); ?>",
+          method: "POST",
+          data: {
+            id: id,
+            tbl: tbl
+          },
+          success: function(data) {
+            $("#schitem" + id).remove();
+            var msg = 'Record has been deleted successfully.';
+            var ty = 'success';
+            showToast(msg, ty);
+          }
+        });
+      }
+    }
+  }
+
+  function toggleSChForm() {
+    $("#schoolattendedform").toggle();
+  }
+  $(document).ready(function() {
+    $("input[name='graduated_from_this']").on("click", function(event) {
+      var radioValue = $("input[name='graduated_from_this']:checked").val();
+      if (radioValue == '0') {
+        $(".grdf").hide();
+        $("#graduation_date").attr("required", false);
+      } else if (radioValue == '1') {
+        $(".grdf").show();
+        $("#graduation_date").attr("required", true);
+      }
+    });
+    $("input[name='ucat']").on("click", function(event) {
+      var radioValue = $("input[name='ucat']:checked").val();
+      //alert(radioValue);
+      if (radioValue == undefined) {
+        $("#ucatDiv").hide();
+      } else if (radioValue == 'on') {
+        $("#ucatDiv").show();
+      }
+    });
+    $("input[name='dmat']").on("click", function(event) {
+      var radioValue = $("input[name='dmat']:checked").val();
+      //alert(radioValue);
+      if (radioValue == undefined) {
+        $("#dmatDiv").hide();
+      } else if (radioValue == 'on') {
+        $("#dmatDiv").show();
+      }
+    });
+    $("input[name='sat']").on("click", function(event) {
+      var radioValue = $("input[name='sat']:checked").val();
+      //alert(radioValue);
+      if (radioValue == undefined) {
+        $("#satDiv").hide();
+      } else if (radioValue == 'on') {
+        $("#satDiv").show();
+      }
+    });
+  });
+
+  function testScoreMagic() {
+    var eet = $("#english_exam_type").val();
+    if (eet == 'I dont have this' || eet == 'I will provide this later') {
+      $("#date_of_exam_div,#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div,#overall_score_div")
+        .hide();
+    }
+    if (eet == 'TOEFL') {
+      $("#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div").show();
+      $("#overall_score_div").hide();
+      $("#listening_score,#reading_score,#writing_score,#speaking_score").attr("max", "30");
+    }
+    if (eet == 'IELTS') {
+      $("#date_of_exam_div,#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div").show();
+      $("#overall_score_div").hide();
+      $("#listening_score,#reading_score,#writing_score,#speaking_score").attr("max", "9");
+    }
+    if (eet == 'Duolingo English Test') {
+      $("#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div").hide();
+      $("#date_of_exam_div,#overall_score_div").show();
+      $("#overall_score").attr("max", "160");
+    }
+    if (eet == 'PTE') {
+      $("#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div,#date_of_exam_div,#overall_score_div")
+        .show();
+      $("#listening_score,#reading_score,#writing_score,#speaking_score,#overall_score").attr("max", "90");
+    }
+  }
+
+  function gradeSystem() {
+    var eet = $("#grading_scheme").val();
+    if (eet == 'Percentage scale (0-100)') {
+      $("#grade_average").attr("max", "100");
+    }
+    if (eet == 'Grade Points (10 scale)') {
+      $("#grade_average").attr("max", "10");
+    }
+  }
+
+  $(document).ready(function() {
+    $('#student_type').on('change', function(event) {
+      neetScoreFunction();
+    });
+    $('#piform').on('submit', function(event) {
+      event.preventDefault();
       $.ajax({
-        url: "<?php echo base_url('Common/DeleteAjax'); ?>",
+        url: "<?php echo base_url('Common/updateStudentDetail'); ?>",
         method: "POST",
-        data: {
-          id: id,
-          tbl: tbl
-        },
-        success: function(data) {
-          $("#schitem" + id).remove();
-          var msg = 'Record has been deleted successfully.';
-          var ty = 'success';
-          showToast(msg, ty);
+        data: new FormData(this),
+        contentType: false,
+        cache: false,
+        processData: false,
+        success: function(result) {
+          location.reload(true);
         }
-      });
-    }
-  }
-}
-
-function toggleSChForm() {
-  $("#schoolattendedform").toggle();
-}
-$(document).ready(function() {
-  $("input[name='graduated_from_this']").on("click", function(event) {
-    var radioValue = $("input[name='graduated_from_this']:checked").val();
-    if (radioValue == '0') {
-      $(".grdf").hide();
-      $("#graduation_date").attr("required", false);
-    } else if (radioValue == '1') {
-      $(".grdf").show();
-      $("#graduation_date").attr("required", true);
-    }
+      })
+    });
+    $('#testscoreform').on('submit', function(event) {
+      event.preventDefault();
+      $.ajax({
+        url: "<?php echo base_url('Common/updateStudentDetail'); ?>",
+        method: "POST",
+        data: new FormData(this),
+        contentType: false,
+        cache: false,
+        processData: false,
+        success: function(result) {
+          location.reload(true);
+        }
+      })
+    });
+    $('#neetscoreform').on('submit', function(event) {
+      event.preventDefault();
+      $.ajax({
+        url: "<?php echo base_url('Common/updateStudentDetail'); ?>",
+        method: "POST",
+        data: new FormData(this),
+        contentType: false,
+        cache: false,
+        processData: false,
+        success: function(result) {
+          location.reload(true);
+        }
+      })
+    });
   });
-  $("input[name='ucat']").on("click", function(event) {
-    var radioValue = $("input[name='ucat']:checked").val();
-    //alert(radioValue);
-    if (radioValue == undefined) {
-      $("#ucatDiv").hide();
-    } else if (radioValue == 'on') {
-      $("#ucatDiv").show();
-    }
-  });
-  $("input[name='dmat']").on("click", function(event) {
-    var radioValue = $("input[name='dmat']:checked").val();
-    //alert(radioValue);
-    if (radioValue == undefined) {
-      $("#dmatDiv").hide();
-    } else if (radioValue == 'on') {
-      $("#dmatDiv").show();
-    }
-  });
-  $("input[name='sat']").on("click", function(event) {
-    var radioValue = $("input[name='sat']:checked").val();
-    //alert(radioValue);
-    if (radioValue == undefined) {
-      $("#satDiv").hide();
-    } else if (radioValue == 'on') {
-      $("#satDiv").show();
-    }
-  });
-});
 
-function testScoreMagic() {
-  var eet = $("#english_exam_type").val();
-  if (eet == 'I dont have this' || eet == 'I will provide this later') {
-    $("#date_of_exam_div,#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div,#overall_score_div")
-      .hide();
-  }
-  if (eet == 'TOEFL') {
-    $("#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div").show();
-    $("#overall_score_div").hide();
-    $("#listening_score,#reading_score,#writing_score,#speaking_score").attr("max", "30");
-  }
-  if (eet == 'IELTS') {
-    $("#date_of_exam_div,#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div").show();
-    $("#overall_score_div").hide();
-    $("#listening_score,#reading_score,#writing_score,#speaking_score").attr("max", "9");
-  }
-  if (eet == 'Duolingo English Test') {
-    $("#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div").hide();
-    $("#date_of_exam_div,#overall_score_div").show();
-    $("#overall_score").attr("max", "160");
-  }
-  if (eet == 'PTE') {
-    $("#listening_score_div,#reading_score_div,#writing_score_div,#speaking_score_div,#date_of_exam_div,#overall_score_div")
-      .show();
-    $("#listening_score,#reading_score,#writing_score,#speaking_score,#overall_score").attr("max", "90");
-  }
-}
+  neetScoreFunction();
 
-function gradeSystem() {
-  var eet = $("#grading_scheme").val();
-  if (eet == 'Percentage scale (0-100)') {
-    $("#grade_average").attr("max", "100");
+  function neetScoreFunction() {
+    var student_type = $('#student_type').val();
+    if(student_type=='Indian'){
+      $('.neetScoreField').show();
+    }else{
+      $('.neetScoreField').hide();
+    }
   }
-  if (eet == 'Grade Points (10 scale)') {
-    $("#grade_average").attr("max", "10");
+  function toggleFormAttr(val) {
+    //alert(val);
+    if (val == 'add') {
+      $('#pitbtn').val('remove');
+      $('.pif').attr('readonly', true);
+      $('.pif').attr('disabled', true);
+    } else {
+      $('#pitbtn').val('add');
+      $('.pif').attr('readonly', false);
+      $('.pif').attr('disabled', false);
+    }
+    $('.piubtn').toggle();
   }
-}
 
-$(document).ready(function() {
-  $('#piform').on('submit', function(event) {
-    event.preventDefault();
+  function editInfo(val) {
+    if (val == 'add') {
+      $('#infobtn').val('remove');
+      $('.std-bsk-info').attr('readonly', true);
+      $('.std-bsk-info').attr('disabled', true);
+    } else {
+      $('#infobtn').val('add');
+      $('.std-bsk-info').attr('readonly', false);
+      $('.std-bsk-info').attr('disabled', false);
+    }
+    
+    $('#sbmtBtntr').toggle();
+  }
+
+  function updateStdInfo() {
+    $("#sbmtBtn").hide();
+    $('#wbtn').show();
+    var id = '<?php echo $student->id; ?>';
+    var intrested_course = $('#intrested_course').val();
+    var intrested_university = $('#intrested_university').val();
+    var highest_qualification = $('#highest_qualification').val();
+    var exam_taken = $('#exam_taken').val();
+    var preferred_destination = $('#preferred_destination').val();
+    var parent_occupation = $('#parent_occupation').val();
+    var approximate_budget = $('#approximate_budget').val();
     $.ajax({
-      url: "<?php echo base_url('Common/updateStudentDetail'); ?>",
+      url: "<?php echo base_url('Common/updateStdInfo'); ?>",
       method: "POST",
-      data: new FormData(this),
-      contentType: false,
-      cache: false,
-      processData: false,
-      success: function(result) {
+      data: {
+        id: id,
+        intrested_course: intrested_course,
+        intrested_university: intrested_university,
+        highest_qualification: highest_qualification,
+        exam_taken: exam_taken,
+        preferred_destination: preferred_destination,
+        parent_occupation: parent_occupation,
+        approximate_budget: approximate_budget,
+      },
+      success: function(data) {
         location.reload(true);
       }
-    })
-  });
-  $('#testscoreform').on('submit', function(event) {
-    event.preventDefault();
-    $.ajax({
-      url: "<?php echo base_url('Common/updateStudentDetail'); ?>",
-      method: "POST",
-      data: new FormData(this),
-      contentType: false,
-      cache: false,
-      processData: false,
-      success: function(result) {
-        location.reload(true);
-      }
-    })
-  });
-});
-
-function toggleFormAttr(val) {
-  //alert(val);
-  if (val == 'add') {
-    $('#pitbtn').val('remove');
-    $('.pif').attr('readonly', true);
-    $('.pif').attr('disabled', true);
-  } else {
-    $('#pitbtn').val('add');
-    $('.pif').attr('readonly', false);
-    $('.pif').attr('disabled', false);
+    });
   }
-  $('.piubtn').toggle();
-}
-
-function editInfo(val) {
-  if (val == 'add') {
-    $('#infobtn').val('remove');
-    $('.std-bsk-info').attr('readonly', true);
-    $('.std-bsk-info').attr('disabled', true);
-  } else {
-    $('#infobtn').val('add');
-    $('.std-bsk-info').attr('readonly', false);
-    $('.std-bsk-info').attr('disabled', false);
-  }
-  
-  $('#sbmtBtntr').toggle();
-}
-
-function updateStdInfo() {
-  $("#sbmtBtn").hide();
-  $('#wbtn').show();
-  var id = '<?php echo $student->id; ?>';
-  var intrested_course = $('#intrested_course').val();
-  var intrested_university = $('#intrested_university').val();
-  var highest_qualification = $('#highest_qualification').val();
-  var exam_taken = $('#exam_taken').val();
-  var preferred_destination = $('#preferred_destination').val();
-  var parent_occupation = $('#parent_occupation').val();
-  var approximate_budget = $('#approximate_budget').val();
-  $.ajax({
-    url: "<?php echo base_url('Common/updateStdInfo'); ?>",
-    method: "POST",
-    data: {
-      id: id,
-      intrested_course: intrested_course,
-      intrested_university: intrested_university,
-      highest_qualification: highest_qualification,
-      exam_taken: exam_taken,
-      preferred_destination: preferred_destination,
-      parent_occupation: parent_occupation,
-      approximate_budget: approximate_budget,
-    },
-    success: function(data) {
-      location.reload(true);
-    }
-  });
-}
 </script>

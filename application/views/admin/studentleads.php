@@ -248,7 +248,16 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 									}
 									$i = $start;
 									if ($count > 0) {
+										$requiredFieldArr = ['name','email','mobile','father','mother','city','state','nationality','parent_occupation','dob','gender','religion','student_type','neet_passing_year','neet_result','neet_qualified','	approximate_budget'];
+										$requiredFieldArrCount = count($requiredFieldArr);
 										foreach ($sl as $row) {
+											$pcs = 0 ;
+											foreach ($requiredFieldArr as $rfa) {
+												if($row->rfa!=null || $row->$rfa != ''){
+													$pcs += 1; 
+												}
+											}
+											$pcsr = ($pcs*100)/$requiredFieldArrCount;
 											$t = 'tbl_reminder';
 											$wr = array('std_id' => $row->id, 'status' => '0');
 											$setrem = $this->mm->getCount($wr, $t);
@@ -302,6 +311,10 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 													<?php } ?>
 												</td>
 												<td>
+													
+													<span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% "><?php echo (int)$pcsr; ?>%</span>
+
+													<br>
 													<a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
 													<a class="btn btn-outline-warning btn-sm" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>&text=Hello" target="_blank">

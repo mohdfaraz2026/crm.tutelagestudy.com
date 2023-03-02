@@ -106,7 +106,16 @@
                   </thead>
                   <tbody>
                     <?php
+                    $requiredFieldArr = ['name','email','mobile','father','mother','city','state','nationality','parent_occupation','dob','gender','religion','student_type','neet_passing_year','neet_result','neet_qualified','	approximate_budget'];
+                    $requiredFieldArrCount = count($requiredFieldArr);
                     foreach ($rows as $row) {
+                      $pcs = 0 ;
+                      foreach ($requiredFieldArr as $rfa) {
+                        if($row->rfa!=null || $row->$rfa != ''){
+                          $pcs += 1; 
+                        }
+                      }
+                      $pcsr = ($pcs*100)/$requiredFieldArrCount;
                       $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
                       $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                       $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
@@ -134,6 +143,8 @@
                           <?php } ?>
                         </td>
                         <td>
+                          <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% "><?php echo (int)$pcsr; ?>%</span>
+                          <br>
                           <a target="_blank" href="<?php echo base_url('Counsellor/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
                           <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
