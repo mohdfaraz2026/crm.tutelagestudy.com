@@ -87,6 +87,20 @@
   </div>
 </div>
 <script>
+  function wait() {
+    $('#sbtBtnDu').hide();
+    $('#wtnBtnDu').show();
+  }
+
+  function copyFunc(id) {
+    var copyText = document.getElementById("url" + id);
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    document.execCommand("copy");
+
+    var tooltip = document.getElementById("myTooltip");
+    tooltip.innerHTML = "Copied: " + copyText.value;
+  }
   function deleteDocs(id,img) {
     //alert(`${id} , ${img}`);
     if (confirm("Are you sure?")) {

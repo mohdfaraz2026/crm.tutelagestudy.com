@@ -106,6 +106,7 @@
 </div>
 </div>
 <script>
+  
   CKEDITOR.replace("p");
 
   $(document).ready(function() {

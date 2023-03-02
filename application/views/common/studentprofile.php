@@ -45,11 +45,11 @@ if ($this->uri->segment(4)) {
               <a data-toggle="tooltip" onclick="updEmpTab('sent')" href="javascript:void()" class="btn <?php echo $emp_page_tab == 'sent' ? 'btn-success' : 'btn-outline-nazia'; ?> btn-sm" title="Send email to student" id="sent"><i class="align-middle" data-feather="mail"></i> Sent</a>
 
               <?php if ($student->enrolled == 1) { ?>
-                <a data-toggle="tooltip" onclick="updEmpTab('Fees')" href="javascript:void()"
+                <a data-toggle="tooltip" onclick="updEmpTab('fees')" href="javascript:void()"
                 class="btn <?php echo $emp_page_tab == 'Fees' ? 'btn-success' : 'btn-outline-ahmed'; ?> btn-sm"  title="View Fees" id="Fees"><i class="align-middle" data-feather="user"></i>  Fees</a>
               <?php } ?>
 
-              <a data-toggle="tooltip" onclick="updEmpTab('Invoice')" href="javascript:void()"
+              <a data-toggle="tooltip" onclick="updEmpTab('invoice')" href="javascript:void()"
                 class="btn <?php echo $emp_page_tab == 'Invoice' ? 'btn-success' : 'btn-outline-ahmed'; ?> btn-sm" title="View Invoice" id="Invoice">Invoice</a>
             </div>
             <div style="float:right;">
@@ -98,6 +98,11 @@ $this->load->view('common/addfollowupmodel');
 $this->load->view('common/enrollstudent');
 ?>
 <script>
+  function wait() {
+    $('#sbtBtnDu').hide();
+    $('#wtnBtnDu').show();
+  }
+
   function followupModelFunc(id) {
     $('#followupId').val(id);
   }

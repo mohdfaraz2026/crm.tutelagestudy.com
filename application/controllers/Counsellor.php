@@ -2002,5 +2002,13 @@ class Counsellor extends CI_Controller
 		}
 		redirect(base_url('Counsellor/upload_document'));
 	}
+	public function student()
+  {
+    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
+    $data['userrole'] = 'counsellor';
+    $this->load->view('counsellor/header', $data);
+    $this->load->view('common/studentprofile');
+    $this->load->view('counsellor/footer');
+  }
 	
 }

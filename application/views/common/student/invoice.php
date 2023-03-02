@@ -131,6 +131,8 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
   </div>
 </div>
 <script>
+  
+
   $(document).ready(function() {
     var maxField = 10; //Input fields increment limitation
     var addButton = $('.add_button2'); //Add button selector

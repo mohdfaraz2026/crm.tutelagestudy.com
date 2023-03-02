@@ -263,3 +263,90 @@
     </div>
   </div>
 </div>
+
+<script>
+  function CopyData() {
+    var signature = CKEDITOR.instances['p'].getData();
+    $(".preview").html(signature);
+    var gt = $("#egreeting").val();
+    $("#peg").text(gt);
+    var pen = $("#egreetingName1").text();
+    $("#pen").text(pen);
+    var psigndata = $("#signdatadiv").html();
+    $("#psignDiv").html(psigndata);
+    //$("#greetname").val(psigndata);
+  }
+  $(document).ready(function() {
+    $('#check_all').on('click', function() {
+      if (this.checked) {
+        $('.checkbox').each(function() {
+          this.checked = true;
+        });
+      } else {
+        $('.checkbox').each(function() {
+          this.checked = false;
+        });
+      }
+    });
+
+    $('.checkbox').on('click', function() {
+      if ($('.checkbox:checked').length == $('.checkbox').length) {
+        $('#check_all').prop('checked', true);
+      } else {
+        $('#check_all').prop('checked', false);
+      }
+    });
+
+    // Delete button clicked
+    $('#btn_delete1').click(function() {
+      $("#showImgPath").remove();
+      $("#pdiv").html('<span id="showImgPath"></span>');
+      // Get userid from checked checkboxes
+      var users_arr = [];
+      $(".checkbox:checked").each(function() {
+        var userid = $(this).val();
+        //$('#showImgPath').text(userid);
+        $("#showImgPath").append('<a href="' + userid +
+          '" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file align-middle" style="color:orange;" data-toggle="tooltip" title="" data-original-title="file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></a>&nbsp;'
+          );
+        users_arr.push(userid);
+      });
+      $('#pattachfile').val(users_arr);
+    });
+  });
+
+  $(document).ready(function() {
+    $('#prog_id').change(function() {
+      var prog_id = $('#prog_id').val();
+      if (prog_id != '') {
+        $.ajax({
+          url: "<?php echo base_url(); ?>Common/fetchTemplate",
+          method: "POST",
+          data: {
+            id: prog_id
+          },
+          success: function(data) {
+            $('#edttxrp1').html(data)
+          }
+        });
+      }
+    });
+
+    $('#signid').change(function() {
+      var signid = $('#signid').val();
+      if (signid != '') {
+        $.ajax({
+          url: "<?php echo base_url(); ?>Common/fetchSign",
+          method: "POST",
+          data: {
+            signid: signid
+          },
+          success: function(data) {
+            $('#signdatadiv').html(data);
+            $('#postsignature').val(data);
+          }
+        });
+      }
+    });
+  });
+</script>

@@ -1846,4 +1846,12 @@ class Franchise extends CI_Controller
 		$this->load->view('track/comment');
 		$this->load->view('franchise/footer');
 	}
+	public function student()
+  {
+    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
+    $data['userrole'] = 'franchise';
+    $this->load->view('franchise/header', $data);
+    $this->load->view('common/studentprofile');
+    $this->load->view('franchise/footer');
+  }
 }

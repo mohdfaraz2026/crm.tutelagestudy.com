@@ -1435,116 +1435,116 @@ $this->load->view('common/send_doc_to_uni');
 
 ?>
 <script type="text/javascript">
-function sendDocToUni(std_id) {
-  $('#std_id').val(std_id);
-  $.ajax({
-    url: "<?php echo base_url(); ?>Common/getStdDoc",
-    method: "POST",
-    data: {
-      std_id: std_id
-    },
-    success: function(data) {
-      $('#docsListDiv').html(data);
-    }
-  });
-}
+  function sendDocToUni(std_id) {
+    $('#std_id').val(std_id);
+    $.ajax({
+      url: "<?php echo base_url(); ?>Common/getStdDoc",
+      method: "POST",
+      data: {
+        std_id: std_id
+      },
+      success: function(data) {
+        $('#docsListDiv').html(data);
+      }
+    });
+  }
 
-function dltInvItem(id) {
-  var tbl = 'tbl_invoicelist';
-  var deleteConfirm = confirm("Are you sure?");
-  if (deleteConfirm == true) {
-    if (id != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Common/DeleteAjax",
-        method: "POST",
-        data: {
-          id: id,
-          tbl: tbl
-        },
-        success: function(data) {
-          //location.reload(true);
-          $('#itemform' + id).remove();
-        }
-      });
+  function dltInvItem(id) {
+    var tbl = 'tbl_invoicelist';
+    var deleteConfirm = confirm("Are you sure?");
+    if (deleteConfirm == true) {
+      if (id != '') {
+        $.ajax({
+          url: "<?php echo base_url(); ?>Common/DeleteAjax",
+          method: "POST",
+          data: {
+            id: id,
+            tbl: tbl
+          },
+          success: function(data) {
+            //location.reload(true);
+            $('#itemform' + id).remove();
+          }
+        });
+      }
     }
   }
-}
-$(document).ready(function() {
-  var maxField = 10; //Input fields increment limitation
-  var addButton = $('.add_button2'); //Add button selector
-  var wrapper = $('.field_wrapper2'); //Input field wrapper
-  var fieldHTML =
-    '<div class="row"><div class="form-group col-md-3 col-sm-12"><label class="form-label sr-onl" for="description">Description</label><input type="text" class="form-control" name="description[]" id="description"></div><div class="form-group col-md-3 col-sm-12"><label class="form-label sr-onl" for="duration">Duration</label><input type="text" class="form-control" name="duration[]" id="duration"></div><div class="form-group col-md-2 col-sm-12"><label class="form-label sr-onl" for="fees_date">Date</label><input type="date" class="form-control" name="fees_date[]" id="fees_date"></div><div class="form-group col-md-2 col-sm-12"><label class="form-label sr-onl" for="amount">Amount</label><input type="number" class="form-control" name="amount[]" id="amount"></div><div class="form-group col-md-2 col-sm-12"><a data-toggle="tooltip" href="javascript:void()" class="btn btn-outline-danger btn-sm remove_button2" title="Remove">Remove</a></div><div class="row">';
-  // New input field html
-  var x = 1; //Initial field counter is 1
-  //Once add button is clicked
-  $(addButton).click(function() {
-    //Check maximum number of input fields
-    if (x < maxField) {
-      x++; //Increment field counter
-      $(wrapper).append(fieldHTML); //Add field html
-    }
-  });
-  //Once remove button is clicked
-  $(wrapper).on('click', '.remove_button2', function(e) {
-    e.preventDefault();
-    // $(this).parent().parent('div').remove(); //Remove field html
-    $(this).closest(".row").remove();
-    x--; //Decrement field counter
-  });
-});
-
-function incfun() {
-  $('#add-inv-btn').toggle();
-  $('#view-inv-btn').toggle();
-  $('#invtbl').toggle();
-  $('#invform').toggle();
-}
-$(document).ready(function() {
-  var maxField = 10; //Input fields increment limitation
-  var addButton = $('.add_button'); //Add button selector
-  var wrapper = $('.field_wrapper'); //Input field wrapper
-  var fieldHTML =
-    '<div class="row"><div class="form-group col-md-4 col-sm-12"><label class="form-label sr-only"></label><input type="text" class="form-control" name="fees_name[]" placeholder="Enter Fees Name" required></div><div class="form-group col-md-4 col-sm-12"><label class="form-label sr-only" for="ftype"></label><input type="number" class="form-control" name="amount[]" placeholder="Enter Amount" min = "0" required></div><div class="form-group col-md-4 col-sm-12"><a data-toggle="tooltip" href="javascript:void()" class="btn btn-outline-danger btn-sm remove_button" title="Remove">Remove</a></div><div class="row">';
-  // New input field html
-  var x = 1; //Initial field counter is 1
-
-  //Once add button is clicked
-  $(addButton).click(function() {
-    //Check maximum number of input fields
-    if (x < maxField) {
-      x++; //Increment field counter
-      $(wrapper).append(fieldHTML); //Add field html
-    }
+  $(document).ready(function() {
+    var maxField = 10; //Input fields increment limitation
+    var addButton = $('.add_button2'); //Add button selector
+    var wrapper = $('.field_wrapper2'); //Input field wrapper
+    var fieldHTML =
+      '<div class="row"><div class="form-group col-md-3 col-sm-12"><label class="form-label sr-onl" for="description">Description</label><input type="text" class="form-control" name="description[]" id="description"></div><div class="form-group col-md-3 col-sm-12"><label class="form-label sr-onl" for="duration">Duration</label><input type="text" class="form-control" name="duration[]" id="duration"></div><div class="form-group col-md-2 col-sm-12"><label class="form-label sr-onl" for="fees_date">Date</label><input type="date" class="form-control" name="fees_date[]" id="fees_date"></div><div class="form-group col-md-2 col-sm-12"><label class="form-label sr-onl" for="amount">Amount</label><input type="number" class="form-control" name="amount[]" id="amount"></div><div class="form-group col-md-2 col-sm-12"><a data-toggle="tooltip" href="javascript:void()" class="btn btn-outline-danger btn-sm remove_button2" title="Remove">Remove</a></div><div class="row">';
+    // New input field html
+    var x = 1; //Initial field counter is 1
+    //Once add button is clicked
+    $(addButton).click(function() {
+      //Check maximum number of input fields
+      if (x < maxField) {
+        x++; //Increment field counter
+        $(wrapper).append(fieldHTML); //Add field html
+      }
+    });
+    //Once remove button is clicked
+    $(wrapper).on('click', '.remove_button2', function(e) {
+      e.preventDefault();
+      // $(this).parent().parent('div').remove(); //Remove field html
+      $(this).closest(".row").remove();
+      x--; //Decrement field counter
+    });
   });
 
-  //Once remove button is clicked
-  $(wrapper).on('click', '.remove_button', function(e) {
-    e.preventDefault();
-    // $(this).parent().parent('div').remove(); //Remove field html
-    $(this).closest(".row").remove();
-    x--; //Decrement field counter
-  });
-});
+  function incfun() {
+    $('#add-inv-btn').toggle();
+    $('#view-inv-btn').toggle();
+    $('#invtbl').toggle();
+    $('#invform').toggle();
+  }
+  $(document).ready(function() {
+    var maxField = 10; //Input fields increment limitation
+    var addButton = $('.add_button'); //Add button selector
+    var wrapper = $('.field_wrapper'); //Input field wrapper
+    var fieldHTML =
+      '<div class="row"><div class="form-group col-md-4 col-sm-12"><label class="form-label sr-only"></label><input type="text" class="form-control" name="fees_name[]" placeholder="Enter Fees Name" required></div><div class="form-group col-md-4 col-sm-12"><label class="form-label sr-only" for="ftype"></label><input type="number" class="form-control" name="amount[]" placeholder="Enter Amount" min = "0" required></div><div class="form-group col-md-4 col-sm-12"><a data-toggle="tooltip" href="javascript:void()" class="btn btn-outline-danger btn-sm remove_button" title="Remove">Remove</a></div><div class="row">';
+    // New input field html
+    var x = 1; //Initial field counter is 1
 
-function deleteInvoice(invoice_no, std_id) {
-  //alert(invoice_no + ' , ' + std_id);
-  if (confirm("Are you sure?")) {
-    if (std_id != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Admin/deleteInvoice",
-        method: "POST",
-        data: {
-          invoice_no: invoice_no,
-          std_id: std_id
-        },
-        success: function(data) {
-          location.reload(true);
-        }
-      });
+    //Once add button is clicked
+    $(addButton).click(function() {
+      //Check maximum number of input fields
+      if (x < maxField) {
+        x++; //Increment field counter
+        $(wrapper).append(fieldHTML); //Add field html
+      }
+    });
+
+    //Once remove button is clicked
+    $(wrapper).on('click', '.remove_button', function(e) {
+      e.preventDefault();
+      // $(this).parent().parent('div').remove(); //Remove field html
+      $(this).closest(".row").remove();
+      x--; //Decrement field counter
+    });
+  });
+
+  function deleteInvoice(invoice_no, std_id) {
+    //alert(invoice_no + ' , ' + std_id);
+    if (confirm("Are you sure?")) {
+      if (std_id != '') {
+        $.ajax({
+          url: "<?php echo base_url(); ?>Admin/deleteInvoice",
+          method: "POST",
+          data: {
+            invoice_no: invoice_no,
+            std_id: std_id
+          },
+          success: function(data) {
+            location.reload(true);
+          }
+        });
+      }
     }
   }
-}
 
 $(document).ready(function() {
   $('#d_amount').change(function() {
@@ -1607,6 +1607,7 @@ function copyFunc(id) {
   var tooltip = document.getElementById("myTooltip");
   tooltip.innerHTML = "Copied: " + copyText.value;
 }
+
 $(document).ready(function() {
   $('#check_all').on('click', function() {
     if (this.checked) {
