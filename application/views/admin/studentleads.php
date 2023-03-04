@@ -266,9 +266,9 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
 											$mailsent = $this->mm->getCount($wr2, $t2);
 											$docd = $this->mm->getCount($wr2, 'tbl_studentdocument');
 
-											$wcmnt = ['student_id' => $row->id];
-											$ln = $this->mm->getAllData10($wcmnt, 'lead_notes');
-									?>
+										$wcmnt = ['student_id' => $row->id];
+										$ln = $this->mm->getAllData10($wcmnt, 'lead_notes');
+								?>
 											<tr id="row<?php echo $row->id; ?>">
 												<td><input type="checkbox" name="selected_id[]" class="checkbox" value="<?php echo $row->id; ?>" /></td>
 												<td>
