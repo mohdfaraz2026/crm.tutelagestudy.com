@@ -1505,21 +1505,20 @@ class Counsellor extends CI_Controller
 			$tbl = $this->input->post('tbl');
 			$col = $this->input->post('col');
 			for ($count = 0; $count < count($id); $count++) {
-				$arr = array($col => $val);
-				$where = array(
+				$arr = [$col => $val];
+				$where = [
 					'std_id' => $id[$count],
 					'clr_id' => $this->session->userdata('userid')
-				);
+				];
 				echo $done = $this->mm->updateDataWhere($where, $arr, $tbl);
-				// if ($done) {
-				// 	if ($col == 'lead_type') {
-				// 		$arr2 = array($col => $val);
-				// 		$where2 = array(
-				// 			'id' => $id[$count]
-				// 		);
-				// 		echo $this->mm->updateDataWhere($where2, $arr2, 'tbl_users');
-				// 	}
-				// }
+				if ($done) {
+					//if ($col == 'lead_type') {
+						$where2 = array(
+							'id' => $id[$count]
+						);
+						echo $this->mm->updateDataWhere($where2, $arr, 'tbl_users');
+					//}
+				}
 			}
 		}
 	}
@@ -1530,12 +1529,15 @@ class Counsellor extends CI_Controller
 			$val = $this->input->post('val');
 			$tbl = $this->input->post('tbl');
 			$col = $this->input->post('col');
-			$arr = array($col => $val);
-			$where = array(
+			$arr = [$col => $val];
+			
+			$where = [
 				'std_id' => $id,
 				'clr_id' => $this->session->userdata('userid')
-			);
+			];
 			echo $this->mm->updateDataWhere($where, $arr, $tbl);
+
+			echo $this->mm->updateData($arr, $id, 'tbl_users');
 		}
 	}
 	public function Task()

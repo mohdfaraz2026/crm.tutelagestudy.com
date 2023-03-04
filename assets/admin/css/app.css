@@ -18144,7 +18144,8 @@ pre.snippet {
   overflow: hidden
 }
 .content {
-  padding: 1.5rem 2.25rem
+  /* padding: 1.5rem 2.25rem */
+  padding: 0.5rem 0.5rem
 }
 @media(max-width:991.98px) {
   .content {

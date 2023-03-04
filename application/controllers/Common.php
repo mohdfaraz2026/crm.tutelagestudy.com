@@ -396,19 +396,16 @@ class Common extends CI_Controller
 				$usrid = $lr->userid;
 				$cnsl = $this->mm->getDataById($usrid, 'users');
 				$cron = getFormattedDate($lr->created_on, 'd M , Y - h:i A');
-				$fupdate = getFormattedDate($lr->created_on, 'd M , Y');
+				$fupdate = getFormattedDate($lr->followup_date, 'd M , Y');
 
-				$output = '<small>
-					<b class="text-danger">' . $cnsl->name . '</b>
-				</small>
-				<br>
-				<small style="color:#000" data-toggle="tooltip" title="created on : ' . $cron . '">' . $cron . '</small>
-				<br>
-				<small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : ' . $fupdate . '">' . $fupdate . '</small>
-				<br>
-				<small style="color:#5e09e6" data-toggle="tooltip" title="Type : ' . $lr->type . '">' . $lr->type . '</small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : ' . $lr->f_status . '">' . $lr->f_status . '</small><br>
-				<p style="width:200px">' . $lr->description . '</p>
-				<a onclick="viewAllFollowUp(' . $std_id . ')" href="javascript:void()" data-toggle="modal" data-target="#followupListModel" class="" title="Comments">View All</a>';
+				$output = '<small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : ' . $fupdate . '">Next Follow-up - ' . $fupdate . '</small>';
+				if($lr->type != '' || $lr->f_status!=''){
+					$output .= '<br>
+					<small style="color:#5e09e6" data-toggle="tooltip" title="Type : ' . $lr->type . '">' . $lr->type . '</small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : ' . $lr->f_status . '">' . $lr->f_status . '</small><br>';
+				}
+				$output .= '<p>' . $lr->description . ' &nbsp; <small>
+				<a onclick="viewAllFollowUp('. $std_id .')" href="javascript:void()" data-toggle="modal" data-target="#followupListModel" class="badge badge-danger" title="Comments">View All</a>
+			</small></p>';
 				echo $output;
 			}
 		}
@@ -424,14 +421,12 @@ class Common extends CI_Controller
 				$usrid = $lc->userid;
 				$cnsl = $this->mm->getDataById($usrid, 'users');
 
-				$output = '<small>
+				$output = '<medium class="fleft">
 					<b class="text-danger">' . $cnsl->name . '</b>
-				</small>
+				</medium>
+				<small class="fright">' . $cron . '</small>
 				<br>
-				<small>' . $cron . '</small>
-				<br>
-				<p style="width:200px">' . $lc->comment . '</p>
-				<a onclick="viewAllCommentsList(' . $std_id . ')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>';
+				<p>' . $lc->comment . '&nbsp; <small><a onclick="viewAllCommentsList(' . $std_id . ')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small></p>';
 
 				echo $output;
 			}
@@ -1357,6 +1352,10 @@ class Common extends CI_Controller
 				'userid' => $this->session->userdata('userid'),
 				'std_id' => $this->input->post('id'),
 				'comment' => $this->input->post('comment'),
+				'type' => $this->input->post('type'),
+				'f_status' => $this->input->post('status'),
+				'followup_date' => $this->input->post('followup_date'),
+				'description' => $this->input->post('description'),
 				'status' => '0',
 				'created_on' => date('Y-m-d H:i:s')
 			);
@@ -1828,6 +1827,10 @@ class Common extends CI_Controller
           'userid' => $this->session->userdata('userid'),
           'std_id' => $ids[$i],
           'comment' => $this->input->post('comment'),
+					'type' => $this->input->post('type'),
+          'f_status' => $this->input->post('status'),
+          'followup_date' => $this->input->post('followup_date'),
+          'description' => $this->input->post('description'),
           'status' => '0',
           'created_on' => date('Y-m-d H:i:s')
         );

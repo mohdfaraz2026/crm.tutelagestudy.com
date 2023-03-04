@@ -380,6 +380,60 @@
       </div>
       <!-- GENRAL INFORMATION END -->
       <hr>
+      <!-- EDUCATION & QUALIFICATION START -->
+      <div>
+        <div class="card-header">
+          <h4>
+            Education and Qualifications
+            <button style="float:right;" onclick="toggleFormEDUQUL(this.value)" type="button" id="eduqualBtn"
+              class="btn btn-sm btn-outline-faraz" value="remove">Edit</button>
+          </h4>
+        </div>
+        <div class="card-body h-100">
+          <form id="eduqulform" method="post">
+            <input type="hidden" name="id" value="<?php echo $student->id; ?>">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>School/College</th>
+                  <th>Passing Year</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="text" name="hs" value="<?php echo $student->hs == '' ? '10th' : $student->hs; ?>"
+                      class="form-control std-ed-info" placeholder="10th" readonly></td>
+                  <td><input type="text" name="hs_school_name" value="<?php echo $student->hs_school_name; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                  <td><input type="text" name="hs_passing_year" value="<?php echo $student->hs_passing_year; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                  <td><input type="text" name="hs_result" value="<?php echo $student->hs_result; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                </tr>
+                <tr>
+                  <td><input type="text" name="intr" value="<?php echo $student->intr == '' ? '12th' : $student->intr; ?>"
+                      class="form-control std-ed-info" placeholder="12th" readonly></td>
+                  <td><input type="text" name="intr_school_name" value="<?php echo $student->intr_school_name; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                  <td><input type="text" name="intr_passing_year" value="<?php echo $student->intr_passing_year; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                  <td><input type="text" name="intr_result" value="<?php echo $student->intr_result; ?>" class="form-control std-ed-info" readonly></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row">
+              <div class="form-group col-md-12 col-sm-12">
+                <button id="sbmtBtntr2" style="float:right;" type="submit"
+                  class="btn btn-sm btn-primary piubtn hidden-btn">Update</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- EDUCATION & QUALIFICATION END -->
+      <hr>
       <!-- SCHOOL ATTENDED START -->
       <div>
         <div class="card-header">
@@ -505,9 +559,8 @@
                   </select>
                 </div>
                 <div class="form-group col-md-3 col-sm-12">
-                  <label class="form-label sr-onl" for="szipcode">Postal/Zipcode</label>
-                  <input type="number" class="form-control" name="pincode" id="szipcode"
-                    placeholder="Enter Postal/Zipcode">
+                  <label class="form-label sr-onl" for="zipcode">Postal/Zipcode</label>
+                  <input type="number" class="form-control" name="zipcode" id="zipcode" placeholder="Enter Postal/Zipcode">
                 </div>
               </div>
               <div class="row">
@@ -921,6 +974,24 @@
   </div>
 </div>
 <script>
+  // function editEdD() {
+  //   $('.std-ed-info').attr('readonly', false);
+  //   $('#sbmtBtntr2').show();
+  // }
+  function toggleFormEDUQUL(val) {
+    //alert(val);
+    if (val == 'add') {
+      $('#eduqualBtn').val('remove');
+      $('.std-ed-info').attr('readonly', true);
+      $('.std-ed-info').attr('disabled', true);
+    } else {
+      $('#eduqualBtn').val('add');
+      $('.std-ed-info').attr('readonly', false);
+      $('.std-ed-info').attr('disabled', false);
+    }
+    $('#sbmtBtntr2').toggle();
+  }
+
   $(document).ready(function() {
     testScoreMagic();
     $("#english_exam_type").on("change", function(event) {
@@ -1047,6 +1118,20 @@
       neetScoreFunction();
     });
     $('#piform').on('submit', function(event) {
+      event.preventDefault();
+      $.ajax({
+        url: "<?php echo base_url('Common/updateStudentDetail'); ?>",
+        method: "POST",
+        data: new FormData(this),
+        contentType: false,
+        cache: false,
+        processData: false,
+        success: function(result) {
+          location.reload(true);
+        }
+      })
+    });
+    $('#eduqulform').on('submit', function(event) {
       event.preventDefault();
       $.ajax({
         url: "<?php echo base_url('Common/updateStudentDetail'); ?>",

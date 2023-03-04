@@ -47,6 +47,46 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
   .hide-this {
     display: none;
   }
+
+  .fleft {
+			float: left;
+		}
+		.fright {
+			float: right;
+		}
+		hr.row-sep {
+			border: 1px solid #3d5afe;
+		}
+		.app-note-space {
+			margin-top: -10px;
+		}
+		.vertical-sep {
+			border-left: 1px solid black;
+			/* height: 200px; */
+			/* position:absolute;
+			left: 50%; */
+		}
+		.tb-row {
+			padding-top: 7px;
+		}
+		.button-row {
+			border: 1px solid #decfcf;
+			padding: 6px;
+			background-color: #eaf9e3;
+		}
+		.row-box {
+			border: 1px solid #777;
+		}
+		.check-all-chkbox {
+			width: 18px;
+			height: 18px;
+			vertical-align: middle;
+		}
+		.check-chkbox {
+			width: 18px;
+			height: 18px;
+			vertical-align: middle;
+		}
   </style>
 </head>
 

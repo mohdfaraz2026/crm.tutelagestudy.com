@@ -106,146 +106,146 @@
   </div>
 </div>
 <script>
-function changeStatusModelFunc(id) {
-  $('#leadStatusForm')[0].reset();
-  //$('#leadStatusForm').reset();
-  $('#csId').val(id);
-  //alert(id);
-  $.ajax({
-    url: "<?php echo base_url('Common/getStdLeadSts'); ?>",
-    method: "POST",
-    data: {
-      id: id
-    },
-    success: function(result) {
-      //alert(result);
-      $('#lead_status').html(result);
-      $('#lead_sub_status').html('<option value="">Select</option>');
-    }
-  })
-}
-$(document).ready(function() {
-  $('#leadStatusForm').on('submit', function(event) {
-    event.preventDefault();
-    var std_id = $('#csId').val();
+  function changeStatusModelFunc(id) {
+    $('#leadStatusForm')[0].reset();
+    //$('#leadStatusForm').reset();
+    $('#csId').val(id);
+    //alert(id);
     $.ajax({
-      url: "<?php echo base_url(); ?>Common/changeStatusAjaxNew",
+      url: "<?php echo base_url('Common/getStdLeadSts'); ?>",
       method: "POST",
-      data: new FormData(this),
-      contentType: false,
-      cache: false,
-      processData: false,
+      data: {
+        id: id
+      },
       success: function(result) {
-        $('#leadStatusForm')[0].reset();
-        $("#changeStatusModel").modal('hide');
-        fetchLastStatus(std_id);
-        fetchLastLFS(std_id);
-        fetchLastFollowup(std_id);
-        fetchLastComment(std_id);
-        if (result == 'success') {
-          var msg = 'Status has been updated successfully.';
-          var ty = 'success';
-        } else {
-          var msg = 'Failed !. Status not changed.';
-          var ty = 'danger';
+        //alert(result);
+        $('#lead_status').html(result);
+        $('#lead_sub_status').html('<option value="">Select</option>');
+      }
+    })
+  }
+  $(document).ready(function() {
+    $('#leadStatusForm').on('submit', function(event) {
+      event.preventDefault();
+      var std_id = $('#csId').val();
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/changeStatusAjaxNew",
+        method: "POST",
+        data: new FormData(this),
+        contentType: false,
+        cache: false,
+        processData: false,
+        success: function(result) {
+          $('#leadStatusForm')[0].reset();
+          $("#changeStatusModel").modal('hide');
+          fetchLastStatus(std_id);
+          fetchLastLFS(std_id);
+          fetchLastFollowup(std_id);
+          fetchLastComment(std_id);
+          if (result == 'success') {
+            var msg = 'Status has been updated successfully.';
+            var ty = 'success';
+          } else {
+            var msg = 'Failed !. Status not changed.';
+            var ty = 'danger';
+          }
+          showToast(msg, ty);
         }
-        showToast(msg, ty);
-      }
-    })
+      })
+    });
+    $('#lead_status').on('change', function(event) {
+      var lead_status = $('#lead_status').val();
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/getLeadSubStatus",
+        method: "POST",
+        data: {
+          lead_status: lead_status
+        },
+        success: function(result) {
+          $('#lead_sub_status').html(result);
+        }
+      })
+    });
   });
-  $('#lead_status').on('change', function(event) {
-    var lead_status = $('#lead_status').val();
-    $.ajax({
-      url: "<?php echo base_url(); ?>Common/getLeadSubStatus",
-      method: "POST",
-      data: {
-        lead_status: lead_status
-      },
-      success: function(result) {
-        $('#lead_sub_status').html(result);
-      }
-    })
-  });
-});
 
-function showToast(msg, ty) {
-  var message = msg;
-  var title = '';
-  var type = ty;
-  toastr[type](message, title, {
-    positionClass: 'toast-top-center',
-    closeButton: 'checked',
-    progressBar: 'checked',
-    newestOnTop: 'checked',
-    rtl: $('body').attr('dir') === 'rtl' || $('html').attr('dir') === 'rtl',
-    timeOut: '5000'
-  });
-}
-
-function fetchLastStatus(id) {
-  //alert(id);
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Common/fetchLastStatus",
-      method: "POST",
-      data: {
-        std_id: id
-      },
-      success: function(data) {
-        //alert(data);
-        $('#lsspan' + id).text(data);
-      }
+  function showToast(msg, ty) {
+    var message = msg;
+    var title = '';
+    var type = ty;
+    toastr[type](message, title, {
+      positionClass: 'toast-top-center',
+      closeButton: 'checked',
+      progressBar: 'checked',
+      newestOnTop: 'checked',
+      rtl: $('body').attr('dir') === 'rtl' || $('html').attr('dir') === 'rtl',
+      timeOut: '5000'
     });
   }
-}
-function fetchLastLFS(id) {
-  //alert(id);
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Common/fetchLastLFS",
-      method: "POST",
-      data: {
-        std_id: id
-      },
-      success: function(data) {
-        //alert(data);
-        $('#lfsb' + id).html(data);
-      }
-    });
-  }
-}
 
-function fetchLastFollowup(id) {
-  //alert(id);
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Common/fetchLastFollowup",
-      method: "POST",
-      data: {
-        std_id: id
-      },
-      success: function(data) {
-        //alert(data);
-        $('#followuptd' + id).html(data);
-      }
-    });
+  function fetchLastStatus(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/fetchLastStatus",
+        method: "POST",
+        data: {
+          std_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#lsspan' + id).text(data);
+        }
+      });
+    }
   }
-}
+  function fetchLastLFS(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/fetchLastLFS",
+        method: "POST",
+        data: {
+          std_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#lfsb' + id).html(data);
+        }
+      });
+    }
+  }
 
-function fetchLastComment(id) {
-  //alert(id);
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Common/fetchLastComment",
-      method: "POST",
-      data: {
-        std_id: id
-      },
-      success: function(data) {
-        //alert(data);
-        $('#commenttd' + id).html(data);
-      }
-    });
+  function fetchLastFollowup(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/fetchLastFollowup",
+        method: "POST",
+        data: {
+          std_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#followuptd' + id).html(data);
+        }
+      });
+    }
   }
-}
+
+  function fetchLastComment(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/fetchLastComment",
+        method: "POST",
+        data: {
+          std_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#commenttd' + id).html(data);
+        }
+      });
+    }
+  }
 </script>
