@@ -61,6 +61,10 @@
           <?php if ($clt || isset($_GET['search'])) { ?>
             <div class="card-header">
               <label>
+                Select All 
+                  <input type="checkbox" name="check_all" id="check_all" value=""  class="check-all-chkbox" />
+              </label>
+              <label>
                 Show
                 <select name="limit_per_page" id="limit_per_page" class="">
                   <option value="10" <?php echo $limit_per_page == '10' ? 'selected' : ''; ?>>10</option>
@@ -83,273 +87,215 @@
             </div>
             <form name="actionForm" action="<?php echo base_url('Common/SendEmail/' . $clt . '/' . $this->uri->segment(1)); ?>" method="post" enctype="multipart/form-data">
               <div class="card-body">
-                <table id="myTable" class="table table-striped" style="font-size:12px;">
-                  <thead>
-                    <tr>
-                      <th><input type="checkbox" name="check_all" id="check_all" value="" /></th>
-                      <th>S.No.</th>
-                      <th>Action</th>
-                      <th>Date</th>
-                      <th>Contact</th>
-                      <th>Comment</th>
-                      <th>Reminder</th>
-                      <th>Follow up</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php
-                    $requiredFieldArr = ['name','email','mobile','father','mother','city','state','nationality','parent_occupation','dob','gender','religion','student_type','neet_passing_year','neet_result','neet_qualified','	approximate_budget'];
-                    $requiredFieldArrCount = count($requiredFieldArr);
-                    foreach ($rows as $row) {
-                      $pcs = 0 ;
-                      foreach ($requiredFieldArr as $rfa) {
-                        if($row->rfa!=null || $row->$rfa != ''){
-                          $pcs += 1; 
-                        }
-                      }
-                      $pcsr = ($pcs*100)/$requiredFieldArrCount;
-                      $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
-                      $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
-                      $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
-                      $cntry = $this->mm->getAllData9(['iso3' => $row->website], 'tbl_country');
-                      $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
-                    ?>
-                      <tr id="row<?php echo $row->id; ?>">
-                        <td>
-                          <input type="checkbox" name="selected_id[]" class="checkbox" value="<?php echo $row->id; ?>" />
-                        </td>
-                        <td>
-                          <?php echo $i;
-                          $i++; ?>
-                          <?php if ($row->l_called == 1) { ?>
+                <?php
+                $requiredFieldArr = ['name','email','mobile','father','mother','city','state','nationality','parent_occupation','dob','gender','religion','student_type','neet_passing_year','neet_result','neet_qualified','	approximate_budget'];
+                $requiredFieldArrCount = count($requiredFieldArr);
+                foreach ($rows as $row) {
+                  $pcs = 0 ;
+                  foreach ($requiredFieldArr as $rfa) {
+                    if($row->rfa!=null || $row->$rfa != ''){
+                      $pcs += 1; 
+                    }
+                  }
+                  $pcsr = ($pcs*100)/$requiredFieldArrCount;
+                  $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
+                  $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
+                  $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
+                  $cntry = $this->mm->getAllData9(['iso3' => $row->website], 'tbl_country');
+                  $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
+                ?>
+                  <div class="row row-box" id="row<?php echo $row->id; ?>">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="row button-row">
+                        <div class="col-md-12 col-sm-12">
+                          <?php echo $i; $i++; ?>. <input type="checkbox" name="selected_id[]" class="checkbox check-chkbox" value="<?php echo $row->id; ?>" />
+                          
+                          <?php if ($row->called == 1) { ?>
                             <span class="permCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
                           <?php } ?>
+
                           <span style="display:none;" class="tempCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
-                          <?php if ($row->l_wapp == 1) { ?>
+
+                          <?php if ($row->wapp == 1) { ?>
                             <a class="permWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
                           <?php } ?>
+
                           <a style="display:none;" class="tempWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
+
                           <?php if ($setrem > 0) { ?>
                             <span title="On Reminder" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="bell"></i></span>
                           <?php } ?>
+
                           <?php if ($mailsent > 0) { ?>
                             <span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
                           <?php } ?>
+
                           <?php if ($docd > 0) { ?>
                             <span title="<?php echo $docd; ?> documents uploaded" data-toggle="tooltip"><i style="color:#ff801f;" class="align-middle" data-feather="check-circle"></i></span>
                           <?php } ?>
-                          <?php if ($row->flag_send == 1) { ?>
-                            <span title="Flag" data-toggle="tooltip"><i style="color:#b81eeb;" class="align-middle" data-feather="flag"></i></span>
-                          <?php } ?>
 
                           <?php
-                          $alto = $this->mm->leadAsignedTo($row->id, $staff_id);
-                          if ($alto != false) {
-                            $atc = count($alto);
+                          $wr3 = ['std_id' => $row->id];
+                          $ord = ['id' => 'ASC'];
+                          $asnl = $this->mm->getDataByGroup2($wr3, $ord, 'asigned_leads', 'clr_id');
+                          if ($asnl != false) {
+                            $atc = count($asnl);
                             $nameofc = '';
-                            foreach ($alto as $alto) {
-                              $nameofc .= $alto->name . ' , ';
+                            foreach ($asnl as $altc) {
+                              $cid = $altc->clr_id;
+                              $clr = $this->mm->getAllData3('id', $cid, 'users');
+                              $nameofc .= $clr->name;
+                              if ($atc > 1) {
+                                $nameofc .= ' , ';
+                              }
                             }
                           ?>
                             <span class="badge badge-info" title="<?php echo $nameofc; ?>" data-toggle="tooltip"><?php echo $atc; ?></span>
                           <?php } ?>
-                          <?php
 
-                          ?>
-                        </td>
-                        <td>
-                          <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
-                          <br>
-                          <a target="blank" href="<?php echo base_url('Franchise/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
                           
-                          <a class="btn btn-outline-warning btn-sm loaderClass" href="https://api.whatsapp.com/send?phone=<?php echo $row->c_code != '' ? $row->c_code : ''; ?><?php echo $row->mobile; ?>&text=Hello" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
+                          
+                          <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
 
+                        
+                          <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
+
+                          <a class="btn btn-outline-warning btn-sm" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>&text=Hello" target="_blank">
+                            <span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span>
+                          </a>
+
+
+                          <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
+                            <span title="make a call`" data-toggle="tooltip"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                          </a>
                           <div class="btn-group btn-group-sm">
-                            <a href="#" class="btn btn-outline-faraz btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <i class="align-middle" data-feather="arrow-down"></i>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-right">
+                            <button class="btn btn-outline-faraz btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              <i class="align-middle" data-feather="more-horizontal"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-left">
                               <a onclick="moveModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#moveToModel" class="dropdown-item"><i class="align-middle" data-feather="move"></i> Move to</a>
-                              <?php if ($row->l_called == 0) { ?>
+                              <?php if ($row->called == 0) { ?>
                                 <a class="dropdown-item markCallSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','1')" href="javascript:void()"><i class="align-middle" data-feather="phone-off"></i>&nbsp;Mark as called</a>
-                              <?php } else if ($row->l_called == 1) { ?>
+                              <?php } else if ($row->called == 1) { ?>
                                 <a class="dropdown-item markNotCallSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','0')" href="javascript:void()"><i class="align-middle" data-feather="phone-outgoing"></i>&nbsp;Unmark from called</a>
                               <?php } ?>
                               <a style="display:none;" class="dropdown-item markCallSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','1')" href="javascript:void()"><i class="align-middle" data-feather="phone-off"></i>&nbsp;Mark as called</a>
                               <a style="display:none;" class="dropdown-item markNotCallSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','0')" href="javascript:void()"><i class="align-middle" data-feather="phone-outgoing"></i>&nbsp;Unmark from called</a>
 
-                              <?php if ($row->l_wapp == 0) { ?>
+                              <?php if ($row->wapp == 0) { ?>
                                 <a class="dropdown-item markWappSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','1')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp"></i>&nbsp;Mark as Whatsapp</a>
-                              <?php } else if ($row->l_wapp == 1) { ?>
+                              <?php } else if ($row->wapp == 1) { ?>
                                 <a class="dropdown-item markNotWappSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','0')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp-square"></i>&nbsp;Unmark from Whatsapp</a>
                               <?php } ?>
                               <a style="display:none;" class="dropdown-item markWappSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','1')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp"></i>&nbsp;Mark as Whatsapp</a>
                               <a style="display:none;" class="dropdown-item markNotWappSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','0')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp-square"></i>&nbsp;Unmark from Whatsapp</a>
 
                               <div class="dropdown-divider"></div>
-                              <a onclick="reminderModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#sizedModalMd" class="dropdown-item"><i class="align-middle" data-feather="calendar"></i> Add Reminder</a>
-                              <a onclick="commentModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentModel" class="dropdown-item hidden-btn"><i class="align-middle" data-feather="message-circle"></i> Add Comment</a>
-                              <a onclick="followupModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followUpModel" class="dropdown-item hidden-btn"><i class="align-middle" data-feather="trending-up"></i> Follow up</a>
-                              <a onclick="flagModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-toggle="modal" data-target="#flagModel" class="dropdown-item"><i class="align-middle" data-feather="flag"></i> Add Flag</a>
+                              <span>
+                                &nbsp;
+                                &nbsp;
+                                <span data-toggle="tooltip" title="Add Reminder">
+                                  <a onclick="reminderModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#sizedModalMd" class="dropdown-ite btn btn-sm btn-outline-nazia" title="Add Reminder"><i class="align-middle" data-feather="bell"></i></a>
+                                </span>&nbsp;
+                                <span data-toggle="tooltip" title="Add Comment" class="hidden-btn">
+                                  <a onclick="commentModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentModel" class="dropdown-ite btn btn-sm btn-outline-nazia" title="Add Comment"><i class="align-middle" data-feather="message-circle"></i></a>
+                                </span>&nbsp;
+                                <span data-toggle="tooltip" title="Add Follow-up" class="hidden-btn">
+                                  <a onclick="followupModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followUpModel" class="dropdown-ite btn btn-sm btn-outline-nazia" title="Add Folow-up"><i class="align-middle" data-feather="trending-up"></i></a>
+                                </span>&nbsp;
+                                <span data-toggle="tooltip" title="Add Flag">
+                                  <a onclick="flagModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-toggle="modal" data-target="#flagModel" class="dropdown-ite btn btn-sm btn-outline-nazia"><i class="align-middle" data-feather="flag"></i></a>
+                                </span>
+                              </span>
                             </div>
                           </div>
-                        </td>
-                        <td>
-                          Asign Date : <?php echo date('d M Y', strtotime($row->asign_at)); ?><br>
-                          Lead Date : <?php echo date('d M Y', strtotime($row->created_on)); ?>
-                          <span data-toggle="tooltip" title="Click to edit city" id="citytd<?php echo $row->id; ?>" onclick="showformtd('<?php echo $row->id; ?>','city')" style="display:block;">
-                            <?php echo $row->city == '' ? 'City' : $row->city; ?>
-                          </span>
-                          <span id="cityformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="Enter city" id="cityf<?php echo $row->id; ?>" value="<?php echo $row->city; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','city')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','city')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit state" id="statetd<?php echo $row->id; ?>" onclick="showformtd('<?php echo $row->id; ?>','state')" style="display:block;">
-                            <?php echo $row->state == '' ? 'State' : $row->state; ?>
-                          </span>
-                          <span id="stateformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="Enter state" id="statef<?php echo $row->id; ?>" value="<?php echo $row->state; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','state')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','state')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span>
-                            <?php echo $row->nationality == '' ? 'Nationality' : $row->nationality; ?>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit" onclick="showformtd('<?php echo $row->id; ?>','exam_taken')" style="display:block;">
-                            <span id="exam_takentd<?php echo $row->id; ?>">
-                              <?php echo $row->exam_taken != '' ? $row->exam_taken : 'Exam Taken'; ?>
+                          &nbsp;
+                          <div class="btn btn-sm btn-outline-info">
+                            <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
+                              <span id="lsspan<?php echo $row->id; ?>">
+                                <?php echo $row->lead_status == '' ? 'Status' : $row->lead_status; ?> | <?php echo $row->lead_sub_status; ?>
+                              </span>
+                            </span>
+                          </div>
+                          &nbsp;
+                          <span class="text-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span> | <span class="text-danger" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
+                          &nbsp;
+                          <span class="fright">
+                            <span>
+                              Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_on, 'd M, Y'); ?></span>
+                            </span>
+                            &nbsp;
+                            <span>
+                              Asign at - <span class="badge badge-success"><?php echo getFormattedDate($row->asign_at, 'd M, Y'); ?></span>
                             </span>
                           </span>
-                          <span id="exam_takenformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="exam taken" id="exam_takenf<?php echo $row->id; ?>" value="<?php echo $row->exam_taken; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','exam_taken')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','exam_taken')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
+                        </div>
+                      </div>
+                      <div class="row tb-row">
+                        <div class="col-md-12 col-sm-12">
+                          <table class="table table-sm table-striped">
+                            <tr>
+                              <th>Name</td>
+                              <td><?php echo $row->name; ?></td>
+                            
+                              <th>Mobile</th>
+                              <td>
+                              <?php echo $row->mobile; ?>
+                              <?php
+                              if ($row->mobile != '') {
+                                $wcmed = ['mobile' => $row->mobile];
+                                $cmed = $this->mm->getCount($wcmed, 'tbl_users');
+                                if ($cmed > 1) {
+                              ?>
+                                  <span class="badge badge-danger">Dup</span>
+                              <?php } } ?>
+                              </td>
+                            
+                              <th>Email</td>
+                              <td>
+                              <?php echo $row->email; ?>
+                              <?php
+                              if ($row->email != '') {
+                                $wceed = array('email' => $row->email);
+                                $ceed = $this->mm->getCount($wceed, 'tbl_users');
+                                if ($ceed > 1) {
+                              ?>
+                                  <span class="badge badge-danger">Dup</span>
+                              <?php }
+                              } ?>
+                              </td>
+                            
+                              <th>Course</td>
+                              <td><?php echo $row->intrested_course; ?></td>
+                            </tr>
+                            <tr>
+                              <th>City</th>
+                              <td><?php echo $row->city == '' ? 'City' : $row->city; ?></td>
+                            
+                              <th>State</th>
+                              <td><?php echo $row->state == '' ? 'State' : $row->state; ?></td>
+                            
+                              <th>Neet Qualified ?</th>
+                              <td><?php echo $row->neet_qualified == '' ? 'Neet Qualified Status' : $row->neet_qualified; ?></td>
+                              <th>10th Result</th>
+                              <td><?php echo $row->hs_result; ?></td>
+                            </tr>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-5 col-sm-12">
+                          <span class="fleft">
+                            <medium id="lfsb<?php echo $row->id; ?>">
+                              <?php if($lfs->status != null){ ?>
+                                <b class="badge badge-warning">
+                                  <?php echo $lfs->status??''; ?>
+                                </b>
+                              <?php } ?>
+                            </medium>
                           </span>
-                          <span data-toggle="tooltip" title="Click to edit" onclick="showformtd('<?php echo $row->id; ?>','highest_qualification')" style="display:block;">
-                            <span id="highest_qualificationtd<?php echo $row->id; ?>">
-                              <?php echo $row->highest_qualification != '' ? $row->highest_qualification : 'Highest Qualification'; ?>
-                            </span>
-                          </span>
-                          <span id="highest_qualificationformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="highest qualification" id="highest_qualificationf<?php echo $row->id; ?>" value="<?php echo $row->highest_qualification; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','highest_qualification')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','highest_qualification')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                        </td>
-                        <td>
-                          <span data-toggle="tooltip" title="Click to edit" id="nametd<?php echo $row->id; ?>" onclick="showformtd('<?php echo $row->id; ?>','name')" style="display:block;">
-                            <?php echo $row->name; ?>
-                          </span>
-                          <span id="nameformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="Enter name" id="namef<?php echo $row->id; ?>" value="<?php echo $row->name; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','name')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','name')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit" id="c_codetd<?php echo $row->id; ?>" onclick="showformtd('<?php echo $row->id; ?>','c_code')" style="display:block;">
-                            <?php echo $row->c_code; ?>
-                          </span>
-                          <span id="c_codeformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="Enter Country Code" id="c_codef<?php echo $row->id; ?>" value="<?php echo $row->c_code; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','c_code')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','c_code')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit" onclick="showformtd('<?php echo $row->id; ?>','mobile')" style="display:block;">
-                            <span id="mobiletd<?php echo $row->id; ?>"><?php echo $row->mobile; ?></span>
-                            <?php
-                            if ($row->mobile != '') {
-                              $wcmed = array('mobile' => $row->mobile);
-                              $cmed = $this->mm->getCount($wcmed, 'tbl_users');
-                              if ($cmed > 1) {
-                            ?>
-                                <span class="badge badge-danger">Dup</span>
-                            <?php }
-                            } ?>
-                          </span>
-                          <span id="mobileformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="enter mobile" id="mobilef<?php echo $row->id; ?>" value="<?php echo $row->mobile; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','mobile')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','mobile')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit" onclick="showformtd('<?php echo $row->id; ?>','email')" style="display:block;">
-                            <span id="emailtd<?php echo $row->id; ?>"><?php echo $row->email; ?></span>
-                            <?php
-                            if ($row->email != '') {
-                              $wceed = array('email' => $row->email);
-                              $ceed = $this->mm->getCount($wceed, 'tbl_users');
-                              if ($ceed > 1) {
-                            ?>
-                                <span class="badge badge-danger">Dup</span>
-                            <?php }
-                            } ?>
-                          </span>
-                          <span id="emailformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="Email ID" id="emailf<?php echo $row->id; ?>" value="<?php echo $row->email; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','email')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','email')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit" id="crstd<?php echo $row->id; ?>" onclick="showcrsformtd('<?php echo $row->id; ?>')" style="display:block;">
-                            <?php if (empty($row->intrested_course)) {
-                              echo "empty";
-                            } else {
-                              echo $row->intrested_course;
-                            } ?>
-                          </span>
-                          <span id="crsformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="Course" id="crsf<?php echo $row->id; ?>" value="<?php echo $row->intrested_course; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateCourse('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showcrstd('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span data-toggle="tooltip" title="Click to edit" onclick="showformtd('<?php echo $row->id; ?>','preferred_destination')" style="display:block;">
-                            <span id="preferred_destinationtd<?php echo $row->id; ?>">
-                              <?php echo $row->preferred_destination != '' ? $row->preferred_destination : 'Preferred Destination'; ?>
-                            </span>
-                          </span>
-                          <span id="preferred_destinationformtd<?php echo $row->id; ?>" style="display:none;">
-                            <div class="input-field s12">
-                              <input type="text" class="validate" placeholder="preferred destination" id="preferred_destinationf<?php echo $row->id; ?>" value="<?php echo $row->preferred_destination; ?>">&nbsp;
-                              <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','preferred_destination')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
-                              <a href="javascript:void()" onclick="showtd('<?php echo $row->id; ?>','preferred_destination')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
-                            </div>
-                          </span>
-                          <span><?php echo $row->intrested_university; ?></span>
-                          <span class="text-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span> |
-                          <span class="text-danger" title="Website" data-toggle="tooltip"><?php echo $row->website; ?></span>
-                          <br>
-                          <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
-                            <span id="lsspan<?php echo $row->id; ?>">
-                              <?php echo $row->lead_status == '' ? 'Status' : $row->lead_status; ?> |
-                              <?php echo $row->lead_sub_status; ?>
-                            </span>
-                          </span>
-                        </td>
-                        <td>
-                          <medium id="lfsb<?php echo $row->id; ?>">
-                            <?php if($lfs->status != null){ ?>
-                              <b class="badge badge-warning">
-                                <?php echo $lfs->status??''; ?>
-                              </b>
-                            <?php } ?>
-                          </medium>
-                          <span id="commenttd<?php echo $row->id; ?>">
+                          &nbsp;
+                          <span  id="commenttd<?php echo $row->id; ?>">
                             <?php
                             $wcmnt = array('std_id' => $row->id);
                             $oc = 'id';
@@ -359,66 +305,89 @@
                               $usrid = $lc->userid;
                               $cnsl = $this->mm->getDataById($usrid, 'users');
                             ?>
+                              <medium class="fleft">
+                                <b class="text-danger"><?php echo $cnsl->name; ?></b>
+                              </medium>
+                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <br>
+                              <p>
+                                <?php echo $lc->comment; ?>
+                                &nbsp; <small><a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small>
+                              </p>
+                            <?php } ?>
+                          </span>
+                        </div>
+                        <div class="col-md-4 col-sm-12 vertical-sep">
+                          <span id="followuptd<?php echo $row->id; ?>" class="">
+                            <?php
+                            $wcmnt = array('std_id' => $row->id);
+                            $oc = 'id';
+                            $ov = 'DESC';
+                            //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_comment',$gbycmnt);
+                            $lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
+                            if ($lr != false) {
+                              $usrid = $lr->userid;
+                              $cnsl = $this->mm->getDataById($usrid, 'users');
+                            ?>
+                              <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>">Next Follow-up - <?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
+                              <?php if($lr->type != '' || $lr->f_status!=''){ ?>
+                              <br>
+                              <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lr->type; ?>"><?php echo $lr->type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lr->f_status; ?>"><?php echo $lr->f_status; ?></small><br>
+                              <?php } ?>
+                              <p>
+                                <?php echo $lr->description; ?>
+                                &nbsp; <small>
+                                  <a onclick="viewAllFollowUp('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followupListModel" class="badge badge-danger" title="Comments">View All</a>
+                                </small>
+                              </p>
+                            <?php } ?>
+                          </span>
+                        </div>
+                        <div class="col-md-3 col-sm-12 vertical-sep">
+                          <span class="">
+                            <span id="notesSpace<?php echo $row->id; ?>">
+                              <?php if ($ln != '') { ?>
+                                <h4><?php echo $ln->title ?></h4>
+                                <p><?php echo $ln->description ?></p>
+                              <?php } else { ?>
+                                <small>Not added</small>
+                              <?php } ?>
+                            </span>
+                            <span class="app-note-space">
+                              <medium>
+                                <!-- <a href="javascript:void()" onclick="addNotesToApp('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#addNotesToAppModel" class="badge badge-success">Add</a> |  -->
+                                <a id="viewNotesBtn<?php echo $row->id; ?>" href="javascript:void()" onclick="viewAppNotes('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#viewNotesToAppModel" class="badge badge-info <?php echo $ln != false ? '' : 'hidden-btn'; ?>">View</a>
+                              </medium>
+                            </span>
+                          </span>
+                          <!-- <hr>
+                          <span id="remindertd<?php echo $row->id; ?>">
+                            <?php
+                            $wcmnt = array('std_id' => $row->id);
+                            $oc = 'id';
+                            $ov = 'DESC';
+                            $lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
+                            if ($lr != false) {
+                              $usrid = $lr->userid;
+                              $cnsl = $this->mm->getDataById($usrid, 'users');
+                            ?>
                               <small>
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </small>
                               <br>
-                              <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
                               <br>
-                              <p style="width:200px"><?php echo $lc->comment; ?></p>
-                              <a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
+                              <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
+                              <br>
+                              <p style="width:200px"><?php echo $lr->comment; ?></p>
                             <?php } ?>
-                          </span>
-                        </td>
-                        <td id="remindertd<?php echo $row->id; ?>">
-                          <?php
-                          $wcmnt = array('std_id' => $row->id);
-                          $oc = 'id';
-                          $ov = 'DESC';
-                          $lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
-                          if ($lr != false) {
-                            $usrid = $lr->userid;
-                            $cnsl = $this->mm->getDataById($usrid, 'users');
-                          ?>
-                            <small>
-                              <b class="text-danger"><?php echo $cnsl->name; ?></b>
-                            </small>
-                            <br>
-                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
-                            <br>
-                            <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
-                            <br>
-                            <p style="width:200px"><?php echo $lr->comment; ?></p>
-                          <?php } ?>
-                        </td>
-                        <td id="followuptd<?php echo $row->id; ?>">
-                          <?php
-                          $wcmnt = array('std_id' => $row->id);
-                          $oc = 'id';
-                          $ov = 'DESC';
-                          //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_comment',$gbycmnt);
-                          $lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
-                          if ($lr != false) {
-                            $usrid = $lr->userid;
-                            $cnsl = $this->mm->getDataById($usrid, 'users');
-                          ?>
-                            <small>
-                              <b class="text-danger"><?php echo $cnsl->name; ?></b>
-                            </small>
-                            <br>
-                            <small style="color:#000" data-toggle="tooltip" title="created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
-                            <br>
-                            <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>"><?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
-                            <br>
-                            <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lr->type; ?>"><?php echo $lr->type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lr->f_status; ?>"><?php echo $lr->f_status; ?></small><br>
-                            <p style="width:200px"><?php echo $lr->description; ?></p>
-                            <a onclick="viewAllFollowUp('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followupListModel" class="" title="Comments">View All</a>
-                          <?php } ?>
-                        </td>
-                      </tr>
-                    <?php } ?>
-                  </tbody>
-                </table>
+                          </span> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <hr class="row-se">
+                <?php } ?>
               </div>
               <?php if ($count > 0) { ?>
                 <div class="card-body">
@@ -812,29 +781,29 @@ $this->load->view('common/changestatusmodelbulk');
         },
         success: function(data) {
           if (col == 'called' && val == 1) {
-            $('tr#row' + id + ' span.tempCalled').fadeIn(500);
-            $('tr#row' + id + ' span.permCalled').hide(500);
-            $('tr#row' + id + ' a.markCallSingle').hide();
-            $('tr#row' + id + ' a.markCallSingleTemp').hide();
-            $('tr#row' + id + ' a.markNotCallSingleTemp').show();
+            $('div#row' + id + ' span.tempCalled').fadeIn(500);
+            $('div#row' + id + ' span.permCalled').hide(500);
+            $('div#row' + id + ' a.markCallSingle').hide();
+            $('div#row' + id + ' a.markCallSingleTemp').hide();
+            $('div#row' + id + ' a.markNotCallSingleTemp').show();
           } else if (col == 'called' && val == 0) {
-            $('tr#row' + id + ' span.tempCalled').fadeOut(500);
-            $('tr#row' + id + ' span.permCalled').fadeOut(500);
-            $('tr#row' + id + ' a.markNotCallSingle').hide();
-            $('tr#row' + id + ' a.markNotCallSingleTemp').hide();
-            $('tr#row' + id + ' a.markCallSingleTemp').show();
+            $('div#row' + id + ' span.tempCalled').fadeOut(500);
+            $('div#row' + id + ' span.permCalled').fadeOut(500);
+            $('div#row' + id + ' a.markNotCallSingle').hide();
+            $('div#row' + id + ' a.markNotCallSingleTemp').hide();
+            $('div#row' + id + ' a.markCallSingleTemp').show();
           } else if (col == 'wapp' && val == 1) {
-            $('tr#row' + id + ' a.tempWapp').fadeIn(500);
-            $('tr#row' + id + ' a.permWapp').hide(500);
-            $('tr#row' + id + ' a.markWappSingle').hide();
-            $('tr#row' + id + ' a.markWappSingleTemp').hide();
-            $('tr#row' + id + ' a.markNotWappSingleTemp').show();
+            $('div#row' + id + ' a.tempWapp').fadeIn(500);
+            $('div#row' + id + ' a.permWapp').hide(500);
+            $('div#row' + id + ' a.markWappSingle').hide();
+            $('div#row' + id + ' a.markWappSingleTemp').hide();
+            $('div#row' + id + ' a.markNotWappSingleTemp').show();
           } else if (col == 'wapp' && val == 0) {
-            $('tr#row' + id + ' a.tempWapp').fadeOut(500);
-            $('tr#row' + id + ' a.permWapp').fadeOut(500);
-            $('tr#row' + id + ' a.markNotWappSingle').hide();
-            $('tr#row' + id + ' a.markNotWappSingleTemp').hide();
-            $('tr#row' + id + ' a.markWappSingleTemp').show();
+            $('div#row' + id + ' a.tempWapp').fadeOut(500);
+            $('div#row' + id + ' a.permWapp').fadeOut(500);
+            $('div#row' + id + ' a.markNotWappSingle').hide();
+            $('div#row' + id + ' a.markNotWappSingleTemp').hide();
+            $('div#row' + id + ' a.markWappSingleTemp').show();
           } else {
             location.reload(true);
           }
@@ -874,17 +843,17 @@ $this->load->view('common/changestatusmodelbulk');
         },
         success: function(response) {
           if (col == 'called' && val == 1) {
-            $('tr.selectedRow span.tempCalled').fadeIn(500);
-            $('tr.selectedRow span.permCalled').hide(500);
+            $('div.selectedRow span.tempCalled').fadeIn(500);
+            $('div.selectedRow span.permCalled').hide(500);
           } else if (col == 'called' && val == 0) {
-            $('tr.selectedRow span.tempCalled').fadeOut(500);
-            $('tr.selectedRow span.permCalled').fadeOut(500);
+            $('div.selectedRow span.tempCalled').fadeOut(500);
+            $('div.selectedRow span.permCalled').fadeOut(500);
           } else if (col == 'wapp' && val == 1) {
-            $('tr.selectedRow a.tempWapp').fadeIn(500);
-            $('tr.selectedRow a.permWapp').hide(500);
+            $('div.selectedRow a.tempWapp').fadeIn(500);
+            $('div.selectedRow a.permWapp').hide(500);
           } else if (col == 'wapp' && val == 0) {
-            $('tr.selectedRow a.tempWapp').fadeOut(500);
-            $('tr.selectedRow a.permWapp').fadeOut(500);
+            $('div.selectedRow a.tempWapp').fadeOut(500);
+            $('div.selectedRow a.permWapp').fadeOut(500);
           } else {
             location.reload(true);
           }
@@ -976,12 +945,12 @@ $this->load->view('common/changestatusmodelbulk');
       if (this.checked) {
         $('.checkbox').each(function() {
           this.checked = true;
-          $(this).closest('tr').addClass('selectedRow');
+          $(this).closest('div').addClass('selectedRow');
         });
       } else {
         $('.checkbox').each(function() {
           this.checked = false;
-          $(this).closest('tr').removeClass('selectedRow');
+          $(this).closest('div').removeClass('selectedRow');
         });
       }
     });
@@ -1011,9 +980,9 @@ $this->load->view('common/changestatusmodelbulk');
     });
     $('.checkbox').click(function() {
       if ($(this).is(':checked')) {
-        $(this).closest('tr').addClass('selectedRow');
+        $(this).closest('div').addClass('selectedRow');
       } else {
-        $(this).closest('tr').removeClass('selectedRow');
+        $(this).closest('div').removeClass('selectedRow');
       }
     });
 

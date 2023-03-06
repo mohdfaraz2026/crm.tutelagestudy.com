@@ -1535,9 +1535,10 @@ class Counsellor extends CI_Controller
 				'std_id' => $id,
 				'clr_id' => $this->session->userdata('userid')
 			];
-			echo $this->mm->updateDataWhere($where, $arr, $tbl);
-
-			echo $this->mm->updateData($arr, $id, 'tbl_users');
+			$done = $this->mm->updateDataWhere($where, $arr, $tbl);
+			if($done){
+				echo $this->mm->updateData($arr, $id, 'tbl_users');
+			}
 		}
 	}
 	public function Task()

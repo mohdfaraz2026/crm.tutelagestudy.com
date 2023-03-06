@@ -48,7 +48,7 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
     display: none;
   }
 
-  .fleft {
+    .fleft {
 			float: left;
 		}
 		.fright {

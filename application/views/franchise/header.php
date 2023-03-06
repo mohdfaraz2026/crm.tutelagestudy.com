@@ -22,29 +22,68 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
   <script src="<?php echo base_url('assets/') ?>ckeditor/ckeditor.js"></script>
   <script src="<?php echo base_url("assets/admin/"); ?>jquery-3.0.0.js"></script>
   <style>
-  @media(min-width:768px) {
-    .hidden-lg {
-      display: none;
+    @media(min-width:768px) {
+      .hidden-lg {
+        display: none;
+      }
     }
-  }
 
-  div.card {
-    border: 1px solid #f0f000;
-  }
+    div.card {
+      border: 1px solid #f0f000;
+    }
 
-  a.pt {
-    font-weight: bold;
-  }
+    a.pt {
+      font-weight: bold;
+    }
 
-  a.pt:hover {
-    font-size: 20px;
-    text-shadow: 1px 1px;
-  }
+    a.pt:hover {
+      font-size: 20px;
+      text-shadow: 1px 1px;
+    }
 
-  a.sidebar-link:hover {
-    font-size: 16px;
-    text-shadow: 1px 1px;
-  }
+    a.sidebar-link:hover {
+      font-size: 16px;
+      text-shadow: 1px 1px;
+    }
+    .fleft {
+			float: left;
+		}
+		.fright {
+			float: right;
+		}
+		hr.row-sep {
+			border: 1px solid #3d5afe;
+		}
+		.app-note-space {
+			margin-top: -10px;
+		}
+		.vertical-sep {
+			border-left: 1px solid black;
+			/* height: 200px; */
+			/* position:absolute;
+			left: 50%; */
+		}
+		.tb-row {
+			padding-top: 7px;
+		}
+		.button-row {
+			border: 1px solid #decfcf;
+			padding: 6px;
+			background-color: #eaf9e3;
+		}
+		.row-box {
+			border: 1px solid #777;
+		}
+		.check-all-chkbox {
+			width: 18px;
+			height: 18px;
+			vertical-align: middle;
+		}
+		.check-chkbox {
+			width: 18px;
+			height: 18px;
+			vertical-align: middle;
+		}
   </style>
 </head>
 

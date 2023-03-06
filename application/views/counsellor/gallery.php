@@ -1,23 +1,12 @@
-
-		<main class="content">
+<main class="content">
 			<div class="container-fluid p-0">
-				
-				<script>
-					// window.setTimeout(function() {
-					// window.location = 'main.php?gallery';
-					// }, 2500);
-				</script>
-				<?php
-					if($this->session->flashdata('smsg')){
-				?>
+				<?php if($this->session->flashdata('smsg')){ ?>
 				<div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
 					<div class="alert-icon">
 						<i class="far fa-fw fa-bell"></i>
 					</div>
 					<div class="alert-message">
-						<strong>
-							<?php echo $this->session->flashdata('smsg'); ?>
-						</strong>
+						<strong><?php echo $this->session->flashdata('smsg'); ?></strong>
 					</div>
 					<button type="button" class="close" data-dismiss="alert" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
@@ -28,10 +17,10 @@
 					<div class="col-md-12">
 						<div class="card">
 							<div class="card-header" style="background-color:#fff">
-								<h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"><?php 
+								<h5 style="font-size:20px;color:#cd2122" class="card-title"><?php 
 										echo $this->uri->segment(3)=='update'? 'Update' :'Add';
 									?> Gallery</h5>
-								<div style="display:inline-block;float:right;" class="mb-3">
+								<div style="float:right;" class="mb-3">
 									
 									<button style="display:none;" id="show" data-toggle="tooltip" class="btn btn-outline-danger plus" title="Maximize"><i class="align-middle" data-feather="plus"></i></button>
 									<button id="hide" data-toggle="tooltip" class="btn btn-outline-danger minus" title="Minimize"><i class="align-middle" data-feather="minus"></i></button>
