@@ -1351,6 +1351,8 @@ class Common extends CI_Controller
 		/** ADD COMMENT **/
 		if ($this->input->post('comment') != '') {
 			$comment_arr = array(
+				'lead_status_id' => $ls,
+				'lead_sub_status_id' => $leadsubsts->id,
 				'userid' => $this->session->userdata('userid'),
 				'std_id' => $this->input->post('id'),
 				'comment' => $this->input->post('comment'),
@@ -1826,6 +1828,8 @@ class Common extends CI_Controller
       /** ADD COMMENT **/
       if ($this->input->post('comment') != '') {
         $comment_arr = array(
+          'lead_status_id' => $ls,
+          'lead_sub_status_id' => $leadsubsts->id,
           'userid' => $this->session->userdata('userid'),
           'std_id' => $ids[$i],
           'comment' => $this->input->post('comment'),

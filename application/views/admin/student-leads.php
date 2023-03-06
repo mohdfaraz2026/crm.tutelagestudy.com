@@ -124,9 +124,6 @@
                 </div>
               </div>
             </div>
-            <div style="float:right;" class="mb-0">
-              <input class="form-control" onkeyup="myNewF()" type="text" id="myInput" placeholder="Search">
-            </div>
           </div>
           <form name="actionForm"
             action="<?php echo base_url('Common/SendEmail/' . $clt . '/' . $this->uri->segment(1)); ?>" method="post"
