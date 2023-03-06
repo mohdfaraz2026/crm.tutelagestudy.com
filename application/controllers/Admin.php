@@ -442,7 +442,7 @@ class Admin extends CI_Controller
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
 		}
 		$this->load->view('admin/header');
-		$this->load->view('admin/studentleads-d2');
+		$this->load->view('admin/studentleads');
 		$this->load->view('admin/footer');
 	}
 	public function StudentLeads2()

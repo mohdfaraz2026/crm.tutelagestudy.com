@@ -21,32 +21,32 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
   <script src="<?php echo base_url('assets/') ?>ckeditor/ckeditor.js"></script>
   <script src="<?php echo base_url("assets/admin/"); ?>jquery-3.0.0.js"></script>
   <style>
-  @media(min-width:768px) {
-    .hidden-lg {
+    @media(min-width:768px) {
+      .hidden-lg {
+        display: none;
+      }
+    }
+
+    div.card {
+      border: 1px solid #f0f000;
+    }
+
+    a.pt {
+      font-weight: bold;
+    }
+
+    a.pt:hover {
+      font-size: 20px;
+      text-shadow: 1px 1px;
+    }
+
+    a.sidebar-link:hover {
+      font-size: 16px;
+      text-shadow: 1px 1px;
+    }
+    .hide-this {
       display: none;
     }
-  }
-
-  div.card {
-    border: 1px solid #f0f000;
-  }
-
-  a.pt {
-    font-weight: bold;
-  }
-
-  a.pt:hover {
-    font-size: 20px;
-    text-shadow: 1px 1px;
-  }
-
-  a.sidebar-link:hover {
-    font-size: 16px;
-    text-shadow: 1px 1px;
-  }
-  .hide-this {
-    display: none;
-  }
 
     .fleft {
 			float: left;
@@ -114,7 +114,7 @@ $leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
             </a>
           </li>
           <?php if($leadcount>0){ ?>
-          <li class="sidebar-item active">
+          <li class="sidebar-item active hide-this">
             <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
               <i style="color:orange" class="align-middle" data-feather="user"></i> <span
                 class="align-middle">Leads</span>

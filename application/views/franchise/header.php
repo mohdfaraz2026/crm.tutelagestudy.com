@@ -45,6 +45,9 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
       font-size: 16px;
       text-shadow: 1px 1px;
     }
+    .hide-this {
+      display: none;
+    }
     .fleft {
 			float: left;
 		}
@@ -102,7 +105,7 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
                 class="align-middle">Dashboard</span>
             </a>
           </li>
-          <li class="sidebar-item active">
+          <li class="sidebar-item active hide-this">
             <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
               <i style="color:orange" class="align-middle" data-feather="user"></i> <span
                 class="align-middle">Leads</span>

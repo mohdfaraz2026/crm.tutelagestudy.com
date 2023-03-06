@@ -167,6 +167,8 @@
                         
                           <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
+                          <a href="javascript:void()" onclick="editInfoModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#updateInfoModel" class="btn btn-outline-umair btn-sm " title="Edit"><i class="align-middle" data-feather="edit"></i></a>
+
                           <a class="btn btn-outline-warning btn-sm" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>&text=Hello" target="_blank">
                             <span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span>
                           </a>
@@ -236,7 +238,7 @@
                       </div>
                       <div class="row tb-row">
                         <div class="col-md-12 col-sm-12">
-                          <table class="table table-sm table-striped">
+                          <table class="table table-sm table-bordered" id="quickInfoTable<?php echo $row->id; ?>">
                             <tr>
                               <th>Name</td>
                               <td><?php echo $row->name; ?></td>
@@ -286,7 +288,7 @@
                           </table>
                         </div>
                       </div>
-                      <div class="row">
+                      <div class="row button-row">
                         <div class="col-md-5 col-sm-12">
                           <span class="fleft">
                             <medium id="lfsb<?php echo $row->id; ?>">
@@ -475,6 +477,8 @@ $this->load->view('common/viewfollowupmodel');
 $this->load->view('common/viewcommentsmodel');
 $this->load->view('common/changestatusmodel');
 $this->load->view('common/bulk-follow-up');
+
+$this->load->view('common/update-info-model');
 ?>
 <script>
   function viewAllFollowUp(id) {

@@ -421,6 +421,16 @@
                       class="form-control std-ed-info" readonly></td>
                   <td><input type="text" name="intr_result" value="<?php echo $student->intr_result; ?>" class="form-control std-ed-info" readonly></td>
                 </tr>
+                <tr>
+                  <td><input type="text" name="ug" value="<?php echo $student->ug; ?>" class="form-control std-ed-info"
+                      placeholder="UG" readonly></td>
+                  <td><input type="text" name="ug_school_name" value="<?php echo $student->ug_school_name; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                  <td><input type="text" name="ug_passing_year" value="<?php echo $student->ug_passing_year; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                  <td><input type="text" name="ug_result" value="<?php echo $student->ug_result; ?>"
+                      class="form-control std-ed-info" readonly></td>
+                </tr>
               </tbody>
             </table>
             <div class="row">

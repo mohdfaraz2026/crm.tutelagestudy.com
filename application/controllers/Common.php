@@ -432,6 +432,8 @@ class Common extends CI_Controller
 			}
 		}
 	}
+	
+	
 	public function fetchLastReminder()
 	{
 		if ($this->input->post('std_id')) {
@@ -1869,9 +1871,9 @@ class Common extends CI_Controller
     foreach ($_POST as $key => $value) {
       $arr[$key] = $value;
     }
-    $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $done = $this->mm->updateData($arr, $this->input->post('id'), $tbl);
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
-    //redirect(base_url());
+    echo $done?'success':'failed';
   }
   public function addSchool()
   {
@@ -2012,4 +2014,99 @@ class Common extends CI_Controller
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
     redirect(base_url($this->input->post('retpath')));
   }
+	public function getUpdInfo()
+	{
+		if ($this->input->post('id')) {
+			$id = $this->input->post('id');
+			$student = $this->mm->getDataById($id, 'tbl_users');
+
+			$output = '<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="name">Name</label>
+			<input type="text" class="form-control" name="name" placeholder="Enter Name" value="'.$student->name.'">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="email">Email</label>
+			<input type="text" class="form-control" name="email" placeholder="Enter Email" value="'.$student->email.'">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="mobile">Mobile</label>
+			<input type="text" class="form-control" name="mobile" placeholder="Enter Mobile" value="'.$student->mobile.'">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="intrested_course">Intrested Subject/Course</label>
+			<input type="text" name="intrested_course" value="'.$student->intrested_course.'" placeholder="Enter Intrested Subject/Course" class="form-control">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="city">City</label>
+			<input type="text" name="city" value="'.$student->city.'" placeholder="Enter Intrested Subject/Course" class="form-control">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="state">State</label>
+			<input type="text" name="state" value="'.$student->state.'" placeholder="Enter State" class="form-control">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="neet_qualified">NEET Qualified ?</label>
+			<input type="text" name="neet_qualified" value="'.$student->neet_qualified.'" placeholder="NEET Qualified Status" class="form-control">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="neet_passing_year">NEET Passing Year</label>
+			<input type="text" name="neet_passing_year" value="'.$student->neet_passing_year.'" placeholder="NEET Passing Year" class="form-control">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="neet_result">NEET Result</label>
+			<input type="text" name="neet_result" value="'.$student->neet_result.'" placeholder="NEET Result" class="form-control">
+		</div>
+		<div class="form-group col-md-6">
+			<label class="form-label sr-onl" for="intr_result">12th Result</label>
+			<input type="text" name="intr_result" value="'.$student->intr_result.'" placeholder="12th Result" class="form-control">
+		</div>';
+
+			echo $output;
+		}
+	}
+	public function fetchLastUpdatedRecord()
+	{
+		if ($this->input->post('id')) {
+			$id = $this->input->post('id');
+			$row = $this->mm->getDataById($id, 'tbl_users');
+			$output = '<tr>
+			<th>Name</td>
+			<td>'.$row->name .'</td>
+			<th>Mobile</th>
+			<td>'.$row->mobile;
+			if ($row->mobile != '') {
+				$wcmed = ['mobile' => $row->mobile];
+				$cmed = $this->mm->getCount($wcmed, 'tbl_users');
+				if ($cmed > 1) {
+					$output .= '<span class="badge badge-danger">Dup</span>';
+			 }
+			}
+			$output .= '</td>
+			<th>Email</td>
+			<td>'.$row->email;
+			if ($row->email != '') {
+				$wceed = array('email' => $row->email);
+				$ceed = $this->mm->getCount($wceed, 'tbl_users');
+				if ($ceed > 1) {
+					$output .= '<span class="badge badge-danger">Dup</span>';
+				}
+			}
+			$output .= '</td>
+			<th>Course</td>
+			<td>'.$row->intrested_course .'</td>
+		</tr>
+		<tr>
+			<th>City</th>
+			<td>'.$row->city .'</td>
+			<th>State</th>
+			<td>'.$row->state .'</td>
+			<th>Neet Qualified ?</th>
+			<td>'.$row->neet_qualified .'</td>
+			<th>12th Result</th>
+			<td>'.$row->intr_result .'</td>
+		</tr>';
+
+			echo $output;
+		}
+	}
 }
