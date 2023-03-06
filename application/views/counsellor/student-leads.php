@@ -273,15 +273,15 @@
                             </tr>
                             <tr>
                               <th>City</th>
-                              <td><?php echo $row->city == '' ? 'City' : $row->city; ?></td>
+                              <td><?php echo $row->city; ?></td>
                             
                               <th>State</th>
-                              <td><?php echo $row->state == '' ? 'State' : $row->state; ?></td>
+                              <td><?php echo $row->state; ?></td>
                             
                               <th>Neet Qualified ?</th>
-                              <td><?php echo $row->neet_qualified == '' ? 'Neet Qualified Status' : $row->neet_qualified; ?></td>
-                              <th>10th Result</th>
-                              <td><?php echo $row->hs_result; ?></td>
+                              <td><?php echo $row->neet_qualified; ?></td>
+                              <th>12th Result</th>
+                              <td><?php echo $row->intr_result; ?></td>
                             </tr>
                           </table>
                         </div>
