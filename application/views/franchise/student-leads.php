@@ -155,7 +155,7 @@
 
                           <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
                         
-                          <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
+                          <a target="_blank" href="<?php echo base_url('Franchise/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
                           <a href="javascript:void()" onclick="editInfoModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#updateInfoModel" class="btn btn-outline-umair btn-sm " title="Edit"><i class="align-middle" data-feather="edit"></i></a>
 

@@ -1510,14 +1510,12 @@ class Counsellor extends CI_Controller
 					'std_id' => $id[$count],
 					'clr_id' => $this->session->userdata('userid')
 				];
-				echo $done = $this->mm->updateDataWhere($where, $arr, $tbl);
+				$done = $this->mm->updateDataWhere($where, $arr, $tbl);
 				if ($done) {
-					//if ($col == 'lead_type') {
-						$where2 = array(
-							'id' => $id[$count]
-						);
-						echo $this->mm->updateDataWhere($where2, $arr, 'tbl_users');
-					//}
+					$where2 = array(
+						'id' => $id[$count]
+					);
+					echo $this->mm->updateDataWhere($where2, $arr, 'tbl_users');
 				}
 			}
 		}
