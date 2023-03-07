@@ -199,11 +199,8 @@
                           <span class="badge badge-info" title="<?php echo $nameofc; ?>" data-toggle="tooltip"><?php echo $atc; ?></span>
                         <?php } ?>
 
-                        
-                        
                         <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
 
-                      
                         <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
                         <a href="javascript:void()" onclick="editInfoModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#updateInfoModel" class="btn btn-outline-umair btn-sm " title="Edit"><i class="align-middle" data-feather="edit"></i></a>
@@ -211,7 +208,6 @@
                         <a class="btn btn-outline-warning btn-sm" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>&text=Hello" target="_blank">
                           <span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span>
                         </a>
-
 
                         <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
                           <span title="make a call`" data-toggle="tooltip"><i class="fa fa-phone" aria-hidden="true"></i></span>
@@ -268,7 +264,7 @@
                         &nbsp;
                         <span class="text-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span> | <span class="text-danger" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                         &nbsp;
-                        <span class="fright badge badge-success"><?php echo date('d M, Y - H:i A', strtotime($row->created_on)); ?></span>
+                        <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_on)); ?></span>
                       </div>
                     </div>
                     <div class="row tb-row">
