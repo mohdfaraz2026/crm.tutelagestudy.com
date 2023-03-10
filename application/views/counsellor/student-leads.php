@@ -227,7 +227,12 @@
                             </span>
                           </div>
                           &nbsp;
-                          <span class="text-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span> | <span class="text-danger" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
+                          <?php if($row->event != '' || $row->event != null){ ?>
+                          <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
+                          <?php } ?>
+                          <?php if($row->country != '' || $row->country != null){ ?>
+                          <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
+                          <?php } ?>
                           &nbsp;
                           <span class="fright">
                             Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_on, 'd M, Y'); ?></span>
