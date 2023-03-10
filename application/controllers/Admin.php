@@ -3506,23 +3506,57 @@ class Admin extends CI_Controller
 		$wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
 		
     $leads = $this->mm->getAllData7($wd, 'tbl_users');
-    $tr = 0;
-    $ir = 0;
-    foreach ($leads as $row) {
-      $tr++;
-      $chk = $this->mm->getCount(['clr_id' => $to, 'std_id' => $row->id], 'asigned_leads');
-      if ($chk == 0) {
-        $arr = [
-          'std_id' => $row->id,
-          'clr_id' => $to,
-          'lead_type' => $row->lead_type,
-          'status' => $row->status,
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-        $ir++;
-      }
-    }
-    echo $msg = "$ir out of $tr leads asigned.";
+		if($leads){
+			$tr = 0;
+			$ir = 0;
+			foreach ($leads as $row) {
+				$tr++;
+				$chk = $this->mm->getCount(['clr_id' => $to, 'std_id' => $row->id], 'asigned_leads');
+				if ($chk == 0) {
+					$arr = [
+						'std_id' => $row->id,
+						'clr_id' => $to,
+						'lead_type' => $row->lead_type,
+						'status' => $row->status,
+					];
+					$this->mm->addData($arr, 'asigned_leads');
+					$ir++;
+				}
+			}
+			echo $msg = "$ir out of $tr leads asigned.";
+		}else{
+			echo $msg = "Failed ! 0 lead found.";
+		}
+  }
+	public function UnAsignAllLeadByDate()
+  {
+    $start_date = $this->input->post('start_date');
+    $end_date = $this->input->post('end_date');
+    $to = $this->input->post('to');
+		
+		$wd['created_on >='] = $start_date;
+		$wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+		
+    $leads = $this->mm->getAllData7($wd, 'tbl_users');
+		if($leads){
+			$tr = 0;
+			$ir = 0;
+			foreach ($leads as $row) {
+				$tr++;
+				$chk = $this->mm->getCount(['clr_id' => $to, 'std_id' => $row->id], 'asigned_leads');
+				if ($chk > 0) {
+					$where = [
+						'std_id' => $row->id,
+						'clr_id' => $to,
+					];
+					$this->mm->deleteByWhere($where, 'asigned_leads');
+					$ir++;
+				}
+			}
+			echo $msg = "$ir out of $tr leads deleted succesfully.";
+		}else{
+			echo $msg = "Failed ! 0 lead found.";
+		}
   }
 
 	public function Departments()

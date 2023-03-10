@@ -28,12 +28,12 @@ if ($this->uri->segment(4)) {
                       <div class="row">
                         <div class="form-group col-md-4 col-sm-12">
                           <label class="form-label sr-onl" for="start_date">From</label>
-                          <input name="start_date"  class="form-control" type="date" id="start_date">
+                          <input name="start_date"  class="form-control" type="date" id="start_date" max="<?php echo date('Y-m-d'); ?>">
                           <span id="errsd" class="text-danger"></span>
                         </div>
                         <div class="form-group col-md-4 col-sm-12">
                           <label class="form-label sr-onl" for="end_date">To</label>
-                          <input name="end_date"  class="form-control" type="date" id="end_date">
+                          <input name="end_date"  class="form-control" type="date" id="end_date" max="<?php echo date('Y-m-d'); ?>">
                           <span id="erred" class="text-danger"></span>
                         </div>
                       </div>
@@ -49,6 +49,10 @@ if ($this->uri->segment(4)) {
 
                         <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Asign all leads to other emp" id="AsignBtn">
                           Asign
+                        </a>
+
+                        <a onclick="showEmpList2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning" value="delete" title="un-asign all leads to other emp" id="AsignBtn">
+                          Un-Asign
                         </a>
 
                       </div>
@@ -72,6 +76,25 @@ if ($this->uri->segment(4)) {
                           <a onclick="AsignLeads('<?php echo $frnchs->id; ?>')" href="javascript:void()" id="empBtn<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($frnchs->name); ?></a>
                         <?php } ?>
                       </div>
+                      <div class="hidden-btn w100 float-left sbmtBtndiv" id="allEmpList2">
+                        <hr>
+                        <h3 class="text-info">Counsellor</h3>
+                        <?php
+                        $cnslr = $this->mm->getAllData7(['role' => 'counsellor'], 'users');
+                        foreach ($cnslr as $cnslr) {
+                        ?>
+                          <a onclick="UnAsignLeads('<?php echo $cnslr->id; ?>')" href="javascript:void()" id="empBtnT<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($cnslr->name); ?></a>
+                        <?php } ?>
+
+                        <hr>
+                        <h3 class="text-info">Franchisor</h3>
+                        <?php
+                        $frnchs = $this->mm->getAllData7(['role' => 'franchise'], 'users');
+                        foreach ($frnchs as $frnchs) {
+                        ?>
+                          <a onclick="UnAsignLeads('<?php echo $frnchs->id; ?>')" href="javascript:void()" id="empBtnT<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($frnchs->name); ?></a>
+                        <?php } ?>
+                      </div>
                   </div>
                 </div>
               </div>
@@ -88,6 +111,9 @@ if ($this->uri->segment(4)) {
   function showEmpList() {
     $("#allEmpList").toggle();
   }
+  function showEmpList2() {
+    $("#allEmpList2").toggle();
+  }
 
   function AsignLeads(to) {
     var start_date = $("#start_date").val();
@@ -97,7 +123,7 @@ if ($this->uri->segment(4)) {
       var deleteConfirm = confirm("Are you sure? All leads will be assigned.");
       if (deleteConfirm == true) {
         return new Promise(function(resolve, reject) {
-          $("#AsignBtn").text('Asigning...');
+          $("#cAsignLeadCount").text('Asigning...');
           setTimeout(() => {
             $.ajax({
               url: "<?php echo base_url('Admin/AsignAllLeadByDate'); ?>",
@@ -110,9 +136,48 @@ if ($this->uri->segment(4)) {
               success: function(data) {
                 //alert(data);
                 $("#cAsignLeadCount").text(data);
+                $("#empBtn"+to).attr("class","btn btn-sm btn-success");
               }
             }).fail(err => {
-
+              console('Failed');
+            });
+          }, 2000);
+        });
+      }
+    }else{
+      if(start_date==''){
+        $("#errsd").text('Please select start date');
+      }
+      if(end_date==''){
+        $("#erred").text('Please select end date');
+      }
+    }
+  }
+  function UnAsignLeads(to) {
+    var start_date = $("#start_date").val();
+    var end_date = $("#end_date").val();
+    //alert(`${start_date} ${to}`);
+    if(start_date != '' && end_date != ''){
+      var deleteConfirm = confirm("Are you sure? All leads will be un-asigned.");
+      if (deleteConfirm == true) {
+        return new Promise(function(resolve, reject) {
+          $("#cAsignLeadCount").text('Finding...');
+          setTimeout(() => {
+            $.ajax({
+              url: "<?php echo base_url('Admin/UnAsignAllLeadByDate'); ?>",
+              method: "POST",
+              data: {
+                start_date: start_date,
+                end_date: end_date,
+                to: to,
+              },
+              success: function(data) {
+                //alert(data);
+                $("#cAsignLeadCount").text(data);
+                $("#empBtnT"+to).attr("class","btn btn-sm btn-success");
+              }
+            }).fail(err => {
+              console('Failed');
             });
           }, 2000);
         });
