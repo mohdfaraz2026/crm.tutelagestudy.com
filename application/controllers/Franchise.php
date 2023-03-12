@@ -170,7 +170,7 @@ class Franchise extends CI_Controller
 		);
 		$this->mm->addData($arr3, 'asigned_leads');
 		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
-		redirect($this->input->post('retpath'));
+		redirect(base_url('franchise/add-leads'));
 	}
 	public function	updateStudentLeads()
 	{
@@ -196,7 +196,7 @@ class Franchise extends CI_Controller
 		);
 		$this->mm->updateData($arr, $this->input->post('id'), $tbl);
 		$this->session->set_flashdata('smsg', 'Record updated Sucessfully.');
-		redirect(base_url() . 'franchise/StudentLeads/new');
+		redirect(base_url('franchise/add-leads'));
 	}
 	public function DeleteStudentLeads()
 	{
@@ -1852,4 +1852,14 @@ class Franchise extends CI_Controller
     $this->load->view('common/studentprofile');
     $this->load->view('franchise/footer');
   }
+	public function addLeads()
+	{
+		$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+		$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
+		
+		$this->load->view('franchise/header');
+		$this->load->view('franchise/add-leads');
+		$this->load->view('franchise/footer');
+		
+	}
 }

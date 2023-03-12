@@ -20,11 +20,11 @@ $leadtype = $this->mm->getLeadtype();
             <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">
               <?php echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add' . ' Students'; ?>
             </h5>
-            <div style="float:right;" class="mb-3">
+            <!-- <div style="float:right;" class="mb-3">
               <a href="<?php echo base_url('Counsellor/StudentLeads/new'); ?>" data-toggle="tooltip"
                 class="btn btn-success btn-sm" title="All Leads"><i class="align-middle" data-feather="list"></i>
                 Leads</a>
-            </div>
+            </div> -->
           </div>
           <div class="card-body csvDiv mydiv">
             <form method="post" id="import_csv" enctype="multipart/form-data">

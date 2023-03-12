@@ -123,7 +123,7 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
               <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
             </a>
             <ul id="newleads" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Franchise/add_leads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add leads</a>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('franchise/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add leads</a>
               </li>
               <?php
               $rows = $this->fm->getUserDepartment($consdet->id);
