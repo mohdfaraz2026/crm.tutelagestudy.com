@@ -515,6 +515,19 @@
                   <input type="text" class="form-control" name="degree_name" id="degree_name"
                     placeholder="Enter Degree Name">
                 </div>
+                <div class="form-group col-md-3 col-sm-12">
+                  <label class="form-label sr-onl" for="study_mode">Study Mode<span
+                      class="rqr">*</span></label>
+                  <select name="study_mode" id="study_mode" class="form-control select2" required>
+                    <option value="">Select</option>
+                    <?php
+                    $loe = ['Full Time', 'Part Time', 'Online'];
+                    foreach ($loe as $c) {
+                    ?>
+                    <option value="<?php echo $c; ?>"><?php echo $c; ?></option>
+                    <?php } ?>
+                  </select>
+                </div>
               </div>
               <div class="row">
                 <div class="form-group col-md-3 col-sm-12">
@@ -685,6 +698,18 @@
                     <label class="form-label sr-onl" for="degree_name">Degree Name</label>
                     <input type="text" class="form-control" name="degree_name" value="<?php echo $row->degree_name; ?>"
                       placeholder="Enter Degree Name">
+                  </div>
+                  <div class="form-group col-md-3 col-sm-12">
+                    <label class="form-label sr-onl" for="study_mode">Study Mode<span class="rqr">*</span></label>
+                    <select name="study_mode" class="form-control select2" required>
+                      <option value="">Select</option>
+                      <?php
+                      $loe = ['Full Time', 'Part Time', 'Online'];
+                      foreach ($loe as $c) {
+                      ?>
+                      <option value="<?php echo $c; ?>" <?php echo $row->study_mode == $c ? 'Selected' : ''; ?>><?php echo $c; ?></option>
+                      <?php } ?>
+                    </select>
                   </div>
                 </div>
                 <div class="row">
