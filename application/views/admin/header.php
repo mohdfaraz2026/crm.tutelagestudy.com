@@ -85,6 +85,9 @@ $project = $this->mm->getUserDetails($id);
 			height: 18px;
 			vertical-align: middle;
 		}
+		.hide-this {
+			display: none;
+		}
 	</style>
 </head>
 

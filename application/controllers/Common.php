@@ -432,6 +432,17 @@ class Common extends CI_Controller
 			}
 		}
 	}
+	public function getLastComment()
+	{
+		if ($this->input->post('std_id')) {
+			$std_id = $this->input->post('std_id');
+			$wcmnt = ['std_id' => $std_id];
+			$lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+			if ($lc != false) {
+				echo $lc->comment;
+			}
+		}
+	}
 	
 	
 	public function fetchLastReminder()
@@ -1337,6 +1348,7 @@ class Common extends CI_Controller
 				$arrr['lead_status'] = $lead_status;
 				$arrr['lead_sub_status'] = $lead_sub_status;
 				$arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
+				$arrr['call_answered_status'] = $this->input->post('call_answered_status');
 				if ($leadsubsts->move_to != null) {
 					$lt = $this->mm->getDataById($leadsubsts->move_to, 'tbl_leadtype');
 					$arrr['lead_type'] = $lt->slug;
@@ -1360,6 +1372,7 @@ class Common extends CI_Controller
 				'f_status' => $this->input->post('status'),
 				'followup_date' => $this->input->post('followup_date'),
 				'description' => $this->input->post('description'),
+				'call_answered_status' => $this->input->post('call_answered_status'),
 				'status' => '0',
 				'created_on' => date('Y-m-d H:i:s')
 			);
@@ -1388,6 +1401,15 @@ class Common extends CI_Controller
 
 		echo $sc > 0 ? 'success' : 'failed';
 	}
+	public function getLastCAS()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['id' => $std_id];
+      $lc = $this->mm->getAllData10($wcmnt, 'tbl_users');
+      echo $lc->call_answered_status;
+    }
+  }
 	public function fetchLastStatus()
 	{
 		if ($this->input->post('std_id')) {
@@ -1409,14 +1431,33 @@ class Common extends CI_Controller
 	}
 	public function getLeadSubStatus()
 	{
+		$id = $_REQUEST['id'];
+		$lead = $this->mm->getUserDetails3(['id' => $id], 'tbl_users');
+		$ls = $lead->lead_sub_status;
+
 		if ($this->input->post('lead_status')) {
 			$leadss = $this->mm->getAllData7(['status_id' => $this->input->post('lead_status')], 'tbl_leadsubstatus');
 			$output = '<option value="">Select</option>';
 			foreach ($leadss as $row) {
-				$output .= '<option value="' . $row->sub_status . '">' . $row->sub_status . '</option>';
+				$sel = $ls==$row->sub_status?'Selected':'';
+				$output .= '<option value="' . $row->sub_status . '" '.$sel.'>' . $row->sub_status . '</option>';
 			}
 			echo $output;
 		}
+	}
+	public function getLFS()
+	{
+		$id = $_REQUEST['id'];
+		$lead = $this->mm->getUserDetails3(['id' => $id], 'tbl_users');
+		$ls = $lead->lead_follow_status;
+		
+		$lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
+		$output = '<option value="">Select</option>';
+		foreach ($lfs as $row) {
+			$sel = $ls==$row->id?'Selected':'';
+			$output .= '<option value="' . $row->id . '" '.$sel.'>' . $row->status . '</option>';
+		}
+		echo $output;
 	}
 	public function getLeadSubStatus2()
 	{
@@ -1489,13 +1530,15 @@ class Common extends CI_Controller
 		//echo json_encode($leadss);
 		$output = '<option value="">Select</option>';
 		foreach ($leadss as $row) {
-			$output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
+			$sel = $ls==$row->title?'Selected':'';
+			$output .= '<option value="' . $row->id . '" '.$sel.'>' . $row->title . '</option>';
 		}
 
 		if (count($leadss) < 3) {
 			$leadss = $this->mm->getStdLeadSts('0', '2');
 			foreach ($leadss as $row) {
-				$output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
+				$sel = $ls==$row->title?'Selected':'';
+				$output .= '<option value="' . $row->id . '" '.$sel.'>' . $row->title . '</option>';
 			}
 		}
 		echo $output;

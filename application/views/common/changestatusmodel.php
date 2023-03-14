@@ -34,13 +34,18 @@
                       <label class="form-label sr-onl" for="lead_follow_status">Lead Followup Status <span class="text-danger">*</span></label>
                       <select name="lead_follow_status" id="lead_follow_status" class="form-control select2" required>
                         <option value="">Select</option>
-                        <?php
-                        $lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
-                        foreach ($lfs as $row) {
-                        ?>
-                          <option value="<?php echo $row->id; ?>"><?php echo $row->status; ?></option>
-                        <?php } ?>
                       </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label class="form-label sr-onl" for="call_answered_status">&nbsp</label>
+                      <!-- 
+                      <input type="checkbox" name="call_answered_status" id="call_answered_status" class="form-control" required> -->
+                      <label class="form-check">
+                        <input class="form-check-input" type="checkbox" name="call_answered_status" id="call_answered_status" value="1">
+                        <span class="form-check-label">
+                          Call Not Answered
+                        </span>
+                      </label>
                     </div>
                   </div>
                   <hr>
@@ -86,9 +91,8 @@
                   <h5>Comments</h5>
                   <div class="row">
                     <div class="form-group col-md-12 col-sm-12">
-                      <label class="form-label sr-onl" for="comment">comment <span class="text-danger">*</span></label>
-                      <textarea rows="6" class="form-control mb-2 mr-sm-2" id="comment" name="comment"
-                        placeholder="Add Comment" required></textarea>
+                      <label class="form-label sr-onl" for="form_comment">comment <span class="text-danger">*</span></label>
+                      <textarea rows="6" class="form-control mb-2 mr-sm-2" id="form_comment" name="comment" placeholder="Add Comment" required></textarea>
                     </div>
                   </div>
                   <div class="row">
@@ -121,6 +125,9 @@
         //alert(result);
         $('#lead_status').html(result);
         $('#lead_sub_status').html('<option value="">Select</option>');
+        getLeadSubStatus();
+        getLastComment(id);
+        getLFS(id);
       }
     })
   }
@@ -142,6 +149,7 @@
           fetchLastLFS(std_id);
           fetchLastFollowup(std_id);
           fetchLastComment(std_id);
+          getLastCAS(std_id);
           if (result == 'success') {
             var msg = 'Status has been updated successfully.';
             var ty = 'success';
@@ -154,19 +162,57 @@
       })
     });
     $('#lead_status').on('change', function(event) {
-      var lead_status = $('#lead_status').val();
-      $.ajax({
-        url: "<?php echo base_url(); ?>Common/getLeadSubStatus",
-        method: "POST",
-        data: {
-          lead_status: lead_status
-        },
-        success: function(result) {
-          $('#lead_sub_status').html(result);
-        }
-      })
+      getLeadSubStatus();
     });
   });
+
+  function getLeadSubStatus() {
+    var lead_status = $('#lead_status').val();
+    var id = $('#csId').val();
+    //alert(id);
+    $.ajax({
+      url: "<?php echo base_url(); ?>Common/getLeadSubStatus",
+      method: "POST",
+      data: {
+        id: id,
+        lead_status: lead_status,
+      },
+      success: function(result) {
+        $('#lead_sub_status').html(result);
+      }
+    })
+  }
+  function getLastCAS(id) {
+    //alert(id);
+    $.ajax({
+      url: "<?php echo base_url(); ?>Common/getLastCAS",
+      method: "POST",
+      data: {
+        std_id: id
+      },
+      success: function(data) {
+        //alert(data);
+        if(data==1){
+          $('#cas' + id).show();
+        }else{
+          $('#cas' + id).hide();
+        }
+      }
+    });
+  }
+  function getLFS(id) {
+    //alert(id);
+    $.ajax({
+      url: "<?php echo base_url(); ?>Common/getLFS",
+      method: "POST",
+      data: {
+        id: id,
+      },
+      success: function(result) {
+        $('#lead_follow_status').html(result);
+      }
+    })
+  }
 
   function showToast(msg, ty) {
     var message = msg;
@@ -244,6 +290,23 @@
         success: function(data) {
           //alert(data);
           $('#commenttd' + id).html(data);
+        }
+      });
+    }
+  }
+
+  function getLastComment(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/getLastComment",
+        method: "POST",
+        data: {
+          std_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#form_comment').val(data);
         }
       });
     }

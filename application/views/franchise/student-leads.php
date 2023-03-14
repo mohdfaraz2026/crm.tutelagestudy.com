@@ -209,6 +209,10 @@
                             </div>
                           </div>
                           &nbsp;
+                          <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status==1?'':'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
+                            <i class="align-middle" data-feather="phone-missed"></i>
+                          </span>
+                          &nbsp;
                           <div class="btn btn-sm btn-outline-info">
                             <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
                               <span id="lsspan<?php echo $row->id; ?>">
