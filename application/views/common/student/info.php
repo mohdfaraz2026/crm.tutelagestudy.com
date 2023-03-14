@@ -595,8 +595,8 @@
           </div>
           <div id="schoolattendedtbl">
             <?php
-            $schools = $this->mm->getAllData7(['std_id' => $student->id], 'tbl_schoolattended');
-            foreach ($schools as $row) {
+              $schools = $this->mm->getAllData7(['std_id' => $student->id], 'tbl_schoolattended');
+              foreach ($schools as $row) {
             ?>
             <div class="row" id="schitem<?php echo $row->id; ?>">
               <div class="col-md-4">
