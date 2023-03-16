@@ -1853,7 +1853,7 @@ class Counsellor extends CI_Controller
 		);
 		$this->mm->addData($arr3, 'asigned_leads');
 		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
-		redirect(base_url('Counsellor/add-leads'));
+		redirect(base_url('counsellor/add-leads'));
 	}
 	public function Leave()
 	{
