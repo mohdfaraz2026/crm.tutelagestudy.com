@@ -151,7 +151,40 @@ class Api extends CI_Controller
 			'neet_qualified' => $_POST['neet_qualified'],
 			'intrested_course' => $_POST['question'],
 			'question' => $_POST['question'],
-			'source_url' => $_POST['source_url'],
+			'source_url' => $_POST['page_url'],
+			'event' => 'Tutelage Study',
+		];
+		$done = $this->api_model->submitTSWLead($data);
+		$last_id = $this->db->insert_id();
+		if ($tids == true) {
+			foreach ($tids as $tid) {
+				$arr = [
+					'std_id' => $last_id,
+					'clr_id' => $tid->id,
+					'status' => '1',
+				];
+				$this->mm->addData($arr, 'asigned_leads');
+			}
+		}
+		if ($done == true) {
+			$array = ['success'  => true];
+		} else {
+			$array = ['success'  => false];
+		}
+		echo json_encode($array, true);
+	}
+	function submitDestinationInquiryFromTutelageWeb()
+	{
+		$tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+		$data = [
+			'name' => $_POST['name'],
+			'email' => $_POST['email'],
+			'mobile' => $_POST['c_code'] . $_POST['mobile'],
+			'country' => $_POST['nationality'],
+			'nationality' => $_POST['nationality'],
+			'intrested_course' => $_POST['destination'],
+			'preferred_destination' => $_POST['destination'],
+			'source_url' => $_POST['page_url'],
 			'event' => 'Tutelage Study',
 		];
 		$done = $this->api_model->submitTSWLead($data);
