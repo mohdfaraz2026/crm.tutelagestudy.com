@@ -1,3 +1,13 @@
+<?php
+$alasd = [];
+if ($this->uri->segment(3) == 'update') {
+  $asdep = $this->mm->getAllData7(['user_id' => $rec->id], 'asign_departments');
+  foreach ($asdep as $ad) {
+    $alasd[] = $ad->department_id;
+  }
+  //printArray($alasd);
+}
+?>
 <main class="content">
   <div class="container-fluid p-0">
     <?php
@@ -72,14 +82,15 @@
                         id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
                     </div>
                     <?php } ?>
-                    <div class="form-group col-md-3 col-sm-12">
+                    <div class="form-group col-md-9 col-sm-12">
                       <label class="form-label sr-onl" for="department_id">Select Department</label>
                       <select name="department_id[]" id="department_id" class="form-control select2" data-toggle="select2" multiple>
                         <?php
+
                         $depart = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
                         foreach ($depart as $row) {
                         ?>
-                          <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>
+                          <option value="<?php echo $row->id; ?>" <?php echo $this->uri->segment(3) == 'update' && in_array($row->id, $alasd) ? 'selected' : ''; ?>><?php echo $row->name; ?></option>
                         <?php } ?>
                       </select>
                     </div>
