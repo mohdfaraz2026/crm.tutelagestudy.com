@@ -123,7 +123,12 @@ div.carda {
 	      <div class="col-12 col-lg-12 col-xl-12 d-flex">
 	        <div class="card flex-fill">
 	          <div class="card-header">
-	            <h5 class="card-title mb-0">Follow Up Track</h5>
+						<h5 class="card-title mb-0">
+              Follow Up Track
+              <span class="fright">
+                <a href="<?php echo base_url('admin/leads-details'); ?>" class="btn btn-sm btn-primary">Lead Details</a>
+              </span>
+            </h5>
 	          </div>
 	          <table id="datatables-dashboard-products" class="table table-striped my-0">
 	            <thead>

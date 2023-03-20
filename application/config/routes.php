@@ -53,6 +53,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['admin/leads'] = 'AdminStudentLeads/leads';
 $route['admin/leads/(:any)'] = 'AdminStudentLeads/leads/$1';
 $route['admin/leads/(:any)/(:any)'] = 'AdminStudentLeads/leads/$1/$2';
+$route['admin/leads-details'] = 'Admin/leadStatics';
 
 // Agent
 $route['agent-login']='AgentLogin/login';

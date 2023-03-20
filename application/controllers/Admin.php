@@ -3647,4 +3647,10 @@ class Admin extends CI_Controller
     $this->load->view('common/studentprofile', $data);
     $this->load->view('admin/footer');
   }
+	public function leadStatics()
+  {
+    $this->load->view('admin/header');
+    $this->load->view('common/lead-details');
+    $this->load->view('admin/footer');
+  }
 }

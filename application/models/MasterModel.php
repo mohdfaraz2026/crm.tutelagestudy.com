@@ -96,6 +96,17 @@ class MasterModel extends CI_Model
 		return true;
 	}
 
+	public function countOtherLead($wherenotin, $where, $tbl)
+  {
+    $this->db->where_not_in('event', $wherenotin);
+    $this->db->where($where);
+    $query = $this->db->get($tbl);
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
 
 	public function getCount($where, $tbl)
 	{
@@ -137,7 +148,7 @@ class MasterModel extends CI_Model
 		if ($query->num_rows() > 0) {
 			return $query->num_rows();
 		} else {
-			return false;
+			return $query->num_rows();
 		}
 	}
 

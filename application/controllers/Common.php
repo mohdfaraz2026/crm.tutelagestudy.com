@@ -2158,4 +2158,113 @@ class Common extends CI_Controller
 			echo $output;
 		}
 	}
+
+	public function getTodayLeadCount()
+  {
+    $created_at = date('Y-m-d');
+    $wc['created_on >='] = $created_at;
+    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+
+    echo $this->mm->getCount($wc, 'tbl_users');
+  }
+  public function getLastWeekLeadCount()
+  {
+    $created_at = date('Y-m-d');
+    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
+    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+
+    echo $this->mm->getCount($wc, 'tbl_users');
+  }
+  public function getLastMonthLeadCount()
+  {
+    $created_at = date('Y-m-d');
+    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
+    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+
+    echo $this->mm->getCount($wc, 'tbl_users');
+  }
+  public function getTotalLeadCount()
+  {
+    echo $this->mm->getTotalCount('tbl_users');
+  }
+  public function countLeadbyDate()
+  {
+    $start_date = $_POST['start_date'];
+    $end_date = $_POST['end_date'];
+    $wc['created_on >='] = $start_date;
+    $wc['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+
+    echo $this->mm->getCount($wc, 'tbl_users');
+  }
+
+  public function countLeadbyDateWeb()
+  {
+    $start_date = $_POST['start_date'];
+    $end_date = $_POST['end_date'];
+    $wc['created_on >='] = $start_date;
+    $wc['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+
+    if ($_POST['value'] == 'other') {
+      $notin = ['Tutelage Study'];
+      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+    } else {
+      $wc['event'] = $_POST['value'];
+      echo $this->mm->getCount($wc, 'tbl_users');
+    }
+  }
+
+
+  public function getTodayLeadCountByWeb()
+  {
+    $created_at = date('Y-m-d');
+    $wc['created_on >='] = $created_at;
+    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+
+    if ($_POST['value'] == 'other') {
+      $notin = ['Tutelage Study'];
+      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+    } else {
+      $wc['event'] = $_POST['value'];
+      echo $this->mm->getCount($wc, 'tbl_users');
+    }
+  }
+  public function getLastWeekLeadCountByWeb()
+  {
+    $created_at = date('Y-m-d');
+    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
+    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+
+    if ($_POST['value'] == 'other') {
+      $notin = ['Tutelage Study'];
+      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+    } else {
+      $wc['event'] = $_POST['value'];
+      echo $this->mm->getCount($wc, 'tbl_users');
+    }
+  }
+  public function getLastMonthLeadCountByWeb()
+  {
+    $created_at = date('Y-m-d');
+    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
+    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+
+    if ($_POST['value'] == 'other') {
+      $notin = ['Tutelage Study'];
+      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+    } else {
+      $wc['event'] = $_POST['value'];
+      echo $this->mm->getCount($wc, 'tbl_users');
+    }
+  }
+  public function getTotalLeadCountByWeb()
+  {
+    $wc['id !='] = '0';
+    if ($_POST['value'] == 'other') {
+      $notin = ['Tutelage Study'];
+      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+    } else {
+      $wc['event'] = $_POST['value'];
+      echo $this->mm->getCount($wc, 'tbl_users');
+    }
+  }
 }
