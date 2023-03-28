@@ -2267,4 +2267,113 @@ class Common extends CI_Controller
       echo $this->mm->getCount($wc, 'tbl_users');
     }
   }
+
+
+	public function updateEmpDetail()
+  {
+    $tbl = 'users';
+    $arr = array();
+    foreach ($_POST as $key => $value) {
+      $arr[$key] = $value;
+    }
+    $done = $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    echo $done?'success':'failed';
+  }
+  public function addFB()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'user_family_backgrounds';
+    $arr = array();
+    foreach ($_POST as $key => $value) {
+      $arr[$key] = $value;
+    }
+    $done = $this->mm->addData($arr, $tbl);
+    $this->session->set_flashdata('smsg', 'Record added Sucessfully');
+    //redirect(base_url($this->input->post('retpath')));
+		echo $done?'success':'failed';
+  }
+  public function updFB()
+  {
+    // printArray($_POST);
+    // die;
+    $tbl = 'user_family_backgrounds';
+    $arr = array();
+    foreach ($_POST as $key => $value) {
+      $arr[$key] = $value;
+    }
+    $done = $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+    $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    echo $done?'success':'failed';
+  }
+
+	public function getFBUpdInfo()
+	{
+		if ($this->input->post('id')) {
+			$id = $this->input->post('id');
+			$student = $this->mm->getDataById($id, 'user_family_backgrounds');
+
+			$output = '<div class="form-group col-md-3 col-sm-12">
+			<label class="form-label sr-onl" for="relation">Relation<span class="rqr">*</span></label>
+			<select name="relation" id="relation" class="form-control select2"
+				required>
+				<option value="">Select</option>';
+				
+			$relations = ['Father','Mother','Brother','Sister','Spouse'];
+			foreach ($relations as $c) {
+				$selected = $c==$student->relation?'selected':'';
+				$output .= '<option value="'.$c.'" '.$selected.'>'.$c.'</option>';
+			}
+			$output .= '</select>
+		</div>
+		<div class="form-group col-md-3 col-sm-12">
+			<label class="form-label sr-onl" for="name">Name <span class="rqr">*</span></label>
+			<input type="text" class="form-control" name="name" id="name" value="'.$student->name.'" placeholder="Enter Name" required>
+		</div>
+		<div class="form-group col-md-3 col-sm-12">
+			<label class="form-label sr-onl" for="email">Email</label>
+			<input type="email" class="form-control" name="email" id="email" value="'.$student->email.'" placeholder="Enter Email">
+		</div>
+		<div class="form-group col-md-3 col-sm-12">
+			<label class="form-label sr-onl" for="mobile">Mobile</label>
+			<input type="number" class="form-control" name="mobile" id="mobile" value="'.$student->mobile.'" placeholder="Enter Mobile" required>
+		</div>
+		<div class="form-group col-md-6 col-sm-12">
+			<label class="form-label sr-onl" for="address">Address</label>
+			<input type="text" class="form-control" name="address" id="address" value="'.$student->address.'" placeholder="Enter Address" >
+		</div>';
+
+			echo $output;
+		}
+	}
+
+	public function AddEmpDoc()
+	{
+		//print_r($_POST);print_r($_FILES);die();
+		$tbl = 'employee_documents';
+		$arr = [
+			'user_id' => $this->input->post('user_id'),
+			'document_name' => $this->input->post('document_name'),
+		];
+		if ($_FILES["files"]["name"] != '') {
+			$fname = slugify($this->input->post('document_name')). "_" . date("Ymd_His");
+			$ext = pathinfo($_FILES["files"]["name"], PATHINFO_EXTENSION);
+			$config1['upload_path'] = './uploads/empdocument/';
+			$config1['allowed_types'] = 'gif|jpg|png|jpeg|pdf|doc|docx';
+			$config1['file_name'] = $fname . '.' . $ext;
+			$this->load->library('upload', $config1);
+			if ($this->upload->do_upload('files')) {
+				$data1 = array('upload_data' => $this->upload->data());
+				$arr['file_path'] = base_url('uploads/empdocument/') . $data1['upload_data']['file_name'];
+				$arr['file_name'] = $data1['upload_data']['file_name'];
+			} else {
+				$this->session->set_flashdata('emsg', 'Corrupt file.');
+				redirect(base_url($this->input->post('retpath')));
+			}
+		}
+		$this->mm->addData($arr, $tbl);
+		$this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
+		redirect(base_url($this->input->post('retpath')));
+	}
 }

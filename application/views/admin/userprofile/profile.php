@@ -29,8 +29,8 @@ if ($this->uri->segment(4)) {
                 <a data-toggle="tooltip" onclick="setPageTab('info')" href="javascript:void()"
                   class="btn <?php echo $emp_page_tab == 'info' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm" title="View Details" id="info">Personal Info</a>
 
-                <a data-toggle="tooltip" onclick="setPageTab('document')" href="javascript:void()"
-                  class="btn <?php echo $emp_page_tab == 'document' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Document</a>
+                <!-- <a data-toggle="tooltip" onclick="setPageTab('document')" href="javascript:void()"
+                  class="btn <?php echo $emp_page_tab == 'document' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Document</a> -->
 
                 <a data-toggle="tooltip" onclick="setPageTab('login-detail')" href="javascript:void()"
                   class="btn <?php echo $emp_page_tab == 'login-detail' ? 'btn-success' : 'btn-outline-faraz'; ?> btn-sm">Login Detail</a>

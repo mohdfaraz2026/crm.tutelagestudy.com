@@ -199,7 +199,16 @@
                           <span class="badge badge-info" title="<?php echo $nameofc; ?>" data-toggle="tooltip"><?php echo $atc; ?></span>
                         <?php } ?>
 
-                        <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
+                        <?php
+                          if ($pcsr <= 50) {
+                            $perc = 'danger';
+                          } else if ($pcsr > 50 && $pcsr <= 70) {
+                            $perc = 'warning';
+                          } else if ($pcsr > 80) {
+                            $perc = 'success';
+                          }
+                          ?>
+                          <span class="badge badge-<?php echo $perc; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
 
                         <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 

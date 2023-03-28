@@ -1,9 +1,9 @@
 <div class="card">
   <div class="card-header">
-    <h3 style="color:#cd2122" class="card-title">Task
+    <h3 style="color:#cd2122" class="card-title">Document
       <div style="float:right">
         <button onclick="showForm();" data-toggle="tooltip" class="btn btn-outline-success btn-sm updbtn"
-          title="Add Task"><i class="align-middle" data-feather="plus"></i></button>
+          title="Add Document"><i class="align-middle" data-feather="plus"></i></button>
         <button style="display:none;" onclick="showForm4();" data-toggle="tooltip"
           class="btn btn-outline-warning btn-sm updphotobtn" title="Cancel"><i class="align-middle"
             data-feather="x"></i></button>
