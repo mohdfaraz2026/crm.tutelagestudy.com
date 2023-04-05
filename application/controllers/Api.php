@@ -206,4 +206,25 @@ class Api extends CI_Controller
 		}
 		echo json_encode($array, true);
 	}
+
+	function createNewUser()
+	{
+		$data = [
+			'name' => $_POST['name'],
+			'email' => $_POST['email'],
+			'mobile' => $_POST['mobile'],
+			'role' => $_POST['role'],
+			'loginid' => $_POST['loginid'],
+			'password' => $_POST['password'],
+			'new_applicant' => $_POST['new_applicant'],
+			'status' => '1',
+		];
+		$done = $this->api_model->createNewUser($data);
+		if ($done == true) {
+			$array = ['success'  => true];
+		} else {
+			$array = ['success'  => false];
+		}
+		echo json_encode($array, true);
+	}
 }

@@ -25,6 +25,15 @@ class Api_model extends CI_Model
 			return false;
 		}
 	}
+	function createNewUser($data)
+	{
+		$this->db->insert('users', $data);
+		if ($this->db->affected_rows() > 0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 	function insert_api($data)
 	{

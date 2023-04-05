@@ -372,7 +372,7 @@
         </div>
         <!-- PREVIOUS EMPLOYER END -->
         <hr>
-        <!-- FAMILY BACKGROUND START -->
+        <!-- DOCUMENTS START -->
         <div class="hiddeb-btn">
           <div class="card-header">
             <h4>
@@ -457,7 +457,7 @@
             </div>
           </div>
         </div>
-        <!-- FAMILY BACKGROUND END -->
+        <!-- DOCUMENTS END -->
        <br>
        <br>
        <br>
