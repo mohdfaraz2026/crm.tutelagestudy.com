@@ -1109,6 +1109,7 @@ class Admin extends CI_Controller
 				'intrested_course' => $row["intrested_course"],
 				'approximate_budget' => $row["approximate_budget"],
 				'neet_qualified' => $row["neet_qualified"],
+				'event' => $row["source"],
 				'lead_type' => $row["lead-type"] == '' ? 'new' : $row["lead-type"],
 				'created_on' => date('Y-m-d H:i:s'),
 				'asign' => 1,

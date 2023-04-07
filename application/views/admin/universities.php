@@ -56,7 +56,7 @@ if (isset($_SESSION['bu_limit_per_page'])) {
                 </div>
                 <div class="form-group col-md-3">
                   <label class="form-label sr-onl" for="country">Country</label>
-                  <select class="form-control select2 mb-2 mr-sm-2" data-toggle="select2" id="country" name="country">
+                  <select class="form-control select2 mb-2 mr-sm-2" data-toggle="select2" id="country" name="country" required>
                     <option value="">Select Country..</option>
                     <?php
 										$oc = 'name';
@@ -75,13 +75,13 @@ if (isset($_SESSION['bu_limit_per_page'])) {
                   <label class="form-label sr-onl" for="intake">Intake</label>
                   <input type="text" class="form-control mb-2 mr-sm-2" id="intake" name="intake"
                     placeholder="Enter Intake"
-                    value="<?php echo $this->uri->segment(3) == 'update' ? $rec->intake : ''; ?>" required>
+                    value="<?php echo $this->uri->segment(3) == 'update' ? $rec->intake : ''; ?>" >
                 </div>
                 <div class="form-group col-md-3">
                   <label class="form-label" for="files">Upload Logo</label>
                   <input type="file" onChange="validateLogo(this.value)" class="form-control mb-2 mr-sm-2 files"
                     id="files" name="files" value="" multiple
-                    <?php echo $this->uri->segment(3) == 'update' ? '' : 'required'; ?>>
+                    <?php echo $this->uri->segment(3) == 'update' ? '' : 'require'; ?>>
                   <span id="logoSizeError" style="color:#000;font-weight:700"></span><span id="logoExtError"
                     style="color:#000;font-weight:700"></span>
                 </div>
@@ -105,7 +105,7 @@ if (isset($_SESSION['bu_limit_per_page'])) {
                 <div class="form-group col-md-3">
                   <label class="form-label sr-onl" for="inst_type">Institute type</label>
                   <select class="form-control mb-2 mr-sm-2 select2" id="inst_type" name="inst_type"
-                    placeholder="Select Institute Type" required>
+                    placeholder="Select Institute Type" >
                     <option value="">Select University Type..</option>
                     <option <?php echo $rec->inst_type == 'Public University' ? 'Selected' : ''; ?>>Public University
                     </option>
