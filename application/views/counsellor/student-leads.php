@@ -451,6 +451,10 @@
               <?php } ?>
               <div class="card-body">
                 <div style="display:none;" class="mb-3" id="submitBtn">
+                  <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto">
+                   Asign <i class="align-middle" data-feather="move"></i>
+                  </a>
+
                   <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
                   <button type="submit" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" name="btn_delete1" value="view" title="Send Email">Send Email</button>
                   <a onclick="ajaxBulkUpdate('called','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Mark as called" value="markcall"><i class="align-middle" data-feather="phone"></i></a>
@@ -461,13 +465,10 @@
 
                   <a onclick="ajaxBulkUpdate('wapp','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Remove from Whatsapp" value="uwapp"><i class="align-middle fab fa-fw fa-whatsapp-square"></i></a>
 
-                  <!-- <span class="hidden-btn" title="Add Comment" data-toggle="tooltip"><a href="javascript:void()" data-toggle="modal" data-target="#commentModel2" class="dropdown-ite btn  btn-sm btn-outline-nazia"><i class="align-middle" data-feather="message-circle"></i></a></span>
+                  <a onclick="ajaxBulkDelete()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete">
+                    <i class="align-middle" data-feather="trash-2"></i> Delete
+                  </a>
 
-                <span class="hidden-btn" title="Add Follow-up" data-toggle="tooltip"><a href="javascript:void()" data-toggle="modal" data-target="#followUpModel2" class="dropdown-ite btn  btn-sm btn-outline-nazia" title="Add Comment"><i class="align-middle" data-feather="trending-up"></i></a></span>
-
-                <span class="hidden-btn" title="Change Status" data-toggle="tooltip"><a href="javascript:void()" data-toggle="modal" data-target="#changeStatusModelBulk" class="btn btn-sm  btn-sm btn-outline-info" title="Update Status">Status</a></span> -->
-
-                  <!-- <span title="Change Status" data-toggle="tooltip"><a href="javascript:void()" data-toggle="modal" data-target="#bulkFollowUp" class="btn btn-sm btn-outline-info" title="Update Status">Status</a></span> -->
                 </div>
                 <div style="display:none;" class="mb-3" id="ltypeBtnDiv">
                   <?php
@@ -476,6 +477,19 @@
                     <a onclick="ajaxBulkUpdate('lead_type','<?php echo $lt->slug; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> <?php echo ucwords($lt->title); ?></a>
                   <?php } ?>
                 </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv">
+                  <hr>
+                  <h3 class="text-info">Counsellor</h3>
+                  <?php
+                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1], 'users');
+                  foreach ($cnslr as $cnslr) {
+                  ?>
+                  <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')"
+                    href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip"
+                    class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                  <?php } ?>
+                </div>
+                <br>
               </div>
             </form>
           <?php } ?>
@@ -497,6 +511,71 @@ $this->load->view('common/bulk-follow-up');
 $this->load->view('common/update-info-model');
 ?>
 <script>
+  function showTeam() {
+    $('#CnslrBtnDiv').toggle();
+    $('#UniBtnDiv').toggle();
+    $('#frnchsBtnDiv').toggle();
+  }
+
+  function ajaxBulkDelete() {
+    var deleteConfirm = confirm("Are you sure?");
+    var clr_id = '<?php echo $this->session->userdata('userid'); ?>';
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      //$('#showImgPath').text(userid);
+      users_arr.push(userid);
+    });
+    if (deleteConfirm == true) {
+      $.ajax({
+        url: '<?= base_url() ?>/Counsellor/ajaxBulkDelete',
+        type: 'post',
+        data: {
+          ids: users_arr,
+          clr_id: clr_id,
+        },
+        success: function(response) {
+          var msg = 'Deleted successfully.';
+          var ty = 'success';
+          showToast(msg, ty);
+          location.reload(true);
+        }
+      });
+    }
+  }
+
+  function ajaxAsignLeads(clr_id, role, email_to) {
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      //$('#showImgPath').text(userid);
+      users_arr.push(userid);
+    });
+    $.ajax({
+      url: '<?= base_url() ?>/Counsellor/ajaxAsignLeads',
+      type: 'post',
+      data: {
+        ids: users_arr,
+        clr_id: clr_id,
+        role: role,
+        email_to: email_to
+      },
+      success: function(response) {
+        if (response > '0') {
+          $("#" + clr_id).attr("class", "btn btn-success");
+          var msg = response + ' leads has been asigned successfully.';
+          var ty = 'success';
+        } else if (response == 0) {
+          $("#" + clr_id).attr("class", "btn btn-sm btn-danger");
+          var msg = 'Leads already asigned.';
+          var ty = 'warning';
+        }
+        showToast(msg, ty);
+        //location.reload(true);
+      }
+    });
+  }
+
   function viewAllFollowUp(id) {
     //alert(id);
     if (id != '') {
@@ -566,7 +645,6 @@ $this->load->view('common/update-info-model');
       });
     }
   }
-
 
   function showcrsformtd(id) {
     $('#crstd' + id).hide();
@@ -666,6 +744,7 @@ $this->load->view('common/update-info-model');
   function reminderModelFunc(id) {
     $('#reminderId').val(id);
   }
+
   var moveToModelId;
 
   function moveModelFunc(id) {
@@ -796,8 +875,6 @@ $this->load->view('common/update-info-model');
     }
   }
 
-
-
   $(document).ready(function() {
     $('#limit_per_page').change(function() {
       var limit_per_page = $('#limit_per_page').val();
@@ -863,6 +940,7 @@ $this->load->view('common/update-info-model');
       }
     });
   });
+
   $(document).ready(function() {
     $('#check_all').on('click', function() {
       if (this.checked) {

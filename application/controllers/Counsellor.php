@@ -2011,5 +2011,44 @@ class Counsellor extends CI_Controller
     $this->load->view('common/studentprofile');
     $this->load->view('counsellor/footer');
   }
+	public function ajaxAsignLeads()
+	{
+		if ($this->input->post('ids')) {
+			$email_to = $this->input->post('email_to');
+			$role = $this->input->post('role');
+			$id = $this->input->post('ids');
+			$ir = 0;
+			for ($count = 0; $count < count($id); $count++) {
+				$web = array(
+					'clr_id' => $this->input->post('clr_id'),
+					'std_id' => $id[$count],
+				);
+				$checkAsignedLead = $this->mm->getCount($web, 'asigned_leads');
+				if ($checkAsignedLead == 0) {
+					$tbl = 'asigned_leads';
+					$arr = array(
+						'std_id' => $id[$count],
+						'clr_id' => $this->input->post('clr_id'),
+						'status' => '1',
+						'created_on' => date('Y-m-d H:i:s'),
+					);
+					$this->mm->addData($arr, 'asigned_leads');
+					$ir++;
+				}
+			}
+		}
+		echo $ir;
+	}
+	public function ajaxBulkDelete()
+	{
+		if ($this->input->post('ids')) {
+			$id = $this->input->post('ids');
+			for ($count = 0; $count < count($id); $count++) {
+				$web = ['clr_id' => $this->input->post('clr_id'),'std_id' => $id[$count]];
+				$tbl = 'asigned_leads';
+				$this->mm->deleteByWhere($web, $tbl);
+			}
+		}
+	}
 	
 }
