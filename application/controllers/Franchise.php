@@ -433,7 +433,7 @@ class Franchise extends CI_Controller
 	{
 		$file_data = $this->csvimport->get_array($_FILES["csv_file"]["tmp_name"]);
 		foreach ($file_data as $row) {
-			$data[] = array(
+			$arr = [
 				'name' =>	$row["name"],
 				'father' =>	$row["father"],
 				'mother' => $row["mother"],
@@ -455,9 +455,17 @@ class Franchise extends CI_Controller
 				'created_on' => date('Y-m-d H:i:s'),
 				'userid' => $this->session->userdata('userid'),
 				'asign' => 1
-			);
+			];
+			$this->mm->addData($arr, 'tbl_users');
+      $std_id = $this->db->insert_id();
+      $arr2 = [
+        'std_id' =>  $std_id,
+        'userid' =>  $this->session->userdata('userid'),
+        'comment' =>  $row["comment"],
+      ];
+      $this->mm->addData($arr2, 'tbl_comment');
 		}
-		$this->mm->insert($data);
+		//$this->mm->insert($data);
 		$ids = $this->mm->getAllData7(array('userid' => $this->session->userdata('userid'), 'asign' => 1), 'tbl_users');
 		foreach ($ids as $row) {
 			$web = array(
