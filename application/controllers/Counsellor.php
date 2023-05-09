@@ -159,12 +159,12 @@ class Counsellor extends CI_Controller
 	public function StudentLeads()
 	{
 		$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-		$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
-		if($leadcount>0){
+		$leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
+		if ($leadcount > 0) {
 			$this->load->view('counsellor/header');
 			$this->load->view('counsellor/studentleads');
 			$this->load->view('counsellor/footer');
-		}else{
+		} else {
 			redirect(base_url('Counsellor/'));
 		}
 	}
@@ -326,12 +326,12 @@ class Counsellor extends CI_Controller
 			$atf = explode(',', $this->input->post('pattachfile'));
 			// send mail
 			$config = array(
-          'protocol' => 'sendmail',
-          'mailtype' => 'html',
-          'charset' => 'utf-8',
-          'wordwrap' => TRUE,
-          'priority' => '1'
-        );
+				'protocol' => 'sendmail',
+				'mailtype' => 'html',
+				'charset' => 'utf-8',
+				'wordwrap' => TRUE,
+				'priority' => '1'
+			);
 
 			$dataMail = $arr3;
 
@@ -1528,13 +1528,13 @@ class Counsellor extends CI_Controller
 			$tbl = $this->input->post('tbl');
 			$col = $this->input->post('col');
 			$arr = [$col => $val];
-			
+
 			$where = [
 				'std_id' => $id,
 				'clr_id' => $this->session->userdata('userid')
 			];
 			$done = $this->mm->updateDataWhere($where, $arr, $tbl);
-			if($done){
+			if ($done) {
 				echo $this->mm->updateData($arr, $id, 'tbl_users');
 			}
 		}
@@ -1778,19 +1778,19 @@ class Counsellor extends CI_Controller
 				'approximate_budget' => $row["approximate_budget"],
 				'neet_qualified' => $row["neet_qualified"],
 				'event'	=> $row["source"],
-				'lead_type'	=> 'new',
+				'lead_type'	=> $row["lead_type"] ?? 'new',
 				'created_on' => date('Y-m-d H:i:s'),
 				'userid' => $this->session->userdata('userid'),
 				'asign' => 1
 			];
 			$this->mm->addData($arr, 'tbl_users');
-      $std_id = $this->db->insert_id();
-      $arr2 = [
-        'std_id' =>  $std_id,
-        'userid' =>  $this->session->userdata('userid'),
-        'comment' =>  $row["comment"],
-      ];
-      $this->mm->addData($arr2, 'tbl_comment');
+			$std_id = $this->db->insert_id();
+			$arr2 = [
+				'std_id' =>  $std_id,
+				'userid' =>  $this->session->userdata('userid'),
+				'comment' =>  $row["comment"],
+			];
+			$this->mm->addData($arr2, 'tbl_comment');
 		}
 		$this->session->set_flashdata('smsg', 'Data import Sucessfully');
 		//$this->mm->insert($data);
@@ -1954,12 +1954,12 @@ class Counsellor extends CI_Controller
 	public function addLeads()
 	{
 		$consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-		$leadcount = $this->mm->getCount(['clr_id'=>$consdet->id],'asigned_leads');
-		if($leadcount>0){
+		$leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
+		if ($leadcount > 0) {
 			$this->load->view('counsellor/header');
 			$this->load->view('counsellor/add-leads');
 			$this->load->view('counsellor/footer');
-		}else{
+		} else {
 			redirect(base_url('Counsellor/'));
 		}
 	}
@@ -1968,7 +1968,7 @@ class Counsellor extends CI_Controller
 	public function upload_document()
 	{
 		$tbl = 'user_documents';
-		$data['rows'] = $this->mm->getAllData7(['user_id'=>$this->session->userdata('userid')],$tbl);
+		$data['rows'] = $this->mm->getAllData7(['user_id' => $this->session->userdata('userid')], $tbl);
 		if ($this->uri->segment(2) == 'update') {
 			$data['rec'] = $this->mm->getDataById($this->uri->segment(3), $tbl);
 		}
@@ -2012,13 +2012,13 @@ class Counsellor extends CI_Controller
 		redirect(base_url('Counsellor/upload_document'));
 	}
 	public function student()
-  {
-    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
-    $data['userrole'] = 'counsellor';
-    $this->load->view('counsellor/header', $data);
-    $this->load->view('common/studentprofile');
-    $this->load->view('counsellor/footer');
-  }
+	{
+		$data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
+		$data['userrole'] = 'counsellor';
+		$this->load->view('counsellor/header', $data);
+		$this->load->view('common/studentprofile');
+		$this->load->view('counsellor/footer');
+	}
 	public function ajaxAsignLeads()
 	{
 		if ($this->input->post('ids')) {
@@ -2052,11 +2052,10 @@ class Counsellor extends CI_Controller
 		if ($this->input->post('ids')) {
 			$id = $this->input->post('ids');
 			for ($count = 0; $count < count($id); $count++) {
-				$web = ['clr_id' => $this->input->post('clr_id'),'std_id' => $id[$count]];
+				$web = ['clr_id' => $this->input->post('clr_id'), 'std_id' => $id[$count]];
 				$tbl = 'asigned_leads';
 				$this->mm->deleteByWhere($web, $tbl);
 			}
 		}
 	}
-	
 }
