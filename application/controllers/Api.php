@@ -4,227 +4,260 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class Api extends CI_Controller
 {
 
-	public function __construct()
-	{
-		parent::__construct();
-		$this->load->model('api_model');
-		$this->load->model('MasterModel', 'mm');
-		$this->load->library('form_validation');
-	}
+  public function __construct()
+  {
+    parent::__construct();
+    $this->load->model('api_model');
+    $this->load->model('MasterModel', 'mm');
+    $this->load->library('form_validation');
+  }
 
-	function index()
-	{
-		$data = $this->api_model->fetch_all();
-		echo json_encode($data->result_array());
-	}
+  function index()
+  {
+    $data = $this->api_model->fetch_all();
+    echo json_encode($data->result_array());
+  }
 
-	function insert()
-	{
-		$this->form_validation->set_rules("first_name", "First Name", "required");
-		$this->form_validation->set_rules("last_name", "Last Name", "required");
-		$array = array();
-		if ($this->form_validation->run()) {
-			$data = array(
-				'first_name' => trim($this->input->post('first_name')),
-				'last_name'  => trim($this->input->post('last_name'))
-			);
-			$this->api_model->insert_api($data);
-			$array = array(
-				'success'  => true
-			);
-		} else {
-			$array = array(
-				'error'    => true,
-				'first_name_error' => form_error('first_name'),
-				'last_name_error' => form_error('last_name')
-			);
-		}
-		echo json_encode($array, true);
-	}
+  function insert()
+  {
+    $this->form_validation->set_rules("first_name", "First Name", "required");
+    $this->form_validation->set_rules("last_name", "Last Name", "required");
+    $array = array();
+    if ($this->form_validation->run()) {
+      $data = array(
+        'first_name' => trim($this->input->post('first_name')),
+        'last_name'  => trim($this->input->post('last_name'))
+      );
+      $this->api_model->insert_api($data);
+      $array = array(
+        'success'  => true
+      );
+    } else {
+      $array = array(
+        'error'    => true,
+        'first_name_error' => form_error('first_name'),
+        'last_name_error' => form_error('last_name')
+      );
+    }
+    echo json_encode($array, true);
+  }
 
-	function fetch_single()
-	{
-		if ($this->input->post('id')) {
-			$data = $this->api_model->fetch_single_user($this->input->post('id'));
-			foreach ($data as $row) {
-				$output['first_name'] = $row["first_name"];
-				$output['last_name'] = $row["last_name"];
-			}
-			echo json_encode($output);
-		}
-	}
+  function fetch_single()
+  {
+    if ($this->input->post('id')) {
+      $data = $this->api_model->fetch_single_user($this->input->post('id'));
+      foreach ($data as $row) {
+        $output['first_name'] = $row["first_name"];
+        $output['last_name'] = $row["last_name"];
+      }
+      echo json_encode($output);
+    }
+  }
 
-	function update()
-	{
-		$this->form_validation->set_rules("first_name", "First Name", "required");
-		$this->form_validation->set_rules("last_name", "Last Name", "required");
-		$array = array();
-		if ($this->form_validation->run()) {
-			$data = array(
-				'first_name' => trim($this->input->post('first_name')),
-				'last_name'  => trim($this->input->post('last_name'))
-			);
-			$this->api_model->update_api($this->input->post('id'), $data);
-			$array = array(
-				'success'  => true
-			);
-		} else {
-			$array = array(
-				'error'    => true,
-				'first_name_error' => form_error('first_name'),
-				'last_name_error' => form_error('last_name')
-			);
-		}
-		echo json_encode($array, true);
-	}
+  function update()
+  {
+    $this->form_validation->set_rules("first_name", "First Name", "required");
+    $this->form_validation->set_rules("last_name", "Last Name", "required");
+    $array = array();
+    if ($this->form_validation->run()) {
+      $data = array(
+        'first_name' => trim($this->input->post('first_name')),
+        'last_name'  => trim($this->input->post('last_name'))
+      );
+      $this->api_model->update_api($this->input->post('id'), $data);
+      $array = array(
+        'success'  => true
+      );
+    } else {
+      $array = array(
+        'error'    => true,
+        'first_name_error' => form_error('first_name'),
+        'last_name_error' => form_error('last_name')
+      );
+    }
+    echo json_encode($array, true);
+  }
 
-	function delete()
-	{
-		if ($this->input->post('id')) {
-			if ($this->api_model->delete_single_user($this->input->post('id'))) {
-				$array = array(
-					'success' => true
-				);
-			} else {
-				$array = array(
-					'error' => true
-				);
-			}
-			echo json_encode($array);
-		}
-	}
-	function insertLead()
-	{
-		$pd = $_POST;
-		foreach ($pd as $key => $value) {
-			$data[$key] = $value;
-		}
-		//echo json_encode($data, true);
-		$data['created_on'] = date('Y-m-d H:i:s');
-		$this->api_model->insertLead($data);
-		$array = array(
-			'success'  => true
-		);
+  function delete()
+  {
+    if ($this->input->post('id')) {
+      if ($this->api_model->delete_single_user($this->input->post('id'))) {
+        $array = array(
+          'success' => true
+        );
+      } else {
+        $array = array(
+          'error' => true
+        );
+      }
+      echo json_encode($array);
+    }
+  }
+  function insertLead()
+  {
+    $pd = $_POST;
+    foreach ($pd as $key => $value) {
+      $data[$key] = $value;
+    }
+    //echo json_encode($data, true);
+    $data['created_on'] = date('Y-m-d H:i:s');
+    $this->api_model->insertLead($data);
+    $array = array(
+      'success'  => true
+    );
 
-		echo json_encode($array, true);
-	}
-	
-	function submitInquiryFromTutelageWeb()
-	{
-		$tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-		$data = [
-			'name' => $_POST['name'],
-			'email' => $_POST['email'],
-			'mobile' => $_POST['c_code'] . $_POST['mobile'],
-			'country' => 'Tutelage Study',
-			'nationality' => $_POST['nationality'],
-			'intrested_course' => $_POST['destination'],
-			'event' => 'Tutelage Study',
-		];
-		$done = $this->api_model->submitTSWLead($data);
-		$last_id = $this->db->insert_id();
-		if ($tids == true) {
-			foreach ($tids as $tid) {
-				$arr = [
-					'std_id' => $last_id,
-					'clr_id' => $tid->id,
-					'status' => '1',
-				];
-				$this->mm->addData($arr, 'asigned_leads');
-			}
-		}
-		if ($done == true) {
-			$array = ['success'  => true];
-		} else {
-			$array = ['success'  => false];
-		}
-		echo json_encode($array, true);
-	}
-	function submitNeetInquiryFromTutelageWeb()
-	{
-		$tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-		$data = [
-			'name' => $_POST['name'],
-			'email' => $_POST['email'],
-			'mobile' => $_POST['mobile'],
-			'state' => $_POST['state'],
-			'neet_qualified' => $_POST['neet_qualified'],
-			'intrested_course' => $_POST['question'],
-			'question' => $_POST['question'],
-			'source_url' => $_POST['page_url'],
-			'event' => 'Tutelage Study',
-		];
-		$done = $this->api_model->submitTSWLead($data);
-		$last_id = $this->db->insert_id();
-		if ($tids == true) {
-			foreach ($tids as $tid) {
-				$arr = [
-					'std_id' => $last_id,
-					'clr_id' => $tid->id,
-					'status' => '1',
-				];
-				$this->mm->addData($arr, 'asigned_leads');
-			}
-		}
-		if ($done == true) {
-			$array = ['success'  => true];
-		} else {
-			$array = ['success'  => false];
-		}
-		echo json_encode($array, true);
-	}
-	function submitDestinationInquiryFromTutelageWeb()
-	{
-		$tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-		$data = [
-			'name' => $_POST['name'],
-			'email' => $_POST['email'],
-			'mobile' => $_POST['c_code'] . $_POST['mobile'],
-			'country' => $_POST['nationality'],
-			'nationality' => $_POST['nationality'],
-			'intrested_course' => $_POST['destination'],
-			'preferred_destination' => $_POST['destination'],
-			'source_url' => $_POST['page_url'],
-			'event' => 'Tutelage Study',
-		];
-		$done = $this->api_model->submitTSWLead($data);
-		$last_id = $this->db->insert_id();
-		if ($tids == true) {
-			foreach ($tids as $tid) {
-				$arr = [
-					'std_id' => $last_id,
-					'clr_id' => $tid->id,
-					'status' => '1',
-				];
-				$this->mm->addData($arr, 'asigned_leads');
-			}
-		}
-		if ($done == true) {
-			$array = ['success'  => true];
-		} else {
-			$array = ['success'  => false];
-		}
-		echo json_encode($array, true);
-	}
+    echo json_encode($array, true);
+  }
 
-	function createNewUser()
-	{
-		$data = [
-			'name' => $_POST['name'],
-			'email' => $_POST['email'],
-			'mobile' => $_POST['mobile'],
-			'role' => $_POST['role'],
-			'loginid' => $_POST['loginid'],
-			'password' => $_POST['password'],
-			'new_applicant' => $_POST['new_applicant'],
-			'status' => '1',
-		];
-		$done = $this->api_model->createNewUser($data);
-		if ($done == true) {
-			$array = ['success'  => true];
-		} else {
-			$array = ['success'  => false];
-		}
-		echo json_encode($array, true);
-	}
+  function submitInquiryFromTutelageWeb()
+  {
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    $data = [
+      'name' => $_POST['name'],
+      'email' => $_POST['email'],
+      'mobile' => $_POST['c_code'] . $_POST['mobile'],
+      'country' => 'Tutelage Study',
+      'nationality' => $_POST['nationality'],
+      'intrested_course' => $_POST['destination'],
+      'event' => 'Tutelage Study',
+    ];
+    $done = $this->api_model->submitTSWLead($data);
+    $last_id = $this->db->insert_id();
+    if ($tids == true) {
+      foreach ($tids as $tid) {
+        $arr = [
+          'std_id' => $last_id,
+          'clr_id' => $tid->id,
+          'status' => '1',
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+      }
+    }
+    if ($done == true) {
+      $array = ['success'  => true];
+    } else {
+      $array = ['success'  => false];
+    }
+    echo json_encode($array, true);
+  }
+  function submitNeetInquiryFromTutelageWeb()
+  {
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    $data = [
+      'name' => $_POST['name'],
+      'email' => $_POST['email'],
+      'mobile' => $_POST['mobile'],
+      'state' => $_POST['state'],
+      'neet_qualified' => $_POST['neet_qualified'],
+      'intrested_course' => $_POST['question'],
+      'question' => $_POST['question'],
+      'source_url' => $_POST['page_url'],
+      'event' => 'Tutelage Study',
+    ];
+    $done = $this->api_model->submitTSWLead($data);
+    $last_id = $this->db->insert_id();
+    if ($tids == true) {
+      foreach ($tids as $tid) {
+        $arr = [
+          'std_id' => $last_id,
+          'clr_id' => $tid->id,
+          'status' => '1',
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+      }
+    }
+    if ($done == true) {
+      $array = ['success'  => true];
+    } else {
+      $array = ['success'  => false];
+    }
+    echo json_encode($array, true);
+  }
+  function submitDestinationInquiryFromTutelageWeb()
+  {
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    $data = [
+      'name' => $_POST['name'],
+      'email' => $_POST['email'],
+      'mobile' => $_POST['c_code'] . $_POST['mobile'],
+      'country' => $_POST['nationality'],
+      'nationality' => $_POST['nationality'],
+      'intrested_course' => $_POST['destination'],
+      'preferred_destination' => $_POST['destination'],
+      'source_url' => $_POST['page_url'],
+      'event' => 'Tutelage Study',
+    ];
+    $done = $this->api_model->submitTSWLead($data);
+    $last_id = $this->db->insert_id();
+    if ($tids == true) {
+      foreach ($tids as $tid) {
+        $arr = [
+          'std_id' => $last_id,
+          'clr_id' => $tid->id,
+          'status' => '1',
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+      }
+    }
+    if ($done == true) {
+      $array = ['success'  => true];
+    } else {
+      $array = ['success'  => false];
+    }
+    echo json_encode($array, true);
+  }
+
+  function submitBrochureInquiryFromTutelageWeb()
+  {
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    $data = [
+      'name' => $_POST['name'],
+      'email' => $_POST['email'],
+      'mobile' => $_POST['c_code'] . $_POST['mobile'],
+      'preferred_destination' => $_POST['destination'],
+      'intrested_course' => $_POST['destination'],
+      'intrested_university' => $_POST['intrested_university'],
+      'source_url' => $_POST['page_url'],
+      'event' => 'Brochure Request',
+    ];
+    $done = $this->api_model->submitTSWLead($data);
+    $last_id = $this->db->insert_id();
+    if ($tids == true) {
+      foreach ($tids as $tid) {
+        $arr = [
+          'std_id' => $last_id,
+          'clr_id' => $tid->id,
+          'status' => '1',
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+      }
+    }
+    if ($done == true) {
+      $array = ['success'  => true];
+    } else {
+      $array = ['success'  => false];
+    }
+    echo json_encode($array, true);
+  }
+
+  function createNewUser()
+  {
+    $data = [
+      'name' => $_POST['name'],
+      'email' => $_POST['email'],
+      'mobile' => $_POST['mobile'],
+      'role' => $_POST['role'],
+      'loginid' => $_POST['loginid'],
+      'password' => $_POST['password'],
+      'new_applicant' => $_POST['new_applicant'],
+      'status' => '1',
+    ];
+    $done = $this->api_model->createNewUser($data);
+    if ($done == true) {
+      $array = ['success'  => true];
+    } else {
+      $array = ['success'  => false];
+    }
+    echo json_encode($array, true);
+  }
 }
