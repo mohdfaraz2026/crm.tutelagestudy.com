@@ -11,21 +11,21 @@ if ($this->uri->segment(3) == 'update') {
 <main class="content">
   <div class="container-fluid p-0">
     <?php
-		if ($this->session->flashdata('smsg')) {
-		?>
-    <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
-      <div class="alert-icon">
-        <i class="far fa-fw fa-bell"></i>
+    if ($this->session->flashdata('smsg')) {
+    ?>
+      <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
+        <div class="alert-icon">
+          <i class="far fa-fw fa-bell"></i>
+        </div>
+        <div class="alert-message">
+          <strong>
+            <?php echo $this->session->flashdata('smsg'); ?>
+          </strong>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
       </div>
-      <div class="alert-message">
-        <strong>
-          <?php echo $this->session->flashdata('smsg'); ?>
-        </strong>
-      </div>
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
     <?php } ?>
 
     <div class="row">
@@ -34,25 +34,22 @@ if ($this->uri->segment(3) == 'update') {
           <div class="card-header" style="background-color:#fff">
             <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">
               <?php
-							echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add New' . ' Counsellor';
-							?></h5>
+              echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add New' . ' Counsellor';
+              ?></h5>
           </div>
           <div class="row">
             <div class="col-md-12">
               <div class="card-body">
-                <form
-                  action="<?php echo base_url($this->uri->segment(3) == 'update' ? 'Admin/updateCounsellor/' : 'Admin/addCounsellor/'); ?>"
-                  method="post" enctype="multipart/form-data">
+                <form action="<?php echo base_url($this->uri->segment(3) == 'update' ? 'Admin/updateCounsellor/' : 'Admin/addCounsellor/'); ?>" method="post" enctype="multipart/form-data">
                   <?php
-									if ($this->uri->segment(3) == 'update') {
-									?>
-                  <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
+                  if ($this->uri->segment(3) == 'update') {
+                  ?>
+                    <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
                   <?php } ?>
                   <div class="row">
                     <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-only" for="role"></label>
-                      <select name="role" id="role" placeholder="Enter name" class="form-control select2 mb-2 mr-sm-2"
-                        required="">
+                      <select name="role" id="role" placeholder="Enter name" class="form-control select2 mb-2 mr-sm-2" required="">
                         <!-- <option value="">Select</option> -->
                         <option value="counsellor" <?php echo $rec->role == 'counsellor' ? 'selected' : ''; ?>>
                           Counsellor</option>
@@ -60,27 +57,23 @@ if ($this->uri->segment(3) == 'update') {
                     </div>
                     <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-only" for="name"></label>
-                      <input name="name" placeholder="Enter name" class="form-control" type="text" id="name"
-                        value="<?php echo $this->uri->segment(3) == 'update' ? $rec->name : ''; ?>">
+                      <input name="name" placeholder="Enter name" class="form-control" type="text" id="name" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->name : ''; ?>">
                     </div>
                     <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-only" for="email"></label>
-                      <input name="email" placeholder="Enter email" class="form-control" type="email" id="email"
-                        value="<?php echo $this->uri->segment(3) == 'update' ? $rec->email : ''; ?>">
+                      <input name="email" placeholder="Enter email" class="form-control" type="email" id="email" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->email : ''; ?>">
                     </div>
                     <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-only" for="mobile"></label>
-                      <input name="mobile" placeholder="Enter mobile" class="form-control" type="text" id="mobile"
-                        value="<?php echo $this->uri->segment(3) == 'update' ? $rec->mobile : ''; ?>">
+                      <input name="mobile" placeholder="Enter mobile" class="form-control" type="text" id="mobile" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->mobile : ''; ?>">
                     </div>
                     <?php
-										if ($this->uri->segment(3) == 'update') {
-										?>
-                    <div class="form-group col-md-4 col-sm-12">
-                      <label class="form-label sr-only" for="password"></label>
-                      <input name="password" placeholder="Enter password" class="form-control" type="password"
-                        id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
-                    </div>
+                    if ($this->uri->segment(3) == 'update') {
+                    ?>
+                      <div class="form-group col-md-4 col-sm-12">
+                        <label class="form-label sr-only" for="password"></label>
+                        <input name="password" placeholder="Enter password" class="form-control" type="password" id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
+                      </div>
                     <?php } ?>
                     <div class="form-group col-md-9 col-sm-12">
                       <label class="form-label sr-onl" for="department_id">Select Department</label>
@@ -95,19 +88,28 @@ if ($this->uri->segment(3) == 'update') {
                       </select>
                     </div>
                     <?php if ($this->uri->segment(3) != 'update') { ?>
-                    <div class="form-group col-md-4 col-sm-12">
-                      <label class="custom-control custom-checkbox d-block">
-                        <input type="checkbox" class="custom-control-input" name="sendemail" value="yes">
-                        <span class="custom-control-label">Send Mail</span>
-                      </label>
-                    </div>
+                      <div class="form-group col-md-4 col-sm-12">
+                        <label class="custom-control custom-checkbox d-block">
+                          <input type="checkbox" class="custom-control-input" name="sendemail" value="yes">
+                          <span class="custom-control-label">Send Mail</span>
+                        </label>
+                      </div>
                     <?php } ?>
+                    <div class="form-group col-md-3 col-sm-12">
+                      <label class="form-label sr-onl" for="franchise">Role</label>
+                      <select name="franchise" id="franchise" class="form-control select2">
+                        <option value="">Select Franchise</option>
+                        <?php foreach ($franchise as $row) { ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo $this->uri->segment(3) == 'update' && $row->id == $rec->created_by ? 'selected' : ''; ?>><?php echo $row->name; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
 
                     <div class="form-group col-md-12 col-sm-12">
                       <button type="submit" class="btn btn-primary mb-2">
                         <?php
-												echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save';
-												?>
+                        echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save';
+                        ?>
                       </button>
                     </div>
                   </div>
@@ -144,93 +146,96 @@ if ($this->uri->segment(3) == 'update') {
               </thead>
               <tbody>
                 <?php
-								$i = 1;
-								foreach ($counsellor as $row) {
+                $i = 1;
+                foreach ($counsellor as $row) {
                   $department = $this->mm->getUserDepartment($row->id);
-								?>
-                <tr id="row<?php echo $row->id; ?>">
-                  <td><?php echo $i;
-													$i++; ?></td>
-                  <td>
-                    Name : <b><?php echo $row->name; ?></b><br>
-                    Email : <b><?php echo $row->email; ?></b><br>
-                    Mobile : <b><?php echo $row->mobile; ?></b><br>
-                    Role : <b><?php echo $row->role; ?></b><br>
-                  </td>
-                  <td>
-                    Loging Id : <b><?php echo $row->loginid; ?></b><br>
-                    Password : <b><?php echo $row->password; ?></b><br>
-                  </td>
-                  <td>
-                    <table class="table table-sm">
-                      <thead>
-                        <tr>
-                          <th>Module</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Login</td>
-                          <td>
-                            <span>
-                              <?php if ($row->status == 1) { ?>
-                                <a id="hvperon<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
-                              <?php } ?>
-                              <?php if ($row->status == 0) { ?>
-                                <a id="hvperoff<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                              <?php } ?>
-                            </span>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Brochure</td>
-                          <td>
-                            <span>
-                              <a class="<?php echo $row->ub == 1 ? '' : 'hidden-btn'; ?>" id="bpon<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
-
-                              <a class="<?php echo $row->ub == 0 ? '' : 'hidden-btn'; ?>" id="bpoff<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                            </span>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Auto Asign Leads</td>
-                          <td>
-                            <span>
-                              <a class="<?php echo $row->automatic_asign_lead == 1 ? '' : 'hidden-btn'; ?>" id="aalpon<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
-
-                              <a class="<?php echo $row->automatic_asign_lead == 0 ? '' : 'hidden-btn'; ?>" id="aalpoff<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                            </span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </td>
-                  <td>
-                    <table class="table table-sm">
-                      <tbody>
-                        <?php foreach ($department as $dep) { ?>
-                          <tr id="ur<?php echo $dep->id; ?>">
-                            <td><?php echo $dep->name; ?></td>
+                  $createdBy = $this->mm->getDataById($row->created_by, 'users');
+                ?>
+                  <tr id="row<?php echo $row->id; ?>">
+                    <td><?php echo $i;
+                        $i++; ?></td>
+                    <td>
+                      Name : <b><?php echo $row->name; ?></b><br>
+                      Email : <b><?php echo $row->email; ?></b><br>
+                      Mobile : <b><?php echo $row->mobile; ?></b><br>
+                      Role : <b><?php echo $row->role; ?></b><br>
+                      <?php if ($row->created_by != '28') { ?>
+                        Franchise : <b><?php echo $createdBy->name; ?></b>
+                      <?php } ?>
+                    </td>
+                    <td>
+                      Loging Id : <b><?php echo $row->loginid; ?></b><br>
+                      Password : <b><?php echo $row->password; ?></b><br>
+                    </td>
+                    <td>
+                      <table class="table table-sm">
+                        <thead>
+                          <tr>
+                            <th>Module</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Login</td>
                             <td>
-                              <a onclick="deleteAjax('<?php echo $dep->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
-                                <i class="align-middle text-danger" data-feather="x"></i>
-                              </a>
+                              <span>
+                                <?php if ($row->status == 1) { ?>
+                                  <a id="hvperon<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
+                                <?php } ?>
+                                <?php if ($row->status == 0) { ?>
+                                  <a id="hvperoff<?php echo $row->id; ?>" onclick="changeStatus('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                                <?php } ?>
+                              </span>
                             </td>
                           </tr>
-                        <?php } ?>
-                      </tbody>
-                    </table>
-                  </td>
-                  <td>
-                    <a href="<?php echo base_url("Admin/emp/".$row->id); ?>" data-toggle="tooltip" class="btn btn-outline-info btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a>
+                          <tr>
+                            <td>Brochure</td>
+                            <td>
+                              <span>
+                                <a class="<?php echo $row->ub == 1 ? '' : 'hidden-btn'; ?>" id="bpon<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
 
-                    <!-- <a href="<?php echo base_url("Admin/counsellorProfile/") ?><?php echo $row->loginid; ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a> -->
+                                <a class="<?php echo $row->ub == 0 ? '' : 'hidden-btn'; ?>" id="bpoff<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Auto Asign Leads</td>
+                            <td>
+                              <span>
+                                <a class="<?php echo $row->automatic_asign_lead == 1 ? '' : 'hidden-btn'; ?>" id="aalpon<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
 
-                    <a href="<?php echo base_url("Admin/Counsellor") ?>/update/<?php echo $row->id; ?>"
-                      data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
-                  </td>
-                </tr>
+                                <a class="<?php echo $row->automatic_asign_lead == 0 ? '' : 'hidden-btn'; ?>" id="aalpoff<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                    <td>
+                      <table class="table table-sm">
+                        <tbody>
+                          <?php foreach ($department as $dep) { ?>
+                            <tr id="ur<?php echo $dep->id; ?>">
+                              <td><?php echo $dep->name; ?></td>
+                              <td>
+                                <a onclick="deleteAjax('<?php echo $dep->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
+                                  <i class="align-middle text-danger" data-feather="x"></i>
+                                </a>
+                              </td>
+                            </tr>
+                          <?php } ?>
+                        </tbody>
+                      </table>
+                    </td>
+                    <td>
+                      <a href="<?php echo base_url("Admin/emp/" . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-info btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a>
+
+                      <!-- <a href="<?php echo base_url("Admin/counsellorProfile/") ?><?php echo $row->loginid; ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a> -->
+
+                      <a href="<?php echo base_url("Admin/Counsellor") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
+                    </td>
+                  </tr>
                 <?php } ?>
               </tbody>
             </table>
@@ -322,7 +327,7 @@ if ($this->uri->segment(3) == 'update') {
 
   function changeStatus(id, val) {
     //alert(id+' , '+val);
-    if(val==0){
+    if (val == 0) {
       onOffAjax(id, '0');
       onOffAjax3(id, '0');
     }
