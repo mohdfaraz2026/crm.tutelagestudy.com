@@ -90,7 +90,44 @@ if (isset($_SESSION['af'])) {
             <?php } ?>
           </select>
         </div>
-        
+
+        <div class="form-group col-md-3 col-sm-12">
+          <label class="form-label" for="state">State</label>
+          <select name="nationality" class="form-control mb-2 mr-sm-2 select2" id="f_state">
+            <option value="">Select State</option>
+            <?php
+            $states = $this->sm->getFilterFieldStaff('state', $staff_id);
+            foreach ($states as $row) {
+            ?>
+              <option value="<?php echo $row->state; ?>"><?php echo ucwords($row->state); ?></option>
+            <?php } ?>
+          </select>
+        </div>
+        <div class="form-group col-md-3 col-sm-12">
+          <label class="form-label" for="city">City</label>
+          <select name="city" class="form-control mb-2 mr-sm-2 select2" id="f_city">
+            <option value="">Select City</option>
+            <?php
+            $cities = $this->sm->getFilterFieldStaff('city', $staff_id);
+            foreach ($cities as $row) {
+            ?>
+              <option value="<?php echo $row->city; ?>"><?php echo ucwords($row->city); ?></option>
+            <?php } ?>
+          </select>
+        </div>
+        <div class="form-group col-md-3 col-sm-12">
+          <label class="form-label" for="neet_qualified">Need Qualified</label>
+          <select name="neet_qualified" class="form-control mb-2 mr-sm-2 select2" id="f_neet_qualified">
+            <option value="">Select</option>
+            <?php
+            $ns = $this->sm->getFilterFieldStaff('neet_qualified', $staff_id);
+            foreach ($ns as $row) {
+            ?>
+              <option value="<?php echo $row->neet_qualified; ?>"><?php echo ucwords($row->neet_qualified); ?></option>
+            <?php } ?>
+          </select>
+        </div>
+
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="program">University</label>
           <select name="intrested_university" id="f_university" class="form-control mb-2 mr-sm-2 select2" id="intrested_university">
