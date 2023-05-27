@@ -96,9 +96,9 @@ if ($this->uri->segment(3) == 'update') {
                       </div>
                     <?php } ?>
                     <div class="form-group col-md-3 col-sm-12">
-                      <label class="form-label sr-onl" for="franchise">Role</label>
+                      <label class="form-label sr-onl" for="franchise">Branch</label>
                       <select name="franchise" id="franchise" class="form-control select2">
-                        <option value="">Select Franchise</option>
+                        <option value="">Select Branch</option>
                         <?php foreach ($franchise as $row) { ?>
                           <option value="<?php echo $row->id; ?>" <?php echo $this->uri->segment(3) == 'update' && $row->id == $rec->created_by ? 'selected' : ''; ?>><?php echo $row->name; ?></option>
                         <?php } ?>
@@ -160,7 +160,7 @@ if ($this->uri->segment(3) == 'update') {
                       Mobile : <b><?php echo $row->mobile; ?></b><br>
                       Role : <b><?php echo $row->role; ?></b><br>
                       <?php if ($row->created_by != '28') { ?>
-                        Franchise : <b><?php echo $createdBy->name; ?></b>
+                        Branch : <b><?php echo $createdBy->name; ?></b>
                       <?php } ?>
                     </td>
                     <td>
