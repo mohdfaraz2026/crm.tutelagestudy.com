@@ -93,7 +93,7 @@ if (isset($_SESSION['af'])) {
         </div>
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="state">State</label>
-          <select name="nationality" class="form-control mb-2 mr-sm-2 select2" id="f_state">
+          <select name="state" class="form-control mb-2 mr-sm-2 select2" id="f_state">
             <option value="">Select State</option>
             <?php
             $states = $this->mm->getByWOG(['state !=' => ''], 'state', 'ASC', $tbl, 'state');
