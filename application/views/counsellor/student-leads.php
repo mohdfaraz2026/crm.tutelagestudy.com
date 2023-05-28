@@ -10,12 +10,12 @@
       </div>
     <?php } ?>
     <div class="row">
-			<div class="col-md-12">
-				<div style="float:right;" class="mb-3">
-					<a href="<?php echo base_url('counsellor/add-leads'); ?>" data-toggle="tooltip" class="btn btn-success btn-sm" title="Add Leads"><i class="align-middle" data-feather="plus"></i> Add Leads</a>
-				</div>
-			</div>
-		</div>
+      <div class="col-md-12">
+        <div style="float:right;" class="mb-3">
+          <a href="<?php echo base_url('counsellor/add-leads'); ?>" data-toggle="tooltip" class="btn btn-success btn-sm" title="Add Leads"><i class="align-middle" data-feather="plus"></i> Add Leads</a>
+        </div>
+      </div>
+    </div>
     <div class="row">
       <div class="col-12">
         <?php $this->load->view('counsellor/student-lead-filter'); ?>
@@ -35,12 +35,16 @@
                     if (isset($_SESSION['ls']['end_date'])) {
                       $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
                     }
+                    if (isset($_SESSION['ls']['intr_result'])) {
+                      $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+                    }
 
 
                     $sarr4 = $_SESSION['ls'];
                     unset($sarr4['start_date']);
                     unset($sarr4['end_date']);
                     unset($sarr4['asigned']);
+                    unset($sarr4['intr_result']);
                     if (!empty($sarr4)) {
                       foreach ($sarr4 as $key => $value) {
                         $wd[$key] = $value;
@@ -68,8 +72,8 @@
           <?php if ($clt || isset($_GET['search'])) { ?>
             <div class="card-header">
               <label>
-                Select All 
-                  <input type="checkbox" name="check_all" id="check_all" value=""  class="check-all-chkbox" />
+                Select All
+                <input type="checkbox" name="check_all" id="check_all" value="" class="check-all-chkbox" />
               </label>
               <label>
                 Show
@@ -95,16 +99,16 @@
             <form name="actionForm" action="<?php echo base_url('Common/SendEmail/' . $clt . '/' . $this->uri->segment(1)); ?>" method="post" enctype="multipart/form-data">
               <div class="card-body">
                 <?php
-                $requiredFieldArr = ['name','email','mobile','father','mother','city','state','nationality','parent_occupation','dob','gender','religion','student_type','neet_passing_year','neet_result','neet_qualified','	approximate_budget'];
+                $requiredFieldArr = ['name', 'email', 'mobile', 'father', 'mother', 'city', 'state', 'nationality', 'parent_occupation', 'dob', 'gender', 'religion', 'student_type', 'neet_passing_year', 'neet_result', 'neet_qualified', '	approximate_budget'];
                 $requiredFieldArrCount = count($requiredFieldArr);
                 foreach ($rows as $row) {
-                  $pcs = 0 ;
+                  $pcs = 0;
                   foreach ($requiredFieldArr as $rfa) {
-                    if($row->rfa!=null || $row->$rfa != ''){
-                      $pcs += 1; 
+                    if ($row->rfa != null || $row->$rfa != '') {
+                      $pcs += 1;
                     }
                   }
-                  $pcsr = ($pcs*100)/$requiredFieldArrCount;
+                  $pcsr = ($pcs * 100) / $requiredFieldArrCount;
                   $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
                   $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                   $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
@@ -115,8 +119,9 @@
                     <div class="col-md-12 col-sm-12">
                       <div class="row button-row">
                         <div class="col-md-12 col-sm-12">
-                          <?php echo $i; $i++; ?>. <input type="checkbox" name="selected_id[]" class="checkbox check-chkbox" value="<?php echo $row->id; ?>" />
-                          
+                          <?php echo $i;
+                          $i++; ?>. <input type="checkbox" name="selected_id[]" class="checkbox check-chkbox" value="<?php echo $row->id; ?>" />
+
                           <?php if ($row->called == 1) { ?>
                             <span class="permCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
                           <?php } ?>
@@ -159,7 +164,7 @@
                           ?>
                             <span class="badge badge-info" title="<?php echo $nameofc; ?>" data-toggle="tooltip"><?php echo $atc; ?></span>
                           <?php } ?>
-                          
+
                           <?php
                           if ($pcsr <= 50) {
                             $perc = 'danger';
@@ -171,7 +176,7 @@
                           ?>
                           <span class="badge badge-<?php echo $perc; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
 
-                        
+
                           <a target="_blank" href="<?php echo base_url('Counsellor/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
                           <a href="javascript:void()" onclick="editInfoModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#updateInfoModel" class="btn btn-outline-umair btn-sm " title="Edit"><i class="align-middle" data-feather="edit"></i></a>
@@ -226,7 +231,7 @@
                             </div>
                           </div>
                           &nbsp;
-                          <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status==1?'':'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
+                          <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status == 1 ? '' : 'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
                             <i class="align-middle" data-feather="phone-missed"></i>
                           </span>
                           &nbsp;
@@ -238,11 +243,11 @@
                             </span>
                           </div>
                           &nbsp;
-                          <?php if($row->event != '' || $row->event != null){ ?>
-                          <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
+                          <?php if ($row->event != '' || $row->event != null) { ?>
+                            <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
                           <?php } ?>
-                          <?php if($row->country != '' || $row->country != null){ ?>
-                          <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
+                          <?php if ($row->country != '' || $row->country != null) { ?>
+                            <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                           <?php } ?>
                           &nbsp;
                           <span class="fright">
@@ -258,48 +263,49 @@
                             <tr>
                               <th>Name</td>
                               <td><?php echo $row->name; ?></td>
-                            
+
                               <th>Mobile</th>
                               <td>
-                              <?php echo $row->mobile; ?>
-                              <?php
-                              if ($row->mobile != '') {
-                                $wcmed = ['mobile' => $row->mobile];
-                                $cmed = $this->mm->getCount($wcmed, 'tbl_users');
-                                if ($cmed > 1) {
-                              ?>
-                                  <span class="badge badge-danger">Dup</span>
-                              <?php } } ?>
+                                <?php echo $row->mobile; ?>
+                                <?php
+                                if ($row->mobile != '') {
+                                  $wcmed = ['mobile' => $row->mobile];
+                                  $cmed = $this->mm->getCount($wcmed, 'tbl_users');
+                                  if ($cmed > 1) {
+                                ?>
+                                    <span class="badge badge-danger">Dup</span>
+                                <?php }
+                                } ?>
                               </td>
-                            
+
                               <th>Email</td>
                               <td>
-                              <?php echo $row->email; ?>
-                              <?php
-                              if ($row->email != '') {
-                                $wceed = array('email' => $row->email);
-                                $ceed = $this->mm->getCount($wceed, 'tbl_users');
-                                if ($ceed > 1) {
-                              ?>
-                                  <span class="badge badge-danger">Dup</span>
-                              <?php }
-                              } ?>
+                                <?php echo $row->email; ?>
+                                <?php
+                                if ($row->email != '') {
+                                  $wceed = array('email' => $row->email);
+                                  $ceed = $this->mm->getCount($wceed, 'tbl_users');
+                                  if ($ceed > 1) {
+                                ?>
+                                    <span class="badge badge-danger">Dup</span>
+                                <?php }
+                                } ?>
                               </td>
-                            
+
                               <th>Course</td>
                               <td><?php echo $row->intrested_course; ?></td>
                             </tr>
                             <tr>
                               <th>City</th>
                               <td><?php echo $row->city; ?></td>
-                            
+
                               <th>State</th>
                               <td><?php echo $row->state; ?></td>
-                            
+
                               <th>Neet Qualified ?</th>
                               <td><?php echo $row->neet_qualified; ?></td>
-                              <th>12th Result</th>
-                              <td><?php echo $row->intr_result; ?></td>
+                              <th>12th Result (%)</th>
+                              <td><?php echo $row->intr_result ? $row->intr_result . ' %' : ''; ?></td>
                             </tr>
                           </table>
                         </div>
@@ -308,15 +314,15 @@
                         <div class="col-md-5 col-sm-12">
                           <span class="fleft">
                             <medium id="lfsb<?php echo $row->id; ?>">
-                              <?php if($lfs->status != null){ ?>
+                              <?php if ($lfs->status != null) { ?>
                                 <b class="badge badge-warning">
-                                  <?php echo $lfs->status??''; ?>
+                                  <?php echo $lfs->status ?? ''; ?>
                                 </b>
                               <?php } ?>
                             </medium>
                           </span>
                           &nbsp;
-                          <span  id="commenttd<?php echo $row->id; ?>">
+                          <span id="commenttd<?php echo $row->id; ?>">
                             <?php
                             $wcmnt = array('std_id' => $row->id);
                             $oc = 'id';
@@ -351,9 +357,9 @@
                               $cnsl = $this->mm->getDataById($usrid, 'users');
                             ?>
                               <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>">Next Follow-up - <?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
-                              <?php if($lr->type != '' || $lr->f_status!=''){ ?>
-                              <br>
-                              <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lr->type; ?>"><?php echo $lr->type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lr->f_status; ?>"><?php echo $lr->f_status; ?></small><br>
+                              <?php if ($lr->type != '' || $lr->f_status != '') { ?>
+                                <br>
+                                <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lr->type; ?>"><?php echo $lr->type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lr->f_status; ?>"><?php echo $lr->f_status; ?></small><br>
                               <?php } ?>
                               <p>
                                 <?php echo $lr->description; ?>
@@ -452,7 +458,7 @@
               <div class="card-body">
                 <div style="display:none;" class="mb-3" id="submitBtn">
                   <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto">
-                   Asign <i class="align-middle" data-feather="move"></i>
+                    Asign <i class="align-middle" data-feather="move"></i>
                   </a>
 
                   <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
@@ -484,9 +490,7 @@
                   $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1], 'users');
                   foreach ($cnslr as $cnslr) {
                   ?>
-                  <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')"
-                    href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip"
-                    class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
                   <?php } ?>
                 </div>
                 <br>

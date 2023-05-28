@@ -15,7 +15,7 @@
                 <form id="editInfoForm" method="post">
                   <input type="hidden" id="updinfo_student_id" name="id" value="<?php echo $row->id; ?>">
                   <div class="row" id="rowDivUpdateInfo">
-                    
+
                   </div>
                   <div class="row">
                     <div class="form-group col-md-4">

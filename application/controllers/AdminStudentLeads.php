@@ -23,7 +23,7 @@ class AdminStudentLeads extends CI_Controller
   {
     $tbl = 'tbl_users';
     $data['c_department_id'] = $this->uri->segment(3);
-    $data['department'] = $this->mm->getDataById($data['c_department_id'],'lead_departments');
+    $data['department'] = $this->mm->getDataById($data['c_department_id'], 'lead_departments');
     $data['limit_per_page'] = isset($_SESSION['limit_per_page']) ? $_SESSION['limit_per_page'] : '10';
     $data['lead_oc'] = isset($_SESSION['lead_oc']) ? $_SESSION['lead_oc'] : 'id';
     $data['lead_ov'] = isset($_SESSION['lead_ov']) ? $_SESSION['lead_ov'] : 'DESC';
@@ -42,15 +42,18 @@ class AdminStudentLeads extends CI_Controller
     if (isset($_GET['search'])) {
       $key = $_GET['search'];
       //$wd = '((name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%") and lead_type != "trash")';
-      $data['rows'] = $this->mm->getLeadsBySearch($oc,$ov,$data['limit_per_page'],$start_from,$data['c_department_id'],$key);
-      $data['count'] = $this->mm->CountLeadsBySearch($data['c_department_id'],$key);
-    } else{
-      if(isset($_SESSION['ls'])) {
+      $data['rows'] = $this->mm->getLeadsBySearch($oc, $ov, $data['limit_per_page'], $start_from, $data['c_department_id'], $key);
+      $data['count'] = $this->mm->CountLeadsBySearch($data['c_department_id'], $key);
+    } else {
+      if (isset($_SESSION['ls'])) {
         if (isset($_SESSION['ls']['start_date'])) {
           $wd['created_on >='] = $_SESSION['ls']['start_date'];
         }
         if (isset($_SESSION['ls']['end_date'])) {
           $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+        }
+        if (isset($_SESSION['ls']['intr_result'])) {
+          $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
         }
 
         if (isset($_SESSION['ls']['asigned'])) {
@@ -61,6 +64,7 @@ class AdminStudentLeads extends CI_Controller
         unset($sarr4['start_date']);
         unset($sarr4['end_date']);
         unset($sarr4['asigned']);
+        unset($sarr4['intr_result']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;
@@ -68,10 +72,10 @@ class AdminStudentLeads extends CI_Controller
         }
       }
       $wd['lead_type'] = $data['clt'];
-      $data['rows'] = $this->mm->getLeadsByCondition($oc,$ov,$data['limit_per_page'],$start_from,$wd,$clr_id);
-      $data['count'] = $this->mm->CountLeadsByCondition($wd,$clr_id);
+      $data['rows'] = $this->mm->getLeadsByCondition($oc, $ov, $data['limit_per_page'], $start_from, $wd, $clr_id);
+      $data['count'] = $this->mm->CountLeadsByCondition($wd, $clr_id);
     }
-    
+
     $pn = $data['page_number'];
     $data['start'] = ((($pn - 1) * $data['limit_per_page']) + 1);
     $tp = intval(($data['count'] / $data['limit_per_page']));
@@ -89,22 +93,21 @@ class AdminStudentLeads extends CI_Controller
     $data['b3'] = $data['page_number'];
     $data['b4'] = $data['page_number'] + 1;
     $data['b5'] = $data['page_number'] + 2;
-                  
-    $this->load->view('admin/header',$data);
+
+    $this->load->view('admin/header', $data);
     $this->load->view('admin/student-leads');
     $this->load->view('admin/footer');
   }
   public function removeextralead()
   {
-    $rows = $this->mm->getDataByOWG('id', 'ASC',['id !='=>0], 'std_id', 'asigned_leads');
+    $rows = $this->mm->getDataByOWG('id', 'ASC', ['id !=' => 0], 'std_id', 'asigned_leads');
     foreach ($rows as $row) {
-      $chk = $this->mm->getCount(['id'=>$row->std_id],'tbl_users');
-      if($chk==0){
-        $this->mm->deleteByWhere(['std_id'=>$row->std_id], 'asigned_leads');
+      $chk = $this->mm->getCount(['id' => $row->std_id], 'tbl_users');
+      if ($chk == 0) {
+        $this->mm->deleteByWhere(['std_id' => $row->std_id], 'asigned_leads');
       }
     }
-    
+
     echo count($rows);
   }
-
 }

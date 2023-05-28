@@ -116,7 +116,7 @@ if (isset($_SESSION['af'])) {
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
-          <label class="form-label" for="neet_qualified">Need Qualified</label>
+          <label class="form-label" for="neet_qualified">Neet Qualified</label>
           <select name="neet_qualified" class="form-control mb-2 mr-sm-2 select2" id="f_neet_qualified">
             <option value="">Select</option>
             <?php
@@ -126,6 +126,11 @@ if (isset($_SESSION['af'])) {
               <option value="<?php echo $row->neet_qualified; ?>"><?php echo ucwords($row->neet_qualified); ?></option>
             <?php } ?>
           </select>
+        </div>
+
+        <div class="form-group col-md-3 col-sm-12">
+          <label class="form-label" for="neet_qualified">12th %</label>
+          <input type="number" name="intr_result" class="form-control">
         </div>
 
         <div class="form-group col-md-3 col-sm-12">

@@ -52,12 +52,16 @@ class StaffStudentLeads extends CI_Controller
         if (isset($_SESSION['ls']['end_date'])) {
           $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
         }
+        if (isset($_SESSION['ls']['intr_result'])) {
+          $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+        }
 
 
         $sarr4 = $_SESSION['ls'];
         unset($sarr4['start_date']);
         unset($sarr4['end_date']);
         unset($sarr4['asigned']);
+        unset($sarr4['intr_result']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;
