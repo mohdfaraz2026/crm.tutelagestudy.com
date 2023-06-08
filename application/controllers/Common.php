@@ -889,31 +889,17 @@ class Common extends CI_Controller
     if (!empty($this->input->post('email'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
       // send mail
-      $config = array(
+      $config = [
+        'protocol' => 'sendmail',
         'mailtype' => 'html',
-        'charset'  => 'utf-8',
-        'newline'  => '\r\n',
-        'validation'  => FALSE,
-        'priority' => '1'
-      );
-      // if(!empty($protocol)){
-      // 	$config['protocol']    = $protocol;
-      // }
-      // if(!empty($smtp_host)){
-      //    $config['smtp_host']    = $smtp_host;
-      //    $config['smtp_port']    = '465';
-      //   	$config['smtp_timeout'] = '60';
-      //  }
-      //   if(!empty($smtp_pass)){
-      //    $config['smtp_user']    = $sender_email;    //Important
-      //    $config['smtp_pass']    = $smtp_pass;  //Important
-      //  }
-
+        'charset' => 'utf-8',
+        'wordwrap' => TRUE
+      ];
 
       $dataMail = $arr3;
 
       $this->email->initialize($config);
-      $this->email->from($sender_email, $sender_name);
+      $this->email->from('info@tutelagestudy.com', $sender_name);
       $this->email->to($this->input->post('email'));
       $this->email->cc($cc);
       $this->email->subject($this->input->post('mailsubject'));
@@ -1630,13 +1616,14 @@ class Common extends CI_Controller
       // 	'wordwrap' => TRUE,
       // 	'priority' => '1'
       // );
+      $mailSubject = 'Application - ' . $data['student']->name;
 
 
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
       $this->email->to($to);
       $this->email->cc($cc);
-      $this->email->subject('Student information');
+      $this->email->subject($mailSubject);
       $message = $this->load->view('mailTemplate/student-info', $data, TRUE);
 
       //$message .= '<img src="' . base_url() . 'Common/mailStatus/' . $std_id . '/' . $token . '"  height="1px" width="1px">';
