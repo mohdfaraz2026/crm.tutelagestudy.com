@@ -1540,6 +1540,19 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+  public function getUserBranches($user_id)
+  {
+    $this->db->select('asign_branches.id,branches.branch_name,asign_branches.status,asign_branches.office_branch_id');
+    $this->db->from('asign_branches');
+    $this->db->join('branches', 'branches.id = asign_branches.office_branch_id');
+    $this->db->where('asign_branches.user_id', $user_id);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
 
   public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
   {

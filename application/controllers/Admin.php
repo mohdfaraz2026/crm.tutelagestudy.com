@@ -3109,6 +3109,13 @@ class Admin extends CI_Controller
         $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
       }
     }
+    $ofcIds = $this->input->post('office_branch_id');
+    for ($i = 0; $i < count($ofcIds); $i++) {
+      $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+      if ($chk == 0) {
+        $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+      }
+    }
     if (!empty($this->input->post('email'))) {
       // send mail
       $config = array(
@@ -3149,6 +3156,13 @@ class Admin extends CI_Controller
         if ($chk == 0) {
           $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
         }
+      }
+    }
+    $ofcIds = $this->input->post('office_branch_id');
+    for ($i = 0; $i < count($ofcIds); $i++) {
+      $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+      if ($chk == 0) {
+        $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
       }
     }
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');

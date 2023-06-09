@@ -1,3 +1,21 @@
+<?php
+$alasd = [];
+if ($this->uri->segment(3) == 'update') {
+  $asdep = $this->mm->getAllData7(['user_id' => $rec->id], 'asign_departments');
+  foreach ($asdep as $ad) {
+    $alasd[] = $ad->department_id;
+  }
+  //printArray($alasd);
+}
+$uba_list = [];
+if ($this->uri->segment(3) == 'update') {
+  $asdep = $this->mm->getAllData7(['user_id' => $rec->id], 'asign_branches');
+  foreach ($asdep as $uba) {
+    $uba_list[] = $uba->office_branch_id;
+  }
+  //printArray($uba_list);
+}
+?>
 <main class="content">
   <div class="container-fluid p-0">
     <?php if ($this->session->flashdata('smsg')) { ?>
@@ -23,7 +41,7 @@
                     <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
                   <?php } ?>
                   <div class="row">
-                    <div class="form-group col-md-4 col-sm-12">
+                    <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-onl" for="branch">Office Branch</label>
                       <select name="branch_id" id="branch_id" class="form-control select2">
                         <option value="">Select</option>
@@ -32,34 +50,43 @@
                         <?php } ?>
                       </select>
                     </div>
-                    <div class="form-group col-md-4 col-sm-12">
+                    <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-onl" for="name">Name</label>
                       <input name="name" placeholder="Enter name" class="form-control" type="text" id="name" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->name : ''; ?>">
                     </div>
-                    <div class="form-group col-md-4 col-sm-12">
+                    <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-onl" for="email">Email</label>
                       <input name="email" placeholder="Enter email" class="form-control" type="email" id="email" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->email : ''; ?>">
                     </div>
-                    <div class="form-group col-md-4 col-sm-12">
+                    <div class="form-group col-md-3 col-sm-12">
                       <label class="form-label sr-onl" for="mobile">Mobile</label>
                       <input name="mobile" placeholder="Enter mobile" class="form-control" type="text" id="mobile" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->mobile : ''; ?>">
                     </div>
-                    <?php
-                    if ($this->uri->segment(3) == 'update') {
-                    ?>
-                      <div class="form-group col-md-4 col-sm-12">
+                    <?php if ($this->uri->segment(3) == 'update') { ?>
+                      <div class="form-group col-md-3 col-sm-12">
                         <label class="form-label sr-onl" for="password">Password</label>
                         <input name="password" placeholder="Enter password" class="form-control" type="text" id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
                       </div>
                     <?php } ?>
-                    <div class="form-group col-md-3 col-sm-12">
+                    <div class="form-group col-md-12 col-sm-12">
                       <label class="form-label sr-onl" for="department_id">Department</label>
                       <select name="department_id[]" id="department_id" class="form-control select2" data-toggle="select2" multiple>
                         <?php
                         $depart = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
                         foreach ($depart as $row) {
                         ?>
-                          <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>
+                          <option value="<?php echo $row->id; ?>" <?php echo $this->uri->segment(3) == 'update' && in_array($row->id, $alasd) ? 'selected' : ''; ?>><?php echo $row->name; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-6 col-sm-12">
+                      <label class="form-label sr-onl" for="office_branch_id">Branch Access</label>
+                      <select name="office_branch_id[]" id="office_branch_id" class="form-control select2" multiple>
+                        <?php
+                        $branchesForAccess = $this->mm->getAllData('branches');
+                        foreach ($branchesForAccess as $row) {
+                        ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo $this->uri->segment(3) == 'update' && in_array($row->id, $uba_list) ? 'selected' : ''; ?>><?php echo $row->branch_name; ?></option>
                         <?php } ?>
                       </select>
                     </div>
@@ -99,6 +126,7 @@
                   <th>Contact</th>
                   <th>Permission</th>
                   <th>Department</th>
+                  <th>Branch Access</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -107,6 +135,7 @@
                 $i = 1;
                 foreach ($franchise as $row) {
                   $department = $this->mm->getUserDepartment($row->id);
+                  $userBranches = $this->mm->getUserBranches($row->id);
                   $branch = $this->mm->getDataById($row->branch_id, 'branches');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
@@ -187,6 +216,22 @@
                       </table>
                     </td>
                     <td>
+                      <table class="table table-sm">
+                        <tbody>
+                          <?php foreach ($userBranches as $ofcbaList) { ?>
+                            <tr id="baltr<?php echo $ofcbaList->id; ?>">
+                              <td><?php echo $ofcbaList->branch_name; ?></td>
+                              <td>
+                                <a onclick="deleteBranchAccess('<?php echo $ofcbaList->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
+                                  <i class="align-middle text-danger" data-feather="x"></i>
+                                </a>
+                              </td>
+                            </tr>
+                          <?php } ?>
+                        </tbody>
+                      </table>
+                    </td>
+                    <td>
                       <a href="<?php echo base_url("Admin/emp/" . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-info btn-sm" title="Go to Profile"><i class="align-middle" data-feather="user"></i></a>
 
                       <!-- <a href="<?php echo base_url("Admin/franchiseProfile/") ?><?php echo $row->loginid; ?>"
@@ -221,6 +266,27 @@
         },
         success: function(data) {
           $('#ur' + id).remove();
+        }
+      });
+    }
+    //}
+  }
+
+  function deleteBranchAccess(id) {
+    //alert(id);
+    var tbl = 'asign_branches';
+    //var deleteConfirm = confirm("Are you sure?");
+    //if (deleteConfirm == true) {
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/DeleteAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl
+        },
+        success: function(data) {
+          $('#baltr' + id).remove();
         }
       });
     }
