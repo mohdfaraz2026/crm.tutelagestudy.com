@@ -3671,4 +3671,47 @@ class Admin extends CI_Controller
     $this->load->view('common/lead-details');
     $this->load->view('admin/footer');
   }
+  public function Branches()
+  {
+    $tbl = 'branches';
+    $data['rows'] = $this->mm->getAllData($tbl);
+    if ($this->uri->segment(3) == 'update') {
+      $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
+    }
+    $this->load->view('admin/header', $data);
+    $this->load->view('admin/branches');
+    $this->load->view('admin/footer');
+  }
+  public function addBranch()
+  {
+    $tbl = 'branches';
+    $chk = $this->mm->getCount(['branch_name' => $this->input->post('branch_name')], $tbl);
+    $arr = [
+      'branch_name' => $this->input->post('branch_name'),
+      'address' => $this->input->post('address'),
+    ];
+    if ($chk == 0) {
+      $this->mm->addData($arr, $tbl);
+      $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
+    } else {
+      $this->session->set_flashdata('emsg', 'Already exist.');
+    }
+    redirect(base_url('Admin/Branches/'));
+  }
+  public function updateBranch()
+  {
+    $tbl = 'branches';
+    $chk = $this->mm->getCount(['branch_name' => $this->input->post('branch_name'), 'id !=' => $this->input->post('id')], $tbl);
+    $arr = [
+      'branch_name' => $this->input->post('branch_name'),
+      'address' => $this->input->post('address'),
+    ];
+    if ($chk == 0) {
+      $this->mm->updateData($arr, $this->input->post('id'), $tbl);
+      $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
+    } else {
+      $this->session->set_flashdata('emsg', 'Already exist.');
+    }
+    redirect(base_url('Admin/Branches/'));
+  }
 }
