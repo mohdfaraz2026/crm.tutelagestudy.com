@@ -487,7 +487,8 @@
                   <hr>
                   <h3 class="text-info">Counsellor</h3>
                   <?php
-                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1], 'users');
+                  $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $cc->branch_id], 'users');
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
