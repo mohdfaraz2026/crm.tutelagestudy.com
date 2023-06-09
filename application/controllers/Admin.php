@@ -1330,6 +1330,7 @@ class Admin extends CI_Controller
     $whr = '(role = "counsellor" or role = "employee") and (status="' . $sts . '")';
     $data['counsellor'] = $this->mm->getAllData7($whr, $tbl);
     $data['franchise'] = $this->mm->getAllData7(['role' => 'franchise', 'status' => 1], $tbl);
+    $data['branches'] = $this->mm->getAllData('branches');
     $data['sts'] = $sts;
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1347,16 +1348,17 @@ class Admin extends CI_Controller
     while ($loginid == '') {
       $loginid = $this->generateId2('EMP', 'users');
     }
-    $arr = array(
+    $arr = [
       'role' => $this->input->post('role'),
       'loginid' => $loginid,
       'password' => $password,
       'name' => $this->input->post('name'),
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
+      'branch_id' => $this->input->post('branch_id'),
       'status' => '1',
       'created_on' => date('Y-m-d H:i:s'),
-    );
+    ];
     if ($this->input->post('franchise') != null) {
       $arr['created_by'] = $this->input->post('franchise');
     }
@@ -1390,7 +1392,7 @@ class Admin extends CI_Controller
       }
     }
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
-    redirect(base_url() . 'Admin/counsellor/');
+    redirect(base_url('Admin/counsellor/'));
   }
   public function updateCounsellor()
   {
@@ -1401,6 +1403,7 @@ class Admin extends CI_Controller
       'name' => $this->input->post('name'),
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
+      'branch_id' => $this->input->post('branch_id'),
     ];
     if ($this->input->post('franchise') != null) {
       $arr['created_by'] = $this->input->post('franchise');
@@ -3067,6 +3070,7 @@ class Admin extends CI_Controller
     }
     $whr['role'] = 'franchise';
     $whr['status'] = $sts;
+    $data['branches'] = $this->mm->getAllData('branches');
     $data['franchise'] = $this->mm->getAllData7($whr, $tbl);
     $data['sts'] = $sts;
     if ($this->uri->segment(3) == 'update') {
@@ -3085,17 +3089,17 @@ class Admin extends CI_Controller
     while ($loginid == '') {
       $loginid = $this->generateId2('FRCHS', 'users');
     }
-    $arr = array(
+    $arr = [
       'role' => 'franchise',
       'loginid' => $loginid,
       'password' => $password,
-      'branch' => $this->input->post('branch'),
+      'branch_id' => $this->input->post('branch_id'),
       'name' => $this->input->post('name'),
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
       'status' => '1',
       'created_on' => date('Y-m-d H:i:s'),
-    );
+    ];
     $this->mm->addData($arr, $tbl);
     $last_id = $this->db->insert_id();
     $depts = $this->input->post('department_id');
@@ -3129,20 +3133,22 @@ class Admin extends CI_Controller
   public function updatefranchise()
   {
     $tbl = 'users';
-    $arr = array(
+    $arr = [
       'password' => $this->input->post('password'),
-      'branch' => $this->input->post('branch'),
+      'branch_id' => $this->input->post('branch_id'),
       'name' => $this->input->post('name'),
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
-    );
+    ];
     $this->mm->updateData($arr, $this->input->post('id'), $tbl);
     $last_id = $this->input->post('id');
     $depts = $this->input->post('department_id');
-    for ($i = 0; $i < count($depts); $i++) {
-      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
-      if ($chk == 0) {
-        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+    if ($depts != null) {
+      for ($i = 0; $i < count($depts); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        }
       }
     }
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');

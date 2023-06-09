@@ -48,7 +48,16 @@ if ($this->uri->segment(3) == 'update') {
                   <?php } ?>
                   <div class="row">
                     <div class="form-group col-md-3 col-sm-12">
-                      <label class="form-label sr-only" for="role"></label>
+                      <label class="form-label sr-onl" for="branch">Office Branch</label>
+                      <select name="branch_id" id="branch_id" class="form-control select2">
+                        <option value="">Select</option>
+                        <?php foreach ($branches as $row) { ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo $row->id == $rec->branch_id ? 'selected' : ''; ?>><?php echo $row->branch_name; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3 col-sm-12 hidden-btn">
+                      <label class="form-label sr-onl" for="role">Role</label>
                       <select name="role" id="role" placeholder="Enter name" class="form-control select2 mb-2 mr-sm-2" required="">
                         <!-- <option value="">Select</option> -->
                         <option value="counsellor" <?php echo $rec->role == 'counsellor' ? 'selected' : ''; ?>>
@@ -56,22 +65,20 @@ if ($this->uri->segment(3) == 'update') {
                       </select>
                     </div>
                     <div class="form-group col-md-3 col-sm-12">
-                      <label class="form-label sr-only" for="name"></label>
+                      <label class="form-label sr-onl" for="name">Name</label>
                       <input name="name" placeholder="Enter name" class="form-control" type="text" id="name" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->name : ''; ?>">
                     </div>
                     <div class="form-group col-md-3 col-sm-12">
-                      <label class="form-label sr-only" for="email"></label>
+                      <label class="form-label sr-onl" for="email">Email</label>
                       <input name="email" placeholder="Enter email" class="form-control" type="email" id="email" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->email : ''; ?>">
                     </div>
                     <div class="form-group col-md-3 col-sm-12">
-                      <label class="form-label sr-only" for="mobile"></label>
+                      <label class="form-label sr-onl" for="mobile">Mobile</label>
                       <input name="mobile" placeholder="Enter mobile" class="form-control" type="text" id="mobile" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->mobile : ''; ?>">
                     </div>
-                    <?php
-                    if ($this->uri->segment(3) == 'update') {
-                    ?>
+                    <?php if ($this->uri->segment(3) == 'update') { ?>
                       <div class="form-group col-md-4 col-sm-12">
-                        <label class="form-label sr-only" for="password"></label>
+                        <label class="form-label sr-onl" for="password">Password</label>
                         <input name="password" placeholder="Enter password" class="form-control" type="password" id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
                       </div>
                     <?php } ?>
@@ -79,7 +86,6 @@ if ($this->uri->segment(3) == 'update') {
                       <label class="form-label sr-onl" for="department_id">Select Department</label>
                       <select name="department_id[]" id="department_id" class="form-control select2" data-toggle="select2" multiple>
                         <?php
-
                         $depart = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
                         foreach ($depart as $row) {
                         ?>
@@ -87,15 +93,7 @@ if ($this->uri->segment(3) == 'update') {
                         <?php } ?>
                       </select>
                     </div>
-                    <?php if ($this->uri->segment(3) != 'update') { ?>
-                      <div class="form-group col-md-4 col-sm-12">
-                        <label class="custom-control custom-checkbox d-block">
-                          <input type="checkbox" class="custom-control-input" name="sendemail" value="yes">
-                          <span class="custom-control-label">Send Mail</span>
-                        </label>
-                      </div>
-                    <?php } ?>
-                    <div class="form-group col-md-3 col-sm-12">
+                    <div class="form-group col-md-3 col-sm-12 hidden-btn">
                       <label class="form-label sr-onl" for="franchise">Branch</label>
                       <select name="franchise" id="franchise" class="form-control select2">
                         <option value="">Select Branch</option>
@@ -104,6 +102,14 @@ if ($this->uri->segment(3) == 'update') {
                         <?php } ?>
                       </select>
                     </div>
+                    <?php if ($this->uri->segment(3) != 'update') { ?>
+                      <div class="form-group col-md-4 col-sm-12 hidden-btn">
+                        <label class="custom-control custom-checkbox d-block">
+                          <input type="checkbox" class="custom-control-input" name="sendemail" value="yes" checked>
+                          <span class="custom-control-label">Send Mail</span>
+                        </label>
+                      </div>
+                    <?php } ?>
 
                     <div class="form-group col-md-12 col-sm-12">
                       <button type="submit" class="btn btn-primary mb-2">
@@ -150,6 +156,7 @@ if ($this->uri->segment(3) == 'update') {
                 foreach ($counsellor as $row) {
                   $department = $this->mm->getUserDepartment($row->id);
                   $createdBy = $this->mm->getDataById($row->created_by, 'users');
+                  $branch = $this->mm->getDataById($row->branch_id, 'branches');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;
@@ -159,6 +166,7 @@ if ($this->uri->segment(3) == 'update') {
                       Email : <b><?php echo $row->email; ?></b><br>
                       Mobile : <b><?php echo $row->mobile; ?></b><br>
                       Role : <b><?php echo $row->role; ?></b><br>
+                      Branch : <b><?php echo $branch->branch_name; ?></b><br>
                       <?php if ($row->created_by != '28') { ?>
                         Branch : <b><?php echo $createdBy->name; ?></b>
                       <?php } ?>
