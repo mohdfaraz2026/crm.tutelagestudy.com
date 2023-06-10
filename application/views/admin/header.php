@@ -110,32 +110,34 @@ $project = $this->mm->getUserDetails($id);
           <span class="align-middle" style="color:#ff9705">Tutelage CRM</span>
         </a>
         <ul class="sidebar-nav">
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Dashboard</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
-            </a>
-            <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
+          <?php if ($this->session->userdata('role') == 'admin') { ?>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Dashboard</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
+              </a>
+              <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads</a></li>
-              <?php
-              $whr = array('quick' => 1,);
-              $lt = $this->mm->getAllData7($whr, 'tbl_leadtype');
-              foreach ($lt as $lt) {
-              ?>
-                <li class="sidebar-item <?php echo $this->uri->segment(3) == $lt->title ? 'active' : ''; ?>">
-                  <a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/' . $lt->slug); ?>" style="color:<?php echo $this->uri->segment(3) == $lt->title ? '#e62e00' : ''; ?>"><?php echo ucwords($lt->title); ?></a>
-                </li>
-              <?php } ?>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads</a></li>
+                <?php
+                $whr = array('quick' => 1,);
+                $lt = $this->mm->getAllData7($whr, 'tbl_leadtype');
+                foreach ($lt as $lt) {
+                ?>
+                  <li class="sidebar-item <?php echo $this->uri->segment(3) == $lt->title ? 'active' : ''; ?>">
+                    <a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/' . $lt->slug); ?>" style="color:<?php echo $this->uri->segment(3) == $lt->title ? '#e62e00' : ''; ?>"><?php echo ucwords($lt->title); ?></a>
+                  </li>
+                <?php } ?>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
-            </ul>
-          </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
+              </ul>
+            </li>
+          <?php } ?>
           <li class="sidebar-item active">
             <a href="#leads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
               <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
@@ -151,138 +153,133 @@ $project = $this->mm->getUserDetails($id);
               <?php } ?>
             </ul>
           </li>
-          <li class="sidebar-item active">
-            <a href="#leadstatus" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:#320052" class="align-middle" data-feather="menu"></i> <span class="align-middle">Lead Status</span>
-            </a>
-            <ul id="leadstatus" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Departments' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/Departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Departments' ? '#e62e00' : ''; ?>">Departments</a>
-              </li>
+          <?php if ($this->session->userdata('role') == 'admin') { ?>
+            <li class="sidebar-item active">
+              <a href="#leadstatus" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:#320052" class="align-middle" data-feather="menu"></i> <span class="align-middle">Lead Status</span>
+              </a>
+              <ul id="leadstatus" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Departments' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/Departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Departments' ? '#e62e00' : ''; ?>">Departments</a>
+                </li>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadtype' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadtype'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadtype' ? '#e62e00' : ''; ?>">Leadtype</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadtype' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadtype'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadtype' ? '#e62e00' : ''; ?>">Leadtype</a></li>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadstatus' ? '#e62e00' : ''; ?>">Status</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadstatus' ? '#e62e00' : ''; ?>">Status</a></li>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadsubstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadsubstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadsubstatus' ? '#e62e00' : ''; ?>">Sub Status</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadsubstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadsubstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadsubstatus' ? '#e62e00' : ''; ?>">Sub Status</a></li>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'lead_followup_status' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/lead_followup_status'); ?>" style="color:<?php echo $this->uri->segment(2) == 'lead_followup_status' ? '#e62e00' : ''; ?>">Lead Followup Status</a></li>
-            </ul>
-          </li>
-          <li class="sidebar-item active">
-            <a target="_blank" href="<?php echo base_url('Admin/TrackComment'); ?>" style="color:<?php echo $this->uri->segment(2) == 'TrackComment' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#dead0d" class="align-middle" data-feather="file"></i>
-              <span class="align-middle">Track Follow Up</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/applications'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Applications</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/LandingPage'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'LandingPage' ? '#e62e00' : ''; ?>"><i style="color:#4287f5" class="align-middle" data-feather="info"></i> <span class="align-middle">Landing Page</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="#Emailtemplate" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:#e33a0b" class="align-middle" data-feather="mail"></i> <span class="align-middle">Template</span>
-            </a>
-            <ul id="Emailtemplate" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailHeader' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailHeader/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailHeader' ? '#e62e00' : ''; ?>">Headers</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailTemplate' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailTemplate/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailTemplate' ? '#e62e00' : ''; ?>">Templates</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailSignature' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailSignature/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailSignature' ? '#e62e00' : ''; ?>">Signature</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'SenderEmail' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/SenderEmail/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'SenderEmail' ? '#e62e00' : ''; ?>">Sender Email</a></li>
-            </ul>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/Branches'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Branches' ? '#e62e00' : ''; ?>"><i style="color:#f07fa6" class="align-middle mr-2 fas fa-fw fa-tasks"></i> <span class="align-middle">Branches</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="#counsellor" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:#1500ff" class="align-middle" data-feather="users"></i> <span class="align-middle">Team</span>
-            </a>
-            <ul id="counsellor" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Counsellor' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Counsellor/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Counsellor' ? '#e62e00' : ''; ?>">Employee</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'franchise' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/franchise/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'franchise' ? '#e62e00' : ''; ?>">Franchise</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'counsellorProfile' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/counsellorProfile/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'counsellorProfile' ? '#e62e00' : ''; ?>">Profile</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'lead_followup_status' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/lead_followup_status'); ?>" style="color:<?php echo $this->uri->segment(2) == 'lead_followup_status' ? '#e62e00' : ''; ?>">Lead Followup Status</a></li>
+              </ul>
+            </li>
+            <li class="sidebar-item active">
+              <a target="_blank" href="<?php echo base_url('Admin/TrackComment'); ?>" style="color:<?php echo $this->uri->segment(2) == 'TrackComment' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#dead0d" class="align-middle" data-feather="file"></i>
+                <span class="align-middle">Track Follow Up</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/applications'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Applications</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/LandingPage'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'LandingPage' ? '#e62e00' : ''; ?>"><i style="color:#4287f5" class="align-middle" data-feather="info"></i> <span class="align-middle">Landing Page</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="#Emailtemplate" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:#e33a0b" class="align-middle" data-feather="mail"></i> <span class="align-middle">Template</span>
+              </a>
+              <ul id="Emailtemplate" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailHeader' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailHeader/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailHeader' ? '#e62e00' : ''; ?>">Headers</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailTemplate' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailTemplate/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailTemplate' ? '#e62e00' : ''; ?>">Templates</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailSignature' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailSignature/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailSignature' ? '#e62e00' : ''; ?>">Signature</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'SenderEmail' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/SenderEmail/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'SenderEmail' ? '#e62e00' : ''; ?>">Sender Email</a></li>
+              </ul>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/Branches'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Branches' ? '#e62e00' : ''; ?>"><i style="color:#f07fa6" class="align-middle mr-2 fas fa-fw fa-tasks"></i> <span class="align-middle">Branches</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="#counsellor" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:#1500ff" class="align-middle" data-feather="users"></i> <span class="align-middle">Team</span>
+              </a>
+              <ul id="counsellor" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Counsellor' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Counsellor/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Counsellor' ? '#e62e00' : ''; ?>">Employee</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'franchise' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/franchise/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'franchise' ? '#e62e00' : ''; ?>">Franchise</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'counsellorProfile' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/counsellorProfile/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'counsellorProfile' ? '#e62e00' : ''; ?>">Profile</a></li>
 
-            </ul>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/AsignTask'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'AsignTask' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Asign Task</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/Task'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Task' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Task</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/Brochure'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Brochure' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Brochure</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/program_fees'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'program_fees' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Program Fees</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="#Universitiestab" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:orange" class="align-middle" data-feather="home"></i> <span class="align-middle">Universities</span>
-            </a>
-            <ul id="Universitiestab" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Universities' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/Universities'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Universities' ? '#e62e00' : ''; ?>">Universities</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'cost' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/cost'); ?>" style="color:<?php echo $this->uri->segment(3) == 'cost' ? '#e62e00' : ''; ?>">Cost</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'academics' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/academics'); ?>" style="color:<?php echo $this->uri->segment(3) == 'academics' ? '#e62e00' : ''; ?>">Academics</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'global_ranking' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/global_ranking'); ?>" style="color:<?php echo $this->uri->segment(3) == 'global_ranking' ? '#e62e00' : ''; ?>">Global Ranking</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'regional_ranking' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/regional_ranking'); ?>" style="color:<?php echo $this->uri->segment(3) == 'regional_ranking' ? '#e62e00' : ''; ?>">Regional Ranking</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'subject_ranking' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/subject_ranking'); ?>" style="color:<?php echo $this->uri->segment(3) == 'subject_ranking' ? '#e62e00' : ''; ?>">Subject Ranking</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'test_scores' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/test_scores'); ?>" style="color:<?php echo $this->uri->segment(3) == 'test_scores' ? '#e62e00' : ''; ?>">Test Scores</a>
-              </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'numbers' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('Admin/University/numbers'); ?>" style="color:<?php echo $this->uri->segment(3) == 'numbers' ? '#e62e00' : ''; ?>">Numbers</a>
-              </li>
-            </ul>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('to-do-list'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(1) == 'to-do-list' ? '#e62e00' : ''; ?>"><i style="color:#f07fa6" class="align-middle mr-2 fas fa-fw fa-tasks"></i> <span class="align-middle">To do list</span>
-            </a>
-          </li>
-          <!-- <li class="sidebar-item active">
-            <a href="#appTrack" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:#4287f5" class="align-middle" data-feather="info"></i> <span class="align-middle">Application Track</span>
-            </a>
-            <ul id="appTrack" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(1) == 'application-track' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('application-track'); ?>" style="color:<?php echo $this->uri->segment(1) == 'application-track' ? '#e62e00' : ''; ?>">Students</a></li>
-            </ul>
-          </li> -->
-          <li class="sidebar-item active">
-            <a target="_blank" href="<?php echo base_url('Fullcalendar'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(1) == 'to-do-list' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="calendar"></i> <span class="align-middle">Events</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/Announcements'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Announcements' ? '#e62e00' : ''; ?>"><i style="color:#754373" class="align-middle" data-feather="volume-2"></i> <span class="align-middle">Announc..</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a target="_blank" href="<?php echo base_url('Admin/chats'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'chats' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Chats</span>
-            </a>
-          </li>
-          <li class="sidebar-item active">
-            <a href="<?php echo base_url('Admin/LeaveRequest'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'LeaveRequest' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Leave Request</span>
-            </a>
-          </li>
+              </ul>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/AsignTask'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'AsignTask' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Asign Task</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/Task'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Task' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Task</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/Brochure'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Brochure' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Brochure</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/program_fees'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'program_fees' ? '#e62e00' : ''; ?>"><i style="color:#ff05a8" class="align-middle" data-feather="file"></i> <span class="align-middle">Program Fees</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="#Universitiestab" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:orange" class="align-middle" data-feather="home"></i> <span class="align-middle">Universities</span>
+              </a>
+              <ul id="Universitiestab" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Universities' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/Universities'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Universities' ? '#e62e00' : ''; ?>">Universities</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'cost' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/cost'); ?>" style="color:<?php echo $this->uri->segment(3) == 'cost' ? '#e62e00' : ''; ?>">Cost</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'academics' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/academics'); ?>" style="color:<?php echo $this->uri->segment(3) == 'academics' ? '#e62e00' : ''; ?>">Academics</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'global_ranking' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/global_ranking'); ?>" style="color:<?php echo $this->uri->segment(3) == 'global_ranking' ? '#e62e00' : ''; ?>">Global Ranking</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'regional_ranking' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/regional_ranking'); ?>" style="color:<?php echo $this->uri->segment(3) == 'regional_ranking' ? '#e62e00' : ''; ?>">Regional Ranking</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'subject_ranking' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/subject_ranking'); ?>" style="color:<?php echo $this->uri->segment(3) == 'subject_ranking' ? '#e62e00' : ''; ?>">Subject Ranking</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'test_scores' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/test_scores'); ?>" style="color:<?php echo $this->uri->segment(3) == 'test_scores' ? '#e62e00' : ''; ?>">Test Scores</a>
+                </li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'numbers' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('Admin/University/numbers'); ?>" style="color:<?php echo $this->uri->segment(3) == 'numbers' ? '#e62e00' : ''; ?>">Numbers</a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('to-do-list'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(1) == 'to-do-list' ? '#e62e00' : ''; ?>"><i style="color:#f07fa6" class="align-middle mr-2 fas fa-fw fa-tasks"></i> <span class="align-middle">To do list</span>
+              </a>
+            </li>
+
+            <li class="sidebar-item active">
+              <a target="_blank" href="<?php echo base_url('Fullcalendar'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(1) == 'to-do-list' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="calendar"></i> <span class="align-middle">Events</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/Announcements'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Announcements' ? '#e62e00' : ''; ?>"><i style="color:#754373" class="align-middle" data-feather="volume-2"></i> <span class="align-middle">Announc..</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a target="_blank" href="<?php echo base_url('Admin/chats'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'chats' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Chats</span>
+              </a>
+            </li>
+            <li class="sidebar-item active">
+              <a href="<?php echo base_url('Admin/LeaveRequest'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'LeaveRequest' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Leave Request</span>
+              </a>
+            </li>
+          <?php } ?>
         </ul>
       </div>
     </nav>
