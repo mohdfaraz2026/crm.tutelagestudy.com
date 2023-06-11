@@ -2055,6 +2055,8 @@ class Common extends CI_Controller
     if ($this->input->post('id')) {
       $id = $this->input->post('id');
       $student = $this->mm->getDataById($id, 'tbl_users');
+      $ns = $student->nationality == '' ? "Selected" : '';
+      $countrys = $this->mm->getDataByOW('name', 'ASC', ['id !=' => '0'], 'tbl_country');
 
       $output = '<div class="form-group col-md-6">
 			<label class="form-label sr-onl" for="name">Name</label>
@@ -2095,7 +2097,19 @@ class Common extends CI_Controller
 		<div class="form-group col-md-6">
 			<label class="form-label sr-onl" for="intr_result">12th Result</label>
 			<input type="number" step="any" name="intr_result" value="' . $student->intr_result . '" placeholder="12th Result" class="form-control" max="100">
-		</div>';
+		</div>
+    <div class="form-group col-md-6 col-sm-12">
+                <label class="form-label sr-onl" for="nationality">Nationality</label>
+                <select name="nationality" id="nationality" class="form-control select2">
+                  <option value="" ' . $ns . '>Select</option>';
+
+
+      foreach ($countrys as $c) {
+        $cs = $student->nationality == $c->name ? "Selected" : '';
+        $output .= '<option value="' . $c->name . '" ' . $cs . '>' . $c->name . '</option>';
+      }
+      $output .= '</select>
+              </div>';
 
       echo $output;
     }

@@ -80,9 +80,9 @@ if (isset($_SESSION['af'])) {
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
-          <label class="form-label" for="country">Country</label>
+          <label class="form-label" for="country">Nationality</label>
           <select name="nationality" class="form-control mb-2 mr-sm-2 select2" id="f_country">
-            <option value="">Select Country</option>
+            <option value="">Select Nationality</option>
             <?php
             $countrys = $this->mm->getByWOG(['nationality !=' => ''], 'nationality', 'ASC', $tbl, 'nationality');
             foreach ($countrys as $row) {

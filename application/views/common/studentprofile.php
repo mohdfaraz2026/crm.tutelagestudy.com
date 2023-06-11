@@ -45,26 +45,21 @@ if ($this->uri->segment(4)) {
               <a data-toggle="tooltip" onclick="updEmpTab('sent')" href="javascript:void()" class="btn <?php echo $emp_page_tab == 'sent' ? 'btn-success' : 'btn-outline-nazia'; ?> btn-sm" title="Send email to student" id="sent"><i class="align-middle" data-feather="mail"></i> Sent</a>
 
               <?php if ($student->enrolled == 1) { ?>
-                <a data-toggle="tooltip" onclick="updEmpTab('fees')" href="javascript:void()"
-                class="btn <?php echo $emp_page_tab == 'Fees' ? 'btn-success' : 'btn-outline-ahmed'; ?> btn-sm"  title="View Fees" id="Fees"><i class="align-middle" data-feather="user"></i>  Fees</a>
+                <a data-toggle="tooltip" onclick="updEmpTab('fees')" href="javascript:void()" class="btn <?php echo $emp_page_tab == 'Fees' ? 'btn-success' : 'btn-outline-ahmed'; ?> btn-sm" title="View Fees" id="Fees"><i class="align-middle" data-feather="user"></i> Fees</a>
               <?php } ?>
 
-              <a data-toggle="tooltip" onclick="updEmpTab('invoice')" href="javascript:void()"
-                class="btn <?php echo $emp_page_tab == 'Invoice' ? 'btn-success' : 'btn-outline-ahmed'; ?> btn-sm" title="View Invoice" id="Invoice">Invoice</a>
+              <a data-toggle="tooltip" onclick="updEmpTab('invoice')" href="javascript:void()" class="btn <?php echo $emp_page_tab == 'Invoice' ? 'btn-success' : 'btn-outline-ahmed'; ?> btn-sm" title="View Invoice" id="Invoice">Invoice</a>
             </div>
             <div style="float:right;">
               <?php if ($student->enrolled == 1) { ?>
-              <span data-toggle="tooltip" title="Enroll Student">
-                <button class="btn btn-sm btn-success">Enrolled <i class="align-middle"
-                    data-feather="check"></i></button>
-              </span>
+                <span data-toggle="tooltip" title="Enroll Student">
+                  <button class="btn btn-sm btn-success">Enrolled <i class="align-middle" data-feather="check"></i></button>
+                </span>
               <?php } else { ?>
-              <span data-toggle="tooltip" title="Enroll Student">
-                <a onclick="reminderModelFunc('<?php echo $this->uri->segment(3); ?>')" href="javascript:void()"
-                  data-toggle="modal" data-target="#enrollStudentModel"
-                  class="dropdown-ite btn btn-sm btn-outline-umair"><i class="align-middle" data-feather="user"></i>
-                  Enroll </a>
-              </span>
+                <span data-toggle="tooltip" title="Enroll Student">
+                  <a onclick="reminderModelFunc('<?php echo $this->uri->segment(3); ?>')" href="javascript:void()" data-toggle="modal" data-target="#enrollStudentModel" class="dropdown-ite btn btn-sm btn-outline-umair"><i class="align-middle" data-feather="user"></i>
+                    Enroll </a>
+                </span>
               <?php } ?>
               <!-- <span data-toggle="tooltip" title="Add Reminder">
                 <a onclick="reminderModelFunc('<?php echo $this->uri->segment(3); ?>')" href="javascript:void()"
