@@ -3530,7 +3530,10 @@ class Admin extends CI_Controller
   }
   public function asign_lead_by_date()
   {
-    $this->load->view('admin/header');
+    $data['leadTypes'] = $this->mm->getLtFromLeads();
+    // printArray($data['leadTypes']);
+    // die;
+    $this->load->view('admin/header', $data);
     $this->load->view('admin/asign-lead-by-date');
     $this->load->view('admin/footer');
   }
@@ -3538,10 +3541,18 @@ class Admin extends CI_Controller
   {
     $start_date = $this->input->post('start_date');
     $end_date = $this->input->post('end_date');
+    $lead_type = $this->input->post('lead_type');
     $to = $this->input->post('to');
 
-    $wd['created_on >='] = $start_date;
-    $wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    if ($lead_type != null) {
+      $wd['lead_type'] = $lead_type;
+    }
+    if ($start_date != null) {
+      $wd['created_on >='] = $start_date;
+    }
+    if ($end_date != null) {
+      $wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
 
     $leads = $this->mm->getAllData7($wd, 'tbl_users');
     if ($leads) {
@@ -3570,10 +3581,18 @@ class Admin extends CI_Controller
   {
     $start_date = $this->input->post('start_date');
     $end_date = $this->input->post('end_date');
+    $lead_type = $this->input->post('lead_type');
     $to = $this->input->post('to');
 
-    $wd['created_on >='] = $start_date;
-    $wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    if ($lead_type != null) {
+      $wd['lead_type'] = $lead_type;
+    }
+    if ($start_date != null) {
+      $wd['created_on >='] = $start_date;
+    }
+    if ($end_date != null) {
+      $wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
 
     $leads = $this->mm->getAllData7($wd, 'tbl_users');
     if ($leads) {

@@ -1663,4 +1663,18 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+  public function getLtFromLeads()
+  {
+    $this->db->select('tbl_users.lead_type,tbl_leadtype.id,,tbl_leadtype.title,tbl_leadtype.slug');
+    $this->db->from('tbl_users');
+    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->group_by('tbl_users.lead_type');
+    //$this->db->where('tbl_leadtype.status', '1');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
 }
