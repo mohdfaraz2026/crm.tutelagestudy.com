@@ -168,7 +168,7 @@ if ($this->uri->segment(3) == 'update') {
                       Role : <b><?php echo $row->role; ?></b><br>
                       Branch : <b><?php echo $branch->branch_name; ?></b><br>
                       <?php if ($row->created_by != '28') { ?>
-                        Branch : <b><?php echo $createdBy->name; ?></b>
+                        Created By : <b><?php echo $createdBy->name; ?></b>
                       <?php } ?>
                     </td>
                     <td>
