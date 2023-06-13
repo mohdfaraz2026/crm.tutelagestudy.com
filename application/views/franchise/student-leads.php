@@ -477,7 +477,8 @@
                 </div>
                 <div style="display:none;float:left;" class="mb-3" id="CnslrBtnDiv">
                   <?php
-                  $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $staff_id), 'users');
+                  //$cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $staff_id], 'users');
+                  $cnslr = $this->mm->getFrnchCnslr($staff_id);
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning loaderClass" id="al<?php echo $cnslr->id; ?>"> <?php echo ucwords($cnslr->name); ?></a>
@@ -485,7 +486,8 @@
                 </div>
                 <div style="display:none;float:left;" class="mb-3" id="CnslrBtnDiv2">
                   <?php
-                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $staff_id], 'users');
+                  //$cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $staff_id], 'users');
+                  $cnslr = $this->mm->getFrnchCnslr($staff_id);
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning">
