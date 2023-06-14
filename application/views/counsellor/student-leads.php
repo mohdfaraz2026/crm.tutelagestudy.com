@@ -457,9 +457,16 @@
               <?php } ?>
               <div class="card-body">
                 <div style="display:none;" class="mb-3" id="submitBtn">
-                  <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto">
-                    Asign <i class="align-middle" data-feather="move"></i>
-                  </a>
+                  <?php if ($staff->asign_lead_permission == 1) { ?>
+                    <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto">
+                      Asign
+                    </a>
+                  <?php } ?>
+                  <?php if ($staff->unasign_lead_permission == 1) { ?>
+                    <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Un Asign" value="moveto">
+                      Un Asign
+                    </a>
+                  <?php } ?>
 
                   <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
                   <button type="submit" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" name="btn_delete1" value="view" title="Send Email">Send Email</button>
@@ -483,17 +490,34 @@
                     <a onclick="ajaxBulkUpdate('lead_type','<?php echo $lt->slug; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> <?php echo ucwords($lt->title); ?></a>
                   <?php } ?>
                 </div>
-                <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv">
-                  <hr>
-                  <h3 class="text-info">Counsellor</h3>
-                  <?php
-                  $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $cc->branch_id], 'users');
-                  foreach ($cnslr as $cnslr) {
-                  ?>
-                    <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                  <?php } ?>
-                </div>
+
+                <?php if ($staff->asign_lead_permission == 1) { ?>
+                  <div style="display:none;" class="mb-3" id="CnslrBtnDiv">
+                    <hr>
+                    <h3 class="text-info">Counsellor</h3>
+                    <?php
+                    $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $cc->branch_id, 'id !=' => $cc->id], 'users');
+                    foreach ($cnslr as $cnslr) {
+                    ?>
+                      <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <?php } ?>
+                  </div>
+                <?php } ?>
+                <?php if ($staff->unasign_lead_permission == 1) { ?>
+                  <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv2">
+                    <hr>
+                    <h3 class="text-info">Counsellor</h3>
+                    <?php
+                    //$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
+                    $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $cc->branch_id, 'id !=' => $cc->id], 'users');
+                    foreach ($cnslr as $cnslr) {
+                    ?>
+                      <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <?php } ?>
+                  </div>
+                <?php } ?>
                 <br>
               </div>
             </form>
@@ -518,8 +542,12 @@ $this->load->view('common/update-info-model');
 <script>
   function showTeam() {
     $('#CnslrBtnDiv').toggle();
-    $('#UniBtnDiv').toggle();
-    $('#frnchsBtnDiv').toggle();
+    $('#CnslrBtnDiv2').hide();
+  }
+
+  function showCnslrBtnDiv2() {
+    $('#CnslrBtnDiv').hide();
+    $('#CnslrBtnDiv2').toggle();
   }
 
   function ajaxBulkDelete() {
@@ -574,6 +602,38 @@ $this->load->view('common/update-info-model');
           $("#" + clr_id).attr("class", "btn btn-sm btn-danger");
           var msg = 'Leads already asigned.';
           var ty = 'warning';
+        }
+        showToast(msg, ty);
+        //location.reload(true);
+      }
+    });
+  }
+
+  function ajaxUnAsignLeads(clr_id, role, email_to) {
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      //$('#showImgPath').text(userid);
+      users_arr.push(userid);
+    });
+    $.ajax({
+      url: '<?= base_url() ?>/Counsellor/ajaxUnAsignLeads',
+      type: 'post',
+      data: {
+        ids: users_arr,
+        clr_id: clr_id,
+        role: role,
+        email_to: email_to
+      },
+      success: function(result) {
+        //alert(result);
+        $("#uns" + clr_id).attr("class", "btn btn-success");
+        if (result > '0') {
+          var msg = result + ' leads un-asigned successfully.';
+          var ty = 'success';
+        } else {
+          var msg = 'Failed !. Lead not asigned to this user.';
+          var ty = 'error';
         }
         showToast(msg, ty);
         //location.reload(true);
