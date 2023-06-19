@@ -25,5 +25,3 @@ class Fullcalendar_model extends CI_Model
 		$this->db->delete('tbl_events');
 	}
 }
-
-?>
