@@ -41,33 +41,35 @@ $qs = http_build_query($url_arr);
           <div class="card-body <?php echo $af == 'hide' ? 'hidden-btn' : ''; ?>" id="filterDiv">
             <form id="filterForm" method="get">
               <div class="row">
-			  <div class="form-group col-md-3 col-sm-12">
-				<label class="form-label" for="user">User</label>
-				<select name="user" class="form-control mb-2 mr-sm-2 select2" id="user">
-					<option value="">Select Users</option>
-					<optgroup label="Franchise">
-						<?php
-							//$where = '(role = "franchise")';
-							$where = ['role'=>'franchise','status'=>1];
-							$program = $this->mm->getAllData7($where, 'users');
-							foreach ($program as $row) {
-							?>
-							<option value="<?php echo $row->id; ?>" <?php echo isset($_GET['user']) && $_GET['user']==$row->id?'Selected':''; ?>><?php echo $row->name; ?></option>
-						<?php }?>
-					</optgroup>
-					<optgroup label="Counselor">
-						<?php
-							//$where = '(role = "counsellor")';
-							$where = ['role'=>'counsellor','status'=>1];
-							$program = $this->mm->getAllData7($where, 'users');
-							foreach ($program as $row) {
-							$cb = $this->mm->getAllData3('id', $row->created_by, 'users');
-							?>
-							<option value="<?php echo $row->id; ?>" <?php echo isset($_GET['user']) && $_GET['user']==$row->id?'Selected':''; ?>><?php echo $row->name; ?> <b>(<?php echo $cb->name; ?>)</b></option>
-						<?php }?>
-					</optgroup>
-				</select>
-			</div>
+                <?php if ($ud->role == 'admin') { ?>
+                  <div class="form-group col-md-3 col-sm-12">
+                    <label class="form-label" for="user">User</label>
+                    <select name="user" class="form-control mb-2 mr-sm-2 select2" id="user">
+                      <option value="">Select Users</option>
+                      <optgroup label="Franchise">
+                        <?php
+                        //$where = '(role = "franchise")';
+                        $where = ['role' => 'franchise', 'status' => 1];
+                        $program = $this->mm->getAllData7($where, 'users');
+                        foreach ($program as $row) {
+                        ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo isset($_GET['user']) && $_GET['user'] == $row->id ? 'Selected' : ''; ?>><?php echo $row->name; ?></option>
+                        <?php } ?>
+                      </optgroup>
+                      <optgroup label="Counselor">
+                        <?php
+                        //$where = '(role = "counsellor")';
+                        $where = ['role' => 'counsellor', 'status' => 1];
+                        $program = $this->mm->getAllData7($where, 'users');
+                        foreach ($program as $row) {
+                          $cb = $this->mm->getAllData3('id', $row->created_by, 'users');
+                        ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo isset($_GET['user']) && $_GET['user'] == $row->id ? 'Selected' : ''; ?>><?php echo $row->name; ?> <b>(<?php echo $cb->name; ?>)</b></option>
+                        <?php } ?>
+                      </optgroup>
+                    </select>
+                  </div>
+                <?php } ?>
                 <div class="form-group col-md-4 col-sm-12">
                   <label class="form-label" for="date">Comment Date</label>
                   <input type="date" name="date" id="date" class="form-control" max="<?php echo date("Y-m-d"); ?>" value="<?php echo $_GET['date'] ?? ''; ?>">
@@ -99,7 +101,7 @@ $qs = http_build_query($url_arr);
             <table id="myTable" class="table table-striped">
               <thead>
                 <tr>
-					<th>S. N.</th>
+                  <th>S. N.</th>
                   <th>Student</th>
                   <th>Comment</th>
                   <th>Create On</th>
@@ -111,7 +113,7 @@ $qs = http_build_query($url_arr);
                 $starts = $page * $limit_per_page;
                 if (isset($_GET['user'])) {
                   $user_id = $_GET['user'];
-                }else{
+                } else {
                   $user_id = $this->session->userdata('userid');
                 }
                 if (isset($_GET['date'])) {
@@ -127,7 +129,7 @@ $qs = http_build_query($url_arr);
 
                 $pn = $page_number;
                 $start = ((($pn - 1) * $limit_per_page) + 1);
-								$i = $start;
+                $i = $start;
                 $tp = intval(($count / $limit_per_page));
 
                 if ($count > $limit_per_page * $tp) {
@@ -142,10 +144,11 @@ $qs = http_build_query($url_arr);
 
                 foreach ($sl as $row) {
                   $std = $this->mm->getDataById($row->std_id, 'tbl_users');
-									$user = $this->mm->getDataById($row->userid, 'users');
+                  $user = $this->mm->getDataById($row->userid, 'users');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
-									<td><?php echo $i; $i++; ?></td>
+                    <td><?php echo $i;
+                        $i++; ?></td>
                     <td>
                       Name : <b><?php echo $std->name; ?></b><br>
                       Email : <b><?php echo $std->email; ?></b><br>
@@ -153,8 +156,8 @@ $qs = http_build_query($url_arr);
                       Website : <b><?php echo $std->website; ?></b><br>
                     </td>
                     <td id="commenttd<?php echo $row->id; ?>">
-										<h4><?php echo $user->name; ?> (<?php echo $user->role; ?>)</h4>
-                    <hr>
+                      <h4><?php echo $user->name; ?> (<?php echo $user->role; ?>)</h4>
+                      <hr>
                       <p style="text-align: justify;width:400px;">
                         <?php echo $row->comment; ?>
                       </p>
@@ -226,7 +229,7 @@ $qs = http_build_query($url_arr);
 <script>
   function myfunction(id1) {
     if (id1 != '') {
-      window.open('<?php echo base_url($this->uri->uri_string() . '/?pn='); ?>' + id1+'&<?php echo $qs ?>', '_SELF');
+      window.open('<?php echo base_url($this->uri->uri_string() . '/?pn='); ?>' + id1 + '&<?php echo $qs ?>', '_SELF');
     }
   }
 

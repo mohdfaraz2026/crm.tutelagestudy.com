@@ -3442,7 +3442,8 @@ class Admin extends CI_Controller
 
   public function TrackComment()
   {
-    $this->load->view('admin/header');
+    $data['ud'] = $this->mm->getDataById($this->session->userdata('userid'), 'users');
+    $this->load->view('admin/header', $data);
     $this->load->view('track/comment');
     $this->load->view('admin/footer');
   }
