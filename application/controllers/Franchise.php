@@ -463,7 +463,9 @@ class Franchise extends CI_Controller
         'userid' =>  $this->session->userdata('userid'),
         'comment' =>  $row["comment"],
       ];
-      $this->mm->addData($arr2, 'tbl_comment');
+      if ($row["comment"] != '') {
+        $this->mm->addData($arr2, 'tbl_comment');
+      }
     }
     //$this->mm->insert($data);
     $ids = $this->mm->getAllData7(array('userid' => $this->session->userdata('userid'), 'asign' => 1), 'tbl_users');

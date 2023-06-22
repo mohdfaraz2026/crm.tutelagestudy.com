@@ -1121,7 +1121,9 @@ class Admin extends CI_Controller
         'userid' =>  $this->session->userdata('userid'),
         'comment' =>  $row["comment"],
       ];
-      $this->mm->addData($arr2, 'tbl_comment');
+      if ($row["comment"] != '') {
+        $this->mm->addData($arr2, 'tbl_comment');
+      }
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');
     //$this->mm->insert($data);
