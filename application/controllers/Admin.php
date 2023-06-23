@@ -633,11 +633,13 @@ class Admin extends CI_Controller
     if (!empty($this->input->post('email'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
       // send mail
-      $config = array(
+      $config = [
+        'protocol' => 'sendmail',
         'mailtype' => 'html',
         'charset' => 'utf-8',
-        'priority' => '1',
-      );
+        'wordwrap' => TRUE,
+        'priority' => '1'
+      ];
 
       $dataMail = $arr3;
 
@@ -1367,20 +1369,33 @@ class Admin extends CI_Controller
     $this->mm->addData($arr, $tbl);
     $last_id = $this->db->insert_id();
     $depts = $this->input->post('department_id');
-    for ($i = 0; $i < count($depts); $i++) {
-      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
-      if ($chk == 0) {
-        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+    if ($depts != null) {
+      for ($i = 0; $i < count($depts); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        }
+      }
+    }
+    $ofcIds = $this->input->post('office_branch_id');
+    if ($ofcIds != null) {
+      for ($i = 0; $i < count($ofcIds); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        }
       }
     }
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
         // send mail
-        $config = array(
+        $config = [
+          'protocol' => 'sendmail',
           'mailtype' => 'html',
           'charset' => 'utf-8',
-          'priority' => '1',
-        );
+          'wordwrap' => TRUE,
+          'priority' => '1'
+        ];
 
         $dataMail = $arr;
 
@@ -1418,6 +1433,15 @@ class Admin extends CI_Controller
         $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
         if ($chk == 0) {
           $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        }
+      }
+    }
+    $ofcIds = $this->input->post('office_branch_id');
+    if ($ofcIds != null) {
+      for ($i = 0; $i < count($ofcIds); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
         }
       }
     }
@@ -1514,11 +1538,13 @@ class Admin extends CI_Controller
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
         // send mail
-        $config = array(
+        $config = [
+          'protocol' => 'sendmail',
           'mailtype' => 'html',
           'charset' => 'utf-8',
-          'priority' => '1',
-        );
+          'wordwrap' => TRUE,
+          'priority' => '1'
+        ];
 
         $dataMail = $arr;
 
@@ -1943,11 +1969,13 @@ class Admin extends CI_Controller
       );
       if (!empty($stud->email)) {
         // send mail
-        $config = array(
+        $config = [
+          'protocol' => 'sendmail',
           'mailtype' => 'html',
           'charset' => 'utf-8',
-          'priority' => '1',
-        );
+          'wordwrap' => TRUE,
+          'priority' => '1'
+        ];
 
         $dataMail = $arr3;
 
@@ -2617,11 +2645,13 @@ class Admin extends CI_Controller
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
         // send mail
-        $config = array(
+        $config = [
+          'protocol' => 'sendmail',
           'mailtype' => 'html',
           'charset' => 'utf-8',
-          'priority' => '1',
-        );
+          'wordwrap' => TRUE,
+          'priority' => '1'
+        ];
 
         $dataMail = $arr;
 
@@ -2735,11 +2765,13 @@ class Admin extends CI_Controller
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
         // send mail
-        $config = array(
+        $config = [
+          'protocol' => 'sendmail',
           'mailtype' => 'html',
           'charset' => 'utf-8',
-          'priority' => '1',
-        );
+          'wordwrap' => TRUE,
+          'priority' => '1'
+        ];
         $dataMail = $arr;
         $this->email->initialize($config);
         $this->email->from("noreply", "Create Id");
@@ -2874,11 +2906,13 @@ class Admin extends CI_Controller
     if (!empty($this->input->post('to'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
       // send mail
-      $config = array(
+      $config = [
+        'protocol' => 'sendmail',
         'mailtype' => 'html',
         'charset' => 'utf-8',
-        'priority' => '1',
-      );
+        'wordwrap' => TRUE,
+        'priority' => '1'
+      ];
 
       $dataMail = $arr3;
 
@@ -3105,26 +3139,32 @@ class Admin extends CI_Controller
     $this->mm->addData($arr, $tbl);
     $last_id = $this->db->insert_id();
     $depts = $this->input->post('department_id');
-    for ($i = 0; $i < count($depts); $i++) {
-      $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
-      if ($chk == 0) {
-        $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+    if ($depts != null) {
+      for ($i = 0; $i < count($depts); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'department_id' => $depts[$i]], 'asign_departments');
+        }
       }
     }
     $ofcIds = $this->input->post('office_branch_id');
-    for ($i = 0; $i < count($ofcIds); $i++) {
-      $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
-      if ($chk == 0) {
-        $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+    if ($ofcIds != null) {
+      for ($i = 0; $i < count($ofcIds); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        }
       }
     }
     if (!empty($this->input->post('email'))) {
       // send mail
-      $config = array(
+      $config = [
+        'protocol' => 'sendmail',
         'mailtype' => 'html',
         'charset' => 'utf-8',
-        'priority' => '1',
-      );
+        'wordwrap' => TRUE,
+        'priority' => '1'
+      ];
 
       $dataMail = $arr;
 
@@ -3161,10 +3201,12 @@ class Admin extends CI_Controller
       }
     }
     $ofcIds = $this->input->post('office_branch_id');
-    for ($i = 0; $i < count($ofcIds); $i++) {
-      $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
-      if ($chk == 0) {
-        $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+    if ($ofcIds != null) {
+      for ($i = 0; $i < count($ofcIds); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        }
       }
     }
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');

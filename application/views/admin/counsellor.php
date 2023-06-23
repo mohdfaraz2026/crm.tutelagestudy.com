@@ -7,20 +7,22 @@ if ($this->uri->segment(3) == 'update') {
   }
   //printArray($alasd);
 }
+$uba_list = [];
+if ($this->uri->segment(3) == 'update') {
+  $asdep = $this->mm->getAllData7(['user_id' => $rec->id], 'asign_branches');
+  foreach ($asdep as $uba) {
+    $uba_list[] = $uba->office_branch_id;
+  }
+  //printArray($uba_list);
+}
 ?>
 <main class="content">
   <div class="container-fluid p-0">
-    <?php
-    if ($this->session->flashdata('smsg')) {
-    ?>
+    <?php if ($this->session->flashdata('smsg')) { ?>
       <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
-        <div class="alert-icon">
-          <i class="far fa-fw fa-bell"></i>
-        </div>
+        <div class="alert-icon"><i class="far fa-fw fa-bell"></i></div>
         <div class="alert-message">
-          <strong>
-            <?php echo $this->session->flashdata('smsg'); ?>
-          </strong>
+          <strong><?php echo $this->session->flashdata('smsg'); ?></strong>
         </div>
         <button type="button" class="close" data-dismiss="alert" aria-label="Close">
           <span aria-hidden="true">&times;</span>
@@ -35,7 +37,8 @@ if ($this->uri->segment(3) == 'update') {
             <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">
               <?php
               echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add New' . ' Counsellor';
-              ?></h5>
+              ?>
+            </h5>
           </div>
           <div class="row">
             <div class="col-md-12">
@@ -102,6 +105,18 @@ if ($this->uri->segment(3) == 'update') {
                         <?php } ?>
                       </select>
                     </div>
+                    <div class="form-group col-md-6 col-sm-12">
+                      <label class="form-label sr-onl" for="office_branch_id">Branch Access</label>
+                      <select name="office_branch_id[]" id="office_branch_id" class="form-control select2" multiple>
+                        <?php
+                        $branchesForAccess = $this->mm->getAllData('branches');
+                        foreach ($branchesForAccess as $row) {
+                        ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo $this->uri->segment(3) == 'update' && in_array($row->id, $uba_list) ? 'selected' : ''; ?>><?php echo $row->branch_name; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+
                     <?php if ($this->uri->segment(3) != 'update') { ?>
                       <div class="form-group col-md-4 col-sm-12 hidden-btn">
                         <label class="custom-control custom-checkbox d-block">
@@ -147,6 +162,7 @@ if ($this->uri->segment(3) == 'update') {
                   <th>Login Details</th>
                   <th>Permission</th>
                   <th>Department</th>
+                  <th>Branch Access</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -157,6 +173,7 @@ if ($this->uri->segment(3) == 'update') {
                   $department = $this->mm->getUserDepartment($row->id);
                   $createdBy = $this->mm->getDataById($row->created_by, 'users');
                   $branch = $this->mm->getDataById($row->branch_id, 'branches');
+                  $userBranches = $this->mm->getUserBranches($row->id);
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;
@@ -223,6 +240,22 @@ if ($this->uri->segment(3) == 'update') {
                               <td><?php echo $dep->name; ?></td>
                               <td>
                                 <a onclick="deleteAjax('<?php echo $dep->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
+                                  <i class="align-middle text-danger" data-feather="x"></i>
+                                </a>
+                              </td>
+                            </tr>
+                          <?php } ?>
+                        </tbody>
+                      </table>
+                    </td>
+                    <td>
+                      <table class="table table-sm">
+                        <tbody>
+                          <?php foreach ($userBranches as $ofcbaList) { ?>
+                            <tr id="baltr<?php echo $ofcbaList->id; ?>">
+                              <td><?php echo $ofcbaList->branch_name; ?></td>
+                              <td>
+                                <a onclick="deleteBranchAccess('<?php echo $ofcbaList->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
                                   <i class="align-middle text-danger" data-feather="x"></i>
                                 </a>
                               </td>
