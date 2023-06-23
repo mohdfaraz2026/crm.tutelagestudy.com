@@ -98,4 +98,58 @@ class FranchiseStudentLeads extends CI_Controller
     $this->load->view('franchise/student-leads');
     $this->load->view('franchise/footer');
   }
+  public function getLeadTypeCount()
+  {
+    $c_department_id = $_POST['c_department_id'];
+    $clt = $_POST['clt'];
+    $staff_id = $_POST['staff_id'];
+
+    $whrlt = ['department_id' => $c_department_id];
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $output = '';
+    foreach ($leadtype as $row) {
+      // if (isset($_GET['search'])) {
+      //   $key = $_GET['search'];
+      //   $numoflead = $this->mm->CountStaffLeadsBySearch($c_department_id, $key, $staff_id);
+      // } else {
+      if (isset($_SESSION['ls'])) {
+        if (isset($_SESSION['ls']['start_date'])) {
+          $wd['created_on >='] = $_SESSION['ls']['start_date'];
+        }
+        if (isset($_SESSION['ls']['end_date'])) {
+          $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+        }
+        if (isset($_SESSION['ls']['intr_result'])) {
+          $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+        }
+
+
+        $sarr4 = $_SESSION['ls'];
+        unset($sarr4['start_date']);
+        unset($sarr4['end_date']);
+        unset($sarr4['asigned']);
+        unset($sarr4['intr_result']);
+        if (!empty($sarr4)) {
+          foreach ($sarr4 as $key => $value) {
+            $wd[$key] = $value;
+          }
+        }
+      }
+      $wd['lead_type'] = $row->slug;
+      $numoflead = $this->mm->CountStaffLeadsByCondition($wd, $staff_id);
+      //}
+
+      if ($clt == $row->slug) {
+        $cls = 'btn-success';
+      } else if ($numoflead == 0) {
+        $cls = 'btn-outline-nazia';
+      } else {
+        $cls = 'btn-outline-warning';
+      }
+
+      $output .= '<a href="' . base_url('staff/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
+    }
+    //echo json_encode($leadtype);
+    echo $output;
+  }
 }
