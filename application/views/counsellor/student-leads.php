@@ -1,3 +1,7 @@
+<?php
+$baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'));
+//printArray($baccess);
+?>
 <main class="content">
   <div class="container-fluid p-0">
     <?php if ($this->session->flashdata('smsg')) { ?>
@@ -458,27 +462,27 @@
               <div class="card-body">
                 <div style="display:none;" class="mb-3" id="submitBtn">
                   <?php if ($staff->asign_lead_permission == 1) { ?>
-                    <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto">
+                    <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz actionBtn" title="Asign" value="asign" id="asignLeadBtn">
                       Asign
                     </a>
                   <?php } ?>
                   <?php if ($staff->unasign_lead_permission == 1) { ?>
-                    <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Un Asign" value="moveto">
+                    <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz actionBtn" title="Un Asign" value="unasign" id="unAsignLeadBtn">
                       Un Asign
                     </a>
                   <?php } ?>
 
-                  <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
-                  <button type="submit" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" name="btn_delete1" value="view" title="Send Email">Send Email</button>
-                  <a onclick="ajaxBulkUpdate('called','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Mark as called" value="markcall"><i class="align-middle" data-feather="phone"></i></a>
+                  <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz actionBtn" title="Move To" value="moveto" id="moveLeadBtn">Move To <i class="align-middle" data-feather="move"></i></a>
 
-                  <a onclick="ajaxBulkUpdate('called','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Mark as not called" value="marknotcall"><i class="align-middle" data-feather="phone-off"></i></a>
+                  <a onclick="ajaxBulkUpdate('called','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz actionBtn" title="Mark as called" value="markcall"><i class="align-middle" data-feather="phone"></i></a>
 
-                  <a onclick="ajaxBulkUpdate('wapp','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Mark as whatsapp" value="wapp"><i class="align-middle fab fa-fw fa-whatsapp"></i></a>
+                  <a onclick="ajaxBulkUpdate('called','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz actionBtn" title="Mark as not called" value="marknotcall"><i class="align-middle" data-feather="phone-off"></i></a>
 
-                  <a onclick="ajaxBulkUpdate('wapp','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz" title="Remove from Whatsapp" value="uwapp"><i class="align-middle fab fa-fw fa-whatsapp-square"></i></a>
+                  <a onclick="ajaxBulkUpdate('wapp','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz actionBtn" title="Mark as whatsapp" value="wapp"><i class="align-middle fab fa-fw fa-whatsapp"></i></a>
 
-                  <a onclick="ajaxBulkDelete()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete">
+                  <a onclick="ajaxBulkUpdate('wapp','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm  btn-outline-faraz actionBtn" title="Remove from Whatsapp" value="uwapp"><i class="align-middle fab fa-fw fa-whatsapp-square"></i></a>
+
+                  <a onclick="ajaxBulkDelete()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz actionBtn" value="delete" title="Click to delete">
                     <i class="align-middle" data-feather="trash-2"></i> Delete
                   </a>
 
@@ -492,29 +496,35 @@
                 </div>
 
                 <?php if ($staff->asign_lead_permission == 1) { ?>
-                  <div style="display:none;" class="mb-3" id="CnslrBtnDiv">
+                  <div class="hidden-btn mb-3" id="CnslrBtnDiv">
                     <hr>
                     <h3 class="text-info">Counsellor</h3>
-                    <?php
-                    $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $cc->branch_id, 'id !=' => $cc->id], 'users');
-                    foreach ($cnslr as $cnslr) {
-                    ?>
-                      <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <?php foreach ($baccess as $bar) { ?>
+                      <h5><?php echo $bar->branch_name; ?></h5>
+                      <?php
+                      $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+                      $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $cc->id], 'users');
+                      foreach ($cnslr as $cnslr) {
+                      ?>
+                        <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                      <?php } ?>
+                      <hr>
                     <?php } ?>
                   </div>
                 <?php } ?>
                 <?php if ($staff->unasign_lead_permission == 1) { ?>
-                  <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv2">
+                  <div class="hidden-btn mb-3" id="CnslrBtnDiv2">
                     <hr>
                     <h3 class="text-info">Counsellor</h3>
-                    <?php
-                    //$cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
-                    $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $cc->branch_id, 'id !=' => $cc->id], 'users');
-                    foreach ($cnslr as $cnslr) {
-                    ?>
-                      <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <?php foreach ($baccess as $bar) { ?>
+                      <h5><?php echo $bar->branch_name; ?></h5>
+                      <?php
+                      $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $cc->id], 'users');
+                      foreach ($cnslr as $cnslr) {
+                      ?>
+                        <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                      <?php } ?>
+                      <hr>
                     <?php } ?>
                   </div>
                 <?php } ?>
@@ -540,14 +550,24 @@ $this->load->view('common/bulk-follow-up');
 $this->load->view('common/update-info-model');
 ?>
 <script>
+  function toggleBtnClass(id) {
+    $('.actionBtn').removeClass('btn-success');
+    $('.actionBtn').addClass('btn-outline-faraz');
+
+    $('#' + id).toggleClass('btn-outline-faraz');
+    $('#' + id).toggleClass('btn-success');
+  }
+
   function showTeam() {
     $('#CnslrBtnDiv').toggle();
     $('#CnslrBtnDiv2').hide();
+    toggleBtnClass('asignLeadBtn');
   }
 
   function showCnslrBtnDiv2() {
     $('#CnslrBtnDiv').hide();
     $('#CnslrBtnDiv2').toggle();
+    toggleBtnClass('unAsignLeadBtn');
   }
 
   function ajaxBulkDelete() {
@@ -887,6 +907,7 @@ $this->load->view('common/update-info-model');
 
   function showLtypeBtnDiv() {
     $('#ltypeBtnDiv').toggle();
+    toggleBtnClass('moveLeadBtn');
   }
 
   function ajaxBulkUpdate(col, val) {

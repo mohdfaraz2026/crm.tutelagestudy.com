@@ -1650,12 +1650,25 @@ class MasterModel extends CI_Model
   }
   public function getFrnchCnslr($user_id)
   {
-    $this->db->select('asign_branches.id,asign_branches.office_branch_id,users.id,,users.name,users.email');
+    $this->db->select('asign_branches.id,asign_branches.office_branch_id,users.id,users.name,users.email');
     $this->db->from('asign_branches');
     $this->db->join('users', 'users.branch_id = asign_branches.office_branch_id');
     $this->db->where('asign_branches.user_id', $user_id);
     $this->db->where('users.role', 'counsellor');
     $this->db->where('users.status', '1');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function getAsignBranchesByUser($user_id)
+  {
+    $this->db->select('branches.id,branches.branch_name');
+    $this->db->from('asign_branches');
+    $this->db->join('branches', 'branches.id = asign_branches.office_branch_id');
+    $this->db->where('asign_branches.user_id', $user_id);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
