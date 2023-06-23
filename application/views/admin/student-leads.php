@@ -21,58 +21,7 @@
         <?php $this->load->view('admin/student-leads-filters'); ?>
         <div class="card">
           <div class="card-header">
-            <div style="float:left;" class="mb-3">
-              <?php
-              foreach ($leadtype as $row) {
-                $tbl2d = 'tbl_users';
-                if (isset($_SESSION['ls']['start_date'])) {
-                  $wc['created_on >='] = $_SESSION['ls']['start_date'];
-                }
-                if (isset($_SESSION['ls']['end_date'])) {
-                  $wc['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
-                }
-                if (isset($_SESSION['ls']['intr_result'])) {
-                  $wc['intr_result >='] = $_SESSION['ls']['intr_result'];
-                }
-                if (isset($_SESSION['ls']['asigned'])) {
-                  $whr = ['clr_id' => $_SESSION['ls']['asigned']];
-                  $tbllead = 'asigned_leads';
-                  $al = $this->mm->getAllData7($whr, $tbllead);
-                  $room_id = array();
-                  foreach ($al as $row1) {
-                    $room_id[] = $row1->std_id;
-                  }
-                  $room = implode(",", $room_id);
-                  $ids = explode(",", $room);
-                }
-                $sarr2 = $_SESSION['ls'];
-                unset($sarr2['start_date']);
-                unset($sarr2['end_date']);
-                unset($sarr2['asigned']);
-                unset($sarr2['intr_result']);
-                if (!empty($sarr2)) {
-                  foreach ($sarr2 as $key => $value) {
-                    $wc[$key] = $value;
-                  }
-                }
-                //$wc['event !='] = '';
-                $wc['lead_type'] = $row->slug;
-                if (isset($_SESSION['ls']['asigned'])) {
-                  $numoflead = $this->mm->getCount3($ids, $wc, $tbl2d);
-                } else {
-                  $numoflead = $this->mm->getCount($wc, $tbl2d);
-                }
-                if ($clt == $row->slug) {
-                  $cls = 'btn-success';
-                } else if ($numoflead == 0) {
-                  $cls = 'btn-outline-nazia';
-                } else {
-                  $cls = 'btn-outline-warning';
-                }
-              ?>
-                <a href="<?php echo base_url('admin/leads/' . $c_department_id . '/' . $row->slug); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $cls; ?> "> <?php echo ucwords($row->title); ?>
-                  (<?php echo $numoflead; ?>)</a>
-              <?php } ?>
+            <div style="float:left;" class="mb-3 testingLTList">
             </div>
           </div>
           <?php if ($clt || isset($_GET['search'])) { ?>
@@ -655,6 +604,26 @@ $this->load->view('common/update-info-model');
 ?>
 <!-- END  modal -->
 <script>
+  getLeadTypeCount();
+
+  function getLeadTypeCount() {
+    var c_department_id = '<?php echo $c_department_id; ?>';
+    var clt = '<?php echo $clt; ?>';
+    //alert(c_department_id);
+    $.ajax({
+      url: "<?= base_url('AdminStudentLeads/getLeadTypeCount'); ?>",
+      type: "post",
+      data: {
+        c_department_id: c_department_id,
+        clt: clt,
+      },
+      success: function(response) {
+        $('.testingLTList').html(response);
+        //alert(response);
+      }
+    });
+  }
+
   function addNotesToApp(student_id) {
     //$('#app_id').val(id);
     $('#student_id').val(student_id);

@@ -1508,9 +1508,9 @@ class Common extends CI_Controller
       $lsp = 0;
     }
     if ($lsp == 0) {
-      $limit = 3;
+      $limit = 5;
     } else {
-      $limit = 3;
+      $limit = 5;
     }
     $leadss = $this->mm->getStdLeadSts($lsp, $limit);
     //echo json_encode($leadss);
@@ -1520,7 +1520,7 @@ class Common extends CI_Controller
       $output .= '<option value="' . $row->id . '" ' . $sel . '>' . $row->title . '</option>';
     }
 
-    if (count($leadss) < 3) {
+    if (count($leadss) < 5) {
       $leadss = $this->mm->getStdLeadSts('0', '2');
       foreach ($leadss as $row) {
         $sel = $ls == $row->title ? 'Selected' : '';

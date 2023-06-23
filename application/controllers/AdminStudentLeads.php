@@ -11,6 +11,7 @@ class AdminStudentLeads extends CI_Controller
     $this->load->helper('url');
     $this->load->library('session');
     $this->load->library('csvimport');
+    error_reporting(0);
     date_default_timezone_set("Asia/kolkata");
     if (!isset($_SESSION['adminLoggedIn'])) {
       redirect(base_url('AdminLogin/login'));
@@ -98,6 +99,69 @@ class AdminStudentLeads extends CI_Controller
     $this->load->view('admin/student-leads');
     $this->load->view('admin/footer');
   }
+  public function getLeadTypeCount()
+  {
+    $c_department_id = $_POST['c_department_id'];
+    $clt = $_POST['clt'];
+
+    $whrlt = ['department_id' => $c_department_id];
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $output = '';
+    foreach ($leadtype as $row) {
+      $tbl2d = 'tbl_users';
+      if (isset($_SESSION['ls']['start_date'])) {
+        $wc['created_on >='] = $_SESSION['ls']['start_date'];
+      }
+      if (isset($_SESSION['ls']['end_date'])) {
+        $wc['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+      }
+      if (isset($_SESSION['ls']['intr_result'])) {
+        $wc['intr_result >='] = $_SESSION['ls']['intr_result'];
+      }
+      if (isset($_SESSION['ls']['asigned'])) {
+        $whr = ['clr_id' => $_SESSION['ls']['asigned']];
+        $tbllead = 'asigned_leads';
+        $al = $this->mm->getAllData7($whr, $tbllead);
+        $room_id = array();
+        foreach ($al as $row1) {
+          $room_id[] = $row1->std_id;
+        }
+        $room = implode(",", $room_id);
+        $ids = explode(",", $room);
+      }
+      $sarr2 = $_SESSION['ls'];
+      unset($sarr2['start_date']);
+      unset($sarr2['end_date']);
+      unset($sarr2['asigned']);
+      unset($sarr2['intr_result']);
+      if (!empty($sarr2)) {
+        foreach ($sarr2 as $key => $value) {
+          $wc[$key] = $value;
+        }
+      }
+      //$wc['event !='] = '';
+      $wc['lead_type'] = $row->slug;
+      if (isset($_SESSION['ls']['asigned'])) {
+        $numoflead = $this->mm->getCount3($ids, $wc, $tbl2d);
+      } else {
+        $numoflead = $this->mm->getCount($wc, $tbl2d);
+      }
+      if ($clt == $row->slug) {
+        $cls = 'btn-success';
+      } else if ($numoflead == 0) {
+        $cls = 'btn-outline-nazia';
+      } else {
+        $cls = 'btn-outline-warning';
+      }
+
+      $output .= '<a href="' . base_url('admin/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
+    }
+    //echo json_encode($leadtype);
+    echo $output;
+  }
+
+
+
   public function removeextralead()
   {
     $rows = $this->mm->getDataByOWG('id', 'ASC', ['id !=' => 0], 'std_id', 'asigned_leads');
