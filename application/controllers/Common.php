@@ -1451,7 +1451,7 @@ class Common extends CI_Controller
       $leadsts = $this->mm->getUserDetails3(['title' => $this->input->post('lead_status')], 'tbl_leadstatus');
       $ldsts_id = $leadsts->id;
       $leadss = $this->mm->getAllData7(['status_id' => $ldsts_id], 'tbl_leadsubstatus');
-      $output = '';
+      $output = '<option value="">Select</option>';
       foreach ($leadss as $row) {
         $output .= '<option value="' . $row->sub_status . '">' . $row->sub_status . '</option>';
       }

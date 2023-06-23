@@ -149,4 +149,102 @@ class StaffStudentLeads extends CI_Controller
     //echo json_encode($leadtype);
     echo $output;
   }
+
+  public function getProgram()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('intrested_course', $staff_id);
+
+    $output = '<option value="">Select Program</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->intrested_course . '">' . ucwords($row->intrested_course) . '</option>';
+    }
+    echo $output;
+  }
+  public function getNationality()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('nationality', $staff_id);
+
+    $output = '<option value="">Select Nationality</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->nationality . '">' . ucwords($row->nationality) . '</option>';
+    }
+    echo $output;
+  }
+  public function getState()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('state', $staff_id);
+
+    $output = '<option value="">Select State</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->state . '">' . ucwords($row->state) . '</option>';
+    }
+    echo $output;
+  }
+  public function getCity()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('city', $staff_id);
+
+    $output = '<option value="">Select City</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->city . '">' . ucwords($row->city) . '</option>';
+    }
+    echo $output;
+  }
+  public function getNeetQ()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('neet_qualified', $staff_id);
+
+    $output = '<option value="">Select Neet Qualified</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->neet_qualified . '">' . ucwords($row->neet_qualified) . '</option>';
+    }
+    echo $output;
+  }
+  public function getUniversity()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('intrested_university', $staff_id);
+
+    $output = '<option value="">Select University</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->intrested_university . '">' . ucwords($row->intrested_university) . '</option>';
+    }
+    echo $output;
+  }
+  public function getSource()
+  {
+    $staff_id = $_POST['staff_id'];
+
+    $prog = $this->sm->getFilterFieldStaff('event', $staff_id);
+
+    $output = '<option value="">Select Source</option>';
+    foreach ($prog as $row) {
+      $output .= '<option value="' . $row->event . '">' . ucwords($row->event) . '</option>';
+    }
+    echo $output;
+  }
+  public function getLS()
+  {
+    $staff_id = $_POST['staff_id'];
+    $c_department_id = $_POST['c_department_id'];
+
+    $ldsts = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $c_department_id], 'tbl_leadstatus');
+
+    $output = '<option value="">Select Source</option><option value="Fresh">Fresh</option>';
+    foreach ($ldsts as $row) {
+      $output .= '<option value="' . $row->title . '">' . ucwords($row->title) . '</option>';
+    }
+    echo $output;
+  }
 }

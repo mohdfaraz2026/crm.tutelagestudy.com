@@ -147,7 +147,7 @@ class FranchiseStudentLeads extends CI_Controller
         $cls = 'btn-outline-warning';
       }
 
-      $output .= '<a href="' . base_url('staff/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
+      $output .= '<a href="' . base_url('franchise/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
     }
     //echo json_encode($leadtype);
     echo $output;

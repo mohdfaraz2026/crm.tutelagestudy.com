@@ -40,9 +40,11 @@ if (isset($_SESSION['af'])) {
               if ($key == 'asigned') {
                 $cb = $this->mm->getAllData3('id', $value, 'users');
                 echo $cb->name;
-              } else if ($key == 'flag_send' || $key == 'flag_rcv') {
-                echo 'Flag';
-              } else {
+              }
+              // else if ($key == 'flag_send' || $key == 'flag_rcv') {
+              //   echo 'Flag';
+              // }
+              else {
                 echo $value;
               }
               ?>
@@ -69,49 +71,24 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="program">Program</label>
           <select name="intrested_course" class="form-control mb-2 mr-sm-2 select2" id="f_program">
             <option value="">Select Program</option>
-            <?php
-            $prog = $this->sm->getFilterFieldStaff('intrested_course', $staff_id);
-            foreach ($prog as $row) {
-            ?>
-              <option value="<?php echo $row->intrested_course; ?>"><?php echo ucwords($row->intrested_course); ?>
-              </option>
-            <?php } ?>
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
-          <label class="form-label" for="country">Country</label>
+          <label class="form-label" for="country">Nationality</label>
           <select name="nationality" class="form-control mb-2 mr-sm-2 select2" id="f_country">
-            <option value="">Select Country</option>
-            <?php
-            $countrys = $this->sm->getFilterFieldStaff('nationality', $staff_id);
-            foreach ($countrys as $row) {
-            ?>
-              <option value="<?php echo $row->nationality; ?>"><?php echo ucwords($row->nationality); ?></option>
-            <?php } ?>
+            <option value="">Select Nationality</option>
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="state">State</label>
           <select name="state" class="form-control mb-2 mr-sm-2 select2" id="f_state">
             <option value="">Select State</option>
-            <?php
-            $states = $this->sm->getFilterFieldStaff('state', $staff_id);
-            foreach ($states as $row) {
-            ?>
-              <option value="<?php echo $row->state; ?>"><?php echo ucwords($row->state); ?></option>
-            <?php } ?>
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="city">City</label>
           <select name="city" class="form-control mb-2 mr-sm-2 select2" id="f_city">
             <option value="">Select City</option>
-            <?php
-            $cities = $this->sm->getFilterFieldStaff('city', $staff_id);
-            foreach ($cities as $row) {
-            ?>
-              <option value="<?php echo $row->city; ?>"><?php echo ucwords($row->city); ?></option>
-            <?php } ?>
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
@@ -122,38 +99,18 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="neet_qualified">Need Qualified</label>
           <select name="neet_qualified" class="form-control mb-2 mr-sm-2 select2" id="f_neet_qualified">
             <option value="">Select</option>
-            <?php
-            $ns = $this->sm->getFilterFieldStaff('neet_qualified', $staff_id);
-            foreach ($ns as $row) {
-            ?>
-              <option value="<?php echo $row->neet_qualified; ?>"><?php echo ucwords($row->neet_qualified); ?></option>
-            <?php } ?>
           </select>
         </div>
-
         <div class="form-group col-md-3 col-sm-12">
-          <label class="form-label" for="program">University</label>
-          <select name="intrested_university" id="f_university" class="form-control mb-2 mr-sm-2 select2" id="intrested_university">
+          <label class="form-label" for="intrested_university">University</label>
+          <select name="intrested_university" id="f_university" class="form-control select2" id="intrested_university">
             <option value="">Select University</option>
-            <?php
-            $uni = $this->sm->getFilterFieldStaff('intrested_university', $staff_id);
-            foreach ($uni as $row) {
-            ?>
-              <option value="<?php echo $row->intrested_university; ?>"><?php echo $row->intrested_university; ?>
-              </option>
-            <?php } ?>
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="event">Source</label>
           <select name="event" class="form-control mb-2 mr-sm-2 select2" id="f_source">
             <option value="">Select Source</option>
-            <?php
-            $events = $this->sm->getFilterFieldStaff('event', $staff_id);
-            foreach ($events as $row) {
-            ?>
-              <option value="<?php echo $row->event; ?>"><?php echo ucwords($row->event); ?></option>
-            <?php } ?>
           </select>
         </div>
         <div class="form-group col-md-3 col-sm-12">
@@ -181,13 +138,6 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="lead_status">Lead Status</label>
           <select name="lead_status" class="form-control mb-2 mr-sm-2 select2" id="f_lead_status">
             <option value="">Select</option>
-            <option value="Fresh">Fresh</option>
-            <?php
-            $ldsts = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $c_department_id], 'tbl_leadstatus');
-            foreach ($ldsts as $row) {
-            ?>
-              <option value="<?php echo $row->title; ?>"><?php echo ucwords($row->title); ?></option>
-            <?php } ?>
           </select>
         </div>
         <div class=" form-group col-md-3">
@@ -207,6 +157,103 @@ if (isset($_SESSION['af'])) {
   </div>
 </div>
 <script>
+  getAllFilterData();
+
+  function getAllFilterData() {
+    var staff_id = '<?php echo $staff_id; ?>';
+    var c_department_id = '<?php echo $c_department_id; ?>';
+    //alert(c_department_id);
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getProgram'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_program').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getNationality'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_country').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getState'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_state').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getCity'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_city').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getNeetQ'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_neet_qualified').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getUniversity'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_university').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getSource'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#f_source').html(response);
+        //alert(response);
+      }
+    });
+    $.ajax({
+      url: "<?= base_url('StaffStudentLeads/getLS'); ?>",
+      type: "post",
+      data: {
+        staff_id: staff_id,
+        c_department_id: c_department_id,
+      },
+      success: function(response) {
+        $('#f_lead_status').html(response);
+        //alert(response);
+      }
+    });
+  }
+
   function removeFilter(key) {
     //alert(key);
     $.ajax({
