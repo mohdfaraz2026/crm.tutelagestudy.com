@@ -1,7 +1,3 @@
-<?php
-$baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'));
-//printArray($baccess);
-?>
 <main class="content">
   <div class="container-fluid p-0">
     <?php if ($this->session->flashdata('smsg')) { ?>
@@ -70,7 +66,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
 
                 $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                 $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
-                $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
+                //$lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
                 $lastFollowUp = $this->mm->getLastFollowUp($row->id);
               ?>
                 <div class="row row-box" id="row<?php echo $row->id; ?>">
@@ -229,9 +225,9 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                       <div class="col-md-5 col-sm-12">
                         <span class="fleft">
                           <medium id="lfsb<?php echo $row->id; ?>">
-                            <?php if ($lfs->status != null) { ?>
+                            <?php if ($row->lf_status != null) { ?>
                               <b class="badge badge-warning">
-                                <?php echo $lfs->status ?? ''; ?>
+                                <?php echo $row->lf_status ?? ''; ?>
                               </b>
                             <?php } ?>
                           </medium>
@@ -261,12 +257,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                               <br>
                               <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lastFollowUp->lf_type; ?>"><?php echo $lastFollowUp->lf_type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lastFollowUp->lf_status; ?>"><?php echo $lastFollowUp->lf_status; ?></small><br>
                             <?php } ?>
-                            <p>
-                              <?php echo $lastFollowUp->lf_description; ?>
-                              &nbsp; <small>
-                                <a onclick="viewAllFollowUp('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followupListModel" class="badge badge-danger" title="Comments">View All</a>
-                              </small>
-                            </p>
+                            <p><?php echo $lastFollowUp->lf_description; ?></p>
                           <?php } ?>
                         </span>
                       </div>
@@ -312,7 +303,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
               </div>
             <?php } ?>
             <div class="card-body">
-              <div style="display:none;" class="mb-3" id="submitBtn">
+              <div class="hidden-btn mb-3" id="submitBtn">
                 <?php if ($staff->asign_lead_permission == 1) { ?>
                   <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz actionBtn" title="Asign" value="asign" id="asignLeadBtn">
                     Asign
@@ -339,47 +330,25 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                 </a>
 
               </div>
-              <div style="display:none;" class="mb-3" id="ltypeBtnDiv">
-                <?php
-                foreach ($leadtype as $lt) {
-                ?>
-                  <a onclick="ajaxBulkUpdate('lead_type','<?php echo $lt->slug; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> <?php echo ucwords($lt->title); ?></a>
+              <div class="hidden-btn mb-3" id="ltypeBtnDiv">
+                <p>Fetching...</p>
+              </div>
+              <input type="hidden" id="actionLead" value="">
+              <div class="hidden-btn mb-3" id="CnslrBtnDiv">
+                <hr>
+                <h3 class="text-info">Counsellor</h3>
+                <?php foreach ($baccess as $bar) { ?>
+                  <h5><?php echo $bar->branch_name; ?></h5>
+                  <?php
+                  $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
+                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $cc->id], 'users');
+                  foreach ($cnslr as $cnslr) {
+                  ?>
+                    <a onclick="asignAndUnAsignLead('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                  <?php } ?>
+                  <hr>
                 <?php } ?>
               </div>
-
-              <?php if ($staff->asign_lead_permission == 1) { ?>
-                <div class="hidden-btn mb-3" id="CnslrBtnDiv">
-                  <hr>
-                  <h3 class="text-info">Counsellor</h3>
-                  <?php foreach ($baccess as $bar) { ?>
-                    <h5><?php echo $bar->branch_name; ?></h5>
-                    <?php
-                    $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $cc->id], 'users');
-                    foreach ($cnslr as $cnslr) {
-                    ?>
-                      <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                    <?php } ?>
-                    <hr>
-                  <?php } ?>
-                </div>
-              <?php } ?>
-              <?php if ($staff->unasign_lead_permission == 1) { ?>
-                <div class="hidden-btn mb-3" id="CnslrBtnDiv2">
-                  <hr>
-                  <h3 class="text-info">Counsellor</h3>
-                  <?php foreach ($baccess as $bar) { ?>
-                    <h5><?php echo $bar->branch_name; ?></h5>
-                    <?php
-                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $cc->id], 'users');
-                    foreach ($cnslr as $cnslr) {
-                    ?>
-                      <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                    <?php } ?>
-                    <hr>
-                  <?php } ?>
-                </div>
-              <?php } ?>
               <br>
             </div>
           <?php } ?>
@@ -396,6 +365,66 @@ $this->load->view('common/changestatusmodel');
 $this->load->view('common/update-info-model');
 ?>
 <script>
+  function asignAndUnAsignLead(clr_id, role, email_to) {
+    var action = $('#actionLead').val();
+    //alert(action);
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      users_arr.push(userid);
+    });
+    if (action == 'asign') {
+      $.ajax({
+        url: '<?= base_url() ?>/Counsellor/ajaxAsignLeads',
+        type: 'post',
+        data: {
+          ids: users_arr,
+          clr_id: clr_id,
+          role: role,
+          email_to: email_to
+        },
+        success: function(response) {
+          if (response > '0') {
+            $("#" + clr_id).attr("class", "btn btn-success");
+            var msg = response + ' leads has been asigned successfully.';
+            var ty = 'success';
+          } else if (response == 0) {
+            $("#" + clr_id).attr("class", "btn btn-sm btn-danger");
+            var msg = 'Leads already asigned.';
+            var ty = 'warning';
+          }
+          showToast(msg, ty);
+          //location.reload(true);
+        }
+      });
+    }
+    if (action == 'unasign') {
+      $.ajax({
+        url: '<?= base_url() ?>/Counsellor/ajaxUnAsignLeads',
+        type: 'post',
+        data: {
+          ids: users_arr,
+          clr_id: clr_id,
+          role: role,
+          email_to: email_to
+        },
+        success: function(result) {
+          //alert(result);
+          $("#uns" + clr_id).attr("class", "btn btn-success");
+          if (result > '0') {
+            var msg = result + ' leads un-asigned successfully.';
+            var ty = 'success';
+          } else {
+            var msg = 'Failed !. Lead not asigned to this user.';
+            var ty = 'error';
+          }
+          showToast(msg, ty);
+          //location.reload(true);
+        }
+      });
+    }
+  }
+
   getLeadTypeCount();
 
   function getLeadTypeCount() {
@@ -428,15 +457,17 @@ $this->load->view('common/update-info-model');
   }
 
   function showTeam() {
-    $('#CnslrBtnDiv').toggle();
-    $('#CnslrBtnDiv2').hide();
+    $('#CnslrBtnDiv').show();
+    //$('#CnslrBtnDiv2').hide();
     toggleBtnClass('asignLeadBtn');
+    $('#actionLead').val('asign');
   }
 
   function showCnslrBtnDiv2() {
-    $('#CnslrBtnDiv').hide();
-    $('#CnslrBtnDiv2').toggle();
+    $('#CnslrBtnDiv').show();
+    //$('#CnslrBtnDiv2').toggle();
     toggleBtnClass('unAsignLeadBtn');
+    $('#actionLead').val('unasign');
   }
 
   function ajaxBulkDelete() {
@@ -466,69 +497,7 @@ $this->load->view('common/update-info-model');
     }
   }
 
-  function ajaxAsignLeads(clr_id, role, email_to) {
-    var users_arr = [];
-    $(".checkbox:checked").each(function() {
-      var userid = $(this).val();
-      //$('#showImgPath').text(userid);
-      users_arr.push(userid);
-    });
-    $.ajax({
-      url: '<?= base_url() ?>/Counsellor/ajaxAsignLeads',
-      type: 'post',
-      data: {
-        ids: users_arr,
-        clr_id: clr_id,
-        role: role,
-        email_to: email_to
-      },
-      success: function(response) {
-        if (response > '0') {
-          $("#" + clr_id).attr("class", "btn btn-success");
-          var msg = response + ' leads has been asigned successfully.';
-          var ty = 'success';
-        } else if (response == 0) {
-          $("#" + clr_id).attr("class", "btn btn-sm btn-danger");
-          var msg = 'Leads already asigned.';
-          var ty = 'warning';
-        }
-        showToast(msg, ty);
-        //location.reload(true);
-      }
-    });
-  }
 
-  function ajaxUnAsignLeads(clr_id, role, email_to) {
-    var users_arr = [];
-    $(".checkbox:checked").each(function() {
-      var userid = $(this).val();
-      //$('#showImgPath').text(userid);
-      users_arr.push(userid);
-    });
-    $.ajax({
-      url: '<?= base_url() ?>/Counsellor/ajaxUnAsignLeads',
-      type: 'post',
-      data: {
-        ids: users_arr,
-        clr_id: clr_id,
-        role: role,
-        email_to: email_to
-      },
-      success: function(result) {
-        //alert(result);
-        $("#uns" + clr_id).attr("class", "btn btn-success");
-        if (result > '0') {
-          var msg = result + ' leads un-asigned successfully.';
-          var ty = 'success';
-        } else {
-          var msg = 'Failed !. Lead not asigned to this user.';
-          var ty = 'error';
-        }
-        showToast(msg, ty);
-        //location.reload(true);
-      }
-    });
-  }
 
   function viewAllFollowUp(id) {
     //alert(id);
@@ -777,6 +746,18 @@ $this->load->view('common/update-info-model');
   function showLtypeBtnDiv() {
     $('#ltypeBtnDiv').toggle();
     toggleBtnClass('moveLeadBtn');
+    var c_department_id = '<?php echo $c_department_id; ?>';
+    $.ajax({
+      url: '<?= base_url() ?>/StaffStudentLeads/getLeadtypeForAsign',
+      type: 'post',
+      data: {
+        c_department_id: c_department_id,
+      },
+      success: function(response) {
+        //location.reload(true);
+        $('#ltypeBtnDiv').html(response);
+      }
+    });
   }
 
   function ajaxBulkUpdate(col, val) {

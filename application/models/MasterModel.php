@@ -1556,12 +1556,12 @@ class MasterModel extends CI_Model
 
   public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
   {
-    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
     $this->db->from('tbl_users');
     $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
-    $this->db->where('asigned_leads.clr_id', $staff_id);
-
+    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = tbl_users.lead_follow_status', 'left');
     $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->where('asigned_leads.clr_id', $staff_id);
     foreach ($wd as $key => $value) {
       $this->db->where('tbl_users.' . $key, $value);
     }

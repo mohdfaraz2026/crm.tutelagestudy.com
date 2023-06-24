@@ -94,6 +94,8 @@ class StaffStudentLeads extends CI_Controller
     $data['b4'] = $data['page_number'] + 1;
     $data['b5'] = $data['page_number'] + 2;
 
+    $data['baccess'] = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'));
+
     $this->load->view('counsellor/header', $data);
     $this->load->view('counsellor/student-leads');
     $this->load->view('counsellor/footer');
@@ -148,6 +150,19 @@ class StaffStudentLeads extends CI_Controller
       }
 
       $output .= '<a href="' . base_url('staff/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
+    }
+    //echo json_encode($leadtype);
+    echo $output;
+  }
+  public function getLeadtypeForAsign()
+  {
+    $c_department_id = $_POST['c_department_id'];
+
+    $whrlt = ['department_id' => $c_department_id];
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $output = '';
+    foreach ($leadtype as $row) {
+      $output .= '<a onclick="ajaxBulkUpdate(`lead_type`,`' . $row->slug . '`)" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> ' . ucwords($row->title) . '</a>';
     }
     //echo json_encode($leadtype);
     echo $output;
