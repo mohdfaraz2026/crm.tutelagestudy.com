@@ -335,19 +335,7 @@
               </div>
               <input type="hidden" id="actionLead" value="">
               <div class="hidden-btn mb-3" id="CnslrBtnDiv">
-                <hr>
-                <h3 class="text-info">Counsellor</h3>
-                <?php foreach ($baccess as $bar) { ?>
-                  <h5><?php echo $bar->branch_name; ?></h5>
-                  <?php
-                  $cc = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
-                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $cc->id], 'users');
-                  foreach ($cnslr as $cnslr) {
-                  ?>
-                    <a onclick="asignAndUnAsignLead('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                  <?php } ?>
-                  <hr>
-                <?php } ?>
+                <p>Fetching...</p>
               </div>
               <br>
             </div>
@@ -365,6 +353,20 @@ $this->load->view('common/changestatusmodel');
 $this->load->view('common/update-info-model');
 ?>
 <script>
+  function fetchAllCounsellor() {
+    var staff_id = '<?php echo $staff_id; ?>';
+    $.ajax({
+      url: '<?= base_url() ?>/StaffStudentLeads/fetchAllCounsellor',
+      type: 'post',
+      data: {
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('#CnslrBtnDiv').html(response);
+      }
+    });
+  }
+
   function asignAndUnAsignLead(clr_id, role, email_to) {
     var action = $('#actionLead').val();
     //alert(action);
@@ -458,16 +460,18 @@ $this->load->view('common/update-info-model');
 
   function showTeam() {
     $('#CnslrBtnDiv').show();
-    //$('#CnslrBtnDiv2').hide();
     toggleBtnClass('asignLeadBtn');
     $('#actionLead').val('asign');
+    fetchAllCounsellor();
+    $('#ltypeBtnDiv').hide();
   }
 
   function showCnslrBtnDiv2() {
     $('#CnslrBtnDiv').show();
-    //$('#CnslrBtnDiv2').toggle();
     toggleBtnClass('unAsignLeadBtn');
     $('#actionLead').val('unasign');
+    fetchAllCounsellor();
+    $('#ltypeBtnDiv').hide();
   }
 
   function ajaxBulkDelete() {
@@ -745,6 +749,7 @@ $this->load->view('common/update-info-model');
 
   function showLtypeBtnDiv() {
     $('#ltypeBtnDiv').toggle();
+    $('#CnslrBtnDiv').hide();
     toggleBtnClass('moveLeadBtn');
     var c_department_id = '<?php echo $c_department_id; ?>';
     $.ajax({

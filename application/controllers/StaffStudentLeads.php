@@ -167,6 +167,25 @@ class StaffStudentLeads extends CI_Controller
     //echo json_encode($leadtype);
     echo $output;
   }
+  public function fetchAllCounsellor()
+  {
+    $staff_id = $_POST['staff_id'];
+    $baccess = $this->mm->getAsignBranchesByUser($staff_id);
+
+    $output = '<hr><h3 class="text-info">Counsellor</h3>';
+    foreach ($baccess as $bar) {
+      $output .= '<h5>' . $bar->branch_name . '</h5>';
+
+      $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1, 'branch_id' => $bar->id, 'id !=' => $staff_id], 'users');
+
+      foreach ($cnslr as $cnslr) {
+        $output .= '<a onclick="asignAndUnAsignLead(`' . $cnslr->id . '`,`counsellor`,`' . $cnslr->email . '`)" href="javascript:void()" id="' . $cnslr->id . '" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> ' . ucwords($cnslr->name) . '</a>';
+      }
+      $output .= '<hr>';
+    }
+    //echo json_encode($leadtype);
+    echo $output;
+  }
 
   public function getProgram()
   {
