@@ -67,11 +67,11 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                   }
                 }
                 $pcsr = ($pcs * 100) / $requiredFieldArrCount;
-                $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
+
                 $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                 $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
-                $cntry = $this->mm->getAllData9(array('iso3' => $row->website), 'tbl_country');
                 $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
+                $lastFollowUp = $this->mm->getLastFollowUp($row->id);
               ?>
                 <div class="row row-box" id="row<?php echo $row->id; ?>">
                   <div class="col-md-12 col-sm-12">
@@ -92,9 +92,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
 
                         <a style="display:none;" class="tempWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
 
-                        <?php if ($setrem > 0) { ?>
-                          <span title="On Reminder" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="bell"></i></span>
-                        <?php } ?>
+
 
                         <?php if ($mailsent > 0) { ?>
                           <span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
@@ -147,47 +145,6 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                         <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
                           <span title="make a call`" data-toggle="tooltip"><i class="fa fa-phone" aria-hidden="true"></i></span>
                         </a>
-                        <div class="btn-group btn-group-sm">
-                          <button class="btn btn-outline-faraz btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="align-middle" data-feather="more-horizontal"></i>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-left">
-                            <a onclick="moveModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#moveToModel" class="dropdown-item"><i class="align-middle" data-feather="move"></i> Move to</a>
-                            <?php if ($row->called == 0) { ?>
-                              <a class="dropdown-item markCallSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','1')" href="javascript:void()"><i class="align-middle" data-feather="phone-off"></i>&nbsp;Mark as called</a>
-                            <?php } else if ($row->called == 1) { ?>
-                              <a class="dropdown-item markNotCallSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','0')" href="javascript:void()"><i class="align-middle" data-feather="phone-outgoing"></i>&nbsp;Unmark from called</a>
-                            <?php } ?>
-                            <a style="display:none;" class="dropdown-item markCallSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','1')" href="javascript:void()"><i class="align-middle" data-feather="phone-off"></i>&nbsp;Mark as called</a>
-                            <a style="display:none;" class="dropdown-item markNotCallSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','called','0')" href="javascript:void()"><i class="align-middle" data-feather="phone-outgoing"></i>&nbsp;Unmark from called</a>
-
-                            <?php if ($row->wapp == 0) { ?>
-                              <a class="dropdown-item markWappSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','1')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp"></i>&nbsp;Mark as Whatsapp</a>
-                            <?php } else if ($row->wapp == 1) { ?>
-                              <a class="dropdown-item markNotWappSingle" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','0')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp-square"></i>&nbsp;Unmark from Whatsapp</a>
-                            <?php } ?>
-                            <a style="display:none;" class="dropdown-item markWappSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','1')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp"></i>&nbsp;Mark as Whatsapp</a>
-                            <a style="display:none;" class="dropdown-item markNotWappSingleTemp" onclick="ajaxMarkAsCall('<?php echo $row->id; ?>','wapp','0')" href="javascript:void()"><i class="align-middle fab fa-fw fa-whatsapp-square"></i>&nbsp;Unmark from Whatsapp</a>
-
-                            <div class="dropdown-divider"></div>
-                            <span>
-                              &nbsp;
-                              &nbsp;
-                              <span data-toggle="tooltip" title="Add Reminder">
-                                <a onclick="reminderModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#sizedModalMd" class="dropdown-ite btn btn-sm btn-outline-nazia" title="Add Reminder"><i class="align-middle" data-feather="bell"></i></a>
-                              </span>&nbsp;
-                              <span data-toggle="tooltip" title="Add Comment" class="hidden-btn">
-                                <a onclick="commentModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentModel" class="dropdown-ite btn btn-sm btn-outline-nazia" title="Add Comment"><i class="align-middle" data-feather="message-circle"></i></a>
-                              </span>&nbsp;
-                              <span data-toggle="tooltip" title="Add Follow-up" class="hidden-btn">
-                                <a onclick="followupModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followUpModel" class="dropdown-ite btn btn-sm btn-outline-nazia" title="Add Folow-up"><i class="align-middle" data-feather="trending-up"></i></a>
-                              </span>&nbsp;
-                              <span data-toggle="tooltip" title="Add Flag">
-                                <a onclick="flagModelFunc('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-toggle="modal" data-target="#flagModel" class="dropdown-ite btn btn-sm btn-outline-nazia"><i class="align-middle" data-feather="flag"></i></a>
-                              </span>
-                            </span>
-                          </div>
-                        </div>
                         &nbsp;
                         <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status == 1 ? '' : 'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
                           <i class="align-middle" data-feather="phone-missed"></i>
@@ -282,21 +239,15 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                         &nbsp;
                         <span id="commenttd<?php echo $row->id; ?>">
                           <?php
-                          $wcmnt = array('std_id' => $row->id);
-                          $oc = 'id';
-                          $ov = 'DESC';
-                          $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
-                          if ($lc != false) {
-                            $usrid = $lc->userid;
-                            $cnsl = $this->mm->getDataById($usrid, 'users');
+                          if ($lastFollowUp->lf_comment != '') {
                           ?>
                             <medium class="fleft">
-                              <b class="text-danger"><?php echo $cnsl->name; ?></b>
+                              <b class="text-danger"><?php echo $lastFollowUp->counsellor_name; ?></b>
                             </medium>
-                            <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                            <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lastFollowUp->lf_created_at)); ?></small>
                             <br>
                             <p>
-                              <?php echo $lc->comment; ?>
+                              <?php echo $lastFollowUp->lf_comment; ?>
                               &nbsp; <small><a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small>
                             </p>
                           <?php } ?>
@@ -304,23 +255,14 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                       </div>
                       <div class="col-md-4 col-sm-12 vertical-sep">
                         <span id="followuptd<?php echo $row->id; ?>" class="">
-                          <?php
-                          $wcmnt = array('std_id' => $row->id);
-                          $oc = 'id';
-                          $ov = 'DESC';
-                          //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_comment',$gbycmnt);
-                          $lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
-                          if ($lr != false) {
-                            $usrid = $lr->userid;
-                            $cnsl = $this->mm->getDataById($usrid, 'users');
-                          ?>
-                            <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>">Next Follow-up - <?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
-                            <?php if ($lr->type != '' || $lr->f_status != '') { ?>
+                          <?php if ($lastFollowUp->lf_next_follow_up_date != null) { ?>
+                            <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lastFollowUp->lf_next_follow_up_date)); ?>">Next Follow-up - <?php echo date('d M , Y', strtotime($lastFollowUp->lf_next_follow_up_date)); ?></small>
+                            <?php if ($lastFollowUp->lf_type != '' || $lastFollowUp->lf_status != '') { ?>
                               <br>
-                              <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lr->type; ?>"><?php echo $lr->type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lr->f_status; ?>"><?php echo $lr->f_status; ?></small><br>
+                              <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lastFollowUp->lf_type; ?>"><?php echo $lastFollowUp->lf_type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lastFollowUp->lf_status; ?>"><?php echo $lastFollowUp->lf_status; ?></small><br>
                             <?php } ?>
                             <p>
-                              <?php echo $lr->description; ?>
+                              <?php echo $lastFollowUp->lf_description; ?>
                               &nbsp; <small>
                                 <a onclick="viewAllFollowUp('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#followupListModel" class="badge badge-danger" title="Comments">View All</a>
                               </small>
@@ -340,33 +282,10 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                           </span>
                           <span class="app-note-space">
                             <medium>
-                              <!-- <a href="javascript:void()" onclick="addNotesToApp('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#addNotesToAppModel" class="badge badge-success">Add</a> |  -->
                               <a id="viewNotesBtn<?php echo $row->id; ?>" href="javascript:void()" onclick="viewAppNotes('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#viewNotesToAppModel" class="badge badge-info <?php echo $ln != false ? '' : 'hidden-btn'; ?>">View</a>
                             </medium>
                           </span>
                         </span>
-                        <!-- <hr>
-                          <span id="remindertd<?php echo $row->id; ?>">
-                            <?php
-                            $wcmnt = array('std_id' => $row->id);
-                            $oc = 'id';
-                            $ov = 'DESC';
-                            $lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
-                            if ($lr != false) {
-                              $usrid = $lr->userid;
-                              $cnsl = $this->mm->getDataById($usrid, 'users');
-                            ?>
-                              <small>
-                                <b class="text-danger"><?php echo $cnsl->name; ?></b>
-                              </small>
-                              <br>
-                              <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
-                              <br>
-                              <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
-                              <br>
-                              <p style="width:200px"><?php echo $lr->comment; ?></p>
-                            <?php } ?>
-                          </span> -->
                       </div>
                     </div>
                   </div>
@@ -381,28 +300,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                 </div>
                 <div style="float:right;" class="mb-3">
                   <ul class="pagination pagination-md">
-                    <?php if ($ppage > 0) { ?>
-                      <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $ppage; ?>)"><i class="fas fa-angle-left"></i></a></li>
-                    <?php } ?>
 
-                    <?php if ($b1 > 0) { ?>
-                      <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $b1; ?>)"><?php echo $b1; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b2 > 0) { ?>
-                      <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $b2; ?>)"><?php echo $b2; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b3 > 0) { ?>
-                      <li class="page-item active"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $b3; ?>)"><?php echo $b3; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b4 < $tp) { ?>
-                      <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $b4; ?>)"><?php echo $b4; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b5 < $tp) { ?>
-                      <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $b5; ?>)"><?php echo $b5; ?></a></li>
-                    <?php } ?>
-                    <?php if ($npage <= $tp) { ?>
-                      <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $npage; ?>)"><i class="fas fa-angle-right"></i></a></li>
-                    <?php } ?>
                     <select name="c_pagenum" id="c_pagenum" onchange="myfunction(this.value)">
                       <?php for ($i = 1; $i <= $tp; $i++) { ?>
                         <option value="<?php echo $i; ?>" <?php echo $i == $page_number ? 'selected' : ''; ?>>
@@ -492,14 +390,9 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
 </main>
 <!-- BEGIN  modal -->
 <?php
-$this->load->view('common/addremindermodel');
-$this->load->view('common/movetomodel');
-$this->load->view('common/addflagmodel');
 $this->load->view('common/viewfollowupmodel');
 $this->load->view('common/viewcommentsmodel');
 $this->load->view('common/changestatusmodel');
-$this->load->view('common/bulk-follow-up');
-
 $this->load->view('common/update-info-model');
 ?>
 <script>

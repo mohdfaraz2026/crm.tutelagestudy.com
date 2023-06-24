@@ -1574,6 +1574,47 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+  public function getLastFollowUp($id)
+  {
+    $this->db->select('tbl_comment.userid as counsellor_id, tbl_comment.comment as lf_comment,tbl_comment.type as lf_type,tbl_comment.f_status as lf_status,tbl_comment.description as lf_description,tbl_comment.followup_date as lf_next_follow_up_date,tbl_comment.created_on as lf_created_at,users.name as counsellor_name');
+    $this->db->from('tbl_comment');
+    $this->db->join('users', 'users.id = tbl_comment.userid');
+    $this->db->where('tbl_comment.std_id', $id);
+    $this->db->order_by('tbl_comment.id', 'DESC');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->row();
+    } else {
+      return false;
+    }
+  }
+  public function getStaffLeadsByCondition__new($oc, $ov, $limit, $start, $wd, $staff_id)
+  {
+    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,tbl_comment.userid as counsellor_id, tbl_comment.comment as lf_comment,tbl_comment.type as lf_type,tbl_comment.f_status as lf_status,tbl_comment.description as lf_description,tbl_comment.followup_date as lf_next_follow_up_date,tbl_comment.created_on as lf_created_at,users.name as counsellor_name');
+    $this->db->from('tbl_users');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+
+    $this->db->join('tbl_comment', 'tbl_comment.std_id = tbl_users.id')->order_by('tbl_comment.id', 'DESC');
+
+
+    $this->db->join('users', 'users.id = tbl_comment.userid');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+
+    //$this->db->order_by('tbl_comment.id', 'DESC');
+    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->group_by('tbl_users.id');
+    foreach ($wd as $key => $value) {
+      $this->db->where('tbl_users.' . $key, $value);
+    }
+    $this->db->limit($limit, $start);
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
   public function CountStaffLeadsByCondition($wd, $staff_id)
   {
     $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');

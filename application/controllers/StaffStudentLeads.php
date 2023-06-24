@@ -73,6 +73,9 @@ class StaffStudentLeads extends CI_Controller
       $data['count'] = $this->mm->CountStaffLeadsByCondition($wd, $data['staff_id']);
     }
 
+    // printArray($data['rows']);
+    // die;
+
     $pn = $data['page_number'];
     $data['start'] = ((($pn - 1) * $data['limit_per_page']) + 1);
     $tp = intval(($data['count'] / $data['limit_per_page']));
