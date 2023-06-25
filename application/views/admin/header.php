@@ -271,10 +271,10 @@ $project = $this->mm->getUserDetails($id);
               <a href="<?php echo base_url('Admin/Announcements'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Announcements' ? '#e62e00' : ''; ?>"><i style="color:#754373" class="align-middle" data-feather="volume-2"></i> <span class="align-middle">Announc..</span>
               </a>
             </li>
-            <li class="sidebar-item active">
+            <!-- <li class="sidebar-item active">
               <a target="_blank" href="<?php echo base_url('Admin/chats'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'chats' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Chats</span>
               </a>
-            </li>
+            </li> -->
             <li class="sidebar-item active">
               <a href="<?php echo base_url('Admin/LeaveRequest'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'LeaveRequest' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Leave Request</span>
               </a>

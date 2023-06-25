@@ -171,10 +171,10 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
             <a href="<?php echo base_url('Counsellor/upload_document'); ?>" style="color:<?php echo $this->uri->segment(2) == 'upload_document' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#c7271c" class="align-middle" data-feather="edit-3"></i> <span class="align-middle">Upload Docs</span>
             </a>
           </li>
-          <li class="sidebar-item active">
+          <!-- <li class="sidebar-item active">
             <a href="<?php echo base_url('Counsellor/chats'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'chats' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Chats</span>
             </a>
-          </li>
+          </li> -->
           <li class="sidebar-item active">
             <a href="<?php echo base_url('Counsellor/Leave'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Leave' ? '#e62e00' : ''; ?>"><i style="color:#48a80c" class="align-middle" data-feather="message-circle"></i> <span class="align-middle">Leave</span>
             </a>
