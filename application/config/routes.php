@@ -92,6 +92,7 @@ $route['leads/departments'] = 'StaffStudentLeads/Departments';
 $route['c/chat'] = 'Counsellor/Chats';
 $route['c/unlock-chat'] = 'Counsellor/viewUnlockChat';
 $route['c/l/unlock-chat'] = 'Counsellor/UnlockChat';
+$route['c/lock'] = 'Counsellor/lockChat';
 
 //FRANCHISE
 $route['franchise/add-leads'] = 'Franchise/addLeads';

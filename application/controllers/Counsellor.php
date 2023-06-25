@@ -1676,6 +1676,11 @@ class Counsellor extends CI_Controller
       redirect(base_url('c/unlock-chat'));
     }
   }
+  public function lockChat()
+  {
+    unset($_SESSION['chatUnlocked']);
+    redirect(base_url('c/unlock-chat'));
+  }
   public function myleads()
   {
     $this->load->view('counsellor/header');

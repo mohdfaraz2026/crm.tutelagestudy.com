@@ -166,6 +166,8 @@ $myDetail = $this->mm->getUserDetails($me);
             <div class="my-name my-name-you">
               <?php echo $youDetail->name; ?> (<?php echo $youDetail->role; ?>)
             </div>
+
+            <span style="float:right;"><a href="<?php echo base_url('c/lock') ?>" class="btn btn-sm btn-danger">Lock</a></span>
           </div>
           <div class="card-body">
             <div class="tile-footer">
