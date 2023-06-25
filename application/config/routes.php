@@ -89,6 +89,9 @@ $route['staff/leads'] = 'StaffStudentLeads/leads';
 $route['staff/leads/(:any)'] = 'StaffStudentLeads/leads/$1';
 $route['staff/leads/(:any)/(:any)'] = 'StaffStudentLeads/leads/$1/$2';
 $route['leads/departments'] = 'StaffStudentLeads/Departments';
+$route['c/chat'] = 'Counsellor/Chats';
+$route['c/unlock-chat'] = 'Counsellor/viewUnlockChat';
+$route['c/l/unlock-chat'] = 'Counsellor/UnlockChat';
 
 //FRANCHISE
 $route['franchise/add-leads'] = 'Franchise/addLeads';

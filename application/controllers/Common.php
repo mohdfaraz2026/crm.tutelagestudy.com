@@ -13,6 +13,7 @@ class Common extends CI_Controller
     $this->load->helper('url');
     $this->load->library('session');
     $this->load->library('csvimport');
+    error_reporting(0);
     date_default_timezone_set("Asia/kolkata");
   }
   public function todolist()
@@ -170,17 +171,17 @@ class Common extends CI_Controller
       $whr3 = '(sender="' . $me . '" AND receiver = "' . $userd->id . '") or (sender="' . $userd->id . '" AND receiver = "' . $me . '")';
       $lastmsg = $this->mm->getRow($whr3, 'id', 'DESC', 'chat_messages');
       if ($ifUsersChatExist > 0) {
-        $newarr = array(
+        $newarr = [
           'id' => $userd->id,
           'name' => $userd->name,
           'role' => $userd->role,
           'newmsg' => $newmsg,
-          'lastmsg' => $lastmsg->msg,
+          'lastmsg' => decrption($lastmsg->msg),
           'senddate' => $lastmsg->senddate,
           'readdate' => $lastmsg->readdate,
           'status' => $lastmsg->status,
           'notif' => $lastmsg->notif,
-        );
+        ];
         $alldata[] = $newarr;
       }
     }
@@ -190,13 +191,17 @@ class Common extends CI_Controller
     //printArray($alldata);
     $alldata = json_decode(json_encode($alldata));
     //printArray($alldata);
-    foreach ($alldata as $chatd) {
-      $lms = strlen($chatd->lastmsg) >= 30 ? substr($chatd->lastmsg, 0, 30) . '...' : $chatd->lastmsg;
-      $output = '<div class="list-group" style="font-weight:bold;color:#fff!important"><a href="javascript:void()" class="list-group-item" onclick="setChatId(' . $chatd->id . ')" ><div class="row no-gutters align-items-center"><div class="col-12"><div class="text-dark">' . ucwords($chatd->name) . ' (' . ucwords($chatd->role) . ')';
-      if ($chatd->newmsg > 0) {
-        $output .= '<span class="badge badge-success float-right">' . $chatd->newmsg . '</span>';
+    if (!empty($alldata)) {
+      foreach ($alldata as $chatd) {
+        $lms = strlen($chatd->lastmsg) >= 30 ? substr($chatd->lastmsg, 0, 30) . '...' : $chatd->lastmsg;
+        $output = '<div class="list-group" style="font-weight:bold;color:#fff!important"><a href="javascript:void()" class="list-group-item" onclick="setChatId(' . $chatd->id . ')" ><div class="row no-gutters align-items-center"><div class="col-12"><div class="text-dark">' . ucwords($chatd->name) . ' (' . ucwords($chatd->role) . ')';
+        if ($chatd->newmsg > 0) {
+          $output .= '<span class="badge badge-success float-right">' . $chatd->newmsg . '</span>';
+        }
+        echo $output .= '</div><div class="text-dark"><small>' . $lms . '</small><small><span class="text-muted float-right">' . lastMsgDate($chatd->senddate) . '</span></small></div></div></div></a></div>';
       }
-      echo $output .= '</div><div class="text-dark"><small>' . $lms . '</small><small><span class="text-muted float-right">' . lastMsgDate($chatd->senddate) . '</span></small></div></div></div></a></div>';
+    } else {
+      $output = 'No data found.';
     }
   }
   public function fetchChat()

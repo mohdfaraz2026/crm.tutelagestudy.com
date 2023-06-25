@@ -1643,9 +1643,38 @@ class Counsellor extends CI_Controller
   }
   public function chats()
   {
-    $this->load->view('counsellor/header');
-    $this->load->view('common/chats');
-    $this->load->view('counsellor/footer');
+    if (!isset($_SESSION['chatUnlocked'])) {
+      redirect(base_url('c/unlock-chat'));
+    } else {
+      $this->load->view('counsellor/header');
+      $this->load->view('common/chats');
+      $this->load->view('counsellor/footer');
+    }
+  }
+  public function viewUnlockChat()
+  {
+    if (isset($_SESSION['chatUnlocked'])) {
+      redirect(base_url('c/chat'));
+    } else {
+      $this->load->view('counsellor/header');
+      $this->load->view('common/unlock-chat');
+      $this->load->view('counsellor/footer');
+    }
+  }
+  public function UnlockChat()
+  {
+    //print_r($_POST);die;
+    $id = $this->session->userdata('userid');
+    $password = md5($this->input->post('password'));
+    $res = $this->mm->unlock($id, $password);
+    if ($res > 0) {
+      $newdata = ['chatUnlocked' => TRUE];
+      $this->session->set_userdata($newdata);
+      redirect(base_url('c/chat'));
+    } else {
+      $this->session->set_flashdata('error_msg', 'Incorrect Password.');
+      redirect(base_url('c/unlock-chat'));
+    }
   }
   public function myleads()
   {

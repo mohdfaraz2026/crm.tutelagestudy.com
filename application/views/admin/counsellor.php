@@ -331,6 +331,27 @@ if ($this->uri->segment(3) == 'update') {
     //}
   }
 
+  function deleteBranchAccess(id) {
+    //alert(id);
+    var tbl = 'asign_branches';
+    //var deleteConfirm = confirm("Are you sure?");
+    //if (deleteConfirm == true) {
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/DeleteAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl
+        },
+        success: function(data) {
+          $('#baltr' + id).remove();
+        }
+      });
+    }
+    //}
+  }
+
   function onOffAjax(id, val) {
     //alert(id+' , '+val);
     var tbl = 'users';

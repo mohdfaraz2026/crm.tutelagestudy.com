@@ -1253,6 +1253,18 @@ class MasterModel extends CI_Model
       return $query->num_rows();
     }
   }
+  public function unlock($id, $password)
+  {
+    $this->db->where('id', $id);
+    $this->db->where('msg_hash', $password);
+    $this->db->from('users');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
   public function getAllCF()
   {
     $this->db->order_by('id', 'ASC');

@@ -144,17 +144,12 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
                         <div class="text-dark"><?php echo ucwords($userd->name); ?> (<?php echo ucwords($userd->role); ?>)
                         </div>
                         <div class="text-dark"></div>
-                        <?php
-                        // if ($this->uri->segment(3) == '') {
-                        // 	redirect(base_url('Admin/chats/' . $userd->id));
-                        // }
-                        ?>
                       </div>
                     </div>
                   </a>
                 </div>
-            <?php }
-            } ?>
+              <?php } ?>
+            <?php } ?>
           </div>
         </div>
         <div class="card ex3" id="all-user" style="display: none;">
@@ -168,7 +163,8 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
           </div>
           <div class="crad-body">
             <?php
-            $alluser = $this->mm->getAllData('users');
+            $alluser = $this->mm->getAllData7(['status' => 1], 'users');
+            //printArray($alluser);
             foreach ($alluser as $userd) {
             ?>
               <div class="list-group" style="font-weight:bold;color:#fff!important">
