@@ -11,6 +11,9 @@
     <?php } ?>
     <div class="row">
       <div class="col-md-12">
+        <div style="float:left;" class="mb-3">
+          <a href="javascript:void()" data-toggle="tooltip" class="btn btn-success btn-sm" title="<?php echo $clt; ?>"> <?php echo $clt; ?></a>
+        </div>
         <div style="float:right;" class="mb-3">
           <a href="<?php echo base_url('counsellor/add-leads'); ?>" data-toggle="tooltip" class="btn btn-success btn-sm" title="Add Leads"><i class="align-middle" data-feather="plus"></i> Add Leads</a>
         </div>
@@ -427,27 +430,27 @@ $this->load->view('common/update-info-model');
     }
   }
 
-  getLeadTypeCount();
+  //getLeadTypeCount();
 
-  function getLeadTypeCount() {
-    var c_department_id = '<?php echo $c_department_id; ?>';
-    var clt = '<?php echo $clt; ?>';
-    var staff_id = '<?php echo $staff_id; ?>';
-    //alert(c_department_id);
-    $.ajax({
-      url: "<?= base_url('StaffStudentLeads/getLeadTypeCount'); ?>",
-      type: "post",
-      data: {
-        c_department_id: c_department_id,
-        clt: clt,
-        staff_id: staff_id,
-      },
-      success: function(response) {
-        $('.testingLTList').html(response);
-        //alert(response);
-      }
-    });
-  }
+  // function getLeadTypeCount() {
+  //   var c_department_id = '<?php echo $c_department_id; ?>';
+  //   var clt = '<?php echo $clt; ?>';
+  //   var staff_id = '<?php echo $staff_id; ?>';
+  //   //alert(c_department_id);
+  //   $.ajax({
+  //     url: "<?= base_url('StaffStudentLeads/getLeadTypeCount'); ?>",
+  //     type: "post",
+  //     data: {
+  //       c_department_id: c_department_id,
+  //       clt: clt,
+  //       staff_id: staff_id,
+  //     },
+  //     success: function(response) {
+  //       $('.testingLTList').html(response);
+  //       //alert(response);
+  //     }
+  //   });
+  // }
 
 
   function toggleBtnClass(id) {

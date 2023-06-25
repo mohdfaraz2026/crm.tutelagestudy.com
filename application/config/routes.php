@@ -1,5 +1,5 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /*
 | -------------------------------------------------------------------------
@@ -56,17 +56,17 @@ $route['admin/leads/(:any)/(:any)'] = 'AdminStudentLeads/leads/$1/$2';
 $route['admin/leads-details'] = 'Admin/leadStatics';
 
 // Agent
-$route['agent-login']='AgentLogin/login';
-$route['agent-signup']='AgentLogin/Signup';
-$route['register']='AgentLogin/Register';
-$route['thankyou']='AgentLogin/Thankyou';
-$route['signin']='AgentLogin/signin';
-$route['logout']='AgentLogin/Logout';
-$route['contact-details']='Agent/ContactDetail';
-$route['agent-documents']='Agent/AgentDocument';
-$route['brochure-request']='Agent/BrochureRequest';
-$route['downloads']='Agent/Downloads';
-$route['your-students']='Agent/AgentStudent';
+$route['agent-login'] = 'AgentLogin/login';
+$route['agent-signup'] = 'AgentLogin/Signup';
+$route['register'] = 'AgentLogin/Register';
+$route['thankyou'] = 'AgentLogin/Thankyou';
+$route['signin'] = 'AgentLogin/signin';
+$route['logout'] = 'AgentLogin/Logout';
+$route['contact-details'] = 'Agent/ContactDetail';
+$route['agent-documents'] = 'Agent/AgentDocument';
+$route['brochure-request'] = 'Agent/BrochureRequest';
+$route['downloads'] = 'Agent/Downloads';
+$route['your-students'] = 'Agent/AgentStudent';
 //EMPLOYEE
 $route['employee-login'] = 'EmployeeLogin/login';
 $route['employee-logout'] = 'EmployeeLogin/logout';
@@ -88,6 +88,7 @@ $route['counsellor-report/(:any)/(:any)'] = 'Counsellor/report/$1/$2';
 $route['staff/leads'] = 'StaffStudentLeads/leads';
 $route['staff/leads/(:any)'] = 'StaffStudentLeads/leads/$1';
 $route['staff/leads/(:any)/(:any)'] = 'StaffStudentLeads/leads/$1/$2';
+$route['leads/departments'] = 'StaffStudentLeads/Departments';
 
 //FRANCHISE
 $route['franchise/add-leads'] = 'Franchise/addLeads';
@@ -101,21 +102,21 @@ $route['franchise-report'] = 'Franchise/report';
 $route['franchise-report/(:any)/(:any)'] = 'Franchise/report/$1/$2';
 
 //LANDING
-$route['contact-information']='Landing/index';
-$route['get-info']='Landing/GetInfo';
-$route['migration-info']='Landing/MigrationInfo';
+$route['contact-information'] = 'Landing/index';
+$route['get-info'] = 'Landing/GetInfo';
+$route['migration-info'] = 'Landing/MigrationInfo';
 
-$route['admin-login']='AdminLogin/login';
-$route['counsellor-login']='CounsellorLogin/login';
-$route['franchise-login']='FranchiseLogin/login';
+$route['admin-login'] = 'AdminLogin/login';
+$route['counsellor-login'] = 'CounsellorLogin/login';
+$route['franchise-login'] = 'FranchiseLogin/login';
 
-$route['to-do-list']='Common/todolist';
-$route['to-do-list/(:any)']='Common/todolist/$1';
+$route['to-do-list'] = 'Common/todolist';
+$route['to-do-list/(:any)'] = 'Common/todolist/$1';
 
-$route['application-track']='Admin/AppTrackStudent';
-$route['application-track-profile']='Admin/AppTrackStudentProfile';
-$route['application-track-profile/(:any)']='Admin/AppTrackStudentProfile/$1';
-$route['application-track/(:any)/(:any)']='Admin/AppTrackStudent/$1/$2';
+$route['application-track'] = 'Admin/AppTrackStudent';
+$route['application-track-profile'] = 'Admin/AppTrackStudentProfile';
+$route['application-track-profile/(:any)'] = 'Admin/AppTrackStudentProfile/$1';
+$route['application-track/(:any)/(:any)'] = 'Admin/AppTrackStudent/$1/$2';
 $route['employees'] = 'Admin/Employees';
 $route['employees/(:any)'] = 'Admin/Employees/$1';
 $route['employees/(:any)/(:any)'] = 'Admin/Employees/$1/$2';

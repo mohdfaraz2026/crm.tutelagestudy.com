@@ -137,14 +137,9 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
 
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('counsellor/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
 
-                <?php
-                $rows = $this->mm->getUserDepartment($consdet->id);
-                foreach ($rows as $row) {
-                ?>
-                  <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->department_id ? 'active' : ''; ?>">
-                    <a class="sidebar-link" href="<?php echo base_url('staff/leads/' . $row->department_id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->department_id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
-                  </li>
-                <?php } ?>
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'departments' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('leads/departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'departments' ? '#e62e00' : ''; ?>">Leads</a></li>
+
+
               </ul>
             </li>
           <?php } ?>

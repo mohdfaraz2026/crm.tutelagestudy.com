@@ -18,6 +18,13 @@ class StaffStudentLeads extends CI_Controller
     }
   }
 
+  public function Departments()
+  {
+    $data['departments'] = $this->mm->getUserDepartment($this->session->userdata('userid'));
+    $this->load->view('counsellor/header', $data);
+    $this->load->view('counsellor/staff-departments');
+    $this->load->view('counsellor/footer');
+  }
   public function leads()
   {
     $tbl = 'tbl_users';
@@ -99,6 +106,67 @@ class StaffStudentLeads extends CI_Controller
     $this->load->view('counsellor/header', $data);
     $this->load->view('counsellor/student-leads');
     $this->load->view('counsellor/footer');
+  }
+  public function getLeadTypeCount2()
+  {
+    $c_department_id = $_POST['c_department_id'];
+
+    $staff_id = $this->session->userdata('userid');
+
+    $whrlt = ['department_id' => $c_department_id];
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    //$leadtype = $this->mm->getAllData7(['department_id' => $c_department_id], 'tbl_leadtype');
+    // echo json_encode($whrlt);
+    // die;
+    $output = '<div class="card"><div class="card-header">
+    <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">Leadtype</h5>
+  </div>
+  <div class="card-body">
+    <div style="float:left;margin-right: 1rem!important;" class="mb-3">';
+    if ($leadtype != false) {
+      foreach ($leadtype as $row) {
+
+        if (isset($_SESSION['ls'])) {
+          if (isset($_SESSION['ls']['start_date'])) {
+            $wd['created_on >='] = $_SESSION['ls']['start_date'];
+          }
+          if (isset($_SESSION['ls']['end_date'])) {
+            $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+          }
+          if (isset($_SESSION['ls']['intr_result'])) {
+            $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+          }
+
+
+          $sarr4 = $_SESSION['ls'];
+          unset($sarr4['start_date']);
+          unset($sarr4['end_date']);
+          unset($sarr4['asigned']);
+          unset($sarr4['intr_result']);
+          if (!empty($sarr4)) {
+            foreach ($sarr4 as $key => $value) {
+              $wd[$key] = $value;
+            }
+          }
+        }
+        $wd['lead_type'] = $row->slug;
+        $numoflead = $this->mm->CountStaffLeadsByCondition($wd, $staff_id);
+
+
+        if ($numoflead == 0) {
+          $cls = 'btn-outline-nazia';
+        } else {
+          $cls = 'btn-outline-warning';
+        }
+
+        $output .= '<a target="_blank" href="' . base_url('staff/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
+      }
+      $output .= '</div></div></div>';
+    } else {
+      $output = '<div class="card"><div class="card-body">No Leadtype found.</div></div>';
+    }
+    //echo json_encode($leadtype);
+    echo $output;
   }
   public function getLeadTypeCount()
   {
