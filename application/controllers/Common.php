@@ -204,6 +204,15 @@ class Common extends CI_Controller
       $output = 'No data found.';
     }
   }
+  public function clearAllChat()
+  {
+    $sender = $this->input->post('sender');
+    $receiver = $this->input->post('receiver');
+    $where = ['sender' => $sender, 'receiver' => $receiver];
+    $this->mm->deleteByWhere($where, 'chat_messages');
+    $where = ['sender' => $receiver, 'receiver' => $sender];
+    $this->mm->deleteByWhere($where, 'chat_messages');
+  }
   public function fetchChat()
   {
     $sender = $this->input->post('sender');

@@ -168,6 +168,7 @@ $myDetail = $this->mm->getUserDetails($me);
             </div>
 
             <span style="float:right;"><a href="<?php echo base_url('c/lock') ?>" class="btn btn-sm btn-danger">Lock</a></span>
+            <span style="float:right;"><a onclick="clearAll()" href="javascript:void()" class="btn btn-sm btn-danger">Clear</a></span>
           </div>
           <div class="card-body">
             <div class="tile-footer">
@@ -207,6 +208,24 @@ $myDetail = $this->mm->getUserDetails($me);
   </div>
 </main>
 <script>
+  function clearAll() {
+    var sender = '<?php echo $me; ?>';
+    var receiver = $('#youid').val();
+    //alert(sender + ' , ' + receiver);
+    $.ajax({
+      url: "<?php echo base_url('Common/clearAllChat'); ?>",
+      method: "POST",
+      data: {
+        sender: sender,
+        receiver: receiver,
+      },
+      success: function(data) {
+        fetchUserLIstinChat();
+        fetchChat();
+      }
+    });
+  }
+
   function setChatId(you) {
     var you = you;
     if (you == '') {
@@ -379,8 +398,4 @@ $myDetail = $this->mm->getUserDetails($me);
       $('#all-user').show();
     });
   });
-</script>
-<script>
-  // Replace the <textarea> with a CKEditor
-  //CKEDITOR.replace('p');
 </script>
