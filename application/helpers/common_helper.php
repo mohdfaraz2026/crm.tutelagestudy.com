@@ -116,3 +116,15 @@ if (!function_exists('dateDifference')) {
     return $cd;
   }
 }
+if (!function_exists('encrption')) {
+  function encrption($data)
+  {
+    return openssl_encrypt($data, CIPHERING_VALUE, ENCRYPTION_KEY);
+  }
+}
+if (!function_exists('decrption')) {
+  function decrption($data)
+  {
+    return openssl_decrypt($data, CIPHERING_VALUE, ENCRYPTION_KEY);
+  }
+}

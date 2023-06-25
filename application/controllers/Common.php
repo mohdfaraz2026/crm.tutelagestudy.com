@@ -143,9 +143,9 @@ class Common extends CI_Controller
   public function addMessage()
   {
     $sender = $this->input->post('sender');
-    $message = $this->input->post('message');
+    $message = encrption($this->input->post('message'));
     $receiver = $this->input->post('receiver');
-    $tbl = 'tbl_allchats';
+    $tbl = 'chat_messages';
     $arr = array(
       'sender' => $sender,
       'receiver' => $receiver,
@@ -164,11 +164,11 @@ class Common extends CI_Controller
     //$alldata[] = '';
     foreach ($alluser as $userd) {
       $where = '(sender="' . $me . '" AND receiver = "' . $userd->id . '") or (sender="' . $userd->id . '" AND receiver = "' . $me . '")';
-      $ifUsersChatExist = $this->mm->getCount($where, 'tbl_allchats');
+      $ifUsersChatExist = $this->mm->getCount($where, 'chat_messages');
       $where2 = '(sender="' . $userd->id . '" AND receiver = "' . $me . '" AND status = "0")';
-      $newmsg = $this->mm->getCount($where2, 'tbl_allchats');
+      $newmsg = $this->mm->getCount($where2, 'chat_messages');
       $whr3 = '(sender="' . $me . '" AND receiver = "' . $userd->id . '") or (sender="' . $userd->id . '" AND receiver = "' . $me . '")';
-      $lastmsg = $this->mm->getRow($whr3, 'id', 'DESC', 'tbl_allchats');
+      $lastmsg = $this->mm->getRow($whr3, 'id', 'DESC', 'chat_messages');
       if ($ifUsersChatExist > 0) {
         $newarr = array(
           'id' => $userd->id,
@@ -203,12 +203,13 @@ class Common extends CI_Controller
   {
     $sender = $this->input->post('sender');
     $receiver = $this->input->post('receiver');
-    $tbl = 'tbl_allchats';
+    $tbl = 'chat_messages';
     $where = '(sender="' . $sender . '" AND receiver = "' . $receiver . '") or (sender="' . $receiver . '" AND receiver = "' . $sender . '")';
     $result = $this->mm->getAllDataBywhereOrder($where, 'id', 'desc', $tbl);
     if ($result) {
       //$output = '';
       foreach ($result as $row) {
+        $msg = decrption($row->msg);
         // $words = explode(" ", $student->name);
         // $acronym = "";
         // foreach ($words as $w) {
@@ -236,7 +237,7 @@ class Common extends CI_Controller
           $bc = '';
         }
         $output = '<div class="media">';
-        $output .= '<div class="media-body"></center><div class="box sb1 border p-1 mt-1 ' . $box . '"><p class="msg-para">' . $row->msg . '<span><small class="text-mute float-right" title="time " data-toggle="tooltip">' . $pd . '</small></span>';
+        $output .= '<div class="media-body"></center><div class="box sb1 border p-1 mt-1 ' . $box . '"><p class="msg-para">' . $msg . '<span><small class="text-mute float-right" title="time " data-toggle="tooltip">' . $pd . '</small></span>';
         if ($box == 'adminBox') {
           if ($row->status == 0) {
             $output .= '<br><span><small class="float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check align-middle mr-2"><polyline points="20 6 9 17 4 12"></polyline></svg></small></span>';
@@ -262,7 +263,7 @@ class Common extends CI_Controller
   public function fetchLastMsg()
   {
     $me = $this->input->post('me');
-    $tbl = 'tbl_allchats';
+    $tbl = 'chat_messages';
     $where = array(
       'receiver' => $me,
       'status' => 0,
@@ -277,7 +278,7 @@ class Common extends CI_Controller
   {
     $otherguy = $this->input->post('otherguy');
     $me = $this->input->post('me');
-    $tbl = 'tbl_allchats';
+    $tbl = 'chat_messages';
     $whre = array(
       'sender' => $otherguy,
       'receiver' => $me,
@@ -292,7 +293,7 @@ class Common extends CI_Controller
   public function clearNotif()
   {
     $me = $this->input->post('me');
-    $tbl = 'tbl_allchats';
+    $tbl = 'chat_messages';
     $whre = array(
       'receiver' => $me
     );
@@ -304,7 +305,7 @@ class Common extends CI_Controller
   public function checkNewMsg()
   {
     $me = $this->input->post('me');
-    $tbl = 'tbl_allchats';
+    $tbl = 'chat_messages';
     $whre = array(
       'receiver' => $me,
       'status' => 0,
