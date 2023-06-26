@@ -173,7 +173,7 @@ class Common extends CI_Controller
       if ($ifUsersChatExist > 0) {
         $newarr = [
           'id' => $userd->id,
-          'name' => $userd->name,
+          'name' => $userd->nick_name,
           'role' => $userd->role,
           'newmsg' => $newmsg,
           'lastmsg' => decrption($lastmsg->msg),
@@ -194,7 +194,7 @@ class Common extends CI_Controller
     if (!empty($alldata)) {
       foreach ($alldata as $chatd) {
         $lms = strlen($chatd->lastmsg) >= 30 ? substr($chatd->lastmsg, 0, 30) . '...' : $chatd->lastmsg;
-        $output = '<div class="list-group" style="font-weight:bold;color:#fff!important"><a href="javascript:void()" class="list-group-item" onclick="setChatId(' . $chatd->id . ')" ><div class="row no-gutters align-items-center"><div class="col-12"><div class="text-dark">' . ucwords($chatd->name) . ' (' . ucwords($chatd->role) . ')';
+        $output = '<div class="list-group" style="font-weight:bold;color:#fff!important"><a href="javascript:void()" class="list-group-item" onclick="setChatId(' . $chatd->id . ')" ><div class="row no-gutters align-items-center"><div class="col-12"><div class="text-dark">' . ucwords($chatd->name);
         if ($chatd->newmsg > 0) {
           $output .= '<span class="badge badge-success float-right">' . $chatd->newmsg . '</span>';
         }

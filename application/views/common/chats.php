@@ -147,8 +147,7 @@ $myDetail = $this->mm->getUserDetails($me);
                 <a onclick="setChatId('<?php echo $userd->id; ?>')" href="javascript:void()" class="list-group-item" style="background-color:<?php echo $you == $userd->id ? '#ffff66' : ''; ?>;">
                   <div class="row no-gutters align-items-center">
                     <div class="col-12">
-                      <div class="text-dark"><?php echo ucwords($userd->name); ?> (<?php echo ucwords($userd->role); ?>)
-                      </div>
+                      <div class="text-dark"><?php echo ucwords($userd->nick_name); ?></div>
                       <div class="text-dark"></div>
                     </div>
                   </div>
@@ -163,11 +162,10 @@ $myDetail = $this->mm->getUserDetails($me);
         ?>
         <div class="card gh" id="chatDiv">
           <div class="card-header">
-            <div class="my-name my-name-you">
-              <?php echo $youDetail->name; ?> (<?php echo $youDetail->role; ?>)
-            </div>
+            <div class="my-name my-name-you"><?php echo $youDetail->nick_name; ?></div>
 
-            <span style="float:right;"><a href="<?php echo base_url('c/lock') ?>" class="btn btn-sm btn-danger">Lock</a></span>
+            <span style="float:right;"><a href="<?php echo base_url('c/lock') ?>" class="btn btn-sm btn-warning">Lock</a></span>
+            &nbsp;&nbsp;
             <span style="float:right;"><a onclick="clearAll()" href="javascript:void()" class="btn btn-sm btn-danger">Clear</a></span>
           </div>
           <div class="card-body">
@@ -194,7 +192,7 @@ $myDetail = $this->mm->getUserDetails($me);
             <div class="media">
               <div class="media-body">
                 <center>
-                  <img src="https://tutelaage.b-cdn.net/wp-content/uploads/2021/09/tutelage-study-logo-1.png" alt="Tutelage Study Chat Box">
+                  <img src="https://www.tutelagestudy.com/front/img/logo_light.png" alt="Tutelage Study Chat Box">
                 </center>
               </div>
             </div>
