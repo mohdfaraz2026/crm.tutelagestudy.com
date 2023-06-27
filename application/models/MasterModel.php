@@ -1139,10 +1139,10 @@ class MasterModel extends CI_Model
   }
   public function getLeadSubStatus()
   {
-    $this->db->select('tbl_leadsubstatus.id,tbl_leadsubstatus.sub_status, lead_statuses.title, tbl_leadsubstatus.move_to');
-    $this->db->from('tbl_leadsubstatus');
-    $this->db->join('lead_statuses', 'tbl_leadsubstatus.status_id = lead_statuses.id');
-    //$this->db->where('tbl_leadsubstatus.where', $where);
+    $this->db->select('lead_sub_statuses.id,lead_sub_statuses.sub_status, lead_statuses.title, lead_sub_statuses.move_to');
+    $this->db->from('lead_sub_statuses');
+    $this->db->join('lead_statuses', 'lead_sub_statuses.status_id = lead_statuses.id');
+    //$this->db->where('lead_sub_statuses.where', $where);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();

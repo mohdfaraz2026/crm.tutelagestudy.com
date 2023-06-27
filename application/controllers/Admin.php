@@ -3341,7 +3341,7 @@ class Admin extends CI_Controller
   }
   public function leadsubstatus()
   {
-    $tbl = 'tbl_leadsubstatus';
+    $tbl = 'lead_sub_statuses';
     $data['leadsubstatus'] = $this->mm->getLeadSubStatus();
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -3353,7 +3353,7 @@ class Admin extends CI_Controller
   public function addleadsubstatus()
   {
     $slug = slugify($this->input->post('sub_status'));
-    $tbl = 'tbl_leadsubstatus';
+    $tbl = 'lead_sub_statuses';
     $arr = array(
       'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
       'sub_status_slug' => $slug,
@@ -3367,7 +3367,7 @@ class Admin extends CI_Controller
   public function updateleadsubstatus()
   {
     $slug = slugify($this->input->post('sub_status'));
-    $tbl = 'tbl_leadsubstatus';
+    $tbl = 'lead_sub_statuses';
     $arr = array(
       'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
       'sub_status_slug' => $slug,

@@ -1337,7 +1337,7 @@ class Common extends CI_Controller
       $ldss = $this->mm->getDataById($ls, 'lead_statuses');
       $lead_status = $ldss->title;
       $lead_sub_status = $this->input->post('lead_sub_status');
-      $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'tbl_leadsubstatus');
+      $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'lead_sub_statuses');
       $arr = [
         'std_id' => $this->input->post('id'),
         'lead_status' => $lead_status,
@@ -1437,7 +1437,7 @@ class Common extends CI_Controller
     $ls = $lead->lead_sub_status;
 
     if ($this->input->post('lead_status')) {
-      $leadss = $this->mm->getAllData7(['status_id' => $this->input->post('lead_status')], 'tbl_leadsubstatus');
+      $leadss = $this->mm->getAllData7(['status_id' => $this->input->post('lead_status')], 'lead_sub_statuses');
       $output = '<option value="">Select</option>';
       foreach ($leadss as $row) {
         $sel = $ls == $row->sub_status ? 'Selected' : '';
@@ -1465,7 +1465,7 @@ class Common extends CI_Controller
     if ($this->input->post('lead_status')) {
       $leadsts = $this->mm->getUserDetails3(['title' => $this->input->post('lead_status')], 'lead_statuses');
       $ldsts_id = $leadsts->id;
-      $leadss = $this->mm->getAllData7(['status_id' => $ldsts_id], 'tbl_leadsubstatus');
+      $leadss = $this->mm->getAllData7(['status_id' => $ldsts_id], 'lead_sub_statuses');
       $output = '<option value="">Select</option>';
       foreach ($leadss as $row) {
         $output .= '<option value="' . $row->sub_status . '">' . $row->sub_status . '</option>';
@@ -1844,7 +1844,7 @@ class Common extends CI_Controller
         $ldss = $this->mm->getDataById($ls, 'lead_statuses');
         $lead_status = $ldss->title;
         $lead_sub_status = $this->input->post('lead_sub_status');
-        $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'tbl_leadsubstatus');
+        $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'lead_sub_statuses');
         $arr = [
           'std_id' => $ids[$i],
           'lead_status' => $lead_status,

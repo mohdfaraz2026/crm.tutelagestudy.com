@@ -137,7 +137,7 @@
   });
 
   function DeleteAjax(id) {
-    var tbl = 'tbl_leadsubstatus';
+    var tbl = 'lead_sub_statuses';
     if (id != '') {
       $.ajax({
         url: "<?php echo base_url(); ?>Common/DeleteAjax",
