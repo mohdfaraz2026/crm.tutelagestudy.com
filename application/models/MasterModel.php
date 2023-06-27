@@ -29,7 +29,7 @@ class MasterModel extends CI_Model
     $this->db->order_by('priority', 'ASC');
     $this->db->where('priority >=', $lsp);
     $this->db->limit($limit);
-    $query = $this->db->get('tbl_leadstatus');
+    $query = $this->db->get('lead_statuses');
     if ($query->num_rows() > 0) {
       return $query->result();
     } else {
@@ -1139,9 +1139,9 @@ class MasterModel extends CI_Model
   }
   public function getLeadSubStatus()
   {
-    $this->db->select('tbl_leadsubstatus.id,tbl_leadsubstatus.sub_status, tbl_leadstatus.title, tbl_leadsubstatus.move_to');
+    $this->db->select('tbl_leadsubstatus.id,tbl_leadsubstatus.sub_status, lead_statuses.title, tbl_leadsubstatus.move_to');
     $this->db->from('tbl_leadsubstatus');
-    $this->db->join('tbl_leadstatus', 'tbl_leadsubstatus.status_id = tbl_leadstatus.id');
+    $this->db->join('lead_statuses', 'tbl_leadsubstatus.status_id = lead_statuses.id');
     //$this->db->where('tbl_leadsubstatus.where', $where);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
@@ -1154,8 +1154,8 @@ class MasterModel extends CI_Model
   {
     $this->db->limit($limit, $start);
     $this->db->order_by($oc, $ov);
-    $this->db->select('tbl_shortlist.id,tbl_shortlist.sub_status, tbl_leadstatus.title');
-    $this->db->join('tbl_leadstatus', 'tbl_shortlist.status_id = tbl_leadstatus.id');
+    $this->db->select('tbl_shortlist.id,tbl_shortlist.sub_status, lead_statuses.title');
+    $this->db->join('lead_statuses', 'tbl_shortlist.status_id = lead_statuses.id');
     $this->db->where('tbl_shortlist.where', $wd);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {

@@ -3,19 +3,19 @@
     <?php
     if ($this->session->flashdata('smsg')) {
     ?>
-    <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
-      <div class="alert-icon">
-        <i class="far fa-fw fa-bell"></i>
+      <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
+        <div class="alert-icon">
+          <i class="far fa-fw fa-bell"></i>
+        </div>
+        <div class="alert-message">
+          <strong>
+            <?php echo $this->session->flashdata('smsg'); ?>
+          </strong>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
       </div>
-      <div class="alert-message">
-        <strong>
-          <?php echo $this->session->flashdata('smsg'); ?>
-        </strong>
-      </div>
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
     <?php } ?>
 
     <div class="row">
@@ -32,7 +32,7 @@
                 if ($this->uri->segment(3) == 'update') {
                   echo form_open_multipart('Admin/updateleadstatus/');
                 ?>
-                <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
+                  <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
                 <?php
                 } else {
                   echo form_open_multipart('Admin/addleadstatus/');
@@ -44,16 +44,14 @@
                     <select name="department_id" class="form-control select2" required>
                       <option value="">Select Department</option>
                       <?php foreach ($departments as $row) { ?>
-                      <option value="<?php echo $row->id; ?>"
-                        <?php echo $rec->department_id == $row->id ? 'selected' : ''; ?>><?php echo $row->name; ?>
-                      </option>
+                        <option value="<?php echo $row->id; ?>" <?php echo $rec->department_id == $row->id ? 'selected' : ''; ?>><?php echo $row->name; ?>
+                        </option>
                       <?php } ?>
                     </select>
                   </div>
                   <div class="form-group col-md-4">
                     <label class="form-label sr-onl" for="title">Status Name</label>
-                    <input name="title" placeholder="Enter title" class="form-control" type="text" id="title"
-                      value="<?php echo $this->uri->segment(3) == 'update' ? $rec->title : ''; ?>">
+                    <input name="title" placeholder="Enter title" class="form-control" type="text" id="title" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->title : ''; ?>">
                   </div>
                   <div class="form-group col-md-4">
                     <label class="form-label sr-onl" for="move_to">Move Lead to (optional)</label>
@@ -63,8 +61,7 @@
                       $lt = $this->mm->getAllData('tbl_leadtype');
                       foreach ($lt as $lt) {
                       ?>
-                      <option value="<?php echo $lt->slug; ?>"
-                        <?php echo $rec->move_to == $lt->slug ? 'Selected' : ''; ?>><?php echo $lt->title; ?></option>
+                        <option value="<?php echo $lt->slug; ?>" <?php echo $rec->move_to == $lt->slug ? 'Selected' : ''; ?>><?php echo $lt->title; ?></option>
                       <?php } ?>
                     </select>
                   </div>
@@ -106,29 +103,24 @@
                 <?php
                 $i = 1;
                 foreach ($leadstatus as $row) {
-                  $department = $this->mm->getDataById($row->department_id,'lead_departments');
+                  $department = $this->mm->getDataById($row->department_id, 'lead_departments');
                 ?>
-                <tr id="row<?php echo $row->id; ?>">
-                  <td><?php echo $i;
+                  <tr id="row<?php echo $row->id; ?>">
+                    <td><?php echo $i;
                         $i++; ?></td>
-                  <td>
-                    <input onchange="updatePriority('<?php echo $row->id; ?>',this.value)" style="width:60px!important;"
-                      type="number" value="<?php echo $row->priority; ?>" min="0">
-                  </td>
-                  <td><?php echo $row->title; ?></td>
-                  <td><?php echo $row->move_to; ?></td>
-                  <td>
-                    <?php echo $department->name; ?>
-                  </td>
-                  <td>
-                    <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip"
-                      class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle"
-                        data-feather="trash"></i></a>
-                    <a href="<?php echo base_url("Admin/leadstatus") ?>/update/<?php echo $row->id; ?>"
-                      data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle"
-                        data-feather="edit"></i></a>
-                  </td>
-                </tr>
+                    <td>
+                      <input onchange="updatePriority('<?php echo $row->id; ?>',this.value)" style="width:60px!important;" type="number" value="<?php echo $row->priority; ?>" min="0">
+                    </td>
+                    <td><?php echo $row->title; ?></td>
+                    <td><?php echo $row->move_to; ?></td>
+                    <td>
+                      <?php echo $department->name; ?>
+                    </td>
+                    <td>
+                      <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
+                      <a href="<?php echo base_url("Admin/leadstatus") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
+                    </td>
+                  </tr>
                 <?php } ?>
               </tbody>
             </table>
@@ -139,49 +131,12 @@
   </div>
 </main>
 <script>
-function updatePriority(id, val) {
-  var tbl = 'tbl_leadstatus';
-  var col = 'priority';
-  //alert(id + ' , ' + val + ' , ' + tbl + ' , ' + col);
-  $.ajax({
-    url: "<?php echo base_url(); ?>Common/updateField",
-    method: "POST",
-    data: {
-      id: id,
-      tbl: tbl,
-      col: col,
-      val: val
-    },
-    success: function(data) {
-      //alert(data);
-    }
-  });
-}
-
-function DeleteAjax(id) {
-  var tbl = 'tbl_leadstatus';
-  if (id != '') {
+  function updatePriority(id, val) {
+    var tbl = 'lead_statuses';
+    var col = 'priority';
+    //alert(id + ' , ' + val + ' , ' + tbl + ' , ' + col);
     $.ajax({
-      url: "<?php echo base_url(); ?>Common/DeleteAjax",
-      method: "POST",
-      data: {
-        id: id,
-        tbl: tbl
-      },
-      success: function(data) {
-        $('#row' + id).remove();
-      }
-    });
-  }
-}
-
-function onOffAjax(id, val, tag, col) {
-  //alert(id+' , '+val);
-  var tbl = 'tbl_leadstatus';
-  var col = col;
-  if (id != '') {
-    $.ajax({
-      url: "<?php echo base_url(); ?>Admin/onOffAjax",
+      url: "<?php echo base_url(); ?>Common/updateField",
       method: "POST",
       data: {
         id: id,
@@ -190,21 +145,58 @@ function onOffAjax(id, val, tag, col) {
         val: val
       },
       success: function(data) {
-        //location.reload(true);
-        if (val == 0) {
-          $('#' + tag + 'peron' + id).hide();
-          $('#' + tag + 'peroff' + id).hide();
-          $('#' + tag + 'tempon' + id).hide();
-          $('#' + tag + 'tempoff' + id).show();
-        }
-        if (val == 1) {
-          $('#' + tag + 'peron' + id).hide();
-          $('#' + tag + 'peroff' + id).hide();
-          $('#' + tag + 'tempon' + id).show();
-          $('#' + tag + 'tempoff' + id).hide();
-        }
+        //alert(data);
       }
     });
   }
-}
+
+  function DeleteAjax(id) {
+    var tbl = 'lead_statuses';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/DeleteAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl
+        },
+        success: function(data) {
+          $('#row' + id).remove();
+        }
+      });
+    }
+  }
+
+  function onOffAjax(id, val, tag, col) {
+    //alert(id+' , '+val);
+    var tbl = 'lead_statuses';
+    var col = col;
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          if (val == 0) {
+            $('#' + tag + 'peron' + id).hide();
+            $('#' + tag + 'peroff' + id).hide();
+            $('#' + tag + 'tempon' + id).hide();
+            $('#' + tag + 'tempoff' + id).show();
+          }
+          if (val == 1) {
+            $('#' + tag + 'peron' + id).hide();
+            $('#' + tag + 'peroff' + id).hide();
+            $('#' + tag + 'tempon' + id).show();
+            $('#' + tag + 'tempoff' + id).hide();
+          }
+        }
+      });
+    }
+  }
 </script>

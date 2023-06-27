@@ -230,7 +230,7 @@ if (isset($_SESSION['af'])) {
             <option value="">Select</option>
             <option value="Fresh">Fresh</option>
             <?php
-            $ldsts = $this->mm->getAllData('tbl_leadstatus');
+            $ldsts = $this->mm->getAllData('lead_statuses');
             foreach ($ldsts as $row) {
             ?>
               <option value="<?php echo $row->title; ?>"><?php echo ucwords($row->title); ?></option>

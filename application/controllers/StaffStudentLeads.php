@@ -344,7 +344,7 @@ class StaffStudentLeads extends CI_Controller
     $staff_id = $_POST['staff_id'];
     $c_department_id = $_POST['c_department_id'];
 
-    $ldsts = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $c_department_id], 'tbl_leadstatus');
+    $ldsts = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $c_department_id], 'lead_statuses');
 
     $output = '<option value="">Select Source</option><option value="Fresh">Fresh</option>';
     foreach ($ldsts as $row) {

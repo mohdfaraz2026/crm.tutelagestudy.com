@@ -1240,7 +1240,7 @@ class Common extends CI_Controller
     //print_r($_POST);die();
     $tbl = 'tbl_users';
     $ls = $this->input->post('lead_status');
-    $ldss = $this->mm->getDataById($ls, 'tbl_leadstatus');
+    $ldss = $this->mm->getDataById($ls, 'lead_statuses');
     $lead_status = $ldss->title;
     $lead_sub_status = $this->input->post('lead_sub_status');
     $arr = array(
@@ -1270,7 +1270,7 @@ class Common extends CI_Controller
     $sc = 0;
     if ($this->input->post('lead_status') != '') {
       $ls = $this->input->post('lead_status');
-      $ldss = $this->mm->getDataById($ls, 'tbl_leadstatus');
+      $ldss = $this->mm->getDataById($ls, 'lead_statuses');
       $lead_status = $ldss->title;
       $lead_sub_status = $this->input->post('lead_sub_status');
       $arr = array(
@@ -1334,7 +1334,7 @@ class Common extends CI_Controller
     $sc = 0;
     if ($this->input->post('lead_status') != '') {
       $ls = $this->input->post('lead_status');
-      $ldss = $this->mm->getDataById($ls, 'tbl_leadstatus');
+      $ldss = $this->mm->getDataById($ls, 'lead_statuses');
       $lead_status = $ldss->title;
       $lead_sub_status = $this->input->post('lead_sub_status');
       $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'tbl_leadsubstatus');
@@ -1463,7 +1463,7 @@ class Common extends CI_Controller
   public function getLeadSubStatus2()
   {
     if ($this->input->post('lead_status')) {
-      $leadsts = $this->mm->getUserDetails3(['title' => $this->input->post('lead_status')], 'tbl_leadstatus');
+      $leadsts = $this->mm->getUserDetails3(['title' => $this->input->post('lead_status')], 'lead_statuses');
       $ldsts_id = $leadsts->id;
       $leadss = $this->mm->getAllData7(['status_id' => $ldsts_id], 'tbl_leadsubstatus');
       $output = '<option value="">Select</option>';
@@ -1513,7 +1513,7 @@ class Common extends CI_Controller
     $lead = $this->mm->getUserDetails3(['id' => $id], 'tbl_users');
     $ls = $lead->lead_status;
     if ($ls != '') {
-      $leadsts = $this->mm->getUserDetails3(['title' => $ls], 'tbl_leadstatus');
+      $leadsts = $this->mm->getUserDetails3(['title' => $ls], 'lead_statuses');
       if ($leadsts != false) {
         $lsp = $leadsts->priority;
       } else {
@@ -1810,7 +1810,7 @@ class Common extends CI_Controller
   }
   public function getLeadStatus()
   {
-    $leadss = $this->mm->getAllData('tbl_leadstatus');
+    $leadss = $this->mm->getAllData('lead_statuses');
     $output = '<option value="">Select</option>';
     foreach ($leadss as $row) {
       $output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
@@ -1841,7 +1841,7 @@ class Common extends CI_Controller
       $sc = 0;
       if ($this->input->post('lead_status') != '') {
         $ls = $this->input->post('lead_status');
-        $ldss = $this->mm->getDataById($ls, 'tbl_leadstatus');
+        $ldss = $this->mm->getDataById($ls, 'lead_statuses');
         $lead_status = $ldss->title;
         $lead_sub_status = $this->input->post('lead_sub_status');
         $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'tbl_leadsubstatus');

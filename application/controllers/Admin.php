@@ -3301,7 +3301,7 @@ class Admin extends CI_Controller
   public function leadstatus()
   {
     $data['departments'] = $this->mm->getAllData('lead_departments');
-    $tbl = 'tbl_leadstatus';
+    $tbl = 'lead_statuses';
     $whr = array('id !=' => 0);
     $data['leadstatus'] = $this->mm->getDataByOW('priority', 'ASC', $whr, $tbl);
     if ($this->uri->segment(3) == 'update') {
@@ -3314,7 +3314,7 @@ class Admin extends CI_Controller
   public function addleadstatus()
   {
     $slug = slugify($this->input->post('title'));
-    $tbl = 'tbl_leadstatus';
+    $tbl = 'lead_statuses';
     $arr = array(
       'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
       'slug' => $slug,
@@ -3328,7 +3328,7 @@ class Admin extends CI_Controller
   public function updateleadstatus()
   {
     $slug = slugify($this->input->post('title'));
-    $tbl = 'tbl_leadstatus';
+    $tbl = 'lead_statuses';
     $arr = array(
       'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
       'slug' => $slug,

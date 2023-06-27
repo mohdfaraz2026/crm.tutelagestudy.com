@@ -182,7 +182,7 @@ if (isset($_SESSION['af'])) {
             <option value="">Select</option>
             <option value="Fresh">Fresh</option>
             <?php
-            $ldsts = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $c_department_id], 'tbl_leadstatus');
+            $ldsts = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $c_department_id], 'lead_statuses');
             foreach ($ldsts as $row) {
             ?>
               <option value="<?php echo $row->title; ?>"><?php echo ucwords($row->title); ?></option>

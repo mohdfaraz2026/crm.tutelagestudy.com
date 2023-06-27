@@ -19,7 +19,7 @@
                       <select name="lead_status" id="lead_status2" class="form-control select2">
                         <option value="">Select...</option>
                         <?php
-                        $ls = $this->mm->getAllData('tbl_leadstatus');
+                        $ls = $this->mm->getAllData('lead_statuses');
                         foreach ($ls as $ls) {
                         ?>
                           <option value="<?php echo $ls->id; ?>"><?php echo $ls->title; ?></option>

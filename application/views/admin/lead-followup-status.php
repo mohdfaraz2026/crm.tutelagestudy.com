@@ -1,13 +1,13 @@
 <main class="content">
   <div class="container-fluid p-0">
     <?php if ($this->session->flashdata('smsg')) { ?>
-    <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
-      <div class="alert-icon"><i class="far fa-fw fa-bell"></i></div>
-      <div class="alert-message">
-        <strong><?php echo $this->session->flashdata('smsg'); ?></strong>
+      <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
+        <div class="alert-icon"><i class="far fa-fw fa-bell"></i></div>
+        <div class="alert-message">
+          <strong><?php echo $this->session->flashdata('smsg'); ?></strong>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
       </div>
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-    </div>
     <?php } ?>
 
     <div class="row">
@@ -20,15 +20,14 @@
           <div class="row">
             <div class="col-md-12">
               <div class="card-body">
-                <form action="<?php echo base_url('Admin/') ?><?php echo $this->uri->segment(3) == 'update'?'updLFS':'addLFS'; ?>" method="post">
+                <form action="<?php echo base_url('Admin/') ?><?php echo $this->uri->segment(3) == 'update' ? 'updLFS' : 'addLFS'; ?>" method="post">
                   <?php if ($this->uri->segment(3) == 'update') { ?>
                     <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
                   <?php } ?>
                   <div class="row">
                     <div class="form-group col-md-4">
                       <label class="form-label sr-onl" for="title">Status</label>
-                      <input name="status" placeholder="Enter status" class="form-control" type="text" id="status"
-                        value="<?php echo $this->uri->segment(3) == 'update' ? $rec->status : ''; ?>" required>
+                      <input name="status" placeholder="Enter status" class="form-control" type="text" id="status" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->status : ''; ?>" required>
                     </div>
                     <div class="form-group col-md-12">
                       <label class="form-label sr-onl" for="shortnote">Shortnote</label>
@@ -71,17 +70,17 @@
                 $i = 1;
                 foreach ($rows as $row) {
                 ?>
-                <tr id="row<?php echo $row->id; ?>">
-                  <td><?php echo $i;
+                  <tr id="row<?php echo $row->id; ?>">
+                    <td><?php echo $i;
                         $i++; ?></td>
-                  <td><?php echo $row->status; ?></td>
-                  <td><?php echo $row->shortnote; ?></td>
-                  <td>
-                    <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
+                    <td><?php echo $row->status; ?></td>
+                    <td><?php echo $row->shortnote; ?></td>
+                    <td>
+                      <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
 
-                    <a href="<?php echo base_url("Admin/lead_followup_status") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
-                  </td>
-                </tr>
+                      <a href="<?php echo base_url("Admin/lead_followup_status") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
+                    </td>
+                  </tr>
                 <?php } ?>
               </tbody>
             </table>
@@ -93,7 +92,7 @@
 </main>
 <script>
   function updatePriority(id, val) {
-    var tbl = 'tbl_leadstatus';
+    var tbl = 'lead_statuses';
     var col = 'priority';
     //alert(id + ' , ' + val + ' , ' + tbl + ' , ' + col);
     $.ajax({
@@ -112,7 +111,7 @@
   }
 
   function DeleteAjax(id) {
-    var tbl = 'tbl_leadstatus';
+    var tbl = 'lead_statuses';
     if (id != '') {
       $.ajax({
         url: "<?php echo base_url(); ?>Common/DeleteAjax",
@@ -130,7 +129,7 @@
 
   function onOffAjax(id, val, tag, col) {
     //alert(id+' , '+val);
-    var tbl = 'tbl_leadstatus';
+    var tbl = 'lead_statuses';
     var col = col;
     if (id != '') {
       $.ajax({

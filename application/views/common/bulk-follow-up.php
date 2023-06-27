@@ -22,7 +22,7 @@
                       <select name="lead_status" id="b_lead_status" class="form-control select2" required>
                         <option value="">Select...</option>
                         <?php
-                        $ls = $this->mm->getDataByOW('priority', 'ASC', ['department_id !=' => 0], 'tbl_leadstatus');
+                        $ls = $this->mm->getDataByOW('priority', 'ASC', ['department_id !=' => 0], 'lead_statuses');
                         foreach ($ls as $ls) {
                         ?>
                           <option value="<?php echo $ls->id; ?>"><?php echo $ls->title; ?></option>
