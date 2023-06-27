@@ -255,7 +255,7 @@
           <tbody>
             <?php
             $i = 1;
-            $tbl = 'tbl_brochure';
+            $tbl = 'brochures';
             $Brochure = $this->mm->getAllData($tbl);
             foreach ($Brochure as $row) {
               $tbl = 'tbl_universities';

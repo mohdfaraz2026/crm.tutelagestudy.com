@@ -294,7 +294,7 @@ class Counsellor extends CI_Controller
 
   public function  SendReply()
   {
-    $tbl = 'tbl_chats';
+    $tbl = 'sent_mails';
     $sndr = explode('|', $this->input->post('senderemail'));
     $sender_name = $sndr[0];
     $sender_email = $sndr[1];
@@ -1068,7 +1068,7 @@ class Counsellor extends CI_Controller
 
   public function Brochure()
   {
-    $tbl = 'tbl_brochure';
+    $tbl = 'brochures';
     $data['Brochure'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1080,7 +1080,7 @@ class Counsellor extends CI_Controller
   public function addBrochure()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_brochure';
+    $tbl = 'brochures';
     $un = trim(str_replace(' ', '-', $this->input->post('name')), '-');
     $arr = array(
       'name' => $this->input->post('name'),
@@ -1112,7 +1112,7 @@ class Counsellor extends CI_Controller
   }
   public function updateBrochure()
   {
-    $tbl = 'tbl_brochure';
+    $tbl = 'brochures';
     $un = trim(str_replace(' ', '-', $this->input->post('name')), '-');
     $arr = array(
       'name' => $this->input->post('name')
@@ -1142,7 +1142,7 @@ class Counsellor extends CI_Controller
   }
   public function DeleteBrochure()
   {
-    $tbl = 'tbl_brochure';
+    $tbl = 'brochures';
     $id = $this->uri->segment('3');
     $img = $this->uri->segment('4');
     $res = $this->mm->deleteBrochure($id, $img, $tbl);
@@ -1151,7 +1151,7 @@ class Counsellor extends CI_Controller
   }
   public function Universities()
   {
-    $tbl = 'tbl_asignbrochure';
+    $tbl = 'asign_brochures';
     $where = array('userid' => $this->session->userdata('loginid'));
     $data['alluni'] = $this->mm->getAllData7($where, $tbl);
     $this->load->view('counsellor/header');
@@ -1216,7 +1216,7 @@ class Counsellor extends CI_Controller
   public function AddComment()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $arr = array(
       'userid' => $this->session->userdata('userid'),
       'std_id' => $this->input->post('id'),
@@ -1237,7 +1237,7 @@ class Counsellor extends CI_Controller
   }
   public function deleteComment()
   {
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -1364,7 +1364,7 @@ class Counsellor extends CI_Controller
       $ts = 'tbl_users';
       $stud = $this->mm->getDataById($rowid, $ts);
       //print_r($stud);
-      $tbl = 'tbl_chats';
+      $tbl = 'sent_mails';
       $arr = array(
         'enq_id' => $rowid,
         'msg' => $this->input->post('p'),
@@ -1825,7 +1825,7 @@ class Counsellor extends CI_Controller
         'comment' =>  $row["comment"],
       ];
       if ($row["comment"] != '') {
-        $this->mm->addData($arr2, 'tbl_comment');
+        $this->mm->addData($arr2, 'lead_followups');
       }
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');
@@ -1886,7 +1886,7 @@ class Counsellor extends CI_Controller
         'comment' => $this->input->post('comment'),
         'created_on ' => date('Y-m-d H:i:s')
       );
-      $this->mm->addData($arr2, 'tbl_comment');
+      $this->mm->addData($arr2, 'lead_followups');
     }
     $arr3 = array(
       'clr_id' => $this->session->userdata('userid'),

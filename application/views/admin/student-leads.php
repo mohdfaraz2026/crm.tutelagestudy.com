@@ -301,7 +301,7 @@
                             $wcmnt = array('std_id' => $row->id);
                             $oc = 'id';
                             $ov = 'DESC';
-                            $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+                            $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
                             if ($lc != false) {
                               $usrid = $lc->userid;
                               $cnsl = $this->mm->getDataById($usrid, 'users');
@@ -324,7 +324,7 @@
                             $wcmnt = array('std_id' => $row->id);
                             $oc = 'id';
                             $ov = 'DESC';
-                            //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_comment',$gbycmnt);
+                            //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'lead_followups',$gbycmnt);
                             $lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
                             if ($lr != false) {
                               $usrid = $lr->userid;

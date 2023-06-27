@@ -97,16 +97,16 @@
                   </thead>
                   <tbody>
                     <?php
-                    $requiredFieldArr = ['name','email','mobile','father','mother','city','state','nationality','parent_occupation','dob','gender','religion','student_type','neet_passing_year','neet_result','neet_qualified','	approximate_budget'];
+                    $requiredFieldArr = ['name', 'email', 'mobile', 'father', 'mother', 'city', 'state', 'nationality', 'parent_occupation', 'dob', 'gender', 'religion', 'student_type', 'neet_passing_year', 'neet_result', 'neet_qualified', '	approximate_budget'];
                     $requiredFieldArrCount = count($requiredFieldArr);
                     foreach ($rows as $row) {
-                      $pcs = 0 ;
+                      $pcs = 0;
                       foreach ($requiredFieldArr as $rfa) {
-                        if($row->rfa!=null || $row->$rfa != ''){
-                          $pcs += 1; 
+                        if ($row->rfa != null || $row->$rfa != '') {
+                          $pcs += 1;
                         }
                       }
-                      $pcsr = ($pcs*100)/$requiredFieldArrCount;
+                      $pcsr = ($pcs * 100) / $requiredFieldArrCount;
                       $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
                       $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                       $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
@@ -157,10 +157,10 @@
                           ?>
                         </td>
                         <td>
-                          <span class="badge badge-<?php echo $pcsr<80?'danger':'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
+                          <span class="badge badge-<?php echo $pcsr < 80 ? 'danger' : 'success'; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
                           <br>
                           <a target="blank" href="<?php echo base_url('Franchise/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
-                          
+
                           <a class="btn btn-outline-warning btn-sm loaderClass" href="https://api.whatsapp.com/send?phone=<?php echo $row->c_code != '' ? $row->c_code : ''; ?><?php echo $row->mobile; ?>&text=Hello" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
 
                           <div class="btn-group btn-group-sm">
@@ -342,9 +342,9 @@
                         </td>
                         <td>
                           <medium id="lfsb<?php echo $row->id; ?>">
-                            <?php if($lfs->status != null){ ?>
+                            <?php if ($lfs->status != null) { ?>
                               <b class="badge badge-warning">
-                                <?php echo $lfs->status??''; ?>
+                                <?php echo $lfs->status ?? ''; ?>
                               </b>
                             <?php } ?>
                           </medium>
@@ -353,7 +353,7 @@
                             $wcmnt = array('std_id' => $row->id);
                             $oc = 'id';
                             $ov = 'DESC';
-                            $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+                            $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
                             if ($lc != false) {
                               $usrid = $lc->userid;
                               $cnsl = $this->mm->getDataById($usrid, 'users');
@@ -395,7 +395,7 @@
                           $wcmnt = array('std_id' => $row->id);
                           $oc = 'id';
                           $ov = 'DESC';
-                          //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'tbl_comment',$gbycmnt);
+                          //$lc = $this->mm->getDataByGroupOrder($wcmnt,$oc,$ov,'lead_followups',$gbycmnt);
                           $lr = $this->mm->getAllData10($wcmnt, 'tbl_followup');
                           if ($lr != false) {
                             $usrid = $lr->userid;

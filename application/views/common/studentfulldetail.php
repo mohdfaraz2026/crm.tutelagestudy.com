@@ -1,8 +1,8 @@
 <?php
-	$col1 = 'id';
-	$val1 = $this->uri->segment(3);
-	$tbl1 = 'tbl_users';
-	$student = $this->mm->getAllData3($col1,$val1,$tbl1);
+$col1 = 'id';
+$val1 = $this->uri->segment(3);
+$tbl1 = 'tbl_users';
+$student = $this->mm->getAllData3($col1, $val1, $tbl1);
 ?>
 <?php error_reporting(0); ?>
 <!DOCTYPE html>
@@ -15,32 +15,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Britannica Overseas - Student Profile</title>
   <style>
-  .card-header {
-    text-align: center;
-    color: red;
-    font-size: 24px;
-  }
+    .card-header {
+      text-align: center;
+      color: red;
+      font-size: 24px;
+    }
 
-  table {
-    border-collapse: collapse;
-    border-spacing: 0;
-    width: 100%;
-    border: 1px solid #ddd;
-  }
+    table {
+      border-collapse: collapse;
+      border-spacing: 0;
+      width: 100%;
+      border: 1px solid #ddd;
+    }
 
-  th {
-    background-color: #f2f2f2;
-  }
+    th {
+      background-color: #f2f2f2;
+    }
 
-  th,
-  td {
-    text-align: left;
-    padding: 16px;
-  }
+    th,
+    td {
+      text-align: left;
+      padding: 16px;
+    }
 
-  tr:nth-child(even) {
-    background-color: #f2f2f2;
-  }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
   </style>
 </head>
 
@@ -92,7 +92,7 @@
                       </tr>
                       <tr>
                         <th>Intrested Subject/Course</th>
-                        <td><?php echo ucwords($student->intrested_course	); ?></td>
+                        <td><?php echo ucwords($student->intrested_course); ?></td>
                         <th>Intrested University</th>
                         <td><?php echo ucwords($student->intrested_university); ?></td>
                       </tr>
@@ -138,13 +138,13 @@
                     </thead>
                     <tbody>
                       <tr>
-                        <td><?php echo $student->hs==''?'10th':$student->hs; ?></td>
+                        <td><?php echo $student->hs == '' ? '10th' : $student->hs; ?></td>
                         <td><?php echo $student->hs_school_name; ?></td>
                         <td><?php echo $student->hs_passing_year; ?></td>
                         <td><?php echo $student->hs_result; ?></td>
                       </tr>
                       <tr>
-                        <td><?php echo $student->intr==''?'12th':$student->intr; ?></td>
+                        <td><?php echo $student->intr == '' ? '12th' : $student->intr; ?></td>
                         <td><?php echo $student->intr_school_name; ?></td>
                         <td><?php echo $student->intr_passing_year; ?></td>
                         <td><?php echo $student->intr_result; ?></td>
@@ -181,32 +181,33 @@
                     </thead>
                     <tbody>
                       <?php
-													$i=1;
-													$slw = array(
-														'stdid' => $student->id,
-														'status' => 0
-													);
-													$sl = $this->mm->getAllData7($slw,'tbl_shortlist');
-													if($sl!==False){
-													foreach ($sl as $slr) {
-														$crsdet = $this->mm->getAllData3('id',$slr->prog_id,'tbl_ucourses');
-														$unidet = $this->mm->getAllData3('id',$crsdet->u_id,'tbl_universities');
-												?>
-                      <tr>
-                        <td><?php echo $i; $i++; ?></td>
-                        <td><?php echo $crsdet->course_name; ?></td>
-                        <td><?php echo $unidet->name; ?></td>
-                        <td>
-                          <b>Level : </b><?php echo $crsdet->level; ?><br>
-                          <b>Duration : </b><?php echo $crsdet->duration; ?><br>
-                          <b>Spcl : </b><?php echo $crsdet->subject; ?><br>
-                        </td>
-                      </tr>
-                      <?php } ?>
-                      <?php }else{ ?>
-                      <tr>
-                        <td colspan="4" style="text-align:center!important">No data found.</td>
-                      </tr>
+                      $i = 1;
+                      $slw = array(
+                        'stdid' => $student->id,
+                        'status' => 0
+                      );
+                      $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
+                      if ($sl !== False) {
+                        foreach ($sl as $slr) {
+                          $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
+                          $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                      ?>
+                          <tr>
+                            <td><?php echo $i;
+                                $i++; ?></td>
+                            <td><?php echo $crsdet->course_name; ?></td>
+                            <td><?php echo $unidet->name; ?></td>
+                            <td>
+                              <b>Level : </b><?php echo $crsdet->level; ?><br>
+                              <b>Duration : </b><?php echo $crsdet->duration; ?><br>
+                              <b>Spcl : </b><?php echo $crsdet->subject; ?><br>
+                            </td>
+                          </tr>
+                        <?php } ?>
+                      <?php } else { ?>
+                        <tr>
+                          <td colspan="4" style="text-align:center!important">No data found.</td>
+                        </tr>
                       <?php } ?>
                     </tbody>
                   </table>
@@ -230,32 +231,33 @@
                     </thead>
                     <tbody>
                       <?php
-													$i=1;
-													$slw = array(
-														'stdid' => $student->id,
-														'status' => 1
-													);
-													$sl = $this->mm->getAllData7($slw,'tbl_shortlist');
-													if($sl!==False){
-													foreach ($sl as $slr) {
-														$crsdet = $this->mm->getAllData3('id',$slr->prog_id,'tbl_ucourses');
-														$unidet = $this->mm->getAllData3('id',$crsdet->u_id,'tbl_universities');
-												?>
-                      <tr>
-                        <td><?php echo $i; $i++; ?></td>
-                        <td><?php echo $crsdet->course_name; ?></td>
-                        <td><?php echo $unidet->name; ?></td>
-                        <td>
-                          <b>Level : </b><?php echo $crsdet->level; ?><br>
-                          <b>Duration : </b><?php echo $crsdet->duration; ?><br>
-                          <b>Spcl : </b><?php echo $crsdet->subject; ?><br>
-                        </td>
-                      </tr>
-                      <?php } ?>
-                      <?php }else{ ?>
-                      <tr>
-                        <td colspan="4" style="text-align:center!important">No data found.</td>
-                      </tr>
+                      $i = 1;
+                      $slw = array(
+                        'stdid' => $student->id,
+                        'status' => 1
+                      );
+                      $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
+                      if ($sl !== False) {
+                        foreach ($sl as $slr) {
+                          $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
+                          $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                      ?>
+                          <tr>
+                            <td><?php echo $i;
+                                $i++; ?></td>
+                            <td><?php echo $crsdet->course_name; ?></td>
+                            <td><?php echo $unidet->name; ?></td>
+                            <td>
+                              <b>Level : </b><?php echo $crsdet->level; ?><br>
+                              <b>Duration : </b><?php echo $crsdet->duration; ?><br>
+                              <b>Spcl : </b><?php echo $crsdet->subject; ?><br>
+                            </td>
+                          </tr>
+                        <?php } ?>
+                      <?php } else { ?>
+                        <tr>
+                          <td colspan="4" style="text-align:center!important">No data found.</td>
+                        </tr>
                       <?php } ?>
                     </tbody>
                   </table>
@@ -279,24 +281,25 @@
                     </thead>
                     <tbody>
                       <?php
-													$i=1;
-													$whr = array('std_id' => $student->id);
-													$cmnt = $this->mm->getAllDataBywhereOrder($whr,'id','DESC','tbl_comment');
-													if($cmnt!==False){
-													foreach ($cmnt as $row) {
-														$usr = $this->mm->getAllData3('id',$row->userid,'users');
-												?>
-                      <tr>
-                        <td><?php echo $i; $i++; ?></td>
-                        <td><?php echo date("d M, Y - h:i A",strtotime($row->created_on)); ?></td>
-                        <td><?php echo $usr->name; ?></td>
-                        <td><?php echo $row->comment; ?></td>
-                      </tr>
-                      <?php } ?>
-                      <?php }else{ ?>
-                      <tr>
-                        <td colspan="4" style="text-align:center!important">No data found.</td>
-                      </tr>
+                      $i = 1;
+                      $whr = array('std_id' => $student->id);
+                      $cmnt = $this->mm->getAllDataBywhereOrder($whr, 'id', 'DESC', 'lead_followups');
+                      if ($cmnt !== False) {
+                        foreach ($cmnt as $row) {
+                          $usr = $this->mm->getAllData3('id', $row->userid, 'users');
+                      ?>
+                          <tr>
+                            <td><?php echo $i;
+                                $i++; ?></td>
+                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_on)); ?></td>
+                            <td><?php echo $usr->name; ?></td>
+                            <td><?php echo $row->comment; ?></td>
+                          </tr>
+                        <?php } ?>
+                      <?php } else { ?>
+                        <tr>
+                          <td colspan="4" style="text-align:center!important">No data found.</td>
+                        </tr>
                       <?php } ?>
                     </tbody>
                   </table>
@@ -321,25 +324,26 @@
                     </thead>
                     <tbody>
                       <?php
-													$i=1;
-													$whr = array('std_id' => $student->id);
-													$cmnt = $this->mm->getAllDataBywhereOrder($whr,'id','DESC','tbl_reminder');
-													if($cmnt!==False){
-													foreach ($cmnt as $row) {
-														$usr = $this->mm->getAllData3('id',$row->userid,'users');
-												?>
-                      <tr>
-                        <td><?php echo $i; $i++; ?></td>
-                        <td><?php echo date("d M, Y - h:i A",strtotime($row->created_on)); ?></td>
-                        <td><?php echo $usr->name; ?></td>
-                        <td><?php echo date("d M, Y",strtotime($row->followup)); ?></td>
-                        <td><?php echo $row->comment; ?></td>
-                      </tr>
-                      <?php } ?>
-                      <?php }else{ ?>
-                      <tr>
-                        <td colspan="5" style="text-align:center!important">No data found.</td>
-                      </tr>
+                      $i = 1;
+                      $whr = array('std_id' => $student->id);
+                      $cmnt = $this->mm->getAllDataBywhereOrder($whr, 'id', 'DESC', 'tbl_reminder');
+                      if ($cmnt !== False) {
+                        foreach ($cmnt as $row) {
+                          $usr = $this->mm->getAllData3('id', $row->userid, 'users');
+                      ?>
+                          <tr>
+                            <td><?php echo $i;
+                                $i++; ?></td>
+                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_on)); ?></td>
+                            <td><?php echo $usr->name; ?></td>
+                            <td><?php echo date("d M, Y", strtotime($row->followup)); ?></td>
+                            <td><?php echo $row->comment; ?></td>
+                          </tr>
+                        <?php } ?>
+                      <?php } else { ?>
+                        <tr>
+                          <td colspan="5" style="text-align:center!important">No data found.</td>
+                        </tr>
                       <?php } ?>
                     </tbody>
                   </table>
@@ -365,29 +369,30 @@
                     </thead>
                     <tbody>
                       <?php
-													$i=1;
-													$whr = array('std_id' => $student->id);
-													$cmnt = $this->mm->getAllDataBywhereOrder($whr,'id','DESC','tbl_followup');
-													if($cmnt!==False){
-													foreach ($cmnt as $row) {
-														$usr = $this->mm->getAllData3('id',$row->userid,'users');
-												?>
-                      <tr>
-                        <td><?php echo $i; $i++; ?></td>
-                        <td><?php echo date("d M, Y - h:i A",strtotime($row->created_on)); ?></td>
-                        <td><?php echo $usr->name; ?></td>
-                        <td><?php echo date("d M, Y",strtotime($row->followup_date)); ?></td>
-                        <td>
-                          Type : <?php echo $row->type; ?><br>
-                          Status : <?php echo $row->f_status; ?>
-                        </td>
-                        <td><?php echo $row->description; ?></td>
-                      </tr>
-                      <?php } ?>
-                      <?php }else{ ?>
-                      <tr>
-                        <td colspan="6" style="text-align:center!important">No data found.</td>
-                      </tr>
+                      $i = 1;
+                      $whr = array('std_id' => $student->id);
+                      $cmnt = $this->mm->getAllDataBywhereOrder($whr, 'id', 'DESC', 'tbl_followup');
+                      if ($cmnt !== False) {
+                        foreach ($cmnt as $row) {
+                          $usr = $this->mm->getAllData3('id', $row->userid, 'users');
+                      ?>
+                          <tr>
+                            <td><?php echo $i;
+                                $i++; ?></td>
+                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_on)); ?></td>
+                            <td><?php echo $usr->name; ?></td>
+                            <td><?php echo date("d M, Y", strtotime($row->followup_date)); ?></td>
+                            <td>
+                              Type : <?php echo $row->type; ?><br>
+                              Status : <?php echo $row->f_status; ?>
+                            </td>
+                            <td><?php echo $row->description; ?></td>
+                          </tr>
+                        <?php } ?>
+                      <?php } else { ?>
+                        <tr>
+                          <td colspan="6" style="text-align:center!important">No data found.</td>
+                        </tr>
                       <?php } ?>
                     </tbody>
                   </table>
@@ -395,19 +400,19 @@
               </div>
             </div>
             <?php
-								$i=1;
-								$whr = array('std_id' => $student->id);
-								$cmnt = $this->mm->getAllDataBywhereOrder($whr,'id','DESC','tbl_studentdocument');
-								if($cmnt!==False){
-								foreach ($cmnt as $row) {
-									$usr = $this->mm->getAllData3('id',$row->userid,'users');
-									$ext = explode('.', $row->imgpath);
-									$ext = array_pop($ext);
-									if($ext!=='pdf'){
-							?>
-            <center><img src="<?php echo $row->imgpath; ?>" width="90%" height="100%"></center>
-            <?php } ?>
-            <?php } ?>
+            $i = 1;
+            $whr = array('std_id' => $student->id);
+            $cmnt = $this->mm->getAllDataBywhereOrder($whr, 'id', 'DESC', 'tbl_studentdocument');
+            if ($cmnt !== False) {
+              foreach ($cmnt as $row) {
+                $usr = $this->mm->getAllData3('id', $row->userid, 'users');
+                $ext = explode('.', $row->imgpath);
+                $ext = array_pop($ext);
+                if ($ext !== 'pdf') {
+            ?>
+                  <center><img src="<?php echo $row->imgpath; ?>" width="90%" height="100%"></center>
+                <?php } ?>
+              <?php } ?>
             <?php } ?>
           </div>
         </div>

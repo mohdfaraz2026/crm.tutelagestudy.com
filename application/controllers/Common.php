@@ -430,7 +430,7 @@ class Common extends CI_Controller
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
       $wcmnt = array('std_id' => $std_id);
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+      $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
       if ($lc != false) {
         $cron = getFormattedDate($lc->created_on, 'd M , Y - h:i A');
         $usrid = $lc->userid;
@@ -452,7 +452,7 @@ class Common extends CI_Controller
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
       $wcmnt = ['std_id' => $std_id];
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_comment');
+      $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
       if ($lc != false) {
         echo $lc->comment;
       }
@@ -491,7 +491,7 @@ class Common extends CI_Controller
       $oc = 'userid';
       $ov = 'ASC';
       $gbycmnt = 'userid';
-      $allCommenor = $this->mm->getDataByGroupOrder($wcmnt, $oc, $ov, 'tbl_comment', $gbycmnt);
+      $allCommenor = $this->mm->getDataByGroupOrder($wcmnt, $oc, $ov, 'lead_followups', $gbycmnt);
       $output = '';
       foreach ($allCommenor as $allCommenor) {
         $usrid = $allCommenor->userid;
@@ -503,7 +503,7 @@ class Common extends CI_Controller
           'std_id' => $std_id,
           'userid' => $allCommenor->userid
         );
-        $tbl = 'tbl_comment';
+        $tbl = 'lead_followups';
         $sl = $this->mm->getDataByOW('id', 'desc', $wl, $tbl);
         foreach ($sl as $sl) {
           $fld = getFormattedDate($sl->created_on, 'd M , Y - h:i A');
@@ -540,7 +540,7 @@ class Common extends CI_Controller
   public function AddCommentAjax()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $arr = array(
       'userid' => $this->session->userdata('userid'),
       'std_id' => $this->input->post('id'),
@@ -557,7 +557,7 @@ class Common extends CI_Controller
   public function AddComment()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $arr = array(
       'userid' => $this->session->userdata('userid'),
       'std_id' => $this->input->post('id'),
@@ -574,7 +574,7 @@ class Common extends CI_Controller
   public function ajaxAddBulkComment()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $id = $this->input->post('ids');
     $followup = $this->input->post('followup');
     $comment = $this->input->post('comment');
@@ -1302,7 +1302,7 @@ class Common extends CI_Controller
         'status' => '0',
         'created_on' => date('Y-m-d H:i:s')
       );
-      $this->mm->addData($comment_arr, 'tbl_comment');
+      $this->mm->addData($comment_arr, 'lead_followups');
       $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
       $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
       $sc = 1;
@@ -1377,7 +1377,7 @@ class Common extends CI_Controller
         'status' => '0',
         'created_on' => date('Y-m-d H:i:s')
       );
-      $this->mm->addData($comment_arr, 'tbl_comment');
+      $this->mm->addData($comment_arr, 'lead_followups');
       $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
       $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
       $sc = 1;
@@ -1679,7 +1679,7 @@ class Common extends CI_Controller
       'app_id' => $this->input->post('id'),
       'app_status' => $app_status
     );
-    $ad = $this->mm->addData($arr, 'tbl_app_status_timeline');
+    $ad = $this->mm->addData($arr, 'app_status_timelines');
     if ($ad) {
       $arrr['app_status'] = $app_status;
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_send_doc_to_university');
@@ -1707,7 +1707,7 @@ class Common extends CI_Controller
       'app_id' => $this->input->post('id'),
       'stage' => $stage
     );
-    $ad = $this->mm->addData($arr, 'tbl_app_stage_timeline');
+    $ad = $this->mm->addData($arr, 'app_stage_timelines');
     if ($ad) {
       $arrr['stage'] = $stage;
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_send_doc_to_university');
@@ -1885,7 +1885,7 @@ class Common extends CI_Controller
           'status' => '0',
           'created_on' => date('Y-m-d H:i:s')
         );
-        $this->mm->addData($comment_arr, 'tbl_comment');
+        $this->mm->addData($comment_arr, 'lead_followups');
         $this->mm->updateDataWhere(array('id' => $ids[$i]), array('comment_date' => date('Y-m-d')), 'tbl_users');
         $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
         $sc = 1;

@@ -1,12 +1,13 @@
 <style>
   div.card {
-    background-color:#fff;
+    background-color: #fff;
     border: 1px solid orange;
   }
-  
-  div.signBox{
-    border: 1px solid #cc3300!important;
+
+  div.signBox {
+    border: 1px solid #cc3300 !important;
   }
+
   div.ex3 {
     height: 555px;
     overflow: auto;
@@ -15,38 +16,38 @@
 <main class="content" onload="showButton()">
   <div class="container-fluid p-0">
     <?php
-      if($this->session->flashdata('smsg')){
+    if ($this->session->flashdata('smsg')) {
     ?>
-    <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
-      <div class="alert-icon">
-        <i class="far fa-fw fa-bell"></i>
+      <div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert">
+        <div class="alert-icon">
+          <i class="far fa-fw fa-bell"></i>
+        </div>
+        <div class="alert-message">
+          <strong>
+            <?php echo $this->session->flashdata('smsg'); ?>
+          </strong>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
       </div>
-      <div class="alert-message">
-        <strong>
-          <?php echo $this->session->flashdata('smsg'); ?>
-        </strong>
-      </div>
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
     <?php } ?>
     <?php
-      if($this->session->flashdata('emsg')){
+    if ($this->session->flashdata('emsg')) {
     ?>
-    <div class="alert alert-danger alert-outline-coloured alert-dismissible" role="alert">
-      <div class="alert-icon">
-        <i class="far fa-fw fa-bell"></i>
+      <div class="alert alert-danger alert-outline-coloured alert-dismissible" role="alert">
+        <div class="alert-icon">
+          <i class="far fa-fw fa-bell"></i>
+        </div>
+        <div class="alert-message">
+          <strong>
+            <?php echo $this->session->flashdata('emsg'); ?>
+          </strong>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
       </div>
-      <div class="alert-message">
-        <strong>
-          <?php echo $this->session->flashdata('emsg'); ?>
-        </strong>
-      </div>
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
     <?php } ?>
     <div class="row">
       <div class="col-lg-12 col-xl-12 col-sm-12 order-2 order-lg-1">
@@ -62,7 +63,7 @@
                 </div>
                 <div class="form-group col-md-12 col-sm-12">
                   <div class="input-group mb-1">
-                    <input id="cc" name="cc" type="text" class="form-control" placeholder="Enter cc email (comma seprated)" >
+                    <input id="cc" name="cc" type="text" class="form-control" placeholder="Enter cc email (comma seprated)">
                   </div>
                 </div>
                 <div class="form-group col-md-12 col-sm-12">
@@ -70,17 +71,17 @@
                     <input id="mailsubject" name="mailsubject" type="text" class="form-control" placeholder="Enter Subject" required>
                   </div>
                 </div>
-                <div class="form-group col-md-6 col-sm-12 grtDiv2" >
+                <div class="form-group col-md-6 col-sm-12 grtDiv2">
                   <div class="input-group mb-1">
                     <input id="egreeting" name="egreeting" type="text" class="form-control" placeholder="Greeting" value="Dear">
                   </div>
                 </div>
-                <div class="form-group col-md-6 col-sm-12 grtDiv2" >
+                <div class="form-group col-md-6 col-sm-12 grtDiv2">
                   <div class="input-group mb-1">
                     <input id="greetname" name="greetname" type="text" class="form-control" placeholder="recipient Name">
                   </div>
                 </div>
-                
+
                 <div class="form-group col-md-12 col-sm-12">
                   <label class="form-label sr-only" for="p">Paragraph</label>
                   <div id="edttxrp1">
@@ -90,13 +91,15 @@
 
                 <div class="form-group col-md-12 col-sm-12">
                   <label class="form-label sr-only" for="signid">Select Sign</label>
-                  <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2"  id="signid" name="signid">
+                  <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="signid" name="signid">
                     <option value="">Select..</option>
                     <?php
-                      $sihnid = $this->mm->getAllData('tbl_signature');
-                      foreach($sihnid as $row){
+                    $sihnid = $this->mm->getAllData('tbl_signature');
+                    foreach ($sihnid as $row) {
                     ?>
-                    <option value="<?php echo $row->id;?>" <?php if($row->is_default=='1'){echo 'Selected'; } ?>><?php echo $row->title;?></option>
+                      <option value="<?php echo $row->id; ?>" <?php if ($row->is_default == '1') {
+                                                                echo 'Selected';
+                                                              } ?>><?php echo $row->title; ?></option>
                     <?php } ?>
                   </select>
                 </div>
@@ -105,10 +108,10 @@
                   <!-- dont remove this div -->
                   <div class="border p-2 mt-1 signBox" id="signdatadiv">
                     <?php
-                        $col = 'is_default';
-                        $val = '1';
-                        $ttbl = 'tbl_signature';
-                        $signData = $this->mm->getAllData3($col,$val,$ttbl);
+                    $col = 'is_default';
+                    $val = '1';
+                    $ttbl = 'tbl_signature';
+                    $signData = $this->mm->getAllData3($col, $val, $ttbl);
                     ?>
                     <?php echo $signData->signature; ?>
                   </div>
@@ -119,13 +122,15 @@
 
                 <div class="form-group col-md-12 col-sm-12">
                   <label class="form-label sr-only" for="senderemail">Select Sender Email</label>
-                  <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2"  id="senderemail" name="senderemail">
+                  <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="senderemail" name="senderemail">
                     <option value="">Select Email..</option>
                     <?php
-                      $mailTemplate = $this->mm->getAllData('tbl_senderemail');
-                      foreach($mailTemplate as $row){
+                    $mailTemplate = $this->mm->getAllData('tbl_senderemail');
+                    foreach ($mailTemplate as $row) {
                     ?>
-                    <option value="<?php echo $row->sender_name;?>|<?php echo $row->email;?>" <?php if($row->is_default=='1'){echo 'Selected'; } ?>><?php echo $row->email;?></option>
+                      <option value="<?php echo $row->sender_name; ?>|<?php echo $row->email; ?>" <?php if ($row->is_default == '1') {
+                                                                                                  echo 'Selected';
+                                                                                                } ?>><?php echo $row->email; ?></option>
                     <?php } ?>
                   </select>
                 </div>
@@ -143,7 +148,7 @@
                   <span id="showImgPath"></span>
                 </div>
                 <input type="hidden" name="pattachfile" id="pattachfile" value="">
-                
+
                 <div class="form-group col-md-12" id="PreviewBtn" style="display:block">
                   <button style="float:left;" type="button" class="btn btn-outline-warning" data-toggle="modal" data-target="#sizedModalLg" onclick="CopyData()">
                     <i class="align-middle" data-feather="eye" data-toggle="tooltip" title="Preview"></i>&nbsp;Preview
@@ -173,31 +178,32 @@
         </button>
       </div>
       <!-- <form name="actionForm" action="#" method="post" enctype="multipart/form-data" id="bigForm"/> -->
-        <div class="modal-body m-3">
-          <table id="datatables-basic" class="table table-striped" style="width:100%">
-            <thead>
+      <div class="modal-body m-3">
+        <table id="datatables-basic" class="table table-striped" style="width:100%">
+          <thead>
+            <tr>
+              <th><input type="checkbox" name="check_all" id="check_all" value="" /></th>
+              <th>S.No.</th>
+              <th>university</th>
+              <th>Title</th>
+              <th>File type</th>
+              <th>File</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php
+            $i = 1;
+            $tbl = 'brochures';
+            $Brochure = $this->mm->getAllData($tbl);
+            foreach ($Brochure as $row) {
+              $tbl = 'tbl_universities';
+              $uni = $this->mm->getDataById($row->uid, $tbl);
+            ?>
               <tr>
-                <th><input type="checkbox" name="check_all" id="check_all" value=""/></th>
-                <th>S.No.</th>
-                <th>university</th>
-                <th>Title</th>
-                <th>File type</th>
-                <th>File</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-                $i=1;
-                $tbl = 'tbl_brochure';
-                $Brochure=$this->mm->getAllData($tbl);
-                foreach($Brochure as $row){
-                  $tbl = 'tbl_universities';
-                  $uni = $this->mm->getDataById($row->uid,$tbl);
-              ?>
-              <tr>
-                <td><input type="checkbox" name="selected_id[]" id="selected_id" class="checkbox" value="<?php echo $row->imgpath; ?>"/></td>
-                <td><?php echo $i; $i++; ?></td>
+                <td><input type="checkbox" name="selected_id[]" id="selected_id" class="checkbox" value="<?php echo $row->imgpath; ?>" /></td>
+                <td><?php echo $i;
+                    $i++; ?></td>
                 <td><?php echo $uni->name; ?></td>
                 <td><?php echo $row->title; ?></td>
                 <td><?php echo $row->file_type; ?></td>
@@ -209,13 +215,13 @@
                   <a href="<?php echo base_url("Admin/Brochure") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-faraz btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>
                 </td>
               </tr>
-              <?php } ?>
-            </tbody>
-          </table>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-faraz" data-dismiss="modal" aria-label="Close" id="btn_delete1" value="delete" title="Click to delete"><i class="align-middle" data-feather="check"></i> Confirm</button>
-        </div>
+            <?php } ?>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-faraz" data-dismiss="modal" aria-label="Close" id="btn_delete1" value="delete" title="Click to delete"><i class="align-middle" data-feather="check"></i> Confirm</button>
+      </div>
       <!-- </form> -->
     </div>
   </div>
@@ -230,40 +236,41 @@
         </button>
       </div>
       <!-- <form name="actionForm" action="#" method="post" enctype="multipart/form-data" id="bigForm"/> -->
-        <div class="modal-body m-3">
-          <table id="datatables-basic" class="table table-striped" style="width:100%">
-            <thead>
+      <div class="modal-body m-3">
+        <table id="datatables-basic" class="table table-striped" style="width:100%">
+          <thead>
+            <tr>
+              <th><input type="checkbox" name="check_all" id="check_all" value="" /></th>
+              <th>S.No.</th>
+              <th>Title</th>
+              <th>File type</th>
+              <th>File</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php
+            $i = 1;
+            $tbl = 'tbl_attachfile';
+            $atf = $this->mm->getAllData($tbl);
+            foreach ($atf as $row) {
+            ?>
               <tr>
-                <th><input type="checkbox" name="check_all" id="check_all" value=""/></th>
-                <th>S.No.</th>
-                <th>Title</th>
-                <th>File type</th>
-                <th>File</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-                $i=1;
-                $tbl = 'tbl_attachfile';
-                $atf = $this->mm->getAllData($tbl);
-                foreach($atf as $row){
-              ?>
-              <tr>
-                <td><input type="checkbox" name="selected_id[]" id="selected_id" class="checkbox" value="<?php echo $row->imgpath; ?>"/></td>
-                <td><?php echo $i; $i++; ?></td>
+                <td><input type="checkbox" name="selected_id[]" id="selected_id" class="checkbox" value="<?php echo $row->imgpath; ?>" /></td>
+                <td><?php echo $i;
+                    $i++; ?></td>
                 <td><?php echo $row->title; ?></td>
                 <td><?php echo $row->file_type; ?></td>
                 <td>
                   <a href="<?php echo $row->imgpath; ?>" target="_blank">view</a> | <a href="<?php echo $row->imgpath; ?>" download>download</a>
                 </td>
               </tr>
-              <?php } ?>
-            </tbody>
-          </table>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-faraz" data-dismiss="modal" aria-label="Close" id="confirmBtnTwo" value="delete" title="Click to delete"><i class="align-middle" data-feather="check"></i> Confirm</button>
-        </div>
+            <?php } ?>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-faraz" data-dismiss="modal" aria-label="Close" id="confirmBtnTwo" value="delete" title="Click to delete"><i class="align-middle" data-feather="check"></i> Confirm</button>
+      </div>
       <!-- </form> -->
     </div>
   </div>
@@ -271,7 +278,7 @@
 
 <!-- BEGIN  modal -->
 <script>
-  function CopyData(){
+  function CopyData() {
     var signature = CKEDITOR.instances['p'].getData();
     $(".preview").html(signature);
     var gt = $("#egreeting").val();
@@ -300,26 +307,27 @@
                 <table border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
                   <tr>
                     <td valign="top" align="center" class="masthead" style="padding:0px 0px;background:#03618c;color:white;">
-                        <!-- <h1 style="font-size:32px;margin:0 auto;max-width:90%;line-height:1.25;">
+                      <!-- <h1 style="font-size:32px;margin:0 auto;max-width:90%;line-height:1.25;">
                             <a href="https://www.educationmalaysia.in/" target="_blank" style="text-decoration:none;color:#ffffff;">Education Malaysia</a>
                             <p style="margin-bottom:0;line-height:12px;font-weight:normal;margin-top:15px;font-size:18px;">faraz</p>
 
                         </h1> -->
-                        <?php
-                          $col = 'status';
-                          $val = '1';
-                          $tbl = 'tbl_emailheader';
-                          $headimg = $this->mm->getAllData3($col,$val,$tbl);
-                        ?>
-                        <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">
+                      <?php
+                      $col = 'status';
+                      $val = '1';
+                      $tbl = 'tbl_emailheader';
+                      $headimg = $this->mm->getAllData3($col, $val, $tbl);
+                      ?>
+                      <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">
                     </td>
                   </tr>
                   <tr>
                     <td valign="top" class="content" style="background:white;padding:20px 35px 10px 35px;">
                       <h4 style="font-size:20px;margin-bottom:10px;line-height:1.25;" class="greetingField">
-                      <span id="peg"></span> <span id="pen"></span> ,</h4>
+                        <span id="peg"></span> <span id="pen"></span> ,
+                      </h4>
                       <div id="preview" class="preview">
-                        
+
                       </div>
                     </td>
                   </tr>
@@ -330,17 +338,17 @@
                           <td valign="top" class="content thanksMsg" style="background:white;padding:10px 35px 20px 35px;">
                             <div style="font-size:14px;font-weight:normal;margin-top:0;margin-bottom:5px;">
                               <div id="psignDiv" class="psignDiv">
-                                
+
                               </div>
                             </div>
                           </td>
-                        </tr>                                    
+                        </tr>
                       </table>
                     </td>
                   </tr>
                 </table>
               </td>
-            </tr>            
+            </tr>
           </table>
         </div>
       </div>
@@ -352,119 +360,123 @@
 </div>
 <!-- END  modal -->
 <script>
-  $(document).ready(function(){
-    $('#check_all').on('click',function(){
-      if(this.checked){
-        $('.checkbox').each(function(){
+  $(document).ready(function() {
+    $('#check_all').on('click', function() {
+      if (this.checked) {
+        $('.checkbox').each(function() {
           this.checked = true;
         });
-      }else{
-        $('.checkbox').each(function(){
+      } else {
+        $('.checkbox').each(function() {
           this.checked = false;
         });
       }
     });
-    
-    $('.checkbox').on('click',function(){
-      if($('.checkbox:checked').length == $('.checkbox').length){
-        $('#check_all').prop('checked',true);
-      }else{
-        $('#check_all').prop('checked',false);
+
+    $('.checkbox').on('click', function() {
+      if ($('.checkbox:checked').length == $('.checkbox').length) {
+        $('#check_all').prop('checked', true);
+      } else {
+        $('#check_all').prop('checked', false);
       }
     });
 
-   // Delete button clicked
-    $('#btn_delete1').click(function(){
-      $( "#showImgPath" ).remove();
-      $( "#pdiv" ).html('<span id="showImgPath"></span>');
+    // Delete button clicked
+    $('#btn_delete1').click(function() {
+      $("#showImgPath").remove();
+      $("#pdiv").html('<span id="showImgPath"></span>');
       // Get userid from checked checkboxes
       var users_arr = [];
-      $(".checkbox:checked").each(function(){
+      $(".checkbox:checked").each(function() {
         var userid = $(this).val();
-          //$('#showImgPath').text(userid);
-        $( "#showImgPath" ).append( '<a href="'+userid+'" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file align-middle" style="color:orange;" data-toggle="tooltip" title="" data-original-title="file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></a>&nbsp;');
-          users_arr.push(userid);
+        //$('#showImgPath').text(userid);
+        $("#showImgPath").append('<a href="' + userid + '" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file align-middle" style="color:orange;" data-toggle="tooltip" title="" data-original-title="file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></a>&nbsp;');
+        users_arr.push(userid);
       });
       $('#pattachfile').val(users_arr);
     });
-    $('#confirmBtnTwo').click(function(){
-      $( "#showImgPath" ).remove();
-      $( "#pdiv" ).html('<span id="showImgPath"></span>');
+    $('#confirmBtnTwo').click(function() {
+      $("#showImgPath").remove();
+      $("#pdiv").html('<span id="showImgPath"></span>');
       // Get userid from checked checkboxes
       var users_arr = [];
-      $(".checkbox:checked").each(function(){
+      $(".checkbox:checked").each(function() {
         var userid = $(this).val();
-          //$('#showImgPath').text(userid);
-        $( "#showImgPath" ).append( '<a href="'+userid+'" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file align-middle" style="color:orange;" data-toggle="tooltip" title="" data-original-title="file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></a>&nbsp;');
-          users_arr.push(userid);
+        //$('#showImgPath').text(userid);
+        $("#showImgPath").append('<a href="' + userid + '" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file align-middle" style="color:orange;" data-toggle="tooltip" title="" data-original-title="file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></a>&nbsp;');
+        users_arr.push(userid);
       });
       $('#pattachfile').val(users_arr);
-    }); 
+    });
   });
   // Replace the <textarea> with a CKEditor
   CKEDITOR.replace('p');
 
-  $(document).ready(function(){
-    $('#website').change(function(){
+  $(document).ready(function() {
+    $('#website').change(function() {
       var website = $('#website').val();
       //alert(website);
-      if(website != ''){
+      if (website != '') {
         $.ajax({
-          url:"<?php echo base_url(); ?>Common/fetchUByWeb",
-          method:"POST",
-          data:{website:website},
-          success:function(data)
-          {
+          url: "<?php echo base_url(); ?>Common/fetchUByWeb",
+          method: "POST",
+          data: {
+            website: website
+          },
+          success: function(data) {
             //alert(data);
             $('#university').html(data);
           }
         });
       }
     });
-    $('#university').change(function(){
+    $('#university').change(function() {
       var u_id = $('#university').val();
-      if(u_id != ''){
+      if (u_id != '') {
         $.ajax({
-          url:"<?php echo base_url(); ?>Common/fetchCrsByU",
-          method:"POST",
-          data:{u_id:u_id},
-          success:function(data)
-          {
+          url: "<?php echo base_url(); ?>Common/fetchCrsByU",
+          method: "POST",
+          data: {
+            u_id: u_id
+          },
+          success: function(data) {
             $('#prog_id').html(data);
           }
         });
       }
     });
-    $('#prog_id').change(function(){
+    $('#prog_id').change(function() {
       var prog_id = $('#prog_id').val();
-      if(prog_id != ''){
+      if (prog_id != '') {
         $.ajax({
-          url:"<?php echo base_url(); ?>Common/fetchTemplate",
-          method:"POST",
-          data:{prog_id:prog_id},
-          success:function(data)
-          {
+          url: "<?php echo base_url(); ?>Common/fetchTemplate",
+          method: "POST",
+          data: {
+            prog_id: prog_id
+          },
+          success: function(data) {
             $('#edttxrp1').html(data)
           }
         });
       }
     });
 
-    $('#signid').change(function(){
+    $('#signid').change(function() {
       var signid = $('#signid').val();
-      if(signid != ''){
+      if (signid != '') {
         $.ajax({
-          url:"<?php echo base_url(); ?>Common/fetchSign",
-          method:"POST",
-          data:{signid:signid},
-          success:function(data)
-          {
+          url: "<?php echo base_url(); ?>Common/fetchSign",
+          method: "POST",
+          data: {
+            signid: signid
+          },
+          success: function(data) {
             $('#signdatadiv').html(data);
             $('#postsignature').val(data);
           }
         });
       }
     });
-    
+
   });
 </script>
