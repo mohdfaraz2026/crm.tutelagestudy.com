@@ -172,7 +172,7 @@ if (isset($_GET['pn'])) {
                   $std  = $this->mm->getDataById($row->std_id, 'tbl_users');
 									$uni  = $this->mm->getDataById($row->university_id, 'tbl_universities');
 									$wcmnt = ['app_id' => $row->id];
-									$ln = $this->mm->getAllData10($wcmnt, 'tbl_app_notes');
+									$ln = $this->mm->getAllData10($wcmnt, 'app_notes');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td>

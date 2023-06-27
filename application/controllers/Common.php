@@ -1759,7 +1759,7 @@ class Common extends CI_Controller
     if ($this->input->post('id')) {
       $app_id = $this->input->post('id');
       $wcmnt = ['app_id' => $app_id];
-      $rows = $this->mm->getAllData7($wcmnt, 'tbl_app_notes');
+      $rows = $this->mm->getAllData7($wcmnt, 'app_notes');
       $output = '';
       foreach ($rows as $row) {
         $output .= '<ul class="timeline">';
