@@ -5,17 +5,16 @@ $tbl1 = 'users';
 $counsellor = $this->mm->getAllData3($col1, $val1, $tbl1);
 
 if (isset($_SESSION['cl_leadtype'])) {
-	$cl_leadtype = $_SESSION['cl_leadtype'];
+  $cl_leadtype = $_SESSION['cl_leadtype'];
 } else {
-	$cl_leadtype = 'new';
+  $cl_leadtype = 'new';
 }
 ?>
 <div class="tab-pane fade show active" id="logindetail" role="tabpanel">
   <div class="card">
     <div class="card-header">
       <h5 class="card-title mb-0">Login Detail
-        <span id="llbtn" class="btn btn-outline-faraz btn-sm" style="float:right;display:none;"
-          onclick="showLoginHis()">View Last Login</span>&nbsp;
+        <span id="llbtn" class="btn btn-outline-faraz btn-sm" style="float:right;display:none;" onclick="showLoginHis()">View Last Login</span>&nbsp;
         <span id="hisbtn" class="btn btn-outline-faraz btn-sm" style="float:right;" onclick="showLoginHis()">View Login
           history</span>
       </h5>
@@ -58,18 +57,18 @@ if (isset($_SESSION['cl_leadtype'])) {
         </thead>
         <tbody>
           <?php
-					$where = array('loggerid' => $counsellor->loginid);
-					$order = "'created_on','desc'";
-					$lhis = $this->mm->getAllData11($where, $order, 'tbl_logindetail');
-					foreach ($lhis as $lhis) {
-					?>
-          <tr>
-            <td><?php echo ucwords($lhis->last_login); ?></td>
-            <td><?php echo ucwords($lhis->browser); ?></td>
-            <td><?php echo ucwords($lhis->browser_version); ?></td>
-            <td><?php echo ucwords($lhis->os); ?></td>
-            <td><?php echo ucwords($lhis->ip_address); ?></td>
-          </tr>
+          $where = array('loggerid' => $counsellor->loginid);
+          $order = "'created_on','desc'";
+          $lhis = $this->mm->getAllData11($where, $order, 'login_details');
+          foreach ($lhis as $lhis) {
+          ?>
+            <tr>
+              <td><?php echo ucwords($lhis->last_login); ?></td>
+              <td><?php echo ucwords($lhis->browser); ?></td>
+              <td><?php echo ucwords($lhis->browser_version); ?></td>
+              <td><?php echo ucwords($lhis->os); ?></td>
+              <td><?php echo ucwords($lhis->ip_address); ?></td>
+            </tr>
           <?php } ?>
         </tbody>
       </table>

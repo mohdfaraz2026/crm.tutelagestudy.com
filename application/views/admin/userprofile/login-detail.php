@@ -1,4 +1,3 @@
-
 <div class="tab-pane fade show active" id="logindetail" role="tabpanel">
   <div class="card">
     <div class="card-header">
@@ -15,14 +14,14 @@
           <tr>
             <td><b>Last Login</b></td>
             <td><?php echo ucwords($emp->last_login); ?></td>
-          
+
             <td><b>Browser</b></td>
             <td><?php echo ucwords($emp->browser); ?></td>
           </tr>
           <tr>
             <td><b>Browser Version</b></td>
             <td><?php echo ucwords($emp->browser_version); ?></td>
-          
+
             <td><b>OS</b></td>
             <td><?php echo ucwords($emp->os); ?></td>
           </tr>
@@ -50,18 +49,18 @@
         </thead>
         <tbody>
           <?php
-					$where = array('loggerid' => $emp->loginid);
-					$order = "'created_on','desc'";
-					$lhis = $this->mm->getAllData11($where, $order, 'tbl_logindetail');
-					foreach ($lhis as $lhis) {
-					?>
-          <tr>
-            <td><?php echo ucwords($lhis->last_login); ?></td>
-            <td><?php echo ucwords($lhis->browser); ?></td>
-            <td><?php echo ucwords($lhis->browser_version); ?></td>
-            <td><?php echo ucwords($lhis->os); ?></td>
-            <td><?php echo ucwords($lhis->ip_address); ?></td>
-          </tr>
+          $where = array('loggerid' => $emp->loginid);
+          $order = "'created_on','desc'";
+          $lhis = $this->mm->getAllData11($where, $order, 'login_details');
+          foreach ($lhis as $lhis) {
+          ?>
+            <tr>
+              <td><?php echo ucwords($lhis->last_login); ?></td>
+              <td><?php echo ucwords($lhis->browser); ?></td>
+              <td><?php echo ucwords($lhis->browser_version); ?></td>
+              <td><?php echo ucwords($lhis->os); ?></td>
+              <td><?php echo ucwords($lhis->ip_address); ?></td>
+            </tr>
           <?php } ?>
         </tbody>
       </table>
