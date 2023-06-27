@@ -27,7 +27,7 @@ class Common extends CI_Controller
     $title = $this->input->post('title');
     $task = $this->input->post('task');
     $task_date = $this->input->post('task_date');
-    $tbl = 'tbl_todolist';
+    $tbl = 'to_do_lists';
     $arr = array(
       'userid' => 'admin',
       'title' => $title,

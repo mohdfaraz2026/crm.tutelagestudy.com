@@ -185,7 +185,7 @@ if (isset($_SESSION['todo_tab'])) {
 
   function DeleteAjax(id) {
     //alert(id);
-    var tbl = 'tbl_todolist';
+    var tbl = 'to_do_lists';
     //var deleteConfirm = confirm("Are you sure?");
     //if (deleteConfirm == true) {
     if (id != '') {

@@ -1278,7 +1278,7 @@ if (isset($_SESSION['emp_page_tab'])) {
 
   function taskComplete(id) {
     //alert(id);
-    var tbl = 'tbl_todolist';
+    var tbl = 'to_do_lists';
     //var deleteConfirm = confirm("Are you sure?");
     //if (deleteConfirm == true) {
     if (id != '') {

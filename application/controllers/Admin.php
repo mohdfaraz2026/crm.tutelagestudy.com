@@ -3392,7 +3392,7 @@ class Admin extends CI_Controller
   }
   public function AsignTask()
   {
-    $tbl = 'tbl_emptodolist';
+    $tbl = 'to_do_lists';
     $whr = ['id !=' => 0];
     if (isset($_GET['asign_to']) && $_GET['asign_to'] != '') {
       $whr['empid'] = $_GET['asign_to'];

@@ -98,7 +98,7 @@
 	              <div class="col-8">
 	                <h3 class="mb-2 CountNum">
 	                  <?php
-                    $tbl = 'tbl_todolist';
+                    $tbl = 'to_do_lists';
                     $where = array(
                       'userid' => 'admin',
                       'status' => 0
