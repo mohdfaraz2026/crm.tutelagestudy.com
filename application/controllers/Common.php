@@ -1579,7 +1579,7 @@ class Common extends CI_Controller
     $cc = $this->input->post('cc');
     $docs = $this->input->post('docs');
 
-    $tbl = 'tbl_send_doc_to_university';
+    $tbl = 'university_mails';
     $token = $this->getToken(30);
     $sender_name = 'Tutelage Study';
     $sender_email = 'info@tutelagestudy.com';
@@ -1668,12 +1668,12 @@ class Common extends CI_Controller
     $token = $this->uri->segment(3);
     $arr = array('seen' => 1, 'token' => '0');
     $where = array('token' => $token);
-    $this->mm->updateDataWhere($where, $arr, 'tbl_send_doc_to_university');
+    $this->mm->updateDataWhere($where, $arr, 'university_mails');
   }
   public function changeAppStatus()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_send_doc_to_university';
+    $tbl = 'university_mails';
     $app_status = $this->input->post('app_status');
     $arr = array(
       'app_id' => $this->input->post('id'),
@@ -1682,7 +1682,7 @@ class Common extends CI_Controller
     $ad = $this->mm->addData($arr, 'app_status_timelines');
     if ($ad) {
       $arrr['app_status'] = $app_status;
-      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_send_doc_to_university');
+      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'university_mails');
       $msg = 'success';
     } else {
       $msg = 'failed';
@@ -1694,14 +1694,14 @@ class Common extends CI_Controller
     if ($this->input->post('id')) {
       $id = $this->input->post('id');
       $wcmnt = array('id' => $id);
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_send_doc_to_university');
+      $lc = $this->mm->getAllData10($wcmnt, 'university_mails');
       echo $lc->app_status;
     }
   }
   public function changeAppStage()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_send_doc_to_university';
+    $tbl = 'university_mails';
     $stage = $this->input->post('stage');
     $arr = array(
       'app_id' => $this->input->post('id'),
@@ -1710,7 +1710,7 @@ class Common extends CI_Controller
     $ad = $this->mm->addData($arr, 'app_stage_timelines');
     if ($ad) {
       $arrr['stage'] = $stage;
-      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_send_doc_to_university');
+      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'university_mails');
       $msg = 'success';
     } else {
       $msg = 'failed';
@@ -1722,7 +1722,7 @@ class Common extends CI_Controller
     if ($this->input->post('id')) {
       $id = $this->input->post('id');
       $wcmnt = array('id' => $id);
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_send_doc_to_university');
+      $lc = $this->mm->getAllData10($wcmnt, 'university_mails');
       echo $lc->stage;
     }
   }

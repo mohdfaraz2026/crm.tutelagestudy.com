@@ -1170,7 +1170,7 @@ class MasterModel extends CI_Model
     $this->db->where('app_status !=', '');
     $this->db->group_by('app_status');
     $this->db->select('app_status')
-      ->from('tbl_send_doc_to_university');
+      ->from('university_mails');
     if ($where != null) {
       $this->db->where($where);
     }
@@ -1186,7 +1186,7 @@ class MasterModel extends CI_Model
     $this->db->where('stage !=', '');
     $this->db->group_by('stage');
     $this->db->select('stage')
-      ->from('tbl_send_doc_to_university');
+      ->from('university_mails');
     if ($where != null) {
       $this->db->where($where);
     }

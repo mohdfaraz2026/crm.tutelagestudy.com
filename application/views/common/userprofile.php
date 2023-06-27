@@ -422,7 +422,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                       </tr>
                       <?php
                       $whered = ['std_id' => $student->id];
-                      $tbld = 'tbl_send_doc_to_university';
+                      $tbld = 'university_mails';
                       $stdDoc = $this->mm->getAllData7($whered, $tbld);
                       foreach ($stdDoc as $row) {
                         $uni = $this->mm->getDataById($row->university_id, 'universities');

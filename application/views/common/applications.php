@@ -125,14 +125,14 @@ if (isset($_GET['pn'])) {
               <thead>
                 <tr>
                   <th>S.No.</th>
-									<th>Date</th>
+                  <th>Date</th>
                   <th>App Id</th>
                   <th>Student</th>
-									<th>University</th>
+                  <th>University</th>
                   <th>Status</th>
                   <th>Current Stage</th>
-									<!-- <th>Notes</th> -->
-									<th>Action</th>
+                  <!-- <th>Notes</th> -->
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -149,7 +149,7 @@ if (isset($_GET['pn'])) {
                   }
                   $wd['status'] = '1';
                 }
-                $tbl = 'tbl_send_doc_to_university';
+                $tbl = 'university_mails';
                 $oc = $lead_oc;
                 $ov = $lead_ov;
                 $page = is_numeric($page_number) ? ($page_number - 1) : 0;
@@ -168,11 +168,11 @@ if (isset($_GET['pn'])) {
                 $i = $start;
                 foreach ($sl as $row) {
                   //$nos = $this->mm->getCount(['application_id' => $row->id], 'tbl_sended_applications');
-									$nos = 0;
+                  $nos = 0;
                   $std  = $this->mm->getDataById($row->std_id, 'tbl_users');
-									$uni  = $this->mm->getDataById($row->university_id, 'universities');
-									$wcmnt = ['app_id' => $row->id];
-									$ln = $this->mm->getAllData10($wcmnt, 'app_notes');
+                  $uni  = $this->mm->getDataById($row->university_id, 'universities');
+                  $wcmnt = ['app_id' => $row->id];
+                  $ln = $this->mm->getAllData10($wcmnt, 'app_notes');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td>
@@ -185,9 +185,9 @@ if (isset($_GET['pn'])) {
                       <a target="_blank" href="<?php echo base_url($this->uri->segment(1) . '/user/' . $row->std_id); ?>">View All App.</a>
                     </td>
                     <td>
-											<a target="_blank" href="<?php echo base_url($this->uri->segment(1) . '/user/' . $row->std_id); ?>"><?php echo $row->std_id; ?></a><br>
-											<?php echo $std->name; ?>
-										</td>
+                      <a target="_blank" href="<?php echo base_url($this->uri->segment(1) . '/user/' . $row->std_id); ?>"><?php echo $row->std_id; ?></a><br>
+                      <?php echo $std->name; ?>
+                    </td>
                     <td>
                       <b>Uni : </b><?php echo $uni->name; ?><br>
                       <b>Sended To : </b><?php echo $row->email; ?><br>
@@ -203,12 +203,12 @@ if (isset($_GET['pn'])) {
                         <?php echo $row->stage; ?>
                       </a>
                     </td>
-										<!-- <td>
+                    <!-- <td>
 											<span id="notesSpace<?php echo $row->id; ?>">
-												<?php if($ln!=''){ ?>
+												<?php if ($ln != '') { ?>
 													<h4><?php echo $ln->title ?></h4>
 													<p><?php echo $ln->description ?></p>
-												<?php }else{ ?>
+												<?php } else { ?>
 													Not added
 												<?php } ?>
 											</span>
@@ -216,7 +216,7 @@ if (isset($_GET['pn'])) {
 											<a href="javascript:void()" onclick="addNotesToApp('<?php echo $row->id; ?>','<?php echo $row->std_id; ?>')" data-toggle="modal" data-target="#addNotesToAppModel" class="btn btn-sm btn-success">Add</a> | <a href="javascript:void()" onclick="viewAppNotes('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#viewNotesToAppModel" class="btn btn-sm btn-info">View</a>
 										</td> -->
                     <td>
-                        <a href="javascript:void()" onclick="deleteAjax('<?php echo $row->id; ?>')" class="btn btn-sm btn-outline-danger "><i class="align-middle" data-feather="trash-2"></i></a>
+                      <a href="javascript:void()" onclick="deleteAjax('<?php echo $row->id; ?>')" class="btn btn-sm btn-outline-danger "><i class="align-middle" data-feather="trash-2"></i></a>
                     </td>
                   </tr>
                 <?php } ?>
@@ -287,22 +287,23 @@ $this->load->view('common/view-app-notes');
 ?>
 <!-- END  modal -->
 <script>
-	function viewAppNotes(id) {
-		//alert(id);
-		if (id != '') {
-			$.ajax({
-				url: "<?php echo base_url(); ?>Common/viewAppNotes",
-				method: "POST",
-				data: {
-					id: id
-				},
-				success: function(data) {
-					//alert(data);
-					$('#allnotesmodelid').html(data);
-				}
-			});
-		}
-	}
+  function viewAppNotes(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/viewAppNotes",
+        method: "POST",
+        data: {
+          id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#allnotesmodelid').html(data);
+        }
+      });
+    }
+  }
+
   function viewApplicationSendList(id) {
     //alert(id);
     if (id != '') {
@@ -337,7 +338,7 @@ $this->load->view('common/view-app-notes');
     });
   }
 
-  function addNotesToApp(id,student_id) {
+  function addNotesToApp(id, student_id) {
     $('#app_id').val(id);
     $('#student_id').val(student_id);
   }
@@ -351,7 +352,7 @@ $this->load->view('common/view-app-notes');
   }
 
   function deleteAjax(id) {
-    var tbl = 'tbl_send_doc_to_university';
+    var tbl = 'university_mails';
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       $.ajax({
