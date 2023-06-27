@@ -237,31 +237,31 @@
                   <td>
                     <?php if ($agent->territory != '') { ?>
                       <?php
-                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory, 'tbl_country');
+                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory, 'countries');
                       ?>
                       <img src="<?php echo base_url('assets/country/fm/' . strtolower($cntrydet->iso) . '.png'); ?>" height="20" width="35" alt="<?php echo $cntrydet->name; ?>" data-toggle="tooltip" title="<?php echo $cntrydet->name; ?>">
                     <?php } ?>
                     <?php if ($agent->territory2 != '') { ?>
                       <?php
-                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory2, 'tbl_country');
+                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory2, 'countries');
                       ?>
                       <img src="<?php echo base_url('assets/country/fm/' . strtolower($cntrydet->iso) . '.png'); ?>" height="20" width="35" alt="<?php echo $cntrydet->name; ?>" data-toggle="tooltip" title="<?php echo $cntrydet->name; ?>">
                     <?php } ?>
                     <?php if ($agent->territory3 != '') { ?>
                       <?php
-                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory3, 'tbl_country');
+                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory3, 'countries');
                       ?>
                       <img src="<?php echo base_url('assets/country/fm/' . strtolower($cntrydet->iso) . '.png'); ?>" height="20" width="35" alt="<?php echo $cntrydet->name; ?>" data-toggle="tooltip" title="<?php echo $cntrydet->name; ?>">
                     <?php } ?>
                     <?php if ($agent->territory4 != '') { ?>
                       <?php
-                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory4, 'tbl_country');
+                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory4, 'countries');
                       ?>
                       <img src="<?php echo base_url('assets/country/fm/' . strtolower($cntrydet->iso) . '.png'); ?>" height="20" width="35" alt="<?php echo $cntrydet->name; ?>" data-toggle="tooltip" title="<?php echo $cntrydet->name; ?>">
                     <?php } ?>
                     <?php if ($agent->territory5 != '') { ?>
                       <?php
-                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory5, 'tbl_country');
+                      $cntrydet = $this->mm->getAllData3('iso', $agent->territory5, 'countries');
                       ?>
                       <img src="<?php echo base_url('assets/country/fm/' . strtolower($cntrydet->iso) . '.png'); ?>" height="20" width="35" alt="<?php echo $cntrydet->name; ?>" data-toggle="tooltip" title="<?php echo $cntrydet->name; ?>">
                     <?php } ?>
@@ -989,7 +989,7 @@
                       <?php
                       $col = 'status';
                       $val = '1';
-                      $tbl = 'tbl_emailheader';
+                      $tbl = 'email_headers';
                       $headimg = $this->mm->getAllData3($col, $val, $tbl);
                       ?>
                       <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">

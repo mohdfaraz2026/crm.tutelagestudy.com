@@ -391,7 +391,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
                       <?php
                       $oc = 'name';
                       $ov = 'ASC';
-                      $tbl = 'tbl_country';
+                      $tbl = 'countries';
                       $groupby = 'name';
                       $country = $this->mm->getDataByGroup3($oc, $ov, $tbl, $groupby);
                       foreach ($country as $rc) {
@@ -1011,7 +1011,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
                       <?php
                       $col = 'status';
                       $val = '1';
-                      $tbl = 'tbl_emailheader';
+                      $tbl = 'email_headers';
                       $headimg = $this->mm->getAllData3($col, $val, $tbl);
                       ?>
                       <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">

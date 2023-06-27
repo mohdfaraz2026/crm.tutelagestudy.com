@@ -129,8 +129,8 @@
                     foreach ($mailTemplate as $row) {
                     ?>
                       <option value="<?php echo $row->sender_name; ?>|<?php echo $row->email; ?>" <?php if ($row->is_default == '1') {
-                                                                                                  echo 'Selected';
-                                                                                                } ?>><?php echo $row->email; ?></option>
+                                                                                                    echo 'Selected';
+                                                                                                  } ?>><?php echo $row->email; ?></option>
                     <?php } ?>
                   </select>
                 </div>
@@ -315,7 +315,7 @@
                       <?php
                       $col = 'status';
                       $val = '1';
-                      $tbl = 'tbl_emailheader';
+                      $tbl = 'email_headers';
                       $headimg = $this->mm->getAllData3($col, $val, $tbl);
                       ?>
                       <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">

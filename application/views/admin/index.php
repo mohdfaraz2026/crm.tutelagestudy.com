@@ -229,7 +229,7 @@
 
 	  function eventCount() {
 	    //alert('yes');
-	    var tbl = 'tbl_events';
+	    var tbl = 'events';
 	    var start_event = '<?php echo date('Y-m-d 00:00:00'); ?>';
 	    var end_event = '<?php echo date('Y-m-d 00:00:00', strtotime('+1 day')); ?>';
 	    //alert(end_event);
@@ -253,7 +253,7 @@
 
 	  function eventGet() {
 	    //alert('yes');
-	    var tbl = 'tbl_events';
+	    var tbl = 'events';
 	    var start_event = '<?php echo date('Y-m-d 00:00:00'); ?>';
 	    var end_event = '<?php echo date('Y-m-d 00:00:00', strtotime('+1 day')); ?>';
 	    //alert(end_event);
@@ -279,7 +279,7 @@
 
 	  function ndeventCount() {
 	    //alert('yes');
-	    var tbl = 'tbl_events';
+	    var tbl = 'events';
 	    var start_event = '<?php echo date('Y-m-d 00:00:00', strtotime('+1 day')); ?>';
 	    var end_event = '<?php echo date('Y-m-d 00:00:00', strtotime('+2 day')); ?>';
 	    //alert(end_event);
@@ -303,7 +303,7 @@
 
 	  function ndeventGet() {
 	    //alert('yes');
-	    var tbl = 'tbl_events';
+	    var tbl = 'events';
 	    var start_event = "<?php echo date('Y-m-d 00:00:00', strtotime('+1 day')); ?>";
 	    var end_event = "<?php echo date('Y-m-d 00:00:00', strtotime('+2 day')); ?>";
 	    //alert(end_event);

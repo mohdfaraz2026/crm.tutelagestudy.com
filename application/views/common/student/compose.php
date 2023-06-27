@@ -198,7 +198,7 @@
                       <?php
                       $col = 'status';
                       $val = '1';
-                      $tbl = 'tbl_emailheader';
+                      $tbl = 'email_headers';
                       $headimg = $this->mm->getAllData3($col, $val, $tbl);
                       ?>
                       <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">

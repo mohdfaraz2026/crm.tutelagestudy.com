@@ -846,7 +846,7 @@ if (isset($_SESSION['emp_page_tab'])) {
                       <?php
                       $col = 'status';
                       $val = '1';
-                      $tbl = 'tbl_emailheader';
+                      $tbl = 'email_headers';
                       $headimg = $this->mm->getAllData3($col, $val, $tbl);
                       ?>
                       <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">
@@ -1174,7 +1174,7 @@ if (isset($_SESSION['emp_page_tab'])) {
 
   function updateField(id, col) {
     //alert(id+','+col);
-    var tbl = 'tbl_emptodolist';
+    var tbl = 'to_do_lists';
     var val = $('#' + col + 'f' + id).val();
     //alert(id+','+col+','+val);
     if (val != '') {

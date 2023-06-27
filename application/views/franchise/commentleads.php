@@ -284,7 +284,7 @@ if (isset($_SESSION['lead_ov'])) {
                     'clr_id' => $this->session->userdata('userid')
                   );
                   $leadDet = $this->mm->getAllData10($wr3, $t3);
-                  $cntry = $this->mm->getAllData9(array('iso3' => $row->website), 'tbl_country');
+                  $cntry = $this->mm->getAllData9(array('iso3' => $row->website), 'countries');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><input type="checkbox" name="selected_id[]" class="checkbox" value="<?php echo $row->id; ?>" /></td>

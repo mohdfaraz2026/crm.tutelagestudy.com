@@ -521,7 +521,7 @@ class Counsellor extends CI_Controller
 
   public function EmailHeader()
   {
-    $tbl = 'tbl_emailheader';
+    $tbl = 'email_headers';
     $data['emailheader'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -532,7 +532,7 @@ class Counsellor extends CI_Controller
   }
   public function addEmailHeader()
   {
-    $tbl = 'tbl_emailheader';
+    $tbl = 'email_headers';
     $arr = array(
       'status' => '1',
       'created_on' => date('Y-m-d H:i:s')
@@ -566,7 +566,7 @@ class Counsellor extends CI_Controller
   }
   public function updateEmailHeader()
   {
-    $tbl = 'tbl_emailheader';
+    $tbl = 'email_headers';
     if ($_FILES["files2"]["name"] != '') {
       $fname = "IMG_" . date("Ymd_His");
       $ext = $file_ext = pathinfo($_FILES["files2"]["name"], PATHINFO_EXTENSION);
@@ -1547,7 +1547,7 @@ class Counsellor extends CI_Controller
   }
   public function report()
   {
-    $tbl = 'tbl_dailyreport';
+    $tbl = 'work_reports';
     if ($this->uri->segment(2) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(3), $tbl);
     }
@@ -1560,7 +1560,7 @@ class Counsellor extends CI_Controller
     $title = $this->input->post('title');
     $task = $this->input->post('task');
     $task_date = $this->input->post('task_date');
-    $tbl = 'tbl_dailyreport';
+    $tbl = 'work_reports';
     $arr = array(
       'empid' => $this->session->userdata('loginid'),
       'title' => $title,
@@ -1581,7 +1581,7 @@ class Counsellor extends CI_Controller
     // echo "</pre>";
     //die();
     $insert = 0;
-    $tbl2 = 'tbl_dailyreport';
+    $tbl2 = 'work_reports';
     if (!empty($_FILES['upload_Files']['name'])) {
       $filesCount = count($_FILES['upload_Files']['name']);
       for ($i = 0; $i < $filesCount; $i++) {
@@ -1631,7 +1631,7 @@ class Counsellor extends CI_Controller
   }
   public function updateDailyReport()
   {
-    $tbl = 'tbl_dailyreport';
+    $tbl = 'work_reports';
     $arr = array(
       'title' => $this->input->post('title'),
       'task' => $this->input->post('task'),
@@ -1976,7 +1976,7 @@ class Counsellor extends CI_Controller
   }
   public function AsignTask()
   {
-    $tbl = 'tbl_emptodolist';
+    $tbl = 'to_do_lists';
     $whr = array('asign_by=' => $this->session->userdata('userid'));
     $data['rows'] = $this->mm->getDataByOW('id', 'DESC', $whr, $tbl);
     $data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'users');

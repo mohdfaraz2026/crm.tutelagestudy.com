@@ -80,7 +80,7 @@ class Common extends CI_Controller
     $task = $this->input->post('task');
     $title = $this->input->post('title');
     $task_date = $this->input->post('task_date');
-    $tbl = 'tbl_emptodolist';
+    $tbl = 'to_do_lists';
     $arr = array(
       'asign_by' => $this->session->userdata('loginid'),
       'empid' => $empid,
@@ -1475,7 +1475,7 @@ class Common extends CI_Controller
   }
   public function addTask()
   {
-    $tbl = 'tbl_emptodolist';
+    $tbl = 'to_do_lists';
     $arr = array(
       'asign_by' => $this->input->post('asign_by'),
       'empid' => $this->input->post('empid'),
@@ -1491,7 +1491,7 @@ class Common extends CI_Controller
   }
   public function updateTask()
   {
-    $tbl = 'tbl_emptodolist';
+    $tbl = 'to_do_lists';
     $arr = array(
       'asign_by' => $this->input->post('asign_by'),
       'empid' => $this->input->post('empid'),
@@ -2071,7 +2071,7 @@ class Common extends CI_Controller
       $id = $this->input->post('id');
       $student = $this->mm->getDataById($id, 'tbl_users');
       $ns = $student->nationality == '' ? "Selected" : '';
-      $countrys = $this->mm->getDataByOW('name', 'ASC', ['id !=' => '0'], 'tbl_country');
+      $countrys = $this->mm->getDataByOW('name', 'ASC', ['id !=' => '0'], 'countries');
 
       $output = '<div class="form-group col-md-6">
 			<label class="form-label sr-onl" for="name">Name</label>

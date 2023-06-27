@@ -18,8 +18,7 @@
                   <h5>Lead Status</h5>
                   <div class="row">
                     <div class="form-group col-md-6">
-                      <label class="form-label sr-onl" for="lead_status">Lead Status <span
-                          class="text-danger">*</span></label>
+                      <label class="form-label sr-onl" for="lead_status">Lead Status <span class="text-danger">*</span></label>
                       <select name="lead_status" id="lead_status" class="form-control select2" required>
                         <option value="">Select...</option>
                       </select>
@@ -52,20 +51,18 @@
                   <h5>Follow Up</h5>
                   <div class="row">
                     <div class="form-group col-md-12">
-                      <label class="form-label" for="followup_date">Next Follow up Date <span
-                          class="text-danger">*</span></label>
-                      <input name="followup_date" placeholder="Enter Date" class="form-control" type="date"
-                        id="followup_date" min="<?php echo date('Y-m-d'); ?>" required>
+                      <label class="form-label" for="followup_date">Next Follow up Date <span class="text-danger">*</span></label>
+                      <input name="followup_date" placeholder="Enter Date" class="form-control" type="date" id="followup_date" min="<?php echo date('Y-m-d'); ?>" required>
                     </div>
                     <div class="form-group col-md-6 col-sm-12">
                       <label class="form-label" for="type">Reminder</label>
                       <select id="type" name="type" class="form-control select2">
                         <option value="">Select</option>
                         <?php
-												$fuptype = $this->mm->getAllData('tbl_followuptype');
-												foreach ($fuptype as $row) {
-												?>
-                        <option value="<?php echo $row->slug; ?>"><?php echo $row->type; ?></option>
+                        $fuptype = $this->mm->getAllData('tbl_followuptype');
+                        foreach ($fuptype as $row) {
+                        ?>
+                          <option value="<?php echo $row->slug; ?>"><?php echo $row->type; ?></option>
                         <?php } ?>
                       </select>
                     </div>
@@ -74,17 +71,16 @@
                       <select id="status" name="status" class="form-control select2">
                         <option value="">Select</option>
                         <?php
-												$fuptype = $this->mm->getAllData('tbl_followupstatus');
-												foreach ($fuptype as $row) {
-												?>
-                        <option value="<?php echo $row->slug; ?>"><?php echo $row->status; ?></option>
+                        $fuptype = $this->mm->getAllData('lead_followup_statuses');
+                        foreach ($fuptype as $row) {
+                        ?>
+                          <option value="<?php echo $row->slug; ?>"><?php echo $row->status; ?></option>
                         <?php } ?>
                       </select>
                     </div>
                     <div class="form-group col-md-12 col-sm-12">
                       <label class="form-label sr-only" for="description">Follow Up Note </label>
-                      <textarea rows="2" class="form-control mb-2 mr-sm-2" id="description" name="description"
-                        placeholder="Add notes"></textarea>
+                      <textarea rows="2" class="form-control mb-2 mr-sm-2" id="description" name="description" placeholder="Add notes"></textarea>
                     </div>
                   </div>
                   <hr>
@@ -182,6 +178,7 @@
       }
     })
   }
+
   function getLastCAS(id) {
     //alert(id);
     $.ajax({
@@ -192,14 +189,15 @@
       },
       success: function(data) {
         //alert(data);
-        if(data==1){
+        if (data == 1) {
           $('#cas' + id).show();
-        }else{
+        } else {
           $('#cas' + id).hide();
         }
       }
     });
   }
+
   function getLFS(id) {
     //alert(id);
     $.ajax({
@@ -244,6 +242,7 @@
       });
     }
   }
+
   function fetchLastLFS(id) {
     //alert(id);
     if (id != '') {

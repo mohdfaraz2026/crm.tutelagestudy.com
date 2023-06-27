@@ -371,7 +371,7 @@ class Admin extends CI_Controller
         'comment' => $this->input->post('comment'),
         'created_on ' => date('Y-m-d H:i:s'),
       );
-      $this->mm->addData($arr2, 'lead_followups');
+      $this->mm->addData($arr2, 'tbl_comment');
     }
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
     redirect(base_url('Admin/add_leads'));
@@ -602,7 +602,7 @@ class Admin extends CI_Controller
   {
     // print_r($_POST);
     // die();
-    $tbl = 'sent_mails';
+    $tbl = 'tbl_chats';
     $sndr = explode('|', $this->input->post('senderemail'));
     $sender_name = $sndr[0];
     $sender_email = $sndr[1];
@@ -1124,7 +1124,7 @@ class Admin extends CI_Controller
         'comment' =>  $row["comment"],
       ];
       if ($row["comment"] != '') {
-        $this->mm->addData($arr2, 'lead_followups');
+        $this->mm->addData($arr2, 'tbl_comment');
       }
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');
@@ -1188,7 +1188,7 @@ class Admin extends CI_Controller
   public function AddComment()
   {
     //print_r($_POST);die();
-    $tbl = 'lead_followups';
+    $tbl = 'tbl_comment';
     $arr = array(
       'std_id' => $this->input->post('id'),
       'followup' => $this->input->post('followup'),
@@ -1208,7 +1208,7 @@ class Admin extends CI_Controller
   // }
   public function deleteComment()
   {
-    $tbl = 'lead_followups';
+    $tbl = 'tbl_comment';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -1585,7 +1585,7 @@ class Admin extends CI_Controller
 
   public function Brochure()
   {
-    $tbl = 'brochures';
+    $tbl = 'tbl_brochure';
     //$data['Brochure']=$this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1597,7 +1597,7 @@ class Admin extends CI_Controller
   public function addBrochure()
   {
     //print_r($_FILES['files']);die();
-    $tbl = 'brochures';
+    $tbl = 'tbl_brochure';
     if (!empty($_FILES['upload_Files']['name'])) {
       $filesCount = count($_FILES['upload_Files']['name']);
       for ($i = 0; $i < $filesCount; $i++) {
@@ -1634,7 +1634,7 @@ class Admin extends CI_Controller
   public function updateBrochure()
   {
     //print_r($_FILES);print_r($_POST);die();
-    $tbl = 'brochures';
+    $tbl = 'tbl_brochure';
     $un = trim(str_replace(' ', '-', $this->input->post('title')), '-');
     $arr = array(
       'uid' => $this->input->post('uid'),
@@ -1666,7 +1666,7 @@ class Admin extends CI_Controller
   }
   public function DeleteBrochure()
   {
-    $tbl = 'brochures';
+    $tbl = 'tbl_brochure';
     $id = $this->uri->segment('3');
     $img = $this->uri->segment('4');
     $res = $this->mm->deleteBrochure($id, $img, $tbl);
@@ -1942,7 +1942,7 @@ class Admin extends CI_Controller
       $ts = 'tbl_users';
       $stud = $this->mm->getDataById($rowid, $ts);
       //print_r($stud);
-      $tbl = 'sent_mails';
+      $tbl = 'tbl_chats';
       $arr = array(
         'enq_id' => $rowid,
         'msg' => $this->input->post('p'),
@@ -2342,9 +2342,9 @@ class Admin extends CI_Controller
           'userid' => $this->input->post('clr_id'),
           'unid' => $id[$count],
         );
-        $checkAsignedBr = $this->mm->getCount($web, 'asign_brochures');
+        $checkAsignedBr = $this->mm->getCount($web, 'tbl_asignbrochure');
         if ($checkAsignedBr == 0) {
-          $tbl = 'asign_brochures';
+          $tbl = 'tbl_asignbrochure';
           $arr = array(
             'usertype' => 'counsellor',
             'userid' => $this->input->post('clr_id'),
@@ -2367,9 +2367,9 @@ class Admin extends CI_Controller
           'userid' => $this->input->post('clr_id'),
           'unid' => $id[$count],
         );
-        $checkAsignedBr = $this->mm->getCount($web, 'asign_brochures');
+        $checkAsignedBr = $this->mm->getCount($web, 'tbl_asignbrochure');
         if ($checkAsignedBr == 0) {
-          $tbl = 'asign_brochures';
+          $tbl = 'tbl_asignbrochure';
           $arr = array(
             'usertype' => 'agent',
             'userid' => $this->input->post('clr_id'),
@@ -2392,9 +2392,9 @@ class Admin extends CI_Controller
           'userid' => $this->input->post('clr_id'),
           'unid' => $id[$count],
         );
-        $checkAsignedBr = $this->mm->getCount($web, 'asign_brochures');
+        $checkAsignedBr = $this->mm->getCount($web, 'tbl_asignbrochure');
         if ($checkAsignedBr == 0) {
-          $tbl = 'asign_brochures';
+          $tbl = 'tbl_asignbrochure';
           $arr = array(
             'usertype' => 'franchise',
             'userid' => $this->input->post('clr_id'),
@@ -2885,7 +2885,7 @@ class Admin extends CI_Controller
     } else {
       $uploadData = '';
     }
-    //$tbl = 'sent_mails';
+    //$tbl = 'tbl_chats';
     $sndr = explode('|', $this->input->post('senderemail'));
     $sender_name = $sndr[0];
     $sender_email = $sndr[1];
@@ -2987,7 +2987,7 @@ class Admin extends CI_Controller
     foreach ($leads as $row) {
       $whr = array('std_id' => $row->id);
       //$al = $this->mm->getAllData7($whr,$tbllead);
-      $al = $this->mm->getAllData10($whr, 'lead_followups');
+      $al = $this->mm->getAllData10($whr, 'tbl_comment');
       if ($al != false) {
         $this->mm->updateDataWhere(array('id' => $al->std_id), array('comment_date' => date("Y-m-d")), 'tbl_users');
       }

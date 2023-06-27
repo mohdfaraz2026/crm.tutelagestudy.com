@@ -1222,7 +1222,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                       <?php
                       $col = 'status';
                       $val = '1';
-                      $tbl = 'tbl_emailheader';
+                      $tbl = 'email_headers';
                       $headimg = $this->mm->getAllData3($col, $val, $tbl);
                       ?>
                       <img src="<?php echo $headimg->imgpath; ?>" height="100" width="100%">
@@ -1705,7 +1705,7 @@ $this->load->view('common/send_doc_to_uni');
 
   function updateField(id, col) {
     //alert(id+','+col);
-    var tbl = 'tbl_emptodolist';
+    var tbl = 'to_do_lists';
     var val = $('#' + col + 'f' + id).val();
     //alert(id+','+col+','+val);
     if (val != '') {

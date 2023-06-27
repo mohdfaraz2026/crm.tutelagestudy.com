@@ -2,11 +2,8 @@
   <div class="card-header">
     <h3 style="color:#cd2122" class="card-title">Task
       <div style="float:right">
-        <button onclick="showForm();" data-toggle="tooltip" class="btn btn-outline-success btn-sm updbtn"
-          title="Add Task"><i class="align-middle" data-feather="plus"></i></button>
-        <button style="display:none;" onclick="showForm4();" data-toggle="tooltip"
-          class="btn btn-outline-warning btn-sm updphotobtn" title="Cancel"><i class="align-middle"
-            data-feather="x"></i></button>
+        <button onclick="showForm();" data-toggle="tooltip" class="btn btn-outline-success btn-sm updbtn" title="Add Task"><i class="align-middle" data-feather="plus"></i></button>
+        <button style="display:none;" onclick="showForm4();" data-toggle="tooltip" class="btn btn-outline-warning btn-sm updphotobtn" title="Cancel"><i class="align-middle" data-feather="x"></i></button>
       </div>
     </h3>
   </div>
@@ -29,73 +26,54 @@
             <?php
             $i = 1;
             $where = ['empid' => $emp->loginid];
-            $list = $this->mm->getAllDataByWO('id','DESC',$where, 'tbl_emptodolist');
+            $list = $this->mm->getAllDataByWO('id', 'DESC', $where, 'to_do_lists');
             foreach ($list as $row) {
             ?>
-            <tr id="row<?php echo $row->id; ?>">
-              <td><?php echo $i;
+              <tr id="row<?php echo $row->id; ?>">
+                <td><?php echo $i;
                     $i++; ?></td>
-              <td>
-                <span data-toggle="tooltip" title="Click to edit" id="titletd<?php echo $row->id; ?>"
-                  onclick="showtitleformtd('<?php echo $row->id; ?>')" style="display:block;">
-                  <?php echo $row->title; ?>
-                </span>
-                <span id="titleformtd<?php echo $row->id; ?>" style="display:none;">
-                  <div class="input-field s12">
-                    <input type="text" class="validate" placeholder="Enter title"
-                      id="titlef<?php echo $row->id; ?>" value="<?php echo $row->title; ?>">&nbsp;
-                    <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','title')"
-                      data-toggle="tooltip" class="" title="Submit"><i style="color:green;"
-                        class="align-middle" data-feather="check"></i></a>&nbsp;
-                    <a href="javascript:void()" onclick="showtitletd('<?php echo $row->id; ?>')"
-                      data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle"
-                        data-feather="x"></i></a>
-                  </div>
-                </span>
-              </td>
-              <td>
-                <span data-toggle="tooltip" title="Click to edit" id="tasktd<?php echo $row->id; ?>"
-                  onclick="showtaskformtd('<?php echo $row->id; ?>')" style="display:block;">
-                  <?php echo $row->task; ?>
-                </span>
-                <span id="taskformtd<?php echo $row->id; ?>" style="display:none;">
-                  <div class="input-field s12">
-                    <!-- <input type="text" class="validate" placeholder="Enter Task" id="taskf<?php echo $row->id; ?>" value="<?php echo $row->title; ?>" > -->
-                    <textarea class="validate" placeholder="Enter Task"
-                      id="taskf<?php echo $row->id; ?>"><?php echo $row->task; ?></textarea>
-                    &nbsp;
-                    <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','task')"
-                      data-toggle="tooltip" class="" title="Submit"><i style="color:green;"
-                        class="align-middle" data-feather="check"></i></a>&nbsp;
-                    <a href="javascript:void()" onclick="showtasktd('<?php echo $row->id; ?>')"
-                      data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle"
-                        data-feather="x"></i></a>
-                  </div>
-                </span>
-              </td>
-              <td>
-                <span data-toggle="tooltip" title="Click to edit" id="task_datetd<?php echo $row->id; ?>"
-                  onclick="showtaskdateformtd('<?php echo $row->id; ?>')" style="display:block;">
-                  <?php echo date('d M Y', strtotime($row->task_date)); ?>
-                </span>
-                <span id="task_dateformtd<?php echo $row->id; ?>" style="display:none;">
-                  <div class="input-field s12">
-                    <input type="date" class="validate" placeholder="Enter Due date"
-                      id="task_datef<?php echo $row->id; ?>"
-                      value="<?php echo date('Y-m-d', strtotime($row->task_date)); ?>">
-                    &nbsp;
-                    <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','task_date')"
-                      data-toggle="tooltip" class="" title="Submit"><i style="color:green;"
-                        class="align-middle" data-feather="check"></i></a>&nbsp;
-                    <a href="javascript:void()" onclick="showtaskdatetd('<?php echo $row->id; ?>')"
-                      data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle"
-                        data-feather="x"></i></a>
-                  </div>
-                </span>
-              </td>
-              <td><?php echo date('d M Y, h:i A', strtotime($row->created_on)); ?></td>
-              <td>
-                <?php
+                <td>
+                  <span data-toggle="tooltip" title="Click to edit" id="titletd<?php echo $row->id; ?>" onclick="showtitleformtd('<?php echo $row->id; ?>')" style="display:block;">
+                    <?php echo $row->title; ?>
+                  </span>
+                  <span id="titleformtd<?php echo $row->id; ?>" style="display:none;">
+                    <div class="input-field s12">
+                      <input type="text" class="validate" placeholder="Enter title" id="titlef<?php echo $row->id; ?>" value="<?php echo $row->title; ?>">&nbsp;
+                      <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','title')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
+                      <a href="javascript:void()" onclick="showtitletd('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
+                    </div>
+                  </span>
+                </td>
+                <td>
+                  <span data-toggle="tooltip" title="Click to edit" id="tasktd<?php echo $row->id; ?>" onclick="showtaskformtd('<?php echo $row->id; ?>')" style="display:block;">
+                    <?php echo $row->task; ?>
+                  </span>
+                  <span id="taskformtd<?php echo $row->id; ?>" style="display:none;">
+                    <div class="input-field s12">
+                      <!-- <input type="text" class="validate" placeholder="Enter Task" id="taskf<?php echo $row->id; ?>" value="<?php echo $row->title; ?>" > -->
+                      <textarea class="validate" placeholder="Enter Task" id="taskf<?php echo $row->id; ?>"><?php echo $row->task; ?></textarea>
+                      &nbsp;
+                      <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','task')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
+                      <a href="javascript:void()" onclick="showtasktd('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
+                    </div>
+                  </span>
+                </td>
+                <td>
+                  <span data-toggle="tooltip" title="Click to edit" id="task_datetd<?php echo $row->id; ?>" onclick="showtaskdateformtd('<?php echo $row->id; ?>')" style="display:block;">
+                    <?php echo date('d M Y', strtotime($row->task_date)); ?>
+                  </span>
+                  <span id="task_dateformtd<?php echo $row->id; ?>" style="display:none;">
+                    <div class="input-field s12">
+                      <input type="date" class="validate" placeholder="Enter Due date" id="task_datef<?php echo $row->id; ?>" value="<?php echo date('Y-m-d', strtotime($row->task_date)); ?>">
+                      &nbsp;
+                      <a href="javascript:void()" onclick="updateField('<?php echo $row->id; ?>','task_date')" data-toggle="tooltip" class="" title="Submit"><i style="color:green;" class="align-middle" data-feather="check"></i></a>&nbsp;
+                      <a href="javascript:void()" onclick="showtaskdatetd('<?php echo $row->id; ?>')" data-toggle="tooltip" class="" title="Cancel"><i style="color:red;" class="align-middle" data-feather="x"></i></a>
+                    </div>
+                  </span>
+                </td>
+                <td><?php echo date('d M Y, h:i A', strtotime($row->created_on)); ?></td>
+                <td>
+                  <?php
                   if ($row->status == 0) {
                     echo '<span class="badge badge-pill badge-danger">Pending</span>';
                   }
@@ -106,18 +84,16 @@
                     echo '<span class="badge badge-pill badge-success">completed</span>';
                   }
                   ?>
-              </td>
-              <td>
-                <?php if ($row->status == 0) { ?>
-                <a onclick="DeleteAjax('<?php echo $row->id ?>','tbl_emptodolist')" href="javascript:void()"
-                  data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i
-                    class="align-middle" data-feather="trash"></i></a>
-                <?php } ?>
-                <?php if ($row->status == 1) { ?>
-                Done On : <?php echo date('d M Y, h:i A', strtotime($row->updated_on)); ?>
-                <?php } ?>
-              </td>
-            </tr>
+                </td>
+                <td>
+                  <?php if ($row->status == 0) { ?>
+                    <a onclick="DeleteAjax('<?php echo $row->id ?>','to_do_lists')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
+                  <?php } ?>
+                  <?php if ($row->status == 1) { ?>
+                    Done On : <?php echo date('d M Y, h:i A', strtotime($row->updated_on)); ?>
+                  <?php } ?>
+                </td>
+              </tr>
             <?php } ?>
           </tbody>
         </table>
@@ -134,14 +110,12 @@
             </div>
             <div class="form-group col-md-12 col-sm-12">
               <label class="form-label sr-only" for="task"></label>
-              <textarea name="task" placeholder="Enter Task Description" class="form-control"
-                id="task"></textarea>
+              <textarea name="task" placeholder="Enter Task Description" class="form-control" id="task"></textarea>
               <label style="display:none;color:red" id="taskerr">Enter some text</label>
             </div>
             <div class="form-group col-md-4 col-sm-12">
               <label class="form-label sr-only" for="task_date"></label>
-              <input name="task_date" placeholder="Enter Task Date" class="form-control" type="date"
-                id="task_date" min="<?php echo date('Y-m-d'); ?>">
+              <input name="task_date" placeholder="Enter Task Date" class="form-control" type="date" id="task_date" min="<?php echo date('Y-m-d'); ?>">
               <label style="display:none;color:red" id="taskdateerr">Enter due date</label>
             </div>
             <div class="form-group col-md-12 col-sm-12">

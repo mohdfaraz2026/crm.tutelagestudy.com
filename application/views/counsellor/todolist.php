@@ -69,8 +69,8 @@ if (isset($_SESSION['todo_tab'])) {
                   $oc = 'created_on';
                   $ov = 'DESC';
                 }
-                //$list = $this->mm->getAllData7($where, 'tbl_emptodolist');
-                $list = $this->mm->getDataByOW($oc, $ov, $where, 'tbl_emptodolist');
+                //$list = $this->mm->getAllData7($where, 'to_do_lists');
+                $list = $this->mm->getDataByOW($oc, $ov, $where, 'to_do_lists');
                 foreach ($list as $row) {
                   $asby = $this->mm->getUserDetails3(['id' => $row->asign_by], 'users');
                   //$asto = $this->mm->getUserDetails3(['loginid' => $row->empid], 'users');
@@ -211,7 +211,7 @@ if (isset($_SESSION['todo_tab'])) {
 
   function taskComplete(id) {
     //alert(id);
-    var tbl = 'tbl_emptodolist';
+    var tbl = 'to_do_lists';
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       if (id != '') {
@@ -231,7 +231,7 @@ if (isset($_SESSION['todo_tab'])) {
   }
 
   function taskComplete2(id, val) {
-    var tbl = 'tbl_emptodolist';
+    var tbl = 'to_do_lists';
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       if (id != '') {

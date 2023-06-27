@@ -115,7 +115,7 @@
                     <?php
                     $oc = 'name';
                     $ov = 'ASC';
-                    $tbl = 'tbl_country';
+                    $tbl = 'countries';
                     $groupby = 'name';
                     $country = $this->mm->getDataByGroup3($oc, $ov, $tbl, $groupby);
                     foreach ($country as $row) {
@@ -865,7 +865,7 @@
                             <?php
                             $oc = 'name';
                             $ov = 'ASC';
-                            $tbl = 'tbl_country';
+                            $tbl = 'countries';
                             $groupby = 'name';
                             $country = $this->mm->getDataByGroup3($oc, $ov, $tbl, $groupby);
                             foreach ($country as $row2) {

@@ -1022,7 +1022,7 @@ class Franchise extends CI_Controller
   }
   public function report()
   {
-    $tbl = 'tbl_dailyreport';
+    $tbl = 'work_reports';
     if ($this->uri->segment(2) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(3), $tbl);
     }
@@ -1035,7 +1035,7 @@ class Franchise extends CI_Controller
     $title = $this->input->post('title');
     $task = $this->input->post('task');
     $task_date = $this->input->post('task_date');
-    $tbl = 'tbl_dailyreport';
+    $tbl = 'work_reports';
     $arr = array(
       'empid' => $this->session->userdata('loginid'),
       'title' => $title,
@@ -1056,7 +1056,7 @@ class Franchise extends CI_Controller
     // echo "</pre>";
     //die();
     $insert = 0;
-    $tbl2 = 'tbl_dailyreport';
+    $tbl2 = 'work_reports';
     if (!empty($_FILES['upload_Files']['name'])) {
       $filesCount = count($_FILES['upload_Files']['name']);
       for ($i = 0; $i < $filesCount; $i++) {
@@ -1106,7 +1106,7 @@ class Franchise extends CI_Controller
   }
   public function updateDailyReport()
   {
-    $tbl = 'tbl_dailyreport';
+    $tbl = 'work_reports';
     $arr = array(
       'title' => $this->input->post('title'),
       'task' => $this->input->post('task'),
@@ -1168,7 +1168,7 @@ class Franchise extends CI_Controller
     echo "</pre>";
     die();
     $insert = 0;
-    $tbl2 = 'tbl_dailyreport';
+    $tbl2 = 'work_reports';
     if (!empty($_FILES['upload_Files']['name'])) {
       $filesCount = count($_FILES['upload_Files']['name']);
       for ($i = 0; $i < $filesCount; $i++) {
@@ -1837,7 +1837,7 @@ class Franchise extends CI_Controller
   }
   public function AsignTask()
   {
-    $tbl = 'tbl_emptodolist';
+    $tbl = 'to_do_lists';
     $whr = array('asign_by=' => $this->session->userdata('userid'));
     $data['rows'] = $this->mm->getDataByOW('id', 'DESC', $whr, $tbl);
     $data['logger'] = $this->mm->getUserDetails3(['id' => $this->session->userdata('userid')], 'users');
