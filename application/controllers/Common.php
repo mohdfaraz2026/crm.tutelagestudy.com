@@ -873,7 +873,7 @@ class Common extends CI_Controller
     //echo "<pre>";print_r($_FILES);echo "</pre>";die();
     $cc = $this->input->post('cc');
     $token = $this->getToken(30);
-    $tbl = 'tbl_mails';
+    $tbl = 'student_mail_histories';
     $sndr = explode('|', $this->input->post('senderemail'));
     $sender_name = $sndr[0];
     $sender_email = $sndr[1];
@@ -940,14 +940,14 @@ class Common extends CI_Controller
     $token = $this->uri->segment(4);
     $arr = array('seen' => 1, 'token' => '0');
     $where = array('std_id' => $std_id, 'token' => $token);
-    $this->mm->updateDataWhere($where, $arr, 'tbl_mails');
+    $this->mm->updateDataWhere($where, $arr, 'student_mail_histories');
   }
   public function mailStatus2()
   {
     $token = $this->uri->segment(3);
     $arr = array('seen' => 1, 'token' => '0');
     $where = array('token' => $token);
-    $this->mm->updateDataWhere($where, $arr, 'tbl_mails');
+    $this->mm->updateDataWhere($where, $arr, 'student_mail_histories');
   }
   public function onOffAjax()
   {

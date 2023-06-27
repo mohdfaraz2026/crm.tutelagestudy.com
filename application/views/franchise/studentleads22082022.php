@@ -340,7 +340,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
                   $t = 'tbl_reminder';
                   $wr = array('std_id' => $row->id, 'status' => '0');
                   $setrem = $this->mm->getCount($wr, $t);
-                  $t2 = 'tbl_mails';
+                  $t2 = 'student_mail_histories';
                   $wr2 = array('std_id' => $row->id);
                   $mailsent = $this->mm->getCount($wr2, $t2);
                   $t3 = 'asigned_leads';

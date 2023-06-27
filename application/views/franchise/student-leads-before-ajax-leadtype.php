@@ -126,7 +126,7 @@
                   }
                   $pcsr = ($pcs * 100) / $requiredFieldArrCount;
                   $setrem = $this->mm->getCount(['std_id' => $row->id, 'userid' => $staff_id, 'status' => '0'], 'tbl_reminder');
-                  $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
+                  $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
                   $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
                   $cntry = $this->mm->getAllData9(['iso3' => $row->website], 'countries');
                   $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');

@@ -189,7 +189,7 @@
             $slw = array(
               'std_id' => $student->id
             );
-            $sl = $this->mm->getAllData7($slw, 'tbl_mails');
+            $sl = $this->mm->getAllData7($slw, 'student_mail_histories');
             foreach ($sl as $slr) {
             ?>
               <tr>

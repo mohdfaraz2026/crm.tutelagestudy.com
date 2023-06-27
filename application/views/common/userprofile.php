@@ -798,7 +798,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                   $slw = array(
                     'std_id' => $student->id
                   );
-                  $sl = $this->mm->getAllData7($slw, 'tbl_mails');
+                  $sl = $this->mm->getAllData7($slw, 'student_mail_histories');
                   foreach ($sl as $slr) {
                   ?>
                     <tr>
