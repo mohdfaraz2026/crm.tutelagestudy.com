@@ -33,7 +33,7 @@
                           <select name="status" id="statusbulk" class="form-control select2">
                             <option value="">Select</option>
                             <?php
-                            $fuptype = $this->mm->getAllData('tbl_followupstatus');
+                            $fuptype = $this->mm->getAllData('followup_statuses');
                             foreach ($fuptype as $row) {
                             ?>
                               <option value="<?php echo $row->slug; ?>"><?php echo $row->status; ?></option>
