@@ -1004,7 +1004,7 @@ class MasterModel extends CI_Model
   public function fetch_template($sgid)
   {
     $this->db->where('program', $sgid);
-    $query = $this->db->get('tbl_template');
+    $query = $this->db->get('mail_templates');
     if ($query->num_rows() > 0) {
       $templt = $query->row();
 
@@ -1022,7 +1022,7 @@ class MasterModel extends CI_Model
   public function fetch_template2($sgid)
   {
     $this->db->where('program', $sgid);
-    $query = $this->db->get('tbl_template');
+    $query = $this->db->get('mail_templates');
     if ($query->num_rows() > 0) {
       $templt = $query->row();
       // $this->db->where('id', $templt->signature);
@@ -1037,7 +1037,7 @@ class MasterModel extends CI_Model
   public function fetch_template3($sgid)
   {
     $this->db->where('program', $sgid);
-    $query = $this->db->get('tbl_template');
+    $query = $this->db->get('mail_templates');
     if ($query->num_rows() > 0) {
       $templt = $query->row();
       $this->db->where('id', $templt->signature);
@@ -1084,7 +1084,7 @@ class MasterModel extends CI_Model
   public function fetchTemplate($id)
   {
     $this->db->where('id', $id);
-    $query = $this->db->get('tbl_template');
+    $query = $this->db->get('mail_templates');
     if ($query->num_rows() > 0) {
       $templt = $query->row();
       //$output = $templt->template;
