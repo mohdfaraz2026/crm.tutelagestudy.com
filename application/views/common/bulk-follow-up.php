@@ -49,7 +49,7 @@
                       <select id="type" name="type" class="form-control select2">
                         <option value="">Select</option>
                         <?php
-                        $fuptype = $this->mm->getAllData('tbl_followuptype');
+                        $fuptype = $this->mm->getAllData('followup_types');
                         foreach ($fuptype as $row) {
                         ?>
                           <option value="<?php echo $row->slug; ?>"><?php echo $row->type; ?></option>
