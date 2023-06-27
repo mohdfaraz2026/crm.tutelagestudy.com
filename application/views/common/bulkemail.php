@@ -120,7 +120,7 @@ foreach ($alllead as $row1) {
                   <select class="form-control select2" data-toggle="select2" id="university">
                     <option value="">Select...</option>
                     <?php
-                    $univ = $this->mm->getAllData('tbl_universities');
+                    $univ = $this->mm->getAllData('universities');
                     foreach ($univ as $row) {
                     ?>
                       <option value="<?php echo $row->uname; ?>"><?php echo $row->name; ?></option>
@@ -254,7 +254,7 @@ foreach ($alllead as $row1) {
             $tbl = 'brochures';
             $Brochure = $this->mm->getAllData($tbl);
             foreach ($Brochure as $row) {
-              $tbl = 'tbl_universities';
+              $tbl = 'universities';
               $uni = $this->mm->getDataById($row->uid, $tbl);
             ?>
               <tr>

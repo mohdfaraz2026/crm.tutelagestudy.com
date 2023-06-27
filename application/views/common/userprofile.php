@@ -425,7 +425,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                       $tbld = 'tbl_send_doc_to_university';
                       $stdDoc = $this->mm->getAllData7($whered, $tbld);
                       foreach ($stdDoc as $row) {
-                        $uni = $this->mm->getDataById($row->university_id, 'tbl_universities');
+                        $uni = $this->mm->getDataById($row->university_id, 'universities');
                       ?>
                         <tr>
                           <td><?php echo date('d/m/Y - H:i A', strtotime($row->senddate)) ?></td>
@@ -494,7 +494,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                   $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
                   foreach ($sl as $slr) {
                     $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-                    $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                    $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
                   ?>
                     <tr>
                       <td><?php echo $i;
@@ -546,7 +546,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                   $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
                   foreach ($sl as $slr) {
                     $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-                    $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                    $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
                   ?>
                     <tr>
                       <td><?php echo $i;
@@ -573,7 +573,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                     <select class="form-control select2" data-toggle="select2" id="university" required="">
                       <option value="">Select...</option>
                       <?php
-                      $univ = $this->mm->getAllData('tbl_universities');
+                      $univ = $this->mm->getAllData('universities');
                       foreach ($univ as $row) {
                       ?>
                         <option value="<?php echo $row->uname; ?>"><?php echo $row->name; ?></option>
@@ -1173,7 +1173,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
             $tbl = 'brochures';
             $Brochure = $this->mm->getAllData($tbl);
             foreach ($Brochure as $row) {
-              $tbl = 'tbl_universities';
+              $tbl = 'universities';
               $uni = $this->mm->getDataById($row->uid, $tbl);
             ?>
               <tr>

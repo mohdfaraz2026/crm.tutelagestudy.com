@@ -37,7 +37,7 @@
                 $i = 1;
                 foreach ($alluni as $row) {
                   $whr = array('id' => $row->unid);
-                  $unidet = $this->mm->getAllData3('id', $row->unid, 'tbl_universities');
+                  $unidet = $this->mm->getAllData3('id', $row->unid, 'universities');
                   $tbl2d = 'brochures';
                   $where = array('uid' => $row->unid);
                   $numoflead = $this->mm->getCount($where, $tbl2d);

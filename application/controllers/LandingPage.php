@@ -13,7 +13,7 @@ class LandingPage extends CI_Controller {
 	}
 
 	public function index(){
-		$tbl = 'tbl_universities';
+		$tbl = 'universities';
 		$whr = array('website' => site_var );
 		$data['universities'] = $this->mm->getAllData7($whr,$tbl);
 		$this->load->view('landing/webnar/index',$data);
@@ -135,7 +135,7 @@ class LandingPage extends CI_Controller {
 	}
 
 	public function deligate(){
-		$tbl = 'tbl_universities';
+		$tbl = 'universities';
 		$whr = array('website' => site_var );
 		$data['universities'] = $this->mm->getAllData7($whr,$tbl);
 		$this->load->view('landing/deligate/index1',$data);

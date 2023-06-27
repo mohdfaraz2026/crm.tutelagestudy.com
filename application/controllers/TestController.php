@@ -43,7 +43,7 @@ class TestController extends CI_Controller
     // die;
     foreach ($app as $row) {
       $prog = $this->mm->getDataById($row->prog_id, 'tbl_ucourses');
-      $uni = $this->mm->getDataById($prog->u_id, 'tbl_universities');
+      $uni = $this->mm->getDataById($prog->u_id, 'universities');
       $program = $prog->course_name;
       $university = $uni->name;
       $where = ['id' => $row->id];

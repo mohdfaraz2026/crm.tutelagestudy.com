@@ -24,7 +24,7 @@
               $tbld = 'tbl_send_doc_to_university';
               $stdDoc = $this->mm->getAllData7($whered, $tbld);
               foreach ($stdDoc as $row) {
-                $uni = $this->mm->getDataById($row->university_id, 'tbl_universities');
+                $uni = $this->mm->getDataById($row->university_id, 'universities');
               ?>
             <tr>
               <td><?php echo date('d/m/Y - H:i A', strtotime($row->senddate)) ?></td>

@@ -394,7 +394,7 @@ if (isset($_SESSION['emp_page_tab'])) {
                 $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
                 foreach ($sl as $slr) {
                   $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-                  $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                  $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
                 ?>
                   <tr>
                     <td><?php echo $i;
@@ -443,7 +443,7 @@ if (isset($_SESSION['emp_page_tab'])) {
                   $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
                   foreach ($sl as $slr) {
                     $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-                    $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                    $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
                   ?>
                     <tr>
                       <td><?php echo $i;
@@ -483,7 +483,7 @@ if (isset($_SESSION['emp_page_tab'])) {
                     <select class="form-control select2" data-toggle="select2" id="university" required="">
                       <option value="">Select...</option>
                       <?php
-                      $univ = $this->mm->getAllData('tbl_universities');
+                      $univ = $this->mm->getAllData('universities');
                       foreach ($univ as $row) {
                       ?>
                         <option value="<?php echo $row->uname; ?>"><?php echo $row->name; ?></option>
@@ -596,7 +596,7 @@ if (isset($_SESSION['emp_page_tab'])) {
                     <select class="form-control select2" data-toggle="select2" id="university">
                       <option value="">Select...</option>
                       <?php
-                      $univ = $this->mm->getAllData('tbl_universities');
+                      $univ = $this->mm->getAllData('universities');
                       foreach ($univ as $row) {
                       ?>
                         <option value="<?php echo $row->uname; ?>"><?php echo $row->name; ?></option>
@@ -779,7 +779,7 @@ if (isset($_SESSION['emp_page_tab'])) {
             $tbl = 'brochures';
             $Brochure = $this->mm->getAllData($tbl);
             foreach ($Brochure as $row) {
-              $tbl = 'tbl_universities';
+              $tbl = 'universities';
               $uni = $this->mm->getDataById($row->uid, $tbl);
             ?>
               <tr>

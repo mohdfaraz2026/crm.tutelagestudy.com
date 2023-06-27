@@ -46,7 +46,7 @@
                     <?php
                     $oc = 'name';
                     $ov = 'ASC';
-                    $tbl = 'tbl_universities';
+                    $tbl = 'universities';
                     $univrsity = $this->mm->getAllDataByWO($oc, $ov, ['id !=' => ''], $tbl);
                     foreach ($univrsity as $row) {
                     ?>
@@ -146,7 +146,7 @@
                 $tbl = 'tbl_program_fees';
                 foreach ($alluni as $row) {
                   $u_id = $row->u_id;
-                  $uni = $this->mm->getAllData3('id', $u_id, 'tbl_universities');
+                  $uni = $this->mm->getAllData3('id', $u_id, 'universities');
                   $alldata = $this->mm->getAllData7(['u_id' => $u_id, 'program' => $row->program], $tbl);
                 ?>
                   <tr id="row<?php echo $row->u_id; ?><?php echo str_replace(' ', '_', $row->program); ?>">

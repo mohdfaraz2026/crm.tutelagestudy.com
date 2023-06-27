@@ -230,7 +230,7 @@ if (isset($_SESSION['bu_limit_per_page'])) {
                   }
                   $wd['id !='] = 0;
                 }
-                $tbl = 'tbl_universities';
+                $tbl = 'universities';
                 $oc = 'id';
                 $ov = 'DESC';
                 if (isset($_SESSION['bu_page_number'])) {

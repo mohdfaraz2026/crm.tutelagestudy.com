@@ -47,7 +47,7 @@
 								$i = 1;
 								foreach ($alluni as $row) {
 									$whr = array('id' => $row->unid);
-									$unidet = $this->mm->getAllData3('id', $row->unid, 'tbl_universities');
+									$unidet = $this->mm->getAllData3('id', $row->unid, 'universities');
 								?>
 									<tr>
 										<td><?php echo $i;

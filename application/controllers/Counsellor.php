@@ -1181,7 +1181,7 @@ class Counsellor extends CI_Controller
       return $text;
     }
     $uname = slugify($this->input->post('name'));
-    $tbl = 'tbl_universities';
+    $tbl = 'universities';
     $arr = array(
       'name' => trim(preg_replace('/\s+/', ' ', $this->input->post('name'))),
       'uname' => $uname,
@@ -1196,7 +1196,7 @@ class Counsellor extends CI_Controller
   public function updateUniversities()
   {
     $uname = $this->slugify3($this->input->post('name'));
-    $tbl = 'tbl_universities';
+    $tbl = 'universities';
     $arr = array(
       'name' => trim(preg_replace('/\s+/', ' ', $this->input->post('name'))),
       'uname' => $uname,

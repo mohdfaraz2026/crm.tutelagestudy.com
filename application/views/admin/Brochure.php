@@ -29,7 +29,7 @@
 		      <div class="col-md-3 col-sm-12">
 		        <div class="card ex3">
 		          <?php
-              $tbl = 'tbl_universities';
+              $tbl = 'universities';
               $uni = $this->mm->getAllData($tbl);
               foreach ($uni as $row) {
               ?>
@@ -52,7 +52,7 @@
 		              <div class="card-header" style="background-color:#fff">
 		                <h5 style="font-size:20px;color:#990100" class="card-title">
 		                  <?php
-                      $tbl = 'tbl_universities';
+                      $tbl = 'universities';
                       $uni = $this->mm->getDataById($this->uri->segment(3), $tbl);
                       echo $uni->name;
                       ?>
@@ -86,7 +86,7 @@
 		                      <select name="uid" class="form-control mb-2 mr-sm-2 select2" id="uid" required="">
 		                        <option value="">Select...</option>
 		                        <?php
-                            $tbl = 'tbl_universities';
+                            $tbl = 'universities';
                             $uni = $this->mm->getAllData($tbl);
                             foreach ($uni as $row) {
                             ?>
@@ -156,7 +156,7 @@
                           $Brochure = $this->mm->getAllData($tbl);
                         }
                         foreach ($Brochure as $row) {
-                          $tbl = 'tbl_universities';
+                          $tbl = 'universities';
                           $uni = $this->mm->getDataById($row->uid, $tbl);
                         ?>
 		                      <tr>

@@ -197,7 +197,7 @@
             $tbl = 'brochures';
             $Brochure = $this->mm->getAllData($tbl);
             foreach ($Brochure as $row) {
-              $tbl = 'tbl_universities';
+              $tbl = 'universities';
               $uni = $this->mm->getDataById($row->uid, $tbl);
             ?>
               <tr>

@@ -1,6 +1,6 @@
 	<?php
   $progd = $this->mm->getDataById($this->uri->segment(5), 'tbl_ucourses');
-  $uni = $this->mm->getDataById($progd->u_id, 'tbl_universities');
+  $uni = $this->mm->getDataById($progd->u_id, 'universities');
   ?>
 	<main class="content">
 	  <div class="container-fluid p-0">
@@ -73,7 +73,7 @@
 	                        <select class="form-control select2" data-toggle="select2" id="university" required="">
 	                          <option value="">Select...</option>
 	                          <?php
-                            $univ = $this->mm->getAllData('tbl_universities');
+                            $univ = $this->mm->getAllData('universities');
                             foreach ($univ as $row) {
                             ?>
 	                            <option value="<?php echo $row->uname; ?>"><?php echo $row->name; ?></option>
@@ -201,7 +201,7 @@
                   $i = 1;
                   foreach ($template as $row) {
                     $crsd = $this->mm->getDataById($row->prog_id, 'tbl_ucourses');
-                    $ud = $this->mm->getDataById($crsd->u_id, 'tbl_universities');
+                    $ud = $this->mm->getDataById($crsd->u_id, 'universities');
                   ?>
 	                  <tr id="row<?php echo $row->id ?>">
 	                    <td><?php echo $i;

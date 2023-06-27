@@ -1,6 +1,6 @@
 	<?php
   $progd = $this->mm->getDataById($this->uri->segment(5), 'tbl_ucourses');
-  $uni = $this->mm->getDataById($progd->u_id, 'tbl_universities');
+  $uni = $this->mm->getDataById($progd->u_id, 'universities');
   ?>
 	<main class="content">
 	  <div class="container-fluid p-0">

@@ -33,7 +33,7 @@
               $where = array('userid' => $this->session->userdata('loginid'));
               $alluni = $this->mm->getAllData7($where, $tbl);
               foreach ($alluni as $row) {
-                $unidet = $this->mm->getAllData3('id', $row->unid, 'tbl_universities');
+                $unidet = $this->mm->getAllData3('id', $row->unid, 'universities');
               ?>
 		            <div class="list-group" style="font-weight:bold;color:#fff!important">
 		              <a href="<?php echo base_url('Counsellor/Brochure/' . $unidet->id) ?>" class="list-group-item" style="background-color:<?php echo $this->uri->segment(3) == $unidet->id ? '#ffff66' : ''; ?>;">
@@ -54,7 +54,7 @@
 		              <div class="card-header" style="background-color:#fff">
 		                <h5 style="font-size:20px;color:#990100" class="card-title">
 		                  <?php
-                      $tbl = 'tbl_universities';
+                      $tbl = 'universities';
                       $uni = $this->mm->getDataById($this->uri->segment(3), $tbl);
                       echo $uni->name;
                       ?>
@@ -88,7 +88,7 @@
 		                      <select name="uid" class="form-control mb-2 mr-sm-2 select2" id="uid" required="">
 		                        <option value="">Select...</option>
 		                        <?php
-                            $tbl = 'tbl_universities';
+                            $tbl = 'universities';
                             $uni = $this->mm->getAllData($tbl);
                             foreach ($uni as $row) {
                             ?>
@@ -157,7 +157,7 @@
                           $Brochure = $this->mm->getAllData($tbl);
                         }
                         foreach ($Brochure as $row) {
-                          $tbl = 'tbl_universities';
+                          $tbl = 'universities';
                           $uni = $this->mm->getDataById($row->uid, $tbl);
                         ?>
 		                      <tr>

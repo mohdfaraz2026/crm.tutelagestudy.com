@@ -23,7 +23,7 @@
 													<select class="form-control mb-2 mr-sm-2 select2" name="country" id="country">
 														<option value="">Select country</option>
 														<?php
-														$tbl = 'tbl_universities';
+														$tbl = 'universities';
 														$whrc = array('id !=' => 0,);
 														$program = $this->mm->getDataByOWG('country', 'ASC', $whrc, 'country', $tbl);
 														foreach ($program as $row) {
@@ -37,7 +37,7 @@
 													<select class="form-control select2" data-toggle="select2" name="uname" id="euniversity" required="">
 														<option value="">Select...</option>
 														<?php
-														$univ = $this->mm->getAllData('tbl_universities');
+														$univ = $this->mm->getAllData('universities');
 														foreach ($univ as $row) {
 														?>
 															<option value="<?php echo $row->uname; ?>"><?php echo $row->name; ?></option>

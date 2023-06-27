@@ -21,7 +21,7 @@
                       <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="university_id" name="university_id" required>
                         <option value="">Select..</option>
                         <?php
-													$uni = $this->mm->getAllData('tbl_universities');
+													$uni = $this->mm->getAllData('universities');
 													foreach ($uni as $row) {
 												?>
                           <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>

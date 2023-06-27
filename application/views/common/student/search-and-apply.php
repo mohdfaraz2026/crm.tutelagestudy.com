@@ -195,7 +195,7 @@ if (isset($_GET['pn'])) {
           <?php
           $i = $start;
           foreach ($sl as $row) {
-            $sch = $this->mm->getDataById($row->u_id, 'tbl_universities');
+            $sch = $this->mm->getDataById($row->u_id, 'universities');
             $alrapp = $this->mm->getCount(['prog_id' => $row->id, 'stdid' => $student->id, 'status' => 1], 'tbl_shortlist');
             if ($alrapp == 0) {
               $cls = 'primary';

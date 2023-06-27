@@ -120,7 +120,7 @@
           <?php
           $crs_id = $student->crs_id;
           $crs_d = $this->mm->getAllData9(array('id' => $crs_id), 'tbl_ucourses');
-          $uni_d = $this->mm->getAllData9(array('id' => $crs_d->u_id), 'tbl_universities');
+          $uni_d = $this->mm->getAllData9(array('id' => $crs_d->u_id), 'universities');
           $ofe = $this->mm->getCount(array('uname' => $crs_d->uname, 'level' => $crs_d->id), 'tbl_unifees');
           if ($ofe > 0) {
             $whr = array('uname' => $crs_d->uname, 'level' => $crs_d->id);

@@ -170,7 +170,7 @@ if (isset($_GET['pn'])) {
                   //$nos = $this->mm->getCount(['application_id' => $row->id], 'tbl_sended_applications');
 									$nos = 0;
                   $std  = $this->mm->getDataById($row->std_id, 'tbl_users');
-									$uni  = $this->mm->getDataById($row->university_id, 'tbl_universities');
+									$uni  = $this->mm->getDataById($row->university_id, 'universities');
 									$wcmnt = ['app_id' => $row->id];
 									$ln = $this->mm->getAllData10($wcmnt, 'app_notes');
                 ?>

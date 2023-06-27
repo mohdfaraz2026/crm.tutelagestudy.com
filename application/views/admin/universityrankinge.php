@@ -63,7 +63,7 @@ if ($uri3 == 'cost') {
                     <?php
                     $oc = 'name';
                     $ov = 'ASC';
-                    $tbl = 'tbl_universities';
+                    $tbl = 'universities';
                     $groupby = 'name';
                     $univrsity = $this->mm->getDataByGroup3($oc, $ov, $tbl, $groupby);
                     foreach ($univrsity as $row) {
@@ -134,7 +134,7 @@ if ($uri3 == 'cost') {
                 $alluni = $this->mm->getDataByOWG('u_id', 'ASC', $whrr, 'u_id', $tbl);
                 foreach ($alluni as $row) {
                   $u_id = $row->u_id;
-                  $uni = $this->mm->getAllData3('id', $u_id, 'tbl_universities');
+                  $uni = $this->mm->getAllData3('id', $u_id, 'universities');
                   $alldata = $this->mm->getAllData7(array('u_id' => $u_id), $tbl);
                 ?>
                   <tr id="row<?php echo $row->u_id; ?>">

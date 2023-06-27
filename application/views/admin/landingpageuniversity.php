@@ -37,7 +37,7 @@
 								<?php
 									$i=1;
 									foreach($rows as $row){
-										$uni = $this->mm->getAllData3('id',$row->uni_id,'tbl_universities');
+										$uni = $this->mm->getAllData3('id',$row->uni_id,'universities');
 								?>
 								<tr id="row<?php echo $row->id; ?>">
 									<td><?php echo $i; $i++; ?></td>

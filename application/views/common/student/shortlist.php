@@ -24,7 +24,7 @@
             $sl = $this->mm->getAllData7($slw, 'tbl_shortlist');
             foreach ($sl as $slr) {
               $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-              $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+              $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
             ?>
               <tr>
                 <td><?php echo $i;

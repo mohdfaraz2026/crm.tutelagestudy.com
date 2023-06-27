@@ -235,11 +235,11 @@ class MasterModel extends CI_Model
   public function getDataByjoin($w1, $w2)
   {
     $this->db->select('*')
-      ->from('tbl_universities')
+      ->from('universities')
       ->where('tbl_ucourses.level', $w1)
       ->where('tbl_ucourses.subject', $w2)
-      ->join('tbl_ucourses', 'tbl_ucourses.u_id = tbl_universities.id');
-    $this->db->group_by('tbl_universities.name');
+      ->join('tbl_ucourses', 'tbl_ucourses.u_id = universities.id');
+    $this->db->group_by('universities.name');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
@@ -799,7 +799,7 @@ class MasterModel extends CI_Model
   public function deleteUniversities($id, $img)
   {
     $this->db->where('id', $id);
-    $this->db->delete('tbl_universities');
+    $this->db->delete('universities');
     if ($this->db->affected_rows() > 0) {
       unlink("assets/uploadFiles/study/" . $img);
       return true;
@@ -1111,7 +1111,7 @@ class MasterModel extends CI_Model
   public function fetchUByWeb($country)
   {
     $this->db->where('country', $country);
-    $query = $this->db->get('tbl_universities');
+    $query = $this->db->get('universities');
     if ($query->num_rows() > 0) {
       $output = '<option value="">Select...</option>';
       foreach ($query->result() as $row) {

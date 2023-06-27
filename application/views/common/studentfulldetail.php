@@ -190,7 +190,7 @@ $student = $this->mm->getAllData3($col1, $val1, $tbl1);
                       if ($sl !== False) {
                         foreach ($sl as $slr) {
                           $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-                          $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                          $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
                       ?>
                           <tr>
                             <td><?php echo $i;
@@ -240,7 +240,7 @@ $student = $this->mm->getAllData3($col1, $val1, $tbl1);
                       if ($sl !== False) {
                         foreach ($sl as $slr) {
                           $crsdet = $this->mm->getAllData3('id', $slr->prog_id, 'tbl_ucourses');
-                          $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'tbl_universities');
+                          $unidet = $this->mm->getAllData3('id', $crsdet->u_id, 'universities');
                       ?>
                           <tr>
                             <td><?php echo $i;

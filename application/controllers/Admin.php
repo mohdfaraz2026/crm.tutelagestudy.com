@@ -1676,7 +1676,7 @@ class Admin extends CI_Controller
 
   public function Universities()
   {
-    $tbl = 'tbl_universities';
+    $tbl = 'universities';
     $data['Universities'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1690,7 +1690,7 @@ class Admin extends CI_Controller
   {
     // This function expects the input to be UTF-8 encoded.
     $uname = $this->slugify($this->input->post('name'));
-    $tbl = 'tbl_universities';
+    $tbl = 'universities';
     $arr = array(
       'name' => trim(preg_replace('/\s+/', ' ', $this->input->post('name'))),
       'uname' => $uname,
@@ -1752,7 +1752,7 @@ class Admin extends CI_Controller
   public function updateUniversities()
   {
     $uname = $this->slugify($this->input->post('name'));
-    $tbl = 'tbl_universities';
+    $tbl = 'universities';
     $arr = array(
       'name' => trim(preg_replace('/\s+/', ' ', $this->input->post('name'))),
       'uname' => $uname,
@@ -2315,7 +2315,7 @@ class Admin extends CI_Controller
     if ($formSubmit == 'asignbrochure') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $data['allbrochure'] = $this->mm->getWhereIn($col, $ids, 'tbl_universities');
+      $data['allbrochure'] = $this->mm->getWhereIn($col, $ids, 'universities');
       $data['utype'] = 'agent';
       //print_r($data['alllead']);die();
       $this->load->view('admin/header');
@@ -2325,7 +2325,7 @@ class Admin extends CI_Controller
     if ($formSubmit == 'asignbrochuretoc') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $data['allbrochure'] = $this->mm->getWhereIn($col, $ids, 'tbl_universities');
+      $data['allbrochure'] = $this->mm->getWhereIn($col, $ids, 'universities');
       $data['utype'] = 'alluser';
       $this->load->view('admin/header');
       $this->load->view('admin/asignbrochure', $data);
