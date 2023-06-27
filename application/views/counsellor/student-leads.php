@@ -68,7 +68,7 @@
                 $pcsr = ($pcs * 100) / $requiredFieldArrCount;
 
                 $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
-                $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
+                $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
                 //$lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
                 $lastFollowUp = $this->mm->getLastFollowUp($row->id);
               ?>

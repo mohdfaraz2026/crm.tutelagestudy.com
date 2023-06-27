@@ -448,7 +448,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
                         $whered = array(
                           'std_id' => $student->id
                         );
-                        $tbld = 'tbl_studentdocument';
+                        $tbld = 'student_documents';
                         $stdDoc = $this->mm->getAllData7($whered, $tbld);
                         foreach ($stdDoc as $row) {
                         ?>

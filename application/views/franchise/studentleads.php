@@ -347,7 +347,7 @@ $leadtype = $this->mm->getLeadtype();
                   $wr2 = array('std_id' => $row->id);
                   $mailsent = $this->mm->getCount($wr2, $t2);
 
-                  $docd = $this->mm->getCount($wr2, 'tbl_studentdocument');
+                  $docd = $this->mm->getCount($wr2, 'student_documents');
 
                   $wcmnt = ['student_id' => $row->id];
                   $ln = $this->mm->getAllData10($wcmnt, 'lead_notes');

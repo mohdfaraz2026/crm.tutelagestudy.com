@@ -751,7 +751,7 @@ class Common extends CI_Controller
 
   public function DeleteDocument()
   {
-    $tbl = 'tbl_studentdocument';
+    $tbl = 'student_documents';
     $id = $this->input->post('id');
     $img = $this->input->post('img');
     $path = 'assets/uploadFiles/document/';
@@ -783,7 +783,7 @@ class Common extends CI_Controller
   public function uploadDocument()
   {
     //print_r($_POST);print_r($_FILES);die();
-    $tbl = 'tbl_studentdocument';
+    $tbl = 'student_documents';
     $arr = array(
       'std_id' => $this->input->post('id'),
       'doc_name' => $this->input->post('doc_name'),
@@ -1546,7 +1546,7 @@ class Common extends CI_Controller
   }
   public function getStdDoc()
   {
-    $leadss = $this->mm->getAllData7(['std_id' => $this->input->post('std_id')], 'tbl_studentdocument');
+    $leadss = $this->mm->getAllData7(['std_id' => $this->input->post('std_id')], 'student_documents');
     if ($leadss != false) {
       $output = '';
       foreach ($leadss as $row) {

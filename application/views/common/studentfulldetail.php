@@ -402,7 +402,7 @@ $student = $this->mm->getAllData3($col1, $val1, $tbl1);
             <?php
             $i = 1;
             $whr = array('std_id' => $student->id);
-            $cmnt = $this->mm->getAllDataBywhereOrder($whr, 'id', 'DESC', 'tbl_studentdocument');
+            $cmnt = $this->mm->getAllDataBywhereOrder($whr, 'id', 'DESC', 'student_documents');
             if ($cmnt !== False) {
               foreach ($cmnt as $row) {
                 $usr = $this->mm->getAllData3('id', $row->userid, 'users');

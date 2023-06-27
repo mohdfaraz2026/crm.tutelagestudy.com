@@ -142,7 +142,7 @@
                   // echo '<br>';
                   // echo $pcs;
                   $setrem = $this->mm->getCount(['std_id' => $row->id, 'status' => '0'], 'tbl_reminder');
-                  $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
+                  $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
                   $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
                   $cntry = $this->mm->getAllData9(['iso3' => $row->website], 'countries');
                   $ln = $this->mm->getAllData10(['student_id' => $row->id], 'lead_notes');

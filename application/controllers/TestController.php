@@ -53,7 +53,7 @@ class TestController extends CI_Controller
   }
   public function checkDltStd()
   {
-    $app = $this->mm->getDataByGroup3('id', 'ASC', 'tbl_studentdocument', 'std_id');
+    $app = $this->mm->getDataByGroup3('id', 'ASC', 'student_documents', 'std_id');
     // printArray($app);
     // die;
     foreach ($app as $row) {

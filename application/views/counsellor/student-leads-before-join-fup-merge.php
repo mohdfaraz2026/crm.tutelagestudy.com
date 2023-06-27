@@ -69,7 +69,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                 $pcsr = ($pcs * 100) / $requiredFieldArrCount;
 
                 $mailsent = $this->mm->getCount(['std_id' => $row->id], 'tbl_mails');
-                $docd = $this->mm->getCount(['std_id' => $row->id], 'tbl_studentdocument');
+                $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
                 $lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
               ?>
                 <div class="row row-box" id="row<?php echo $row->id; ?>">

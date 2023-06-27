@@ -138,7 +138,7 @@ class Counsellor extends CI_Controller
 
   public function DeleteDocument()
   {
-    $tbl = 'tbl_studentdocument';
+    $tbl = 'student_documents';
     $id = $this->uri->segment('3');
     $img = $this->uri->segment('5');
     $res = $this->mm->deleteDataImg2($id, $img, $tbl);
@@ -227,7 +227,7 @@ class Counsellor extends CI_Controller
   public function uploadDocument()
   {
     //print_r($_POST);print_r($_FILES);die();
-    $tbl = 'tbl_studentdocument';
+    $tbl = 'student_documents';
     $arr = array(
       'std_id' => $this->uri->segment(3),
       'doc_name' => $this->input->post('doc_name'),
