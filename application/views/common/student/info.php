@@ -208,7 +208,7 @@
                   <option value="" <?php echo $student->highest_level_of_education == '' ? "Selected" : ''; ?>>Select
                   </option>
                   <?php
-                  $loe = $this->mm->getDataByOW('id', 'ASC', ['id !=' => '0'], 'tbl_level_of_education');
+                  $loe = $this->mm->getDataByOW('id', 'ASC', ['id !=' => '0'], 'level_of_educations');
                   foreach ($loe as $c) {
                   ?>
                     <option value="<?php echo $c->level; ?>" <?php echo $student->highest_level_of_education == $c->level ? "Selected" : ''; ?>>
@@ -418,7 +418,7 @@
                   <select name="level_of_education" id="level_of_education" class="form-control select2" required>
                     <option value="">Select</option>
                     <?php
-                    $loe = $this->mm->getDataByOW('id', 'ASC', ['id !=' => '0'], 'tbl_level_of_education');
+                    $loe = $this->mm->getDataByOW('id', 'ASC', ['id !=' => '0'], 'level_of_educations');
                     foreach ($loe as $c) {
                     ?>
                       <option value="<?php echo $c->level; ?>"><?php echo $c->level; ?></option>
@@ -580,7 +580,7 @@
                       <select name="level_of_education" class="form-control select2" required>
                         <option value="">Select</option>
                         <?php
-                        $loe = $this->mm->getDataByOW('id', 'ASC', ['id !=' => '0'], 'tbl_level_of_education');
+                        $loe = $this->mm->getDataByOW('id', 'ASC', ['id !=' => '0'], 'level_of_educations');
                         foreach ($loe as $c) {
                         ?>
                           <option value="<?php echo $c->level; ?>" <?php echo $row->level_of_education == $c->level ? 'Selected' : ''; ?>><?php echo $c->level; ?>
