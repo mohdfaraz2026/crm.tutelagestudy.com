@@ -1180,7 +1180,7 @@ class Common extends CI_Controller
     $arr = array(
       'leave_status' => $leave_status
     );
-    echo $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('leave_status' => $leave_status), 'tbl_leaves');
+    echo $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('leave_status' => $leave_status), 'employee_leaves');
   }
   public function createInvoice()
   {

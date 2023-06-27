@@ -3380,7 +3380,7 @@ class Admin extends CI_Controller
   }
   public function LeaveRequest()
   {
-    $tbl = 'tbl_leaves';
+    $tbl = 'employee_leaves';
     $where = ['emp_id !=' => 0];
     $data['rows'] = $this->mm->getDataByOW('id', 'DESC', $where, $tbl);
     if ($this->uri->segment(3) == 'update') {

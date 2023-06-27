@@ -151,7 +151,7 @@
 
   function DeleteAjax(id) {
     //alert(id);
-    var tbl = 'tbl_leaves';
+    var tbl = 'employee_leaves';
     //var deleteConfirm = confirm("Are you sure?");
     //if (deleteConfirm == true) {
     if (id != '') {

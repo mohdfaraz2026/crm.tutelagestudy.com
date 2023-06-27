@@ -1797,7 +1797,7 @@ class Franchise extends CI_Controller
   }
   public function Leave()
   {
-    $tbl = 'tbl_leaves';
+    $tbl = 'employee_leaves';
     $where = ['emp_id' => $this->session->userdata('userid')];
     $data['rows'] = $this->mm->getDataByOW('id', 'DESC', $where, $tbl);
     if ($this->uri->segment(3) == 'update') {
@@ -1809,7 +1809,7 @@ class Franchise extends CI_Controller
   }
   public function addLeave()
   {
-    $tbl2 = 'tbl_leaves';
+    $tbl2 = 'employee_leaves';
     $arr = array(
       'emp_id' => $this->session->userdata('userid'),
       'start_date' => $this->input->post('start_date'),
@@ -1824,7 +1824,7 @@ class Franchise extends CI_Controller
   }
   public function updateLeave()
   {
-    $tbl = 'tbl_leaves';
+    $tbl = 'employee_leaves';
     $arr = array(
       'start_date' => $this->input->post('start_date'),
       'end_date' => $this->input->post('end_date'),
