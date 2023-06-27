@@ -95,7 +95,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
                   <select name="state" class="form-control mb-2 mr-sm-2 select2" id="state">
                     <option value="">Select State</option>
                     <?php
-                    $tbl = 'tbl_state';
+                    $tbl = 'states';
                     $program = $this->mm->getAllData($tbl);
                     foreach ($program as $row) {
                     ?>

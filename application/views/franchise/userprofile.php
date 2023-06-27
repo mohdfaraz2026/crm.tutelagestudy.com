@@ -255,7 +255,7 @@ if (isset($_SESSION['emp_page_tab'])) {
                     <select id="state" class="form-control select2 std-bsk-info" readonly disabled="">
                       <option value="">Select</option>
                       <?php
-                      $state = $this->mm->getAllData('tbl_state');
+                      $state = $this->mm->getAllData('states');
                       foreach ($state as $row) {
                       ?>
                         <option value="<?php echo $row->statename; ?>" <?php if ($student->state == $row->statename) {

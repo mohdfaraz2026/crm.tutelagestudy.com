@@ -156,7 +156,7 @@
                 <select name="state" id="state" class="form-control select2 pif" readonly disabled="">
                   <option value="" <?php echo $student->state == '' ? "Selected" : ''; ?>>Select</option>
                   <?php
-                  $state = $this->mm->getAllData('tbl_state');
+                  $state = $this->mm->getAllData('states');
                   foreach ($state as $row) {
                   ?>
                     <option value="<?php echo $row->statename; ?>" <?php echo $student->state == $row->statename ? "Selected" : ''; ?>><?php echo $row->statename; ?>
@@ -495,7 +495,7 @@
                   <select name="state" id="sstate" class="form-control select2">
                     <option value="">Select</option>
                     <?php
-                    $state = $this->mm->getAllData('tbl_state');
+                    $state = $this->mm->getAllData('states');
                     foreach ($state as $row) {
                     ?>
                       <option value="<?php echo $row->statename; ?>"><?php echo $row->statename; ?></option>
@@ -659,7 +659,7 @@
                       <select name="state" class="form-control select2">
                         <option value="">Select</option>
                         <?php
-                        $state = $this->mm->getAllData('tbl_state');
+                        $state = $this->mm->getAllData('states');
                         foreach ($state as $stt) {
                         ?>
                           <option value="<?php echo $stt->statename; ?>" <?php echo $row->state == $stt->statename ? 'Selected' : ''; ?>><?php echo $stt->statename; ?>

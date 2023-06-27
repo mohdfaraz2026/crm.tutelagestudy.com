@@ -112,7 +112,7 @@
                   <select name="state" id="state" class="form-control select2 pif" readonly disabled="">
                     <option value="" <?php echo $emp->state == '' ? "Selected" : ''; ?>>Select</option>
                     <?php
-                    $state = $this->mm->getAllData('tbl_state');
+                    $state = $this->mm->getAllData('states');
                     foreach ($state as $row) {
                     ?>
                     <option value="<?php echo $row->statename; ?>"
