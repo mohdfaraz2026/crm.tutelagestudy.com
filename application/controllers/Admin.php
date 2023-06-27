@@ -1218,7 +1218,7 @@ class Admin extends CI_Controller
   public function leadtype()
   {
     $data['departments'] = $this->mm->getAllData('lead_departments');
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $whr = ['userid' => $_SESSION['userid']];
     $data['leadtype'] = $this->mm->getAllDataByWO('order_weight', 'asc', $whr,  $tbl);
     if ($this->uri->segment(3) == 'update') {
@@ -1230,7 +1230,7 @@ class Admin extends CI_Controller
   }
   public function addleadtype()
   {
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $chk = $this->mm->getCount(['title' => $this->input->post('title')], $tbl);
     $arr = [
       'userid' => $_SESSION['userid'],
@@ -1249,10 +1249,10 @@ class Admin extends CI_Controller
   }
   public function updateleadtype()
   {
-    $oldlt = $this->mm->getDataById($this->input->post('id'), 'tbl_leadtype');
+    $oldlt = $this->mm->getDataById($this->input->post('id'), 'lead_types');
     $oldltype = $oldlt->slug;
     $slug = slugify($this->input->post('title'));
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $arr = [
       'title' => $this->input->post('title'),
       'slug' => slugify($this->input->post('title')),
@@ -1275,7 +1275,7 @@ class Admin extends CI_Controller
   }
   public function deleteleadtype()
   {
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');

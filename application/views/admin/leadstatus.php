@@ -58,7 +58,7 @@
                     <select name="move_to" class="form-control select2" id="move_to">
                       <option value="">Select</option>
                       <?php
-                      $lt = $this->mm->getAllData('tbl_leadtype');
+                      $lt = $this->mm->getAllData('lead_types');
                       foreach ($lt as $lt) {
                       ?>
                         <option value="<?php echo $lt->slug; ?>" <?php echo $rec->move_to == $lt->slug ? 'Selected' : ''; ?>><?php echo $lt->title; ?></option>

@@ -188,7 +188,7 @@ class MasterModel extends CI_Model
   {
     $this->db->order_by('order_weight', 'ASC');
     $this->db->select("title,slug");
-    $this->db->from('tbl_leadtype');
+    $this->db->from('lead_types');
     $query = $this->db->get();
     return $query->result();
   }
@@ -1504,9 +1504,9 @@ class MasterModel extends CI_Model
   {
     $this->db->select('tbl_users.*');
     $this->db->from('tbl_users');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
     $this->db->order_by('tbl_users.' . $oc, $ov);
-    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->where('lead_types.department_id', $department_id);
     $this->db->like('tbl_users.name', $key);
     $this->db->or_like('tbl_users.email', $key);
     $this->db->or_like('tbl_users.mobile', $key);
@@ -1523,8 +1523,8 @@ class MasterModel extends CI_Model
   {
     $this->db->select('tbl_users.*');
     $this->db->from('tbl_users');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
-    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
+    $this->db->where('lead_types.department_id', $department_id);
     $this->db->like('tbl_users.name', $key);
     $this->db->or_like('tbl_users.email', $key);
     $this->db->or_like('tbl_users.mobile', $key);
@@ -1650,8 +1650,8 @@ class MasterModel extends CI_Model
     $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('asigned_leads');
     $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
-    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
+    $this->db->where('lead_types.department_id', $department_id);
     $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
     $this->db->order_by('tbl_users.' . $oc, $ov);
     // $this->db->like('tbl_users.name', $key);
@@ -1672,9 +1672,9 @@ class MasterModel extends CI_Model
   {
     $this->db->from('asigned_leads');
     $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
     $this->db->where('asigned_leads.clr_id', $staff_id);
-    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->where('lead_types.department_id', $department_id);
     $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
     // $this->db->like('tbl_users.name', $key);
     // $this->db->or_like('tbl_users.email', $key);
@@ -1731,11 +1731,11 @@ class MasterModel extends CI_Model
   }
   public function getLtFromLeads()
   {
-    $this->db->select('tbl_users.lead_type,tbl_leadtype.id,,tbl_leadtype.title,tbl_leadtype.slug');
+    $this->db->select('tbl_users.lead_type,lead_types.id,,lead_types.title,lead_types.slug');
     $this->db->from('tbl_users');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
     $this->db->group_by('tbl_users.lead_type');
-    //$this->db->where('tbl_leadtype.status', '1');
+    //$this->db->where('lead_types.status', '1');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();

@@ -64,9 +64,9 @@ class FranchiseModel extends CI_Model
     $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('asigned_leads');
     $this->db->join('tbl_users', 'tbl_users.id = asigned_leads.std_id');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
     $this->db->where('asigned_leads.clr_id', $staff_id);
-    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->where('lead_types.department_id', $department_id);
     $this->db->like('tbl_users.name', $key);
     $this->db->or_like('tbl_users.email', $key);
     $this->db->or_like('tbl_users.mobile', $key);
@@ -85,9 +85,9 @@ class FranchiseModel extends CI_Model
   {
     $this->db->from('asigned_leads');
     $this->db->join('tbl_users', 'tbl_users.id = asigned_leads.std_id');
-    $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
+    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
     $this->db->where('asigned_leads.clr_id', $staff_id);
-    $this->db->where('tbl_leadtype.department_id', $department_id);
+    $this->db->where('lead_types.department_id', $department_id);
     $this->db->like('tbl_users.name', $key);
     $this->db->or_like('tbl_users.email', $key);
     $this->db->or_like('tbl_users.mobile', $key);
@@ -123,8 +123,8 @@ class FranchiseModel extends CI_Model
     $this->db->from('tbl_users');
     $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
     $this->db->where('asigned_leads.clr_id', $staff_id);
-    // $this->db->join('tbl_leadtype', 'tbl_leadtype.slug = tbl_users.lead_type');
-    // $this->db->where('tbl_leadtype.department_id', $department_id);
+    // $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
+    // $this->db->where('lead_types.department_id', $department_id);
     $this->db->where('tbl_users.' . $field . ' !=', '');
     $this->db->order_by('tbl_users.' . $field, 'ASC');
     $this->db->group_by('tbl_users.' . $field);

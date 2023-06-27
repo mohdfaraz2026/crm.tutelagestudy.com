@@ -25,7 +25,7 @@ if (isset($_SESSION['ls']['asigned'])) {
   $clrid = $this->session->userdata('userid');
 }
 // $whrlt = ['userid !=' => 0];
-// $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+// $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
 $leadtype = $this->mm->getLeadtype();
 ?>
 <main class="content">

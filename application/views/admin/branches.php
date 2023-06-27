@@ -124,7 +124,7 @@
 
   function onOffAjax(id, val, tag, col) {
     //alert(id+' , '+val);
-    var tbl = 'tbl_leadtype';
+    var tbl = 'lead_types';
     var col = col;
     if (id != '') {
       $.ajax({

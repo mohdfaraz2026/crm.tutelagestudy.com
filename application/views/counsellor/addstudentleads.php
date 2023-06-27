@@ -150,7 +150,7 @@
                       <option value="">Select...</option>
                     <?php } ?>
                     <?php
-                    $tbl = 'tbl_leadtype';
+                    $tbl = 'lead_types';
                     $leadtype = $this->mm->getAllData($tbl);
                     foreach ($leadtype as $row) {
                     ?>

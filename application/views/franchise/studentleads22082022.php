@@ -26,7 +26,7 @@ if (isset($_SESSION['ls']['asigned'])) {
 }
 $whrlt = ['userid !=' => 0];
 //$leadtype = $this->mm->getAllData7($whrlt, $tbl);
-$leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+$leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
 ?>
 <main class="content">
   <div class="container-fluid p-0">

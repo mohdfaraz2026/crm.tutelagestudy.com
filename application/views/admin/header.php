@@ -126,7 +126,7 @@ $project = $this->mm->getUserDetails($id);
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads</a></li>
                 <?php
                 $whr = array('quick' => 1,);
-                $lt = $this->mm->getAllData7($whr, 'tbl_leadtype');
+                $lt = $this->mm->getAllData7($whr, 'lead_types');
                 foreach ($lt as $lt) {
                 ?>
                   <li class="sidebar-item <?php echo $this->uri->segment(3) == $lt->title ? 'active' : ''; ?>">

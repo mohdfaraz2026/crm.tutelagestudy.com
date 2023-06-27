@@ -36,7 +36,7 @@ class StaffStudentLeads extends CI_Controller
     $data['page_number'] = isset($_GET['pn']) ? $_GET['pn'] : '1';
 
     $whrlt = ['department_id' => $data['c_department_id']];
-    $data['leadtype'] = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $data['leadtype'] = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     //printArray($data['leadtype']);
     $data['clt'] = $this->uri->segment(4);
     $data['staff_id'] = $this->session->userdata('userid');
@@ -114,8 +114,8 @@ class StaffStudentLeads extends CI_Controller
     $staff_id = $this->session->userdata('userid');
 
     $whrlt = ['department_id' => $c_department_id];
-    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
-    //$leadtype = $this->mm->getAllData7(['department_id' => $c_department_id], 'tbl_leadtype');
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
+    //$leadtype = $this->mm->getAllData7(['department_id' => $c_department_id], 'lead_types');
     // echo json_encode($whrlt);
     // die;
     $output = '<div class="card"><div class="card-header">
@@ -175,7 +175,7 @@ class StaffStudentLeads extends CI_Controller
     $staff_id = $_POST['staff_id'];
 
     $whrlt = ['department_id' => $c_department_id];
-    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     $output = '';
     foreach ($leadtype as $row) {
       // if (isset($_GET['search'])) {
@@ -227,7 +227,7 @@ class StaffStudentLeads extends CI_Controller
     $c_department_id = $_POST['c_department_id'];
 
     $whrlt = ['department_id' => $c_department_id];
-    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     $output = '';
     foreach ($leadtype as $row) {
       $output .= '<a onclick="ajaxBulkUpdate(`lead_type`,`' . $row->slug . '`)" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> ' . ucwords($row->title) . '</a>';

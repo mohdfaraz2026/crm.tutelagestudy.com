@@ -29,7 +29,7 @@ class FranchiseStudentLeads extends CI_Controller
     $data['page_number'] = isset($_GET['pn']) ? $_GET['pn'] : '1';
 
     $whrlt = ['department_id' => $data['c_department_id']];
-    $data['leadtype'] = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $data['leadtype'] = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     //printArray($data['leadtype']);
     $data['clt'] = $this->uri->segment(4);
     $data['staff_id'] = $this->session->userdata('userid');
@@ -105,7 +105,7 @@ class FranchiseStudentLeads extends CI_Controller
     $staff_id = $_POST['staff_id'];
 
     $whrlt = ['department_id' => $c_department_id];
-    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     $output = '';
     foreach ($leadtype as $row) {
       // if (isset($_GET['search'])) {

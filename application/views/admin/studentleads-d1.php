@@ -44,7 +44,7 @@ if (isset($_SESSION['ls']['asigned'])) {
 }
 $whrlt = ['userid !=' => 0];
 //$leadtype = $this->mm->getAllData7($whrlt, $tbl);
-$leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype');
+$leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
 ?>
 <main class="content">
   <div class="container-fluid p-0">
@@ -71,9 +71,9 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'tbl_leadtype'
             <div style="float:left;" class="mb-3">
               <?php
               $clt = $this->uri->segment(3);
-              $cltd = $this->mm->getAllData10(array('slug' => $clt), 'tbl_leadtype');
+              $cltd = $this->mm->getAllData10(array('slug' => $clt), 'lead_types');
               if ($cltd->quick == 0) {
-                $tbl = 'tbl_leadtype';
+                $tbl = 'lead_types';
                 $whl = array('userid' => $_SESSION['userid'], 'quick' => 0);
                 $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whl, $tbl);
                 //echo "<pre>";print_r($leadtype);echo "</pre>";die();

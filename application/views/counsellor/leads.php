@@ -153,7 +153,7 @@
                                                   } ?>>FINISHED</option>
 	                    <?php } ?>
 	                    <?php
-                      $tbl = 'tbl_leadtype';
+                      $tbl = 'lead_types';
                       $whrlt = array('userid' => 'admin');
                       $leadtype = $this->mm->getAllData7($whrlt, $tbl);
                       foreach ($leadtype as $row) {
@@ -327,7 +327,7 @@
 	              <a href="javascript:void()" onclick="myfunction2('ongoing')" data-toggle="tooltip" class="btn <?php echo $this->uri->segment(3) == 'ongoing' ? 'btn-success' : 'btn-outline-warning'; ?> loaderClass">ONGOING (<?php echo $numofonglead; ?>)</a>
 	              <a href="javascript:void()" onclick="myfunction2('finished')" data-toggle="tooltip" class="btn <?php echo $this->uri->segment(3) == 'finished' ? 'btn-success' : 'btn-outline-warning'; ?> loaderClass">FINISHED (<?php echo $numoffnhlead; ?>)</a>
 	              <?php
-                $tbl = 'tbl_leadtype';
+                $tbl = 'lead_types';
                 $order = array('created_on' => 'ASC',);
                 $whl = array('userid' => 'admin',);
                 $leadtype = $this->mm->getAllData6($whl, $order, $tbl);
@@ -790,7 +790,7 @@
 	              <a onclick="ajaxBulkUpdate('lead_type','ongoing')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> Ongoing</a>
 	              <a onclick="ajaxBulkUpdate('lead_type','finished')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> Finished</a>
 	              <?php
-                $tbl = 'tbl_leadtype';
+                $tbl = 'lead_types';
                 $whrl = array('userid' => 'admin');
                 $leadtype = $this->mm->getAllData7($whrl, $tbl);
                 foreach ($leadtype as $lt) {
@@ -932,7 +932,7 @@
 	                <div class="col-md-12">
 	                  <div class="card-body">
 	                    <?php
-                      $tbl = 'tbl_leadtype';
+                      $tbl = 'lead_types';
                       $whrl = array('userid' => 'admin');
                       $leadtype = $this->mm->getAllData7($whrl, $tbl);
                       foreach ($leadtype as $lt) {

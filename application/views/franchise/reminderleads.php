@@ -693,7 +693,7 @@ if (isset($_SESSION['lead_ov'])) {
               <a onclick="ajaxBulkUpdate('lead_type','ongoing')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> Ongoing</a>
               <a onclick="ajaxBulkUpdate('lead_type','finished')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning loaderClass"> Finished</a>
               <?php
-              $tbl = 'tbl_leadtype';
+              $tbl = 'lead_types';
               $whrl = array('userid' => $_SESSION['userid']);
               $leadtype = $this->mm->getAllData7($whrl, $tbl);
               foreach ($leadtype as $lt) {

@@ -144,7 +144,7 @@ if (isset($_SESSION['cl_leadtype'])) {
         <?php } ?>
 
         <?php
-        $tbl = 'tbl_leadtype';
+        $tbl = 'lead_types';
         $wlo = array('userid' => $counsellor->id);
         $leadtype = $this->mm->getAllData7($wlo, $tbl);
         //print_r($leadtype);die();

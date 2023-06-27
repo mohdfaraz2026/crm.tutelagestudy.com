@@ -54,7 +54,7 @@
                     <select name="move_to" class="form-control select2" id="move_to">
                       <option value="">Select</option>
                       <?php
-                      $lt = $this->mm->getAllData('tbl_leadtype');
+                      $lt = $this->mm->getAllData('lead_types');
                       foreach ($lt as $lt) {
                       ?>
                         <option value="<?php echo $lt->id; ?>" <?php echo $rec->move_to == $lt->id ? 'Selected' : ''; ?>><?php echo $lt->title; ?></option>
@@ -94,7 +94,7 @@
                 <?php
                 $i = 1;
                 foreach ($leadsubstatus as $row) {
-                  $lt = $this->mm->getDataById($row->move_to, 'tbl_leadtype');
+                  $lt = $this->mm->getDataById($row->move_to, 'lead_types');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;

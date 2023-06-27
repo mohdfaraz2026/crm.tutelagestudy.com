@@ -1351,7 +1351,7 @@ class Common extends CI_Controller
         $arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
         $arrr['call_answered_status'] = $this->input->post('call_answered_status');
         if ($leadsubsts->move_to != null) {
-          $lt = $this->mm->getDataById($leadsubsts->move_to, 'tbl_leadtype');
+          $lt = $this->mm->getDataById($leadsubsts->move_to, 'lead_types');
           $arrr['lead_type'] = $lt->slug;
           $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $lt->slug], 'asigned_leads');
         }
@@ -1860,7 +1860,7 @@ class Common extends CI_Controller
           //   $this->mm->updateDataWhere(['std_id' => $ids[$i]], ['lead_type' => $ldss->move_to], 'tbl_asignlead');
           // }
           if ($leadsubsts->move_to != null) {
-            $lt = $this->mm->getDataById($leadsubsts->move_to, 'tbl_leadtype');
+            $lt = $this->mm->getDataById($leadsubsts->move_to, 'lead_types');
             $arrr['lead_type'] = $lt->slug;
             $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $lt->slug], 'asigned_leads');
           }

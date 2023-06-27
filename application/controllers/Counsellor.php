@@ -808,7 +808,7 @@ class Counsellor extends CI_Controller
 
   public function leadtype()
   {
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $where = array('userid' => $this->session->userdata('userid'));
     $data['leadtype'] = $this->mm->getAllData7($where, $tbl);
     if ($this->uri->segment(3) == 'update') {
@@ -822,7 +822,7 @@ class Counsellor extends CI_Controller
   {
 
     $slug = $this->slugify3($this->input->post('title'));
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $arr = array(
       'userid' => $this->session->userdata('userid'),
       'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
@@ -836,10 +836,10 @@ class Counsellor extends CI_Controller
   }
   public function updateleadtype()
   {
-    $oldlt = $this->mm->getDataById($this->input->post('id'), 'tbl_leadtype');
+    $oldlt = $this->mm->getDataById($this->input->post('id'), 'lead_types');
     $oldltype = $oldlt->slug;
     $slug = $this->slugify3($this->input->post('title'));
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $arr = array(
       'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
       'slug' => $slug
@@ -859,7 +859,7 @@ class Counsellor extends CI_Controller
   }
   public function deleteleadtype()
   {
-    $tbl = 'tbl_leadtype';
+    $tbl = 'lead_types';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');

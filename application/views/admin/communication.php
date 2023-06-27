@@ -203,7 +203,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
               <a href="<?php echo base_url('Admin/MoveTo3/' . $this->uri->segment(3) . '/' . $student->id . '/finished') ?>" data-toggle="tooltip" class="btn <?php echo $student->lead_type == 'finished' ? 'btn-success' : 'btn-outline-warning'; ?>">
                 FINISHED</a>
               <?php
-              $tbl = 'tbl_leadtype';
+              $tbl = 'lead_types';
               $wlt = array('userid' => 'admin',);
               $leadtype = $this->mm->getAllData7($wlt, $tbl);
               foreach ($leadtype as $row) {

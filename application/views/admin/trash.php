@@ -227,7 +227,7 @@ if (isset($_SESSION['limit_per_page'])) {
               <a onclick="ajaxBulkUpdate('lead_type','ongoing')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> Ongoing</a>
               <a onclick="ajaxBulkUpdate('lead_type','finished')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> Finished</a>
               <?php
-              $tbl = 'tbl_leadtype';
+              $tbl = 'lead_types';
               $whrl = array('userid' => 'admin');
               $leadtype = $this->mm->getAllData7($whrl, $tbl);
               foreach ($leadtype as $lt) {
