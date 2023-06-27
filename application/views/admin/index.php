@@ -98,11 +98,11 @@
 	              <div class="col-8">
 	                <h3 class="mb-2 CountNum">
 	                  <?php
-                    $tbl = 'to_do_lists';
-                    $where = array(
+                    $tbl = 'tbl_todolist';
+                    $where = [
                       'userid' => 'admin',
                       'status' => 0
-                    );
+                    ];
                     echo $countuser = $this->mm->getCount($where, $tbl);
                     ?>
 	                </h3>
