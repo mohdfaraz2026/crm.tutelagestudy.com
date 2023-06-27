@@ -1452,7 +1452,7 @@ class Franchise extends CI_Controller
   }
   public function EmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $data['emailsignature'] = $this->mm->getAllData7(array('userid' => $this->session->userdata('userid')), $tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1463,7 +1463,7 @@ class Franchise extends CI_Controller
   }
   public function addEmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $arr = array(
       'userid' => $this->session->userdata('userid'),
       'title' => $this->input->post('title'),
@@ -1477,7 +1477,7 @@ class Franchise extends CI_Controller
   }
   public function updateEmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $arr = array(
       'title' => $this->input->post('title'),
       'signature' => $this->input->post('signature')
@@ -1495,7 +1495,7 @@ class Franchise extends CI_Controller
   }
   public function setDefaultSign()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $arr = array('defaultsign' => '0');
     $whr = array('userid' => $this->session->userdata('userid'));
     $this->mm->updateDataWhere($whr, $arr, $tbl);

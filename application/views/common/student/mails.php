@@ -92,7 +92,7 @@
               <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="signid" name="signid">
                 <option value="">Select Signature..</option>
                 <?php
-                $sihnid = $this->mm->getAllData7(['status' => 1], 'tbl_signature');
+                $sihnid = $this->mm->getAllData7(['status' => 1], 'signatures');
                 foreach ($sihnid as $row) {
                 ?>
                   <option value="<?php echo $row->id; ?>" <?php echo ($logger->role == 'franchise' && $sc > 0 && $row->userid == $logger->id && $row->defaultsign == '1') || $row->is_default == '1' ? 'Selected' : ''; ?>><?php echo $row->title; ?></option>
@@ -115,7 +115,7 @@
                   $where = array('is_default' => 1);
                 }
                 $val = '1';
-                $ttbl = 'tbl_signature';
+                $ttbl = 'signatures';
                 $signData = $this->mm->getAllData9($where, $ttbl);
                 //$signData = $this->mm->getAllData3($col,$val,$ttbl);
                 ?>

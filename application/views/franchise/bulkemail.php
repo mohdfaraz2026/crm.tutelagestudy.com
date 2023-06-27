@@ -126,7 +126,7 @@ foreach ($alllead as $row1) {
                   <?php
                   $col = 'is_default';
                   $val = '1';
-                  $ttbl = 'tbl_signature';
+                  $ttbl = 'signatures';
                   $signData = $this->mm->getAllData3($col, $val, $ttbl);
                   ?>
                   <?php echo $signData->signature; ?>

@@ -1026,7 +1026,7 @@ class MasterModel extends CI_Model
     if ($query->num_rows() > 0) {
       $templt = $query->row();
       // $this->db->where('id', $templt->signature);
-      // $query2 = $this->db->get('tbl_signature');
+      // $query2 = $this->db->get('signatures');
       // if($query2->num_rows() > 0){
       // 	$sign = $query2->row();
       // }
@@ -1041,7 +1041,7 @@ class MasterModel extends CI_Model
     if ($query->num_rows() > 0) {
       $templt = $query->row();
       $this->db->where('id', $templt->signature);
-      $query2 = $this->db->get('tbl_signature');
+      $query2 = $this->db->get('signatures');
       if ($query2->num_rows() > 0) {
         $sign = $query2->row();
       }
@@ -1053,7 +1053,7 @@ class MasterModel extends CI_Model
   public function fetch_signature($sgid)
   {
     $this->db->where('id', $sgid);
-    $query = $this->db->get('tbl_signature');
+    $query = $this->db->get('signatures');
     if ($query->num_rows() > 0) {
       $signData = $query->row();
       $output = $signData->signature;
@@ -1101,7 +1101,7 @@ class MasterModel extends CI_Model
   public function fetchSign($signid)
   {
     $this->db->where('id', $signid);
-    $query = $this->db->get('tbl_signature');
+    $query = $this->db->get('signatures');
     if ($query->num_rows() > 0) {
       $templt = $query->row();
       $output = $templt->signature;

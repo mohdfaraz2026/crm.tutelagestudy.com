@@ -281,7 +281,7 @@ if (isset($_SESSION['apptrs_page_tab'])) {
                   <?php
                   $col = 'is_default';
                   $val = '1';
-                  $ttbl = 'tbl_signature';
+                  $ttbl = 'signatures';
                   $signData = $this->mm->getAllData3($col, $val, $ttbl);
                   ?>
                   <?php echo $signData->signature; ?>
@@ -297,8 +297,8 @@ if (isset($_SESSION['apptrs_page_tab'])) {
                   foreach ($mailTemplate as $row) {
                   ?>
                     <option value="<?php echo $row->sender_name; ?>|<?php echo $row->email; ?>" <?php if ($row->is_default == '1') {
-                                                                                                echo 'Selected';
-                                                                                              } ?>><?php echo $row->email; ?></option>
+                                                                                                  echo 'Selected';
+                                                                                                } ?>><?php echo $row->email; ?></option>
                   <?php } ?>
                 </select>
               </div>

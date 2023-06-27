@@ -1,6 +1,6 @@
 <?php
 $logger = $this->mm->getDataById($this->session->userdata('userid'), 'users');
-$sc = $this->mm->getCount(['userid' => $logger->id, 'defaultsign' => 1], 'tbl_signature');
+$sc = $this->mm->getCount(['userid' => $logger->id, 'defaultsign' => 1], 'signatures');
 $sec = $this->mm->getCount(['userid' => $logger->id, 'defaultaddrs' => 1], 'tbl_senderemail');
 if ($logger->role !== 'admin') {
   $aaa = array(
@@ -692,7 +692,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                     <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="signid" name="signid">
                       <option value="">Select Signature..</option>
                       <?php
-                      $sihnid = $this->mm->getAllData('tbl_signature');
+                      $sihnid = $this->mm->getAllData('signatures');
                       foreach ($sihnid as $row) {
                       ?>
                         <option value="<?php echo $row->id; ?>" <?php if ($logger->role == 'franchise') {
@@ -721,7 +721,7 @@ $invc_sd = $this->mm->getAllData3('std_id', $this->uri->segment(3), 'tbl_invoice
                       <?php
                       $col = 'is_default';
                       $val = '1';
-                      $ttbl = 'tbl_signature';
+                      $ttbl = 'signatures';
                       $signData = $this->mm->getAllData3($col, $val, $ttbl);
                       ?>
                       <?php echo $signData->signature; ?>

@@ -100,7 +100,7 @@
 	                                    <div style="font-size:14px;font-weight:normal;margin-top:0;margin-bottom:5px;">
 	                                      <div id="signDiv" class="signDiv">
 	                                        <?php
-                                          $sext = $this->mm->getCount(array('userid' => $this->session->userdata('userid'), 'defaultsign' => 1, 'status' => 1), 'tbl_signature');
+                                          $sext = $this->mm->getCount(array('userid' => $this->session->userdata('userid'), 'defaultsign' => 1, 'status' => 1), 'signatures');
                                           if ($sext == 1) {
                                             $col = 'defaultsign';
                                             $val = 1;
@@ -109,7 +109,7 @@
                                             $val = '1';
                                           }
 
-                                          $tbl = 'tbl_signature';
+                                          $tbl = 'signatures';
                                           $signData = $this->mm->getAllData3($col, $val, $tbl);
                                           ?>
 	                                        <?php echo $signData->signature; ?>
@@ -208,7 +208,7 @@
 	</main>
 	<div id="dsigndata" style="display:none">
 	  <?php
-    $sext = $this->mm->getCount(array('userid' => $this->session->userdata('userid'), 'defaultsign' => 1, 'status' => 1), 'tbl_signature');
+    $sext = $this->mm->getCount(array('userid' => $this->session->userdata('userid'), 'defaultsign' => 1, 'status' => 1), 'signatures');
     if ($sext == 1) {
       $col = 'defaultsign';
       $val = 1;
@@ -216,7 +216,7 @@
       $col = 'is_default';
       $val = '1';
     }
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $signData = $this->mm->getAllData3($col, $val, $tbl);
     echo $signData->signature;
     ?>

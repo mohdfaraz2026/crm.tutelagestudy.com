@@ -119,7 +119,7 @@
                   </div>
                   <?php
                   $where121 = array('is_default' => '0',);
-                  $tbl4 = 'tbl_signature';
+                  $tbl4 = 'signatures';
                   $extsign = $this->mm->getCount($where121, $tbl4);
                   ?>
                   <div class="form-group col-md-12">
@@ -237,7 +237,7 @@
                                           $val = '1';
                                         }
 
-                                        $tbl = 'tbl_signature';
+                                        $tbl = 'signatures';
                                         $signData = $this->mm->getAllData3($col, $val, $tbl);
                                         ?>
                                         <?php echo $signData->signature; ?>
@@ -328,7 +328,7 @@
   <?php
   $col = 'is_default';
   $val = '1';
-  $tbl = 'tbl_signature';
+  $tbl = 'signatures';
   $signData = $this->mm->getAllData3($col, $val, $tbl);
   echo $signData->signature;
   ?>

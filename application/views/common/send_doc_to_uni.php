@@ -16,16 +16,16 @@
                   <input type="hidden" id="std_id" name="std_id">
                   <input type="hidden" name="retpath" value="<?php echo $this->uri->uri_string(); ?>">
                   <div class="row">
-										<div class="form-group col-md-12 col-sm-12">
+                    <div class="form-group col-md-12 col-sm-12">
                       <label class="form-label sr-onl" for="university_id">University</label>
                       <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="university_id" name="university_id" required>
                         <option value="">Select..</option>
                         <?php
-													$uni = $this->mm->getAllData('universities');
-													foreach ($uni as $row) {
-												?>
+                        $uni = $this->mm->getAllData('universities');
+                        foreach ($uni as $row) {
+                        ?>
                           <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?></option>
-                        <?php }?>
+                        <?php } ?>
                       </select>
                     </div>
                     <div class="form-group col-md-6">
@@ -55,11 +55,11 @@
                       <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="signid" name="signid">
                         <option value="">Select..</option>
                         <?php
-													$sihnid = $this->mm->getAllData('tbl_signature');
-													foreach ($sihnid as $row) {
-												?>
+                        $sihnid = $this->mm->getAllData('signatures');
+                        foreach ($sihnid as $row) {
+                        ?>
                           <option value="<?php echo $row->id; ?>" <?php echo $row->is_default == '1' ? 'Selected' : ''; ?>><?php echo $row->title; ?></option>
-                        <?php }?>
+                        <?php } ?>
                       </select>
                     </div>
                   </div>
@@ -106,7 +106,6 @@
 </div>
 </div>
 <script>
-  
   CKEDITOR.replace("p");
 
   $(document).ready(function() {
@@ -168,6 +167,4 @@
       timeOut: '5000'
     });
   }
-
- 
 </script>

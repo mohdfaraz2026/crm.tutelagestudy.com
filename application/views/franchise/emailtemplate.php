@@ -156,7 +156,7 @@
                                             $val = '1';
                                           }
 
-                                          $tbl = 'tbl_signature';
+                                          $tbl = 'signatures';
                                           $signData = $this->mm->getAllData3($col, $val, $tbl);
                                           ?>
 	                                        <?php echo $signData->signature; ?>
@@ -250,7 +250,7 @@
 	  <?php
     $col = 'is_default';
     $val = '1';
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $signData = $this->mm->getAllData3($col, $val, $tbl);
     echo $signData->signature;
     ?>

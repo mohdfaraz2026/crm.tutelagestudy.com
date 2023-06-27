@@ -1601,7 +1601,7 @@ class Common extends CI_Controller
 
     $data['student'] = $this->mm->getUserDetails3(['id' => $std_id], 'tbl_users');
 
-    $signdet = $this->mm->getUserDetails3(['id' => $this->input->post('signid')], 'tbl_signature');
+    $signdet = $this->mm->getUserDetails3(['id' => $this->input->post('signid')], 'signatures');
 
     $data['bsc'] = array(
       'egreeting' => $egreeting,

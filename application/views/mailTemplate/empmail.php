@@ -57,7 +57,7 @@
                         <?php
                         $col = 'is_default';
                         $val = '1';
-                        $tbl = 'tbl_signature';
+                        $tbl = 'signatures';
                         $sign = $this->mm->getAllData3($col, $val, $tbl);
                         echo $sign->signature;
                         ?>

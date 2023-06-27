@@ -119,8 +119,8 @@
                         <input class="form-check-input" type="radio" id="greeting" name="greeting" value="first_name" onclick="showGreeting()" <?php if ($rec->greeting == 'first_name') {
                                                                                                                                                   echo 'checked';
                                                                                                                                                 } ?> <?php if ($this->uri->segment(3) == '') {
-                                                                                                                                                                                                            echo 'checked';
-                                                                                                                                                                                                          } ?>>
+                                                                                                                                                        echo 'checked';
+                                                                                                                                                      } ?>>
                         <span class="form-check-label">
                           First Name
                         </span>
@@ -241,7 +241,7 @@
                                           $val = '1';
                                         }
 
-                                        $tbl = 'tbl_signature';
+                                        $tbl = 'signatures';
                                         $signData = $this->mm->getAllData3($col, $val, $tbl);
                                         ?>
                                         <?php echo $signData->signature; ?>
@@ -332,7 +332,7 @@
   <?php
   $col = 'is_default';
   $val = '1';
-  $tbl = 'tbl_signature';
+  $tbl = 'signatures';
   $signData = $this->mm->getAllData3($col, $val, $tbl);
   echo $signData->signature;
   ?>

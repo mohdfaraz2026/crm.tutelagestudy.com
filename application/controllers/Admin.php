@@ -683,7 +683,7 @@ class Admin extends CI_Controller
     $tbl3 = 'tbl_courses';
     $data['courses'] = $this->mm->getAllData($tbl3);
     $where = array('is_default' => '0');
-    $tbl4 = 'tbl_signature';
+    $tbl4 = 'signatures';
     $data['signature'] = $this->mm->getAllData7($where, $tbl4);
     $tbl = 'mail_templates';
     $data['template'] = $this->mm->getAllData($tbl);
@@ -708,7 +708,7 @@ class Admin extends CI_Controller
     if ($this->input->post('stype') == 'yes') {
       $col = 'is_default';
       $val = '1';
-      $tbl = 'tbl_signature';
+      $tbl = 'signatures';
       $sign = $this->mm->getAllData3($col, $val, $tbl);
       $signature = $sign->id;
     } else {
@@ -740,7 +740,7 @@ class Admin extends CI_Controller
     if ($this->input->post('stype') == 'yes') {
       $col = 'is_default';
       $val = '1';
-      $tbl2 = 'tbl_signature';
+      $tbl2 = 'signatures';
       $sign = $this->mm->getAllData3($col, $val, $tbl2);
       $signature = $sign->id;
     } else {
@@ -911,7 +911,7 @@ class Admin extends CI_Controller
   }
   public function EmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $data['emailsignature'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -923,7 +923,7 @@ class Admin extends CI_Controller
   }
   public function addEmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $arr = array(
       'title' => $this->input->post('title'),
       'signature' => $this->input->post('signature'),
@@ -958,7 +958,7 @@ class Admin extends CI_Controller
   }
   public function updateEmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $arr = array(
       'title' => $this->input->post('title'),
       'signature' => $this->input->post('signature'),
@@ -993,7 +993,7 @@ class Admin extends CI_Controller
   }
   public function deleteEmailSignature()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -1067,7 +1067,7 @@ class Admin extends CI_Controller
 
   public function SetDefaultSign()
   {
-    $tbl = 'tbl_signature';
+    $tbl = 'signatures';
     $arr = array(
       'is_default' => '0',
     );
