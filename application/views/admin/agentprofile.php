@@ -1289,6 +1289,11 @@
     });
   });
 </script>
+<?php
+$myvalue = $agent->name;
+$arr = explode(" ", trim($myvalue));
+echo $arr[0];
+?>
 <script>
   $(document).ready(function() {
     $('#sg').change(function() {
@@ -1305,12 +1310,8 @@
             $('#grtDiv2').show();
             //$('#grtDiv').html(data);
             if (data == 'first_name') {
-              $('#egreetingName1').html('<?php $myvalue = $agent->name;
-                                          $arr = explode(" ", trim($myvalue));
-                                          echo $arr[0]; ?>');
-              $("#greetname").val('<?php $myvalue = $agent->name;
-                                    $arr = explode(" ", trim($myvalue));
-                                    echo $arr[0]; ?>');
+              $('#egreetingName1').html('<?php echo $arr[0]; ?>');
+              $("#greetname").val('<?php echo $arr[0]; ?>');
               //$('#egreetingName2').hide();
             } else if (data == 'full_name') {
               $('#egreetingName1').html('<?php echo $agent->name; ?>');

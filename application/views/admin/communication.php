@@ -1318,6 +1318,9 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
     });
   });
 </script>
+<?php $myvalue = $student->name;
+$arr = explode(" ", trim($myvalue));
+echo $arr[0]; ?>
 <script>
   $(document).ready(function() {
     $('#sg').change(function() {
@@ -1334,12 +1337,8 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
             $('#grtDiv2').show();
             //$('#grtDiv').html(data);
             if (data == 'first_name') {
-              $('#egreetingName1').html('<?php $myvalue = $student->name;
-                                          $arr = explode(" ", trim($myvalue));
-                                          echo $arr[0]; ?>');
-              $("#greetname").val('<?php $myvalue = $student->name;
-                                    $arr = explode(" ", trim($myvalue));
-                                    echo $arr[0]; ?>');
+              $('#egreetingName1').html('<?php echo $arr[0]; ?>');
+              $("#greetname").val('<?php echo $arr[0]; ?>');
               //$('#egreetingName2').hide();
             } else if (data == 'full_name') {
               $('#egreetingName1').html('<?php echo $student->name; ?>');

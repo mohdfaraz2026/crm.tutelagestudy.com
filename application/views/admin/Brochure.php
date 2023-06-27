@@ -50,7 +50,7 @@
 		          <div class="col-md-12">
 		            <div class="card">
 		              <div class="card-header" style="background-color:#fff">
-		                <h5 style="display:inline-block;font-size:20px;color:#990100" class="card-title">
+		                <h5 style="font-size:20px;color:#990100" class="card-title">
 		                  <?php
                       $tbl = 'tbl_universities';
                       $uni = $this->mm->getDataById($this->uri->segment(3), $tbl);
@@ -63,10 +63,11 @@
 		          <div class="col-md-12 col-sm-12">
 		            <div class="card">
 		              <div class="card-header" style="background-color:#fff">
-		                <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"><?php
-                                                                                                      echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add';
-                                                                                                      ?> Brochure</h5>
-		                <div style="display:inline-block;float:right;" class="mb-3">
+		                <h5 style="font-size:20px;color:#cd2122" class="card-title">
+		                  <?php
+                      echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add';
+                      ?> Brochure</h5>
+		                <div style="float:right;" class="mb-3">
 
 		                  <button style="display:none;" id="show" data-toggle="tooltip" class="btn btn-outline-danger btn-sm plus" title="Maximize"><i class="align-middle" data-feather="maximize"></i></button>
 		                  <button id="hide" data-toggle="tooltip" class="btn btn-outline-danger btn-sm minus" title="Minimize"><i class="align-middle" data-feather="minimize"></i></button>
@@ -92,10 +93,10 @@
 		                          <option value="<?php echo $row->id; ?>" <?php if ($row->id == $this->uri->segment(3)) {
                                                                         echo 'Selected';
                                                                       } ?><?php if ($this->uri->segment(3) == 'update') {
-                                                                                                                                      if ($row->id == $rec->uid) {
-                                                                                                                                        echo "selected";
-                                                                                                                                      }
-                                                                                                                                    } ?>><?php echo ucwords($row->name); ?></option>
+                                                                            if ($row->id == $rec->uid) {
+                                                                              echo "selected";
+                                                                            }
+                                                                          } ?>><?php echo ucwords($row->name); ?></option>
 		                        <?php } ?>
 		                      </select>
 		                    </div>
@@ -128,7 +129,7 @@
 		          <div class="col-md-12 col-sm-12">
 		            <div class="card">
 		              <div class="card-header">
-		                <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"> Brochure</h5>
+		                <h5 style="font-size:20px;color:#cd2122" class="card-title"> Brochure</h5>
 
 		              </div>
 		              <div class="card-body">
