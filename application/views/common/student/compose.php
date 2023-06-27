@@ -39,7 +39,7 @@
           <select class="form-control select2" data-toggle="select2" id="prog_id" name="prog_id">
             <option value="">Select..</option>
             <?php
-            $mailTemplate = $this->mm->getAllData('tbl_template');
+            $mailTemplate = $this->mm->getAllData('mail_templates');
             foreach ($mailTemplate as $row) {
             ?>
               <option value="<?php echo $row->id; ?>"><?php echo $row->program; ?></option>

@@ -646,7 +646,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
                 <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="sg" name="sg">
                   <option value="">Select Template..</option>
                   <?php
-                  $mailTemplate = $this->mm->getAllData('tbl_template');
+                  $mailTemplate = $this->mm->getAllData('mail_templates');
                   foreach ($mailTemplate as $row) {
                   ?>
                     <option value="<?php echo $row->program; ?>"><?php echo $row->program; ?></option>

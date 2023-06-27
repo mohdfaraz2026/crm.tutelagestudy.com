@@ -73,14 +73,14 @@
                       <?php
                       foreach ($courses as $row) {
                         $wp = array('program' => $row->coursename);
-                        $tblp = 'tbl_template';
+                        $tblp = 'mail_templates';
                         $pcount = $this->mm->getCount($wp, $tblp);
                       ?>
                         <option value="<?php echo $row->coursename; ?>" <?php if ($rec->program == $row->coursename) {
                                                                           echo 'Selected';
                                                                         } ?><?php if ($pcount > 0) {
-                                                                                                                                      echo 'disabled';
-                                                                                                                                    } ?>><?php echo $row->coursename; ?></option>
+                                                                              echo 'disabled';
+                                                                            } ?>><?php echo $row->coursename; ?></option>
                       <?php } ?>
                     </select>
                   </div>
@@ -96,8 +96,8 @@
                         <input class="form-check-input" type="radio" id="greeting" name="greeting" value="first_name" onclick="showGreeting()" <?php if ($rec->greeting == 'first_name') {
                                                                                                                                                   echo 'checked';
                                                                                                                                                 } ?> <?php if ($this->uri->segment(3) == '') {
-                                                                                                                                                                                                            echo 'checked';
-                                                                                                                                                                                                          } ?>>
+                                                                                                                                                        echo 'checked';
+                                                                                                                                                      } ?>>
                         <span class="form-check-label">
                           First Name
                         </span>

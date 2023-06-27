@@ -685,7 +685,7 @@ class Admin extends CI_Controller
     $where = array('is_default' => '0');
     $tbl4 = 'tbl_signature';
     $data['signature'] = $this->mm->getAllData7($where, $tbl4);
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $data['template'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -721,7 +721,7 @@ class Admin extends CI_Controller
       'signature' => $signature,
       'created_on' => date('Y-m-d H:i:s'),
     );
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
     redirect(base_url() . 'Admin/EmailTemplate/');
@@ -746,7 +746,7 @@ class Admin extends CI_Controller
     } else {
       $signature = $this->input->post('signature');
     }
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $arr = array(
       'program' => $program,
       'greeting' => $this->input->post('greeting'),
@@ -759,7 +759,7 @@ class Admin extends CI_Controller
   }
   public function deleteEmailTemplate()
   {
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');

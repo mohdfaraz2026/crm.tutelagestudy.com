@@ -98,7 +98,7 @@ foreach ($alllead as $row1) {
                 <select class="form-control mb-2 mr-sm-2 select2" data-toggle="select2" id="sg" name="sg">
                   <option value="">Select Template..</option>
                   <?php
-                  $mailTemplate = $this->mm->getAllData('tbl_template');
+                  $mailTemplate = $this->mm->getAllData('mail_templates');
                   foreach ($mailTemplate as $row) {
                   ?>
                     <option value="<?php echo $row->program; ?>"><?php echo $row->program; ?></option>
@@ -144,8 +144,8 @@ foreach ($alllead as $row1) {
                   foreach ($mailTemplate as $row) {
                   ?>
                     <option value="<?php echo $row->email; ?>" <?php if ($row->is_default == '1') {
-                                                                echo 'Selected';
-                                                              } ?>><?php echo $row->email; ?></option>
+                                                                  echo 'Selected';
+                                                                } ?>><?php echo $row->email; ?></option>
                   <?php } ?>
                 </select>
               </div>
@@ -253,6 +253,9 @@ foreach ($alllead as $row1) {
   </div>
 </div>
 <!-- END  modal -->
+<?php $myvalue = $student->name;
+$arr = explode(" ", trim($myvalue));
+echo $arr[0]; ?>
 <script>
   function par1f1() {
     $('.edtp1').hide();
@@ -309,12 +312,8 @@ foreach ($alllead as $row1) {
             $('#grtDiv2').show();
             //$('#grtDiv').html(data);
             if (data == 'first_name') {
-              $('#egreetingName1').html('<?php $myvalue = $student->name;
-                                          $arr = explode(" ", trim($myvalue));
-                                          echo $arr[0]; ?>');
-              $("#greetname").val('<?php $myvalue = $student->name;
-                                    $arr = explode(" ", trim($myvalue));
-                                    echo $arr[0]; ?>');
+              $('#egreetingName1').html('<?php echo $arr[0]; ?>');
+              $("#greetname").val('<?php echo $arr[0]; ?>');
               //$('#egreetingName2').hide();
             } else if (data == 'full_name') {
               $('#egreetingName1').html('<?php echo $student->name; ?>');

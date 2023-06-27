@@ -72,7 +72,7 @@
               <select class="form-control select2" data-toggle="select2" id="prog_id" name="prog_id">
                 <option value="">Select..</option>
                 <?php
-                $tmp = $this->mm->getAllData7(array('type' => 'type2', 'status' => '1'), 'tbl_template');
+                $tmp = $this->mm->getAllData7(array('type' => 'type2', 'status' => '1'), 'mail_templates');
                 foreach ($tmp as $row) {
                   $ur = $this->mm->getDataById($row->userid, 'tbl_admin');
                 ?>

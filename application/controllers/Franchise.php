@@ -1358,7 +1358,7 @@ class Franchise extends CI_Controller
   }
   public function EmailTemplate()
   {
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $data['template'] = $this->mm->getAllData7(array('type' => 'type1'), $tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1370,7 +1370,7 @@ class Franchise extends CI_Controller
   public function addEmailTemplate()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $text = $this->mm->getCount(array('prog_id' => $this->input->post('prog_id')), $tbl);
     $arr = array(
       'prog_id' => $this->input->post('prog_id'),
@@ -1394,7 +1394,7 @@ class Franchise extends CI_Controller
   }
   public function updateEmailTemplate()
   {
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $arr = array(
       'template' => $this->input->post('template'),
       'updated_on' => date('Y-m-d H:i:s')
@@ -1405,7 +1405,7 @@ class Franchise extends CI_Controller
   }
   public function EmailTemplate2()
   {
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $data['template'] = $this->mm->getAllData7(array('type' => 'type2', 'userid' => $this->session->userdata('userid')), $tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -1417,7 +1417,7 @@ class Franchise extends CI_Controller
   public function addEmailTemplate2()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $userid = $this->session->userdata('userid');
     $prog_id = $this->slugify3($this->input->post('name')) . '-' . $userid;
     $text = $this->mm->getCount(array('prog_id' => $prog_id, 'userid' => $userid), $tbl);
@@ -1440,7 +1440,7 @@ class Franchise extends CI_Controller
   }
   public function updateEmailTemplate2()
   {
-    $tbl = 'tbl_template';
+    $tbl = 'mail_templates';
     $arr = array(
       'name' => $this->input->post('name'),
       'template' => $this->input->post('template'),

@@ -223,7 +223,7 @@
 	</div>
 	<script>
 	  function DeleteAjax(id) {
-	    var tbl = 'tbl_template';
+	    var tbl = 'mail_templates';
 	    if (id != '') {
 	      $.ajax({
 	        url: "<?php echo base_url(); ?>Franchise/deleteAjax",
