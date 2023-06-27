@@ -143,7 +143,7 @@ $qs = http_build_query($url_arr);
                 }
 
                 foreach ($sl as $row) {
-                  $std = $this->mm->getDataById($row->std_id, 'tbl_users');
+                  $std = $this->mm->getDataById($row->std_id, 'leads');
                   $user = $this->mm->getDataById($row->userid, 'users');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">

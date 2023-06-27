@@ -45,7 +45,7 @@ if (isset($_SESSION['cl_leadtype'])) {
                     <?php
                     $order = array('intrested_course' => 'ASC',);
                     $where = array('intrested_course !=' => '',);
-                    $tbl = 'tbl_users';
+                    $tbl = 'leads';
                     $groupby = 'intrested_course';
                     $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                     foreach ($program as $row) {
@@ -62,7 +62,7 @@ if (isset($_SESSION['cl_leadtype'])) {
                     <?php
                     $order = array('country' => 'ASC',);
                     $where = array('country !=' => '',);
-                    $tbl = 'tbl_users';
+                    $tbl = 'leads';
                     $groupby = 'country';
                     $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                     foreach ($program as $row) {
@@ -79,7 +79,7 @@ if (isset($_SESSION['cl_leadtype'])) {
                     <?php
                     $order = array('state' => 'ASC',);
                     $where = array('state !=' => '',);
-                    $tbl = 'tbl_users';
+                    $tbl = 'leads';
                     $groupby = 'state';
                     $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                     foreach ($program as $row) {
@@ -124,7 +124,7 @@ if (isset($_SESSION['cl_leadtype'])) {
           $room = implode(",", $room_id);
           $ids = explode(",", $room);
           //print_r($ids);//die();
-          $tbl2d = 'tbl_users';
+          $tbl2d = 'leads';
           if (isset($_SESSION['cl_program'])) {
             $wc['intrested_course'] = $_SESSION['cl_program'];
           }
@@ -164,7 +164,7 @@ if (isset($_SESSION['cl_leadtype'])) {
           $room = implode(",", $room_id);
           $ids = explode(",", $room);
           //print_r($ids);//die();
-          $tbl2d = 'tbl_users';
+          $tbl2d = 'leads';
           if (isset($_SESSION['cl_program'])) {
             $wc['intrested_course'] = $_SESSION['cl_program'];
           }
@@ -260,7 +260,7 @@ if (isset($_SESSION['cl_leadtype'])) {
           if (isset($_SESSION['cl_country'])) {
             $wd['country'] = $_SESSION['cl_country'];
           }
-          $tbl = 'tbl_users';
+          $tbl = 'leads';
 
           if (isset($_SESSION['limit_per_page'])) {
             $limit_per_page = $_SESSION['limit_per_page'];

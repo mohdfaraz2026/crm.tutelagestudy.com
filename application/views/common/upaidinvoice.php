@@ -1,7 +1,7 @@
 <?php
 $std_id = $this->uri->segment(3);
 $singdet = $this->mm->getUserDetails3(array('std_id' => $std_id), 'tbl_invoicelist');
-$std = $this->mm->getUserDetails3(array('id' => $std_id), 'tbl_users');
+$std = $this->mm->getUserDetails3(array('id' => $std_id), 'leads');
 $invfd = $this->mm->getAllData7(['std_id' => $std_id], 'tbl_invoicelist');
 ?>
 <!DOCTYPE html>

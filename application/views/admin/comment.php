@@ -50,7 +50,7 @@
                 $tbl = 'lead_followups';
                 $sl = $this->mm->getAllData($tbl);
                 foreach ($sl as $row) {
-                  $tblu = 'tbl_users';
+                  $tblu = 'leads';
                   $std = $this->mm->getDataById($row->std_id, $tblu);
                 ?>
                   <tr>

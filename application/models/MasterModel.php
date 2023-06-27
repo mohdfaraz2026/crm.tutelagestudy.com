@@ -21,7 +21,7 @@ class MasterModel extends CI_Model
   {
     $this->db->limit('100');
     $this->db->where_in('id', $ids);
-    $query = $this->db->get('tbl_users');
+    $query = $this->db->get('leads');
     return $query->result();
   }
   public function getStdLeadSts($lsp, $limit)
@@ -180,7 +180,7 @@ class MasterModel extends CI_Model
     }
     $this->db->limit($limit, $start);
     $this->db->select("id,created_on");
-    $this->db->from('tbl_users');
+    $this->db->from('leads');
     $query = $this->db->get();
     return $query->result();
   }
@@ -570,7 +570,7 @@ class MasterModel extends CI_Model
   public function getAllData8($ids)
   {
     $this->db->select("*");
-    $this->db->from('tbl_users');
+    $this->db->from('leads');
     $this->db->where_not_in('id', $ids);
     $query = $this->db->get();
     return $query->result();
@@ -948,7 +948,7 @@ class MasterModel extends CI_Model
   public function checkEmailAvailability($sgid)
   {
     $this->db->where('email', $sgid);
-    $query = $this->db->get('tbl_users');
+    $query = $this->db->get('leads');
     if ($query->num_rows() > 0) {
       $output = "<div class='ttp'><span class='tooltiptext'>This Email already exist.</span></div><div class='input-field s12'><input name='email' id='email' required type='email' class='validate' placeholder='" . $sgid . "' onBlur='checkemailAvailability()'><span style='color:red'> Email Already Exist .</span></div>";
     } else {
@@ -959,7 +959,7 @@ class MasterModel extends CI_Model
   public function checkMobileAvailability($sgid)
   {
     $this->db->where('mobile', $sgid);
-    $query = $this->db->get('tbl_users');
+    $query = $this->db->get('leads');
     if ($query->num_rows() > 0) {
       $output = "<div class='ttp'><span class='tooltiptext'>This Contact no already exist.</span></div><div class='input-field s12'><input name='mobile' id='mobile' required type='number' class='validate' placeholder='" . $sgid . "' onBlur='checkMobileAvailability()'><span style='color:red'> Mobile Already Exist .</span></div>";
     } else {
@@ -970,7 +970,7 @@ class MasterModel extends CI_Model
   public function checkEmailAvailability2($sgid)
   {
     $this->db->where('email', $sgid);
-    $query = $this->db->get('tbl_users');
+    $query = $this->db->get('leads');
     if ($query->num_rows() > 0) {
       $output = "<div class='ttp'><span class='tooltiptext'>This Email already exist.</span></div><div class='input-field s12'><input name='email' id='riemail' required type='email' class='validate' placeholder='" . $sgid . "' onBlur='checkemailAvailability2()'><span style='color:red'> Email Already Exist .</span></div>";
     } else {
@@ -981,7 +981,7 @@ class MasterModel extends CI_Model
   public function checkMobileAvailability2($sgid)
   {
     $this->db->where('mobile', $sgid);
-    $query = $this->db->get('tbl_users');
+    $query = $this->db->get('leads');
     if ($query->num_rows() > 0) {
       $output = "<div class='ttp'><span class='tooltiptext'>This Contact no already exist.</span></div><div class='input-field s12'><input name='mobile' id='rimobile' required type='number' class='validate' placeholder='" . $sgid . "' onBlur='checkMobileAvailability2()'><span style='color:red'> Mobile Already Exist .</span></div>";
     } else {
@@ -993,7 +993,7 @@ class MasterModel extends CI_Model
   public function validateLogin($username, $password)
   {
     $this->db->select('*');
-    $this->db->from('tbl_users');
+    $this->db->from('leads');
     $this->db->where('email', $username);
     $this->db->where('password', $password);
     $res = $this->db->get();
@@ -1063,7 +1063,7 @@ class MasterModel extends CI_Model
 
   public function insert($data)
   {
-    $this->db->insert_batch('tbl_users', $data);
+    $this->db->insert_batch('leads', $data);
   }
   public function flagList($std_id)
   {
@@ -1351,13 +1351,13 @@ class MasterModel extends CI_Model
   {
     $this->db->select('*');
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
     foreach ($whr as $key => $value) {
       $this->db->where('asigned_leads.' . $key, $value);
     }
     foreach ($wc as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
 
     $query = $this->db->get();
@@ -1371,18 +1371,18 @@ class MasterModel extends CI_Model
   {
     $this->db->limit($limit, $start);
 
-    $this->db->select('tbl_users.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
+    $this->db->select('leads.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
     foreach ($whr as $key => $value) {
       $this->db->where('asigned_leads.' . $key, $value);
     }
     foreach ($wd as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
 
-    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->order_by('leads.' . $oc, $ov);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
@@ -1394,14 +1394,14 @@ class MasterModel extends CI_Model
   {
     $this->db->select('*');
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
     foreach ($whr as $key => $value) {
       $this->db->where('asigned_leads.' . $key, $value);
     }
 
     $this->db->where($wc);
-    $this->db->where('tbl_users.lead_type !=', 'trash');
+    $this->db->where('leads.lead_type !=', 'trash');
 
 
     $query = $this->db->get();
@@ -1415,17 +1415,17 @@ class MasterModel extends CI_Model
   {
     $this->db->limit($limit, $start);
 
-    $this->db->select('tbl_users.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
+    $this->db->select('leads.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
     foreach ($whr as $key => $value) {
       $this->db->where('asigned_leads.' . $key, $value);
     }
     $this->db->where($wd);
-    $this->db->where('tbl_users.lead_type !=', 'trash');
+    $this->db->where('leads.lead_type !=', 'trash');
 
-    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->order_by('leads.' . $oc, $ov);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
@@ -1438,11 +1438,11 @@ class MasterModel extends CI_Model
   {
     $this->db->select('*');
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
     $this->db->where('asigned_leads.clr_id', $user_id);
 
-    $this->db->where('tbl_users.followup_date', $today);
+    $this->db->where('leads.followup_date', $today);
 
 
     $query = $this->db->get();
@@ -1457,22 +1457,22 @@ class MasterModel extends CI_Model
     $response = array();
     $this->db->select('name,father,mother,email,mobile,city,state,country,intrested_course,event,lead_type', 'lead_status', 'lead_sub_status');
     $this->db->where($whr);
-    $q = $this->db->get('tbl_users');
+    $q = $this->db->get('leads');
     $response = $q->result_array();
     return $response;
   }
 
   public function getLeadsByCondition($oc, $ov, $limit, $start, $wd, $clr_id = null)
   {
-    $this->db->select('tbl_users.*');
-    $this->db->from('tbl_users');
+    $this->db->select('leads.*');
+    $this->db->from('leads');
     if ($clr_id != null) {
-      $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+      $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
       $this->db->where('asigned_leads.clr_id', $clr_id);
     }
-    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->order_by('leads.' . $oc, $ov);
     foreach ($wd as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
     $this->db->limit($limit, $start);
     $query = $this->db->get();
@@ -1484,14 +1484,14 @@ class MasterModel extends CI_Model
   }
   public function CountLeadsByCondition($wd, $clr_id = null)
   {
-    $this->db->select('tbl_users.*');
-    $this->db->from('tbl_users');
+    $this->db->select('leads.*');
+    $this->db->from('leads');
     if ($clr_id != null) {
-      $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+      $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
       $this->db->where('asigned_leads.clr_id', $clr_id);
     }
     foreach ($wd as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
@@ -1502,15 +1502,15 @@ class MasterModel extends CI_Model
   }
   public function getLeadsBySearch($oc, $ov, $limit, $start, $department_id, $key)
   {
-    $this->db->select('tbl_users.*');
-    $this->db->from('tbl_users');
-    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
-    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->select('leads.*');
+    $this->db->from('leads');
+    $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
+    $this->db->order_by('leads.' . $oc, $ov);
     $this->db->where('lead_types.department_id', $department_id);
-    $this->db->like('tbl_users.name', $key);
-    $this->db->or_like('tbl_users.email', $key);
-    $this->db->or_like('tbl_users.mobile', $key);
-    $this->db->or_like('tbl_users.id', $key);
+    $this->db->like('leads.name', $key);
+    $this->db->or_like('leads.email', $key);
+    $this->db->or_like('leads.mobile', $key);
+    $this->db->or_like('leads.id', $key);
     $this->db->limit($limit, $start);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
@@ -1521,14 +1521,14 @@ class MasterModel extends CI_Model
   }
   public function CountLeadsBySearch($department_id, $key)
   {
-    $this->db->select('tbl_users.*');
-    $this->db->from('tbl_users');
-    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
+    $this->db->select('leads.*');
+    $this->db->from('leads');
+    $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->where('lead_types.department_id', $department_id);
-    $this->db->like('tbl_users.name', $key);
-    $this->db->or_like('tbl_users.email', $key);
-    $this->db->or_like('tbl_users.mobile', $key);
-    $this->db->or_like('tbl_users.id', $key);
+    $this->db->like('leads.name', $key);
+    $this->db->or_like('leads.email', $key);
+    $this->db->or_like('leads.mobile', $key);
+    $this->db->or_like('leads.id', $key);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->num_rows();
@@ -1568,14 +1568,14 @@ class MasterModel extends CI_Model
 
   public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
   {
-    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
-    $this->db->from('tbl_users');
-    $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
-    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = tbl_users.lead_follow_status', 'left');
-    $this->db->order_by('tbl_users.' . $oc, $ov);
+    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
+    $this->db->order_by('leads.' . $oc, $ov);
     $this->db->where('asigned_leads.clr_id', $staff_id);
     foreach ($wd as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
     $this->db->limit($limit, $start);
     //$this->db->group_by('asigned_leads.std_id');
@@ -1602,21 +1602,21 @@ class MasterModel extends CI_Model
   }
   public function getStaffLeadsByCondition__new($oc, $ov, $limit, $start, $wd, $staff_id)
   {
-    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_on as lf_created_at,users.name as counsellor_name');
-    $this->db->from('tbl_users');
-    $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_on as lf_created_at,users.name as counsellor_name');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
 
-    $this->db->join('lead_followups', 'lead_followups.std_id = tbl_users.id')->order_by('lead_followups.id', 'DESC');
+    $this->db->join('lead_followups', 'lead_followups.std_id = leads.id')->order_by('lead_followups.id', 'DESC');
 
 
     $this->db->join('users', 'users.id = lead_followups.userid');
     $this->db->where('asigned_leads.clr_id', $staff_id);
 
     //$this->db->order_by('lead_followups.id', 'DESC');
-    $this->db->order_by('tbl_users.' . $oc, $ov);
-    $this->db->group_by('tbl_users.id');
+    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->group_by('leads.id');
     foreach ($wd as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
     $this->db->limit($limit, $start);
     //$this->db->group_by('asigned_leads.std_id');
@@ -1629,13 +1629,13 @@ class MasterModel extends CI_Model
   }
   public function CountStaffLeadsByCondition($wd, $staff_id)
   {
-    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
-    $this->db->from('tbl_users');
-    $this->db->join('asigned_leads', 'asigned_leads.std_id = tbl_users.id');
+    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
     $this->db->where('asigned_leads.clr_id', $staff_id);
 
     foreach ($wd as $key => $value) {
-      $this->db->where('tbl_users.' . $key, $value);
+      $this->db->where('leads.' . $key, $value);
     }
     //$this->db->group_by('asigned_leads.std_id');
     $query = $this->db->get();
@@ -1647,17 +1647,17 @@ class MasterModel extends CI_Model
   }
   public function getStaffLeadsBySearch($oc, $ov, $limit, $start, $department_id, $key, $staff_id)
   {
-    $this->db->select('tbl_users.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
-    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
+    $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->where('lead_types.department_id', $department_id);
     $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
-    $this->db->order_by('tbl_users.' . $oc, $ov);
-    // $this->db->like('tbl_users.name', $key);
-    // $this->db->or_like('tbl_users.email', $key);
-    // $this->db->or_like('tbl_users.mobile', $key);
-    // $this->db->or_like('tbl_users.id', $key);
+    $this->db->order_by('leads.' . $oc, $ov);
+    // $this->db->like('leads.name', $key);
+    // $this->db->or_like('leads.email', $key);
+    // $this->db->or_like('leads.mobile', $key);
+    // $this->db->or_like('leads.id', $key);
     $this->db->limit($limit, $start);
     $this->db->group_by('asigned_leads.std_id');
     $this->db->where('asigned_leads.clr_id', $staff_id);
@@ -1671,15 +1671,15 @@ class MasterModel extends CI_Model
   public function CountStaffLeadsBySearch($department_id, $key, $staff_id)
   {
     $this->db->from('asigned_leads');
-    $this->db->join('tbl_users', 'asigned_leads.std_id = tbl_users.id');
-    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
+    $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->where('asigned_leads.clr_id', $staff_id);
     $this->db->where('lead_types.department_id', $department_id);
     $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
-    // $this->db->like('tbl_users.name', $key);
-    // $this->db->or_like('tbl_users.email', $key);
-    // $this->db->or_like('tbl_users.mobile', $key);
-    // $this->db->or_like('tbl_users.id', $key);
+    // $this->db->like('leads.name', $key);
+    // $this->db->or_like('leads.email', $key);
+    // $this->db->or_like('leads.mobile', $key);
+    // $this->db->or_like('leads.id', $key);
     $this->db->group_by('asigned_leads.std_id');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
@@ -1692,7 +1692,7 @@ class MasterModel extends CI_Model
   public function getLead($where)
   {
     $this->db->where($where);
-    $this->db->from('tbl_users');
+    $this->db->from('leads');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
@@ -1731,10 +1731,10 @@ class MasterModel extends CI_Model
   }
   public function getLtFromLeads()
   {
-    $this->db->select('tbl_users.lead_type,lead_types.id,,lead_types.title,lead_types.slug');
-    $this->db->from('tbl_users');
-    $this->db->join('lead_types', 'lead_types.slug = tbl_users.lead_type');
-    $this->db->group_by('tbl_users.lead_type');
+    $this->db->select('leads.lead_type,lead_types.id,,lead_types.title,lead_types.slug');
+    $this->db->from('leads');
+    $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
+    $this->db->group_by('leads.lead_type');
     //$this->db->where('lead_types.status', '1');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {

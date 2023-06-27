@@ -141,7 +141,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                 }
                 $wd['lead_type'] = $this->uri->segment(3);
               }
-              $tbl = 'tbl_users';
+              $tbl = 'leads';
               $oc = $lead_oc;
               $ov = $lead_ov;
               $page = is_numeric($page_number) ? ($page_number - 1) : 0;
@@ -317,7 +317,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                                 <?php
                                 if ($row->mobile != '') {
                                   $wcmed = ['mobile' => $row->mobile];
-                                  $cmed = $this->mm->getCount($wcmed, 'tbl_users');
+                                  $cmed = $this->mm->getCount($wcmed, 'leads');
                                   if ($cmed > 1) {
                                 ?>
                                     <span class="badge badge-danger">Dup</span>
@@ -331,7 +331,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                                 <?php
                                 if ($row->email != '') {
                                   $wceed = array('email' => $row->email);
-                                  $ceed = $this->mm->getCount($wceed, 'tbl_users');
+                                  $ceed = $this->mm->getCount($wceed, 'leads');
                                   if ($ceed > 1) {
                                 ?>
                                     <span class="badge badge-danger">Dup</span>
@@ -725,7 +725,7 @@ $this->load->view('common/view-app-notes');
   function moveToBritannica() {
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -749,7 +749,7 @@ $this->load->view('common/view-app-notes');
   function moveToCoaching() {
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -775,7 +775,7 @@ $this->load->view('common/view-app-notes');
     //alert(users_arr + ' , ' + col + ' , ' + val);
     var deleteConfirm = true;
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       $.ajax({
         url: '<?= base_url() ?>/Admin/ajaxBulkUpdate',
         type: 'post',
@@ -818,7 +818,7 @@ $this->load->view('common/view-app-notes');
     //$("#loaderIcon").show();
     var id = id;
     var val = $('#' + col + 'f' + id).val();
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     //if (val != '' || col == 'c_code' || col == 'city' || col == 'state') {
     $.ajax({
       url: "<?php echo base_url(); ?>Common/updateField",
@@ -911,7 +911,7 @@ $this->load->view('common/view-app-notes');
 
   function ajaxMoveLead(col, val) {
     //alert(id+' '+val);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     var id = moveToModelId;
     //alert(id+' '+col+' '+val);
     if (id != '') {
@@ -952,7 +952,7 @@ $this->load->view('common/view-app-notes');
       var deleteConfirm = true;
     }
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -1037,7 +1037,7 @@ $this->load->view('common/view-app-notes');
 
   function ajaxMarkAsCall(id, col, val) {
     //alert(id+' '+val);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     if (id != '') {
       $.ajax({
         url: "<?php echo base_url(); ?>Admin/ajaxUpdate",

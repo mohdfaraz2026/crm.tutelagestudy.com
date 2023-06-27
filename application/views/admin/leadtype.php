@@ -96,7 +96,7 @@
                 <?php
                 $i = 1;
                 foreach ($leadtype as $row) {
-                  $tbl2d = 'tbl_users';
+                  $tbl2d = 'leads';
                   $where = array('lead_type' => $row->slug);
                   $numoflead = $this->mm->getCount($where, $tbl2d);
                   $department = $this->mm->getDataById($row->department_id, 'lead_departments');

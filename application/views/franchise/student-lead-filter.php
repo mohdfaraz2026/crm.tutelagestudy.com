@@ -1,5 +1,5 @@
 <?php
-$tbl = 'tbl_users';
+$tbl = 'leads';
 if (isset($_SESSION['af'])) {
   $af = $_SESSION['af'];
 } else {

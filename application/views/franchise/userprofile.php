@@ -13,7 +13,7 @@ if ($logger->role == 'franchise') {
 
 $col1 = 'id';
 $val1 = $this->uri->segment(3);
-$tbl1 = 'tbl_users';
+$tbl1 = 'leads';
 $student = $this->mm->getAllData3($col1, $val1, $tbl1);
 
 if (isset($_SESSION['emp_page_tab'])) {
@@ -74,7 +74,7 @@ if (isset($_SESSION['emp_page_tab'])) {
           $whr = array('clr_id' => $this->session->userdata('userid'));
           $alexl = $this->mm->getAllData7($whr, 'asigned_leads');
           foreach ($alexl as $alexl) {
-            $ud = $this->mm->getDataById($alexl->std_id, 'tbl_users')
+            $ud = $this->mm->getDataById($alexl->std_id, 'leads')
           ?>
             <div class="list-group" style="font-weight:bold;color:#fff!important">
               <a href="<?php echo base_url($this->uri->segment(1) . '/user/' . $alexl->std_id); ?>" class="list-group-item" style="background-color:<?php echo $this->uri->segment(3) == $alexl->std_id ? '#ffff66' : ''; ?>;">

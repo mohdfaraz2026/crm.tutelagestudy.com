@@ -78,7 +78,7 @@ if (isset($_SESSION['lead_ov'])) {
                           <?php
                           $order = array('intrested_course' => 'ASC',);
                           $where = array('intrested_course !=' => '',);
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'intrested_course';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -95,7 +95,7 @@ if (isset($_SESSION['lead_ov'])) {
                           <?php
                           $order = array('nationality' => 'ASC',);
                           $where = array('nationality !=' => '',);
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'nationality';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -126,7 +126,7 @@ if (isset($_SESSION['lead_ov'])) {
                           <?php
                           $order = array('source' => 'ASC',);
                           $where = array('source !=' => '',);
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'source';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -242,7 +242,7 @@ if (isset($_SESSION['lead_ov'])) {
                 // 	$wd['created_on <='] = $_SESSION['end_date'];
                 // }
                 $wd['id !='] = 0;
-                $tbl = 'tbl_users';
+                $tbl = 'leads';
                 $oc = $lead_oc;
                 $ov = $lead_ov;
                 if (isset($_SESSION['page_number'])) {
@@ -788,7 +788,7 @@ if (isset($_SESSION['lead_ov'])) {
     //$("#loaderIcon").show();
     var id = id;
     var val = $('#' + col + 'f' + id).val();
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     if (val != '' || col == 'c_code') {
       $.ajax({
         url: "<?php echo base_url(); ?>Common/updateField",
@@ -861,7 +861,7 @@ if (isset($_SESSION['lead_ov'])) {
 
   function ajaxMoveLead(col, val) {
     //alert(id+' '+val);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     var id = moveToModelId;
     //alert(id+' '+col+' '+val);
     if (id != '') {
@@ -919,7 +919,7 @@ if (isset($_SESSION['lead_ov'])) {
       var deleteConfirm = true;
     }
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -982,7 +982,7 @@ if (isset($_SESSION['lead_ov'])) {
 
   function ajaxMarkAsCall(id, col, val) {
     //alert(id+' '+val);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     if (id != '') {
       $.ajax({
         url: "<?php echo base_url(); ?>Admin/ajaxUpdate",

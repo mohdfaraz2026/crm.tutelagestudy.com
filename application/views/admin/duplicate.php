@@ -96,7 +96,7 @@
 	                <?php
 
 
-                  $tbl = 'tbl_users';
+                  $tbl = 'leads';
                   $oc = $lead_oc;
                   $ov = $lead_ov;
 
@@ -136,7 +136,7 @@
                     } else {
                       $wr = array('mobile' => $row->mobile);
                     }
-                    $countLead = $this->mm->getCount($wr, 'tbl_users');
+                    $countLead = $this->mm->getCount($wr, 'leads');
                     if ($countLead > 1) {
                   ?>
 	                    <tr id="row<?php echo $row->id ?>">
@@ -309,7 +309,7 @@
 	      var deleteConfirm = true;
 	    }
 	    if (deleteConfirm == true) {
-	      var tbl = 'tbl_users';
+	      var tbl = 'leads';
 	      var users_arr = [];
 	      $(".checkbox:checked").each(function() {
 	        var userid = $(this).val();
@@ -336,7 +336,7 @@
 	    var deleteConfirm = confirm("Are you sure?");
 	    if (deleteConfirm == true) {
 	      $('#deleteBulkBtn').html('Deleting...');
-	      var tbl = 'tbl_users';
+	      var tbl = 'leads';
 	      var users_arr = [];
 	      $(".checkbox:checked").each(function() {
 	        var userid = $(this).val();
@@ -395,7 +395,7 @@
 
 	  function DeleteAjax(id) {
 	    //alert(id);
-	    var tbl = 'tbl_users';
+	    var tbl = 'leads';
 	    //var deleteConfirm = confirm("Are you sure?");
 	    //if (deleteConfirm == true) {
 	    if (id != '') {

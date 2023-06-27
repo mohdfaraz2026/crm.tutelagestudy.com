@@ -128,7 +128,7 @@ class Franchise extends CI_Controller
   public function  addStudentLeads()
   {
     //print_r($_POST);die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array(
       'userid' => $this->session->userdata('userid'),
       'name' => $this->input->post('name'),
@@ -175,7 +175,7 @@ class Franchise extends CI_Controller
   public function  updateStudentLeads()
   {
     //print_r($_POST);die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array(
       'name' => $this->input->post('name'),
       'father' => $this->input->post('father'),
@@ -200,7 +200,7 @@ class Franchise extends CI_Controller
   }
   public function DeleteStudentLeads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $id = $this->uri->segment('3');
     $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -222,7 +222,7 @@ class Franchise extends CI_Controller
   }
   public function StudentLeadsForm()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }
@@ -398,7 +398,7 @@ class Franchise extends CI_Controller
   public function MoveTo2()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'lead_type' => $this->input->post('lead_type')
@@ -409,7 +409,7 @@ class Franchise extends CI_Controller
   }
   public function MarkAs()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'called' => $this->uri->segment(4)
@@ -420,7 +420,7 @@ class Franchise extends CI_Controller
   }
   public function MarkAs2()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'wapp' => $this->uri->segment(4)
@@ -456,7 +456,7 @@ class Franchise extends CI_Controller
         'userid' => $this->session->userdata('userid'),
         'asign' => 1
       ];
-      $this->mm->addData($arr, 'tbl_users');
+      $this->mm->addData($arr, 'leads');
       $std_id = $this->db->insert_id();
       $arr2 = [
         'std_id' =>  $std_id,
@@ -468,7 +468,7 @@ class Franchise extends CI_Controller
       }
     }
     //$this->mm->insert($data);
-    $ids = $this->mm->getAllData7(array('userid' => $this->session->userdata('userid'), 'asign' => 1), 'tbl_users');
+    $ids = $this->mm->getAllData7(array('userid' => $this->session->userdata('userid'), 'asign' => 1), 'leads');
     foreach ($ids as $row) {
       $web = array(
         'clr_id' => $this->session->userdata('userid'),
@@ -486,7 +486,7 @@ class Franchise extends CI_Controller
         );
         $this->mm->addData($arr, 'asigned_leads');
       }
-      $this->mm->updateData(array('asign' => 0), $row->id, 'tbl_users');
+      $this->mm->updateData(array('asign' => 0), $row->id, 'leads');
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');
     //redirect(base_url('Franchise/StudentLeads/new'));	
@@ -505,7 +505,7 @@ class Franchise extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'leads');
     $this->session->set_flashdata('smsg', 'Reminder set Sucessfully.');
     redirect(base_url() . 'franchise/' . $this->uri->segment(3) . '/' . $this->uri->segment(4));
   }
@@ -706,7 +706,7 @@ class Franchise extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
     $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
     redirect(base_url() . 'franchise/' . $this->uri->segment(3) . '/' . $this->uri->segment(4));
   }
@@ -739,7 +739,7 @@ class Franchise extends CI_Controller
       // $ids = explode(",", $all_idimp);
       // echo '<br>';
       //print_r($ids);
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $res = $this->mm->deleteBulk($ids, $tbl);
       if ($res == true) {
         $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -751,7 +751,7 @@ class Franchise extends CI_Controller
     if ($formSubmit == 'view') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $data['alllead'] = $this->mm->getWhereIn($col, $ids, $tbl);
       //print_r($data['alllead']);die();
       $this->load->view('franchise/header');
@@ -761,7 +761,7 @@ class Franchise extends CI_Controller
     if ($formSubmit == 'asign') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $data['alllead'] = $this->mm->getWhereIn($col, $ids, $tbl);
       //print_r($data['alllead']);die();
       $this->load->view('franchise/header');
@@ -771,7 +771,7 @@ class Franchise extends CI_Controller
     if ($formSubmit == 'moveto') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $data['alllead'] = $this->mm->getWhereIn($col, $ids, $tbl);
       //print_r($data['alllead']);die();
       $this->load->view('franchise/header');
@@ -782,7 +782,7 @@ class Franchise extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'called' => '1'
         );
@@ -795,7 +795,7 @@ class Franchise extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'called' => '0'
         );
@@ -808,7 +808,7 @@ class Franchise extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'wapp' => '1'
         );
@@ -821,7 +821,7 @@ class Franchise extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'wapp' => '0'
         );
@@ -840,7 +840,7 @@ class Franchise extends CI_Controller
     //print_r($id);die();
     foreach ($id as $rowid) {
       $rowid = $rowid;
-      $ts = 'tbl_users';
+      $ts = 'leads';
       $stud = $this->mm->getDataById($rowid, $ts);
       //print_r($stud);
       $tbl = 'sent_mails';
@@ -856,7 +856,7 @@ class Franchise extends CI_Controller
         $arr2 = array(
           'lead_type' => 'ongoing'
         );
-        $this->mm->updateData($arr2, $stud->id, 'tbl_users');
+        $this->mm->updateData($arr2, $stud->id, 'leads');
       }
       $arr3 = array(
         'program' => $this->input->post('sg'),
@@ -972,7 +972,7 @@ class Franchise extends CI_Controller
         'country' => $this->input->post('country'),
         'event' => $this->input->post('event')
       );
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function ajaxBulkUpdate()
@@ -991,7 +991,7 @@ class Franchise extends CI_Controller
         $done = $this->mm->updateDataWhere($where, $arr, $tbl);
         if ($done) {
           $where2 = ['id' => $id[$count]];
-          echo $this->mm->updateDataWhere($where2, $arr, 'tbl_users');
+          echo $this->mm->updateDataWhere($where2, $arr, 'leads');
         }
       }
     }
@@ -1010,7 +1010,7 @@ class Franchise extends CI_Controller
       ];
       $done = $this->mm->updateDataWhere($where, $arr, $tbl);
       if ($done) {
-        echo $this->mm->updateData($arr, $id, 'tbl_users');
+        echo $this->mm->updateData($arr, $id, 'leads');
       }
     }
   }
@@ -1218,7 +1218,7 @@ class Franchise extends CI_Controller
   }
   public function updatephoto()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($_FILES["files"]["name"] != '') {
       $fname = "IMG_" . date("Ymd_His");
       $ext = $file_ext = pathinfo($_FILES["files"]["name"], PATHINFO_EXTENSION);
@@ -1258,7 +1258,7 @@ class Franchise extends CI_Controller
   }
   public function updateStdInfo()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array();
     foreach ($_POST as $key => $value) {
       $arr[$key] = $value;
@@ -1270,7 +1270,7 @@ class Franchise extends CI_Controller
   }
   public function updateStdEdInfo()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array();
     foreach ($_POST as $key => $value) {
       $arr[$key] = $value;
@@ -1301,7 +1301,7 @@ class Franchise extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'leads');
     $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
     redirect(base_url('franchise/' . $this->uri->segment(3) . '/' . $this->uri->segment(4)));
   }
@@ -1856,7 +1856,7 @@ class Franchise extends CI_Controller
   }
   public function student()
   {
-    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
+    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'leads');
     $data['userrole'] = 'franchise';
     $this->load->view('franchise/header', $data);
     $this->load->view('common/studentprofile');
@@ -1881,7 +1881,7 @@ class Franchise extends CI_Controller
     header("Content-Disposition: attachment; filename=$filename");
     header("Content-Type: application/csv; ");
     // get data
-    $usersData = $this->mm->getXLDataW($wd, 'tbl_users');
+    $usersData = $this->mm->getXLDataW($wd, 'leads');
     // file creation
     $file = fopen('php://output', 'w');
     $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
@@ -1944,7 +1944,7 @@ class Franchise extends CI_Controller
     header("Content-Disposition: attachment; filename=$filename");
     header("Content-Type: application/csv; ");
     // get data
-    $usersData = $this->mm->getXLData2($wd, 'tbl_users');
+    $usersData = $this->mm->getXLData2($wd, 'leads');
     // file creation
     $file = fopen('php://output', 'w');
     $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");

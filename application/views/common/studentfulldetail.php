@@ -1,7 +1,7 @@
 <?php
 $col1 = 'id';
 $val1 = $this->uri->segment(3);
-$tbl1 = 'tbl_users';
+$tbl1 = 'leads';
 $student = $this->mm->getAllData3($col1, $val1, $tbl1);
 ?>
 <?php error_reporting(0); ?>

@@ -217,7 +217,7 @@
                             <?php
                             if ($row->mobile != '') {
                               $wcmed = array('mobile' => $row->mobile);
-                              $cmed = $this->mm->getCount($wcmed, 'tbl_users');
+                              $cmed = $this->mm->getCount($wcmed, 'leads');
                               if ($cmed > 1) {
                             ?>
                                 <span class="badge badge-danger">Dup</span>
@@ -229,7 +229,7 @@
                             <?php
                             if ($row->email != '') {
                               $wceed = array('email' => $row->email);
-                              $ceed = $this->mm->getCount($wceed, 'tbl_users');
+                              $ceed = $this->mm->getCount($wceed, 'leads');
                               if ($ceed > 1) {
                             ?>
                                 <span class="badge badge-danger">Dup</span>
@@ -471,7 +471,7 @@ $this->load->view('common/bulk-follow-up');
     //$("#loaderIcon").show();
     var id = id;
     var val = $('#' + col + 'f' + id).val();
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     if (val != '' || col == 'c_code') {
       $.ajax({
         url: "<?php echo base_url(); ?>Common/updateField",

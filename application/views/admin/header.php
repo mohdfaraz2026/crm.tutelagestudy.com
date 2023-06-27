@@ -291,7 +291,7 @@ $project = $this->mm->getUserDetails($id);
         <div class="navbar-collapse collapse">
           <ul class="navbar-nav ml-auto">
             <?php
-            $flagCount = $this->mm->getCount(array('flag_rcv' => 1, 'lead_type !=' => 'trash'), 'tbl_users');
+            $flagCount = $this->mm->getCount(array('flag_rcv' => 1, 'lead_type !=' => 'trash'), 'leads');
             ?>
             <li class="nav-item dropdown">
               <a class="nav-icon dropdown-toggle ml-2" href="javascript:void()" onclick="viewFlag()">
@@ -303,7 +303,7 @@ $project = $this->mm->getUserDetails($id);
             </li>
             <?php
             $today = date("Y-m-d");
-            $al = $this->mm->getCount(['followup_date' => $today], 'tbl_users');
+            $al = $this->mm->getCount(['followup_date' => $today], 'leads');
             ?>
             <li class="nav-item dropdown">
               <a class="nav-icon dropdown-toggle ml-2" href="javascript:void()" onclick="viewTodayFup()">

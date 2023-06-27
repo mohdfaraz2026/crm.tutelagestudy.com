@@ -1,7 +1,7 @@
 <?php
 $col1 = 'id';
 $val1 = $this->uri->segment(3);
-$tbl1 = 'tbl_users';
+$tbl1 = 'leads';
 $student = $this->mm->getAllData3($col1, $val1, $tbl1);
 ?>
 <?php
@@ -224,7 +224,7 @@ $this->mm->updateDataWhere($where, $arr, $tblu);
         <div class="card ex3">
           <?php
           $wxl = array('lead_type' => $student->lead_type);
-          $alexl = $this->mm->getAllData7($wxl, 'tbl_users');
+          $alexl = $this->mm->getAllData7($wxl, 'leads');
           foreach ($alexl as $alexl) {
             $t = 'tbl_reminder';
             $wr = array('std_id' => $alexl->id, 'status' => '0');

@@ -259,7 +259,7 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
         <div class="navbar-collapse collapse">
           <ul class="navbar-nav ml-auto">
             <?php
-            $flagCount = $this->mm->getCount(array('flag_send' => 1), 'tbl_users');
+            $flagCount = $this->mm->getCount(array('flag_send' => 1), 'leads');
             ?>
             <li class="nav-item dropdown">
               <a class="nav-icon dropdown-toggle ml-2" href="javascript:void()" onclick="viewFlag()">

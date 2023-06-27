@@ -1,6 +1,6 @@
 <?php
 $logger = $this->mm->getDataById($this->session->userdata('userid'), 'users');
-$tbl = 'tbl_users';
+$tbl = 'leads';
 if ($logger->role != 'admin') {
   $whr = array('clr_id' => $this->session->userdata('userid'));
   $tbllead = 'asigned_leads';

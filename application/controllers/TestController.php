@@ -20,11 +20,11 @@ class TestController extends CI_Controller
     // printArray($app);
     // die;
     foreach ($app as $row) {
-      $std = $this->mm->getDataById($row->stdid, 'tbl_users');
+      $std = $this->mm->getDataById($row->stdid, 'leads');
       if ($std == false) {
         $std_name = 'restore';
         $arr2 = ['id' => $row->stdid, 'name' => $std_name];
-        $this->mm->addData($arr2, 'tbl_users');
+        $this->mm->addData($arr2, 'leads');
         $where = ['id' => $row->id];
         $arr = ['std_name' => $std_name];
         $this->mm->updateDataWhere($where, $arr, 'tbl_shortlist');
@@ -57,12 +57,12 @@ class TestController extends CI_Controller
     // printArray($app);
     // die;
     foreach ($app as $row) {
-      $std = $this->mm->getDataById($row->std_id, 'tbl_users');
+      $std = $this->mm->getDataById($row->std_id, 'leads');
       if ($std == false) {
         $std_name = 'restore';
         //echo "<br>";
         $arr2 = ['id' => $row->std_id, 'name' => $std_name];
-        $this->mm->addData($arr2, 'tbl_users');
+        $this->mm->addData($arr2, 'leads');
       }
     }
   }
@@ -116,7 +116,7 @@ class TestController extends CI_Controller
     // die;
     $c = 0;
     foreach ($app as $row) {
-      $std = $this->mm->getDataById($row->std_id, 'tbl_users');
+      $std = $this->mm->getDataById($row->std_id, 'leads');
       if ($std == false) {
         $this->mm->deleteByWhere(['std_id' => $row->std_id], 'tbl_followup');
         $c++;

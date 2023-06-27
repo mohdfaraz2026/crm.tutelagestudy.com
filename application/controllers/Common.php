@@ -520,7 +520,7 @@ class Common extends CI_Controller
   }
   public function clearFlag()
   {
-    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('flag_send' => 0, 'flag_rcv' => 0), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('flag_send' => 0, 'flag_rcv' => 0), 'leads');
     $this->session->set_flashdata('smsg', 'Flag Clear.');
   }
   public function updateField()
@@ -534,7 +534,7 @@ class Common extends CI_Controller
   {
     if ($this->input->post('course')) {
       $arr = array('intrested_course' => $this->input->post('course'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function AddCommentAjax()
@@ -550,7 +550,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
     $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
     //redirect(base_url($this->input->post('retpath')));
   }
@@ -567,7 +567,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
     $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
     redirect(base_url($this->input->post('retpath')));
   }
@@ -588,7 +588,7 @@ class Common extends CI_Controller
         'created_on' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl);
-      $this->mm->updateDataWhere(array('id' => $id[$count]), array('comment_date' => date('Y-m-d')), 'tbl_users');
+      $this->mm->updateDataWhere(array('id' => $id[$count]), array('comment_date' => date('Y-m-d')), 'leads');
     }
     $this->session->set_flashdata('smsg', 'Comment added to all leads Sucessfully.');
   }
@@ -613,7 +613,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('flag_send' => $flag_send, 'flag_rcv' => $flag_rcv,), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('flag_send' => $flag_send, 'flag_rcv' => $flag_rcv,), 'leads');
     $this->session->set_flashdata('smsg', 'Flag added.');
     redirect(base_url($this->input->post('retpath')));
   }
@@ -632,7 +632,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'leads');
     $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
     //redirect(base_url($this->input->post('retpath')));
   }
@@ -651,7 +651,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'leads');
     $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
     redirect(base_url($this->input->post('retpath')));
   }
@@ -676,7 +676,7 @@ class Common extends CI_Controller
         'created_on' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl);
-      $this->mm->updateDataWhere(array('id' => $id[$count]), array('followup_date' => $followup_date), 'tbl_users');
+      $this->mm->updateDataWhere(array('id' => $id[$count]), array('followup_date' => $followup_date), 'leads');
     }
     $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
   }
@@ -693,7 +693,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'leads');
     $this->session->set_flashdata('smsg', 'Reminder set Sucessfully.');
     //redirect(base_url($this->input->post('retpath')));
   }
@@ -710,7 +710,7 @@ class Common extends CI_Controller
       'created_on' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
-    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'tbl_users');
+    $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'leads');
     $this->session->set_flashdata('smsg', 'Reminder set Sucessfully.');
     redirect(base_url($this->input->post('retpath')));
   }
@@ -726,7 +726,7 @@ class Common extends CI_Controller
   }
   public function updateStdInfo()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array();
     foreach ($_POST as $key => $value) {
       $arr[$key] = $value;
@@ -738,7 +738,7 @@ class Common extends CI_Controller
   }
   public function updateStdEdInfo()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array();
     foreach ($_POST as $key => $value) {
       $arr[$key] = $value;
@@ -759,7 +759,7 @@ class Common extends CI_Controller
   }
   public function updatephoto()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($_FILES["files"]["name"] != '') {
       $fname = "IMG_" . date("Ymd_His");
       $ext = $file_ext = pathinfo($_FILES["files"]["name"], PATHINFO_EXTENSION);
@@ -978,7 +978,7 @@ class Common extends CI_Controller
     // print_r($_POST);
     // echo "</pre>";
     // die();
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array(
       'uname' => $this->input->post('uname'),
       'course' => $this->input->post('course'),
@@ -1057,7 +1057,7 @@ class Common extends CI_Controller
       'next_fees_date' => $next_fees_date
     );
     $where = array('id' => $std_id);
-    $this->mm->updateDataWhere($where, $arr2, 'tbl_users');
+    $this->mm->updateDataWhere($where, $arr2, 'leads');
     $this->session->set_flashdata('smsg', 'Fees submit succesfully.');
     redirect(base_url($retpath));
   }
@@ -1085,7 +1085,7 @@ class Common extends CI_Controller
     $data['allfees'] = $this->mm->getAllData7(array('invoice_no' => $invoicenumber), 'tbl_feespayment');
     $data['singdet'] = $this->mm->getAllData10(array('invoice_no' => $invoicenumber), 'tbl_feespayment');
     $std_id = $data['singdet']->std_id;
-    $data['std'] = $this->mm->getAllData10(array('id' => $std_id), 'tbl_users');
+    $data['std'] = $this->mm->getAllData10(array('id' => $std_id), 'leads');
     // echo "<pre>";
     // print_r($data);
     // echo "</pre>";
@@ -1238,7 +1238,7 @@ class Common extends CI_Controller
   public function changeStatusAjaxOld()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $ls = $this->input->post('lead_status');
     $ldss = $this->mm->getDataById($ls, 'lead_statuses');
     $lead_status = $ldss->title;
@@ -1256,7 +1256,7 @@ class Common extends CI_Controller
       if ($ldss->move_to != '') {
         $arrr['lead_type'] = $ldss->move_to;
       }
-      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_users');
+      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
       $msg = 'success';
     } else {
       $msg = 'failed';
@@ -1287,7 +1287,7 @@ class Common extends CI_Controller
           $arrr['lead_type'] = $ldss->move_to;
           $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $ldss->move_to], 'asigned_leads');
         }
-        $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_users');
+        $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
 
         //$msg = 'success';
         $sc = 1;
@@ -1303,7 +1303,7 @@ class Common extends CI_Controller
         'created_on' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($comment_arr, 'lead_followups');
-      $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
+      $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
       $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
       $sc = 1;
     }
@@ -1320,7 +1320,7 @@ class Common extends CI_Controller
         'created_on' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($followup_arr, 'tbl_followup');
-      $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'tbl_users');
+      $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'leads');
       $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
       $sc = 1;
     }
@@ -1355,7 +1355,7 @@ class Common extends CI_Controller
           $arrr['lead_type'] = $lt->slug;
           $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $lt->slug], 'asigned_leads');
         }
-        $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'tbl_users');
+        $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
 
         //$msg = 'success';
         $sc = 1;
@@ -1378,7 +1378,7 @@ class Common extends CI_Controller
         'created_on' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($comment_arr, 'lead_followups');
-      $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'tbl_users');
+      $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
       $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
       $sc = 1;
     }
@@ -1395,7 +1395,7 @@ class Common extends CI_Controller
         'created_on' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($followup_arr, 'tbl_followup');
-      $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'tbl_users');
+      $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'leads');
       $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
       $sc = 1;
     }
@@ -1407,7 +1407,7 @@ class Common extends CI_Controller
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
       $wcmnt = ['id' => $std_id];
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_users');
+      $lc = $this->mm->getAllData10($wcmnt, 'leads');
       echo $lc->call_answered_status;
     }
   }
@@ -1416,7 +1416,7 @@ class Common extends CI_Controller
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
       $wcmnt = array('id' => $std_id);
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_users');
+      $lc = $this->mm->getAllData10($wcmnt, 'leads');
       echo $lc->lead_status . ' | ' . $lc->lead_sub_status;
     }
   }
@@ -1425,7 +1425,7 @@ class Common extends CI_Controller
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
       $wcmnt = ['id' => $std_id];
-      $lc = $this->mm->getAllData10($wcmnt, 'tbl_users');
+      $lc = $this->mm->getAllData10($wcmnt, 'leads');
       $lfs = $this->mm->getDataById($lc->lead_follow_status, 'lead_followup_statuses');
       echo '<b class="badge badge-warning">' . $lfs->status . '</b>';
     }
@@ -1433,7 +1433,7 @@ class Common extends CI_Controller
   public function getLeadSubStatus()
   {
     $id = $_REQUEST['id'];
-    $lead = $this->mm->getUserDetails3(['id' => $id], 'tbl_users');
+    $lead = $this->mm->getUserDetails3(['id' => $id], 'leads');
     $ls = $lead->lead_sub_status;
 
     if ($this->input->post('lead_status')) {
@@ -1449,7 +1449,7 @@ class Common extends CI_Controller
   public function getLFS()
   {
     $id = $_REQUEST['id'];
-    $lead = $this->mm->getUserDetails3(['id' => $id], 'tbl_users');
+    $lead = $this->mm->getUserDetails3(['id' => $id], 'leads');
     $ls = $lead->lead_follow_status;
 
     $lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
@@ -1510,7 +1510,7 @@ class Common extends CI_Controller
     // echo "Hello";
     // die;
     $id = $_REQUEST['id'];
-    $lead = $this->mm->getUserDetails3(['id' => $id], 'tbl_users');
+    $lead = $this->mm->getUserDetails3(['id' => $id], 'leads');
     $ls = $lead->lead_status;
     if ($ls != '') {
       $leadsts = $this->mm->getUserDetails3(['title' => $ls], 'lead_statuses');
@@ -1599,7 +1599,7 @@ class Common extends CI_Controller
       'senddate' => date('Y-m-d H:i:s')
     );
 
-    $data['student'] = $this->mm->getUserDetails3(['id' => $std_id], 'tbl_users');
+    $data['student'] = $this->mm->getUserDetails3(['id' => $std_id], 'leads');
 
     $signdet = $this->mm->getUserDetails3(['id' => $this->input->post('signid')], 'signatures');
 
@@ -1864,7 +1864,7 @@ class Common extends CI_Controller
             $arrr['lead_type'] = $lt->slug;
             $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $lt->slug], 'asigned_leads');
           }
-          $this->mm->updateDataWhere(['id' => $ids[$i]], $arrr, 'tbl_users');
+          $this->mm->updateDataWhere(['id' => $ids[$i]], $arrr, 'leads');
 
           //$msg = 'success';
           $sc = 1;
@@ -1886,7 +1886,7 @@ class Common extends CI_Controller
           'created_on' => date('Y-m-d H:i:s')
         );
         $this->mm->addData($comment_arr, 'lead_followups');
-        $this->mm->updateDataWhere(array('id' => $ids[$i]), array('comment_date' => date('Y-m-d')), 'tbl_users');
+        $this->mm->updateDataWhere(array('id' => $ids[$i]), array('comment_date' => date('Y-m-d')), 'leads');
         $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
         $sc = 1;
       }
@@ -1904,7 +1904,7 @@ class Common extends CI_Controller
           'created_on' => date('Y-m-d H:i:s')
         );
         $this->mm->addData($followup_arr, 'tbl_followup');
-        $this->mm->updateDataWhere(array('id' => $ids[$i]), array('followup_date' => $this->input->post('followup_date')), 'tbl_users');
+        $this->mm->updateDataWhere(array('id' => $ids[$i]), array('followup_date' => $this->input->post('followup_date')), 'leads');
         $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
         $sc = 1;
       }
@@ -1915,7 +1915,7 @@ class Common extends CI_Controller
 
   public function updateStudentDetail()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array();
     foreach ($_POST as $key => $value) {
       $arr[$key] = $value;
@@ -1982,7 +1982,7 @@ class Common extends CI_Controller
   {
     // printArray($_POST);
     // die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->input->post('ucat') == 'on') {
       $ucat = 1;
     } else {
@@ -2006,7 +2006,7 @@ class Common extends CI_Controller
   {
     // printArray($_POST);
     // die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->input->post('dmat') == 'on') {
       $dmat = 1;
     } else {
@@ -2034,7 +2034,7 @@ class Common extends CI_Controller
   {
     // printArray($_POST);
     // die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->input->post('sat') == 'on') {
       $sat = 1;
     } else {
@@ -2055,7 +2055,7 @@ class Common extends CI_Controller
   {
     // printArray($_POST);
     // die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = [
       'refused_visa' => $this->input->post('refused_visa'),
       'valid_study_permit' => $this->input->post('valid_study_permit'),
@@ -2069,7 +2069,7 @@ class Common extends CI_Controller
   {
     if ($this->input->post('id')) {
       $id = $this->input->post('id');
-      $student = $this->mm->getDataById($id, 'tbl_users');
+      $student = $this->mm->getDataById($id, 'leads');
       $ns = $student->nationality == '' ? "Selected" : '';
       $countrys = $this->mm->getDataByOW('name', 'ASC', ['id !=' => '0'], 'countries');
 
@@ -2133,7 +2133,7 @@ class Common extends CI_Controller
   {
     if ($this->input->post('id')) {
       $id = $this->input->post('id');
-      $row = $this->mm->getDataById($id, 'tbl_users');
+      $row = $this->mm->getDataById($id, 'leads');
       $output = '<tr>
 			<th>Name</td>
 			<td>' . $row->name . '</td>
@@ -2141,7 +2141,7 @@ class Common extends CI_Controller
 			<td>' . $row->mobile;
       if ($row->mobile != '') {
         $wcmed = ['mobile' => $row->mobile];
-        $cmed = $this->mm->getCount($wcmed, 'tbl_users');
+        $cmed = $this->mm->getCount($wcmed, 'leads');
         if ($cmed > 1) {
           $output .= '<span class="badge badge-danger">Dup</span>';
         }
@@ -2151,7 +2151,7 @@ class Common extends CI_Controller
 			<td>' . $row->email;
       if ($row->email != '') {
         $wceed = array('email' => $row->email);
-        $ceed = $this->mm->getCount($wceed, 'tbl_users');
+        $ceed = $this->mm->getCount($wceed, 'leads');
         if ($ceed > 1) {
           $output .= '<span class="badge badge-danger">Dup</span>';
         }
@@ -2181,7 +2181,7 @@ class Common extends CI_Controller
     $wc['created_on >='] = $created_at;
     $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
-    echo $this->mm->getCount($wc, 'tbl_users');
+    echo $this->mm->getCount($wc, 'leads');
   }
   public function getLastWeekLeadCount()
   {
@@ -2189,7 +2189,7 @@ class Common extends CI_Controller
     $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
     $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
-    echo $this->mm->getCount($wc, 'tbl_users');
+    echo $this->mm->getCount($wc, 'leads');
   }
   public function getLastMonthLeadCount()
   {
@@ -2197,11 +2197,11 @@ class Common extends CI_Controller
     $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
     $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
-    echo $this->mm->getCount($wc, 'tbl_users');
+    echo $this->mm->getCount($wc, 'leads');
   }
   public function getTotalLeadCount()
   {
-    echo $this->mm->getTotalCount('tbl_users');
+    echo $this->mm->getTotalCount('leads');
   }
   public function countLeadbyDate()
   {
@@ -2210,7 +2210,7 @@ class Common extends CI_Controller
     $wc['created_on >='] = $start_date;
     $wc['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
 
-    echo $this->mm->getCount($wc, 'tbl_users');
+    echo $this->mm->getCount($wc, 'leads');
   }
 
   public function countLeadbyDateWeb()
@@ -2222,10 +2222,10 @@ class Common extends CI_Controller
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
-      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+      echo $this->mm->countOtherLead($notin, $wc, 'leads');
     } else {
       $wc['event'] = $_POST['value'];
-      echo $this->mm->getCount($wc, 'tbl_users');
+      echo $this->mm->getCount($wc, 'leads');
     }
   }
 
@@ -2238,10 +2238,10 @@ class Common extends CI_Controller
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
-      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+      echo $this->mm->countOtherLead($notin, $wc, 'leads');
     } else {
       $wc['event'] = $_POST['value'];
-      echo $this->mm->getCount($wc, 'tbl_users');
+      echo $this->mm->getCount($wc, 'leads');
     }
   }
   public function getLastWeekLeadCountByWeb()
@@ -2252,10 +2252,10 @@ class Common extends CI_Controller
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
-      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+      echo $this->mm->countOtherLead($notin, $wc, 'leads');
     } else {
       $wc['event'] = $_POST['value'];
-      echo $this->mm->getCount($wc, 'tbl_users');
+      echo $this->mm->getCount($wc, 'leads');
     }
   }
   public function getLastMonthLeadCountByWeb()
@@ -2266,10 +2266,10 @@ class Common extends CI_Controller
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
-      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+      echo $this->mm->countOtherLead($notin, $wc, 'leads');
     } else {
       $wc['event'] = $_POST['value'];
-      echo $this->mm->getCount($wc, 'tbl_users');
+      echo $this->mm->getCount($wc, 'leads');
     }
   }
   public function getTotalLeadCountByWeb()
@@ -2277,10 +2277,10 @@ class Common extends CI_Controller
     $wc['id !='] = '0';
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
-      echo $this->mm->countOtherLead($notin, $wc, 'tbl_users');
+      echo $this->mm->countOtherLead($notin, $wc, 'leads');
     } else {
       $wc['event'] = $_POST['value'];
-      echo $this->mm->getCount($wc, 'tbl_users');
+      echo $this->mm->getCount($wc, 'leads');
     }
   }
 

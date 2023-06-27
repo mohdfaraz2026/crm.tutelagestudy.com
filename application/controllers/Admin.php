@@ -63,7 +63,7 @@ class Admin extends CI_Controller
     header("Content-Disposition: attachment; filename=$filename");
     header("Content-Type: application/csv; ");
     // get data
-    $usersData = $this->mm->getXLDataW($wd, 'tbl_users');
+    $usersData = $this->mm->getXLDataW($wd, 'leads');
     // file creation
     $file = fopen('php://output', 'w');
     $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
@@ -83,7 +83,7 @@ class Admin extends CI_Controller
     header("Content-Disposition: attachment; filename=$filename");
     header("Content-Type: application/csv; ");
     // get data
-    $usersData = $this->mm->getXLData2($whr, 'tbl_users');
+    $usersData = $this->mm->getXLData2($whr, 'leads');
     // file creation
     $file = fopen('php://output', 'w');
     $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
@@ -102,7 +102,7 @@ class Admin extends CI_Controller
     header("Content-Disposition: attachment; filename=$filename");
     header("Content-Type: application/csv; ");
     // get data
-    $usersData = $this->mm->getXLData2($wd, 'tbl_users');
+    $usersData = $this->mm->getXLData2($wd, 'leads');
     // file creation
     $file = fopen('php://output', 'w');
     $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
@@ -122,7 +122,7 @@ class Admin extends CI_Controller
     header("Content-Disposition: attachment; filename=$filename");
     header("Content-Type: application/csv; ");
     // get data
-    $usersData = $this->mm->getXLData2($whr, 'tbl_users');
+    $usersData = $this->mm->getXLData2($whr, 'leads');
     // file creation
     $file = fopen('php://output', 'w');
     $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
@@ -330,7 +330,7 @@ class Admin extends CI_Controller
     // die;
     $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
     //printArray($tids);die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = [
       'name' => $this->input->post('name'),
       'father' => $this->input->post('father'),
@@ -379,7 +379,7 @@ class Admin extends CI_Controller
   public function updateStudentLeads()
   {
     //print_r($_POST);die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array(
       'name' => $this->input->post('name'),
       'father' => $this->input->post('father'),
@@ -404,7 +404,7 @@ class Admin extends CI_Controller
   }
   public function DeleteStudentLeads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -427,7 +427,7 @@ class Admin extends CI_Controller
   }
   public function StudentLeadsForm()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }
@@ -437,7 +437,7 @@ class Admin extends CI_Controller
   }
   public function StudentLeads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }
@@ -569,7 +569,7 @@ class Admin extends CI_Controller
   }
   public function updatephoto()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($_FILES["files"]["name"] != '') {
       $fname = "IMG_" . date("Ymd_His");
       $ext = $file_ext = pathinfo($_FILES["files"]["name"], PATHINFO_EXTENSION);
@@ -617,7 +617,7 @@ class Admin extends CI_Controller
       $arr2 = array(
         'lead_type' => 'ongoing',
       );
-      $this->mm->updateData($arr2, $this->uri->segment(3), 'tbl_users');
+      $this->mm->updateData($arr2, $this->uri->segment(3), 'leads');
     }
     $arr3 = array(
       'program' => $this->input->post('sg'),
@@ -768,7 +768,7 @@ class Admin extends CI_Controller
   public function MoveTo()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->input->post('lead_type')) {
       $arr = array(
         'lead_type' => $this->input->post('lead_type'),
@@ -787,7 +787,7 @@ class Admin extends CI_Controller
   public function MoveTo3()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'lead_type' => $this->uri->segment(5),
@@ -801,7 +801,7 @@ class Admin extends CI_Controller
   public function MoveTo2()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'lead_type' => $this->input->post('lead_type'),
@@ -812,7 +812,7 @@ class Admin extends CI_Controller
   }
   public function MarkAs()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'called' => $this->uri->segment(4),
@@ -823,7 +823,7 @@ class Admin extends CI_Controller
   }
   public function MarkAs2()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
 
     $arr = array(
       'wapp' => $this->uri->segment(4),
@@ -1081,7 +1081,7 @@ class Admin extends CI_Controller
   }
   public function Users()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $data['users'] = $this->mm->getAllData($tbl);
 
     $this->load->view('admin/header');
@@ -1116,7 +1116,7 @@ class Admin extends CI_Controller
         'created_on' => date('Y-m-d H:i:s'),
         'asign' => 1,
       ];
-      $this->mm->addData($arr, 'tbl_users');
+      $this->mm->addData($arr, 'leads');
       $std_id = $this->db->insert_id();
       $arr2 = [
         'std_id' =>  $std_id,
@@ -1129,7 +1129,7 @@ class Admin extends CI_Controller
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');
     //$this->mm->insert($data);
-    $ids = $this->mm->getAllData7(['asign' => 1], 'tbl_users');
+    $ids = $this->mm->getAllData7(['asign' => 1], 'leads');
     $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
     if ($tids == true) {
       foreach ($ids as $row) {
@@ -1151,7 +1151,7 @@ class Admin extends CI_Controller
             $this->mm->addData($arr, 'asigned_leads');
           }
         }
-        $this->mm->updateData(['asign' => 0], $row->id, 'tbl_users');
+        $this->mm->updateData(['asign' => 0], $row->id, 'leads');
       }
     }
   }
@@ -1265,7 +1265,7 @@ class Admin extends CI_Controller
       if ($upd == true) {
         $arr2 = ['lead_type' => $slug];
         $whr = ['lead_type' => $oldltype];
-        $this->mm->updateDataWhere($whr, $arr2, 'tbl_users');
+        $this->mm->updateDataWhere($whr, $arr2, 'leads');
         $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
       }
     } else {
@@ -1837,7 +1837,7 @@ class Admin extends CI_Controller
       // $ids = explode(",", $all_idimp);
       // echo '<br>';
       //print_r($ids);
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $res = $this->mm->deleteBulk($ids, $tbl);
       if ($res == true) {
         $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -1849,7 +1849,7 @@ class Admin extends CI_Controller
     if ($formSubmit == 'view') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $data['alllead'] = $this->mm->getWhereIn($col, $ids, $tbl);
       //print_r($data['alllead']);die();
       $this->load->view('admin/header');
@@ -1859,7 +1859,7 @@ class Admin extends CI_Controller
     if ($formSubmit == 'asign') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $data['alllead'] = $this->mm->getWhereIn($col, $ids, $tbl);
       //print_r($data['alllead']);die();
       $this->load->view('admin/header');
@@ -1869,7 +1869,7 @@ class Admin extends CI_Controller
     if ($formSubmit == 'moveto') {
       $col = 'id';
       $ids = $_POST['selected_id'];
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $data['alllead'] = $this->mm->getWhereIn($col, $ids, $tbl);
       //print_r($data['alllead']);die();
       $this->load->view('admin/header');
@@ -1880,7 +1880,7 @@ class Admin extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'called' => '1',
         );
@@ -1893,7 +1893,7 @@ class Admin extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'called' => '0',
         );
@@ -1906,7 +1906,7 @@ class Admin extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'wapp' => '1',
         );
@@ -1919,7 +1919,7 @@ class Admin extends CI_Controller
       $ids = $_POST['selected_id'];
       foreach ($ids as $rowid) {
         $rowid = $rowid;
-        $tbl = 'tbl_users';
+        $tbl = 'leads';
         $arr = array(
           'wapp' => '0',
         );
@@ -1939,7 +1939,7 @@ class Admin extends CI_Controller
     //print_r($id);die();
     foreach ($id as $rowid) {
       $rowid = $rowid;
-      $ts = 'tbl_users';
+      $ts = 'leads';
       $stud = $this->mm->getDataById($rowid, $ts);
       //print_r($stud);
       $tbl = 'tbl_chats';
@@ -1955,7 +1955,7 @@ class Admin extends CI_Controller
         $arr2 = array(
           'lead_type' => 'ongoing',
         );
-        $this->mm->updateData($arr2, $stud->id, 'tbl_users');
+        $this->mm->updateData($arr2, $stud->id, 'leads');
       }
       $arr3 = array(
         'program' => $this->input->post('sg'),
@@ -2030,7 +2030,7 @@ class Admin extends CI_Controller
     //print_r($id);die();
     foreach ($id as $rowid) {
       $rowid = $rowid;
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $arr = array(
         'lead_type' => $this->input->post('lead_type'),
       );
@@ -2079,14 +2079,14 @@ class Admin extends CI_Controller
   {
     if ($this->input->post('mobile')) {
       $arr = array('mobile' => $this->input->post('mobile'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateCourse()
   {
     if ($this->input->post('course')) {
       $arr = array('intrested_course' => $this->input->post('course'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
 
@@ -2094,14 +2094,14 @@ class Admin extends CI_Controller
   {
     if ($this->input->post('email')) {
       $arr = array('email' => $this->input->post('email'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateName()
   {
     if ($this->input->post('name')) {
       $arr = array('name' => $this->input->post('name'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateField()
@@ -2123,7 +2123,7 @@ class Admin extends CI_Controller
         'state' => $this->input->post('ustate'),
         'country' => $this->input->post('ucountry'),
       );
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateDtl()
@@ -2145,7 +2145,7 @@ class Admin extends CI_Controller
         'event' => $this->input->post('event'),
         'intrested_course' => $this->input->post('course'),
       );
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function ContactInfoLeads()
@@ -2303,7 +2303,7 @@ class Admin extends CI_Controller
       // $ids = explode(",", $all_idimp);
       // echo '<br>';
       //print_r($ids);
-      $tbl = 'tbl_users';
+      $tbl = 'leads';
       $res = $this->mm->deleteBulk($ids, $tbl);
       if ($res == true) {
         $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -2575,10 +2575,10 @@ class Admin extends CI_Controller
 
   public function duplicate()
   {
-    // $samedid = $this->mm->getAllData7(array('mobile 1=' => '',), 'tbl_users');
+    // $samedid = $this->mm->getAllData7(array('mobile 1=' => '',), 'leads');
     // $room_id = array();
     // foreach ($samedid as $row) {
-    //     $dex = $this->mm->getCount(array('mobile' => $row->mobile,), 'tbl_users');
+    //     $dex = $this->mm->getCount(array('mobile' => $row->mobile,), 'leads');
     //     if ($dex > 1) {
     //         $room_id[] = $row->id;
     //     }
@@ -2954,7 +2954,7 @@ class Admin extends CI_Controller
   }
   public function exp()
   {
-    $leads = $this->mm->getAllData('tbl_users');
+    $leads = $this->mm->getAllData('leads');
     $i = 0;
     $today = date("Y-m-d");
     foreach ($leads as $row) {
@@ -2971,25 +2971,25 @@ class Admin extends CI_Controller
   }
   public function exp2()
   {
-    $leads = $this->mm->getAllData('tbl_users');
+    $leads = $this->mm->getAllData('leads');
     foreach ($leads as $row) {
       $whr = array('std_id' => $row->id);
       //$al = $this->mm->getAllData7($whr,$tbllead);
       $al = $this->mm->getAllData10($whr, 'tbl_reminder');
       if ($al != false) {
-        $this->mm->updateDataWhere(array('id' => $al->std_id), array('reminder_date' => date("Y-m-d", strtotime($al->followup))), 'tbl_users');
+        $this->mm->updateDataWhere(array('id' => $al->std_id), array('reminder_date' => date("Y-m-d", strtotime($al->followup))), 'leads');
       }
     }
   }
   public function exp3()
   {
-    $leads = $this->mm->getAllData('tbl_users');
+    $leads = $this->mm->getAllData('leads');
     foreach ($leads as $row) {
       $whr = array('std_id' => $row->id);
       //$al = $this->mm->getAllData7($whr,$tbllead);
       $al = $this->mm->getAllData10($whr, 'tbl_comment');
       if ($al != false) {
-        $this->mm->updateDataWhere(array('id' => $al->std_id), array('comment_date' => date("Y-m-d")), 'tbl_users');
+        $this->mm->updateDataWhere(array('id' => $al->std_id), array('comment_date' => date("Y-m-d")), 'leads');
       }
     }
   }
@@ -3247,7 +3247,7 @@ class Admin extends CI_Controller
         $amount = $amount + $value->amount;
       }
       $whr2 = array('id' => $std_id);
-      $std = $this->mm->getAllData10($whr2, 'tbl_users');
+      $std = $this->mm->getAllData10($whr2, 'leads');
       $total_deposit_fees = $std->total_deposit_fees;
       $balance_fees = $std->balance_fees;
       $new_tdf = $total_deposit_fees - $amount;
@@ -3256,7 +3256,7 @@ class Admin extends CI_Controller
         'total_deposit_fees' => $new_tdf,
         'balance_fees' => $new_bf,
       );
-      $this->mm->updateDataWhere($whr2, $arr, 'tbl_users');
+      $this->mm->updateDataWhere($whr2, $arr, 'leads');
       $this->mm->deleteByWhere($whr, 'tbl_feespayment');
     }
   }
@@ -3599,7 +3599,7 @@ class Admin extends CI_Controller
       $wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
     }
 
-    $leads = $this->mm->getAllData7($wd, 'tbl_users');
+    $leads = $this->mm->getAllData7($wd, 'leads');
     if ($leads) {
       $tr = 0;
       $ir = 0;
@@ -3639,7 +3639,7 @@ class Admin extends CI_Controller
       $wd['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
     }
 
-    $leads = $this->mm->getAllData7($wd, 'tbl_users');
+    $leads = $this->mm->getAllData7($wd, 'leads');
     if ($leads) {
       $tr = 0;
       $ir = 0;
@@ -3743,7 +3743,7 @@ class Admin extends CI_Controller
 
   public function student()
   {
-    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'tbl_users');
+    $data['student'] = $this->mm->getAllData3('id', $this->uri->segment(3), 'leads');
     $data['userrole'] = 'admin';
     $this->load->view('admin/header');
     $this->load->view('common/studentprofile', $data);

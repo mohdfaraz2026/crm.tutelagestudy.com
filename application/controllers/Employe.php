@@ -202,7 +202,7 @@ class Employe extends CI_Controller
   public function  addStudentLeads()
   {
     //print_r($_POST);die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array(
       'name' => $this->input->post('name'),
       'father' => $this->input->post('father'),
@@ -231,7 +231,7 @@ class Employe extends CI_Controller
   public function  updateStudentLeads()
   {
     //print_r($_POST);die;
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $arr = array(
       'name' => $this->input->post('name'),
       'father' => $this->input->post('father'),
@@ -256,7 +256,7 @@ class Employe extends CI_Controller
   }
   public function DeleteStudentLeads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -270,7 +270,7 @@ class Employe extends CI_Controller
   }
   public function StudentLeadsForm()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }
@@ -280,7 +280,7 @@ class Employe extends CI_Controller
   }
   public function StudentLeads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }
@@ -393,14 +393,14 @@ class Employe extends CI_Controller
   {
     if ($this->input->post('mobile')) {
       $arr = array('mobile' => $this->input->post('mobile'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateCourse()
   {
     if ($this->input->post('course')) {
       $arr = array('intrested_course' => $this->input->post('course'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
 
@@ -408,14 +408,14 @@ class Employe extends CI_Controller
   {
     if ($this->input->post('email')) {
       $arr = array('email' => $this->input->post('email'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateName()
   {
     if ($this->input->post('name')) {
       $arr = array('name' => $this->input->post('name'));
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
 
@@ -431,7 +431,7 @@ class Employe extends CI_Controller
         'state' => $this->input->post('ustate'),
         'country' => $this->input->post('ucountry')
       );
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
   public function updateDtl()
@@ -453,7 +453,7 @@ class Employe extends CI_Controller
         'event' => $this->input->post('event'),
         'intrested_course' => $this->input->post('course')
       );
-      echo $this->mm->updateData($arr, $this->input->post('id'), 'tbl_users');
+      echo $this->mm->updateData($arr, $this->input->post('id'), 'leads');
     }
   }
 }

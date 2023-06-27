@@ -56,7 +56,7 @@
                             'intrested_course !=' => '',
                             'lead_type' => 'contact-info'
                           );
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'intrested_course';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -76,7 +76,7 @@
                             'country !=' => '',
                             'lead_type' => 'contact-info'
                           );
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'country';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -96,7 +96,7 @@
                             'state !=' => '',
                             'lead_type' => 'contact-info'
                           );
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'state';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -190,7 +190,7 @@
                   $wd['country'] = $_SESSION['country'];
                 }
                 $wd['lead_type'] = 'migration-info';
-                $tbl = 'tbl_users';
+                $tbl = 'leads';
                 $oc = 'id';
                 $ov = 'ASC';
                 if (isset($_SESSION['limit_per_page'])) {
@@ -362,7 +362,7 @@
       var deleteConfirm = true;
     }
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -405,7 +405,7 @@
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       $('#deleteBulkBtn').html('Deleting...');
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -428,7 +428,7 @@
 
   function DeleteAjax(id) {
     //alert(id);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     //var deleteConfirm = confirm("Are you sure?");
     //if (deleteConfirm == true) {
     if (id != '') {

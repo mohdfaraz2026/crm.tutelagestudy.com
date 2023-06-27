@@ -184,7 +184,7 @@
                               <?php
                               if ($row->mobile != '') {
                                 $wcmed = ['mobile' => $row->mobile];
-                                $cmed = $this->mm->getCount($wcmed, 'tbl_users');
+                                $cmed = $this->mm->getCount($wcmed, 'leads');
                                 if ($cmed > 1) {
                               ?>
                                   <span class="badge badge-danger">Dup</span>
@@ -198,7 +198,7 @@
                               <?php
                               if ($row->email != '') {
                                 $wceed = array('email' => $row->email);
-                                $ceed = $this->mm->getCount($wceed, 'tbl_users');
+                                $ceed = $this->mm->getCount($wceed, 'leads');
                                 if ($ceed > 1) {
                               ?>
                                   <span class="badge badge-danger">Dup</span>
@@ -554,7 +554,7 @@ $this->load->view('common/update-info-model');
     //$("#loaderIcon").show();
     var id = id;
     var val = $('#' + col + 'f' + id).val();
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     if (val != '' || col == 'c_code') {
       $.ajax({
         url: "<?php echo base_url(); ?>Common/updateField",
@@ -706,7 +706,7 @@ $this->load->view('common/update-info-model');
   function ajaxMarkAsCall(id, col, val) {
     //alert(id+' '+val);
     var tbl = 'asigned_leads';
-    //var tbl = 'tbl_users';
+    //var tbl = 'leads';
     if (id != '') {
       $.ajax({
         url: "<?php echo base_url(); ?>Counsellor/ajaxUpdate",
@@ -776,7 +776,7 @@ $this->load->view('common/update-info-model');
     }
     if (deleteConfirm == true) {
       var tbl = 'asigned_leads';
-      //var tbl = 'tbl_users';
+      //var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();

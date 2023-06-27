@@ -221,7 +221,7 @@
 	                          <?php
                             $order = array('intrested_course' => 'ASC',);
                             $where = array('intrested_course !=' => '',);
-                            $tbl = 'tbl_users';
+                            $tbl = 'leads';
                             $groupby = 'intrested_course';
                             $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                             foreach ($program as $row) {
@@ -238,7 +238,7 @@
 	                          <?php
                             $order = array('country' => 'ASC',);
                             $where = array('country !=' => '',);
-                            $tbl = 'tbl_users';
+                            $tbl = 'leads';
                             $groupby = 'country';
                             $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                             foreach ($program as $row) {
@@ -255,7 +255,7 @@
 	                          <?php
                             $order = array('state' => 'ASC',);
                             $where = array('state !=' => '',);
-                            $tbl = 'tbl_users';
+                            $tbl = 'leads';
                             $groupby = 'state';
                             $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                             foreach ($program as $row) {
@@ -294,7 +294,7 @@
 	          <div class="card-header">
 	            <div style="float:left;" class="mb-3">
 	              <?php
-                $tbl2d = 'tbl_users';
+                $tbl2d = 'leads';
                 if (isset($_SESSION['program'])) {
                   $wc['intrested_course'] = $_SESSION['program'];
                 }
@@ -332,7 +332,7 @@
                 $whl = array('userid' => 'admin',);
                 $leadtype = $this->mm->getAllData6($whl, $order, $tbl);
                 foreach ($leadtype as $row) {
-                  $tbl2d = 'tbl_users';
+                  $tbl2d = 'leads';
                   if (isset($_SESSION['program'])) {
                     $wc['intrested_course'] = $_SESSION['program'];
                   }
@@ -448,7 +448,7 @@
                   }
                   $wd['userid'] = $this->session->userdata('userid');
                   $wd['lead_type'] = $this->uri->segment(3);
-                  $tbl = 'tbl_users';
+                  $tbl = 'leads';
                   $oc = 'id';
                   $ov = 'ASC';
 
@@ -1122,7 +1122,7 @@
 
 	  function ajaxMoveLead(col, val) {
 	    //alert(id+' '+val);
-	    var tbl = 'tbl_users';
+	    var tbl = 'leads';
 	    var id = moveToModelId;
 	    //alert(id+' '+col+' '+val);
 	    if (id != '') {
@@ -1176,7 +1176,7 @@
 	      var deleteConfirm = true;
 	    }
 	    if (deleteConfirm == true) {
-	      var tbl = 'tbl_users';
+	      var tbl = 'leads';
 	      var users_arr = [];
 	      $(".checkbox:checked").each(function() {
 	        var userid = $(this).val();
@@ -1237,7 +1237,7 @@
 
 	  function ajaxMarkAsCall(id, col, val) {
 	    //alert(id+' '+val);
-	    var tbl = 'tbl_users';
+	    var tbl = 'leads';
 	    if (id != '') {
 	      $.ajax({
 	        url: "<?php echo base_url(); ?>Counsellor/ajaxUpdate",

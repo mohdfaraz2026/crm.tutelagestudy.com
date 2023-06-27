@@ -3,7 +3,7 @@ $invoicenumber = $this->uri->segment(3);
 $invcDet = $this->mm->getUserDetails3(['id' => $invoicenumber], 'tbl_feespayment');
 $items = $this->mm->getAllData7(['invoice_no' => $invoicenumber], 'tbl_feespaymentitem');
 $std_id = $invcDet->std_id;
-$std = $this->mm->getUserDetails3(['id' => $std_id], 'tbl_users');
+$std = $this->mm->getUserDetails3(['id' => $std_id], 'leads');
 ?>
 <!DOCTYPE html>
 <html lang="en">

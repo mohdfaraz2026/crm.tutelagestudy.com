@@ -3,7 +3,7 @@ $invoicenumber = $this->uri->segment(3);
 $allfees = $this->mm->getAllData7(array('invoice_no' => $invoicenumber), 'tbl_feespayment');
 $singdet = $this->mm->getAllData10(array('invoice_no' => $invoicenumber), 'tbl_feespayment');
 $std_id = $singdet->std_id;
-$std = $this->mm->getAllData10(array('id' => $std_id), 'tbl_users');
+$std = $this->mm->getAllData10(array('id' => $std_id), 'leads');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -188,6 +188,7 @@ $std = $this->mm->getAllData10(array('id' => $std_id), 'tbl_users');
     }
   </style>
 </head>
+
 <body>
   <style>
     @media print {

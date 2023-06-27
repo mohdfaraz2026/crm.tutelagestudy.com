@@ -27,7 +27,7 @@ class StaffStudentLeads extends CI_Controller
   }
   public function leads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $data['c_department_id'] = $this->uri->segment(3);
     $data['department'] = $this->mm->getDataById($data['c_department_id'], 'lead_departments');
     $data['limit_per_page'] = isset($_SESSION['limit_per_page']) ? $_SESSION['limit_per_page'] : '10';

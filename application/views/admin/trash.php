@@ -78,7 +78,7 @@ if (isset($_SESSION['limit_per_page'])) {
                 <?php
                 $i = 1;
                 $wd['lead_type'] = 'trash';
-                $tbl = 'tbl_users';
+                $tbl = 'leads';
                 $oc = 'id';
                 $ov = 'ASC';
                 // if(isset($_SESSION['limit_per_page'])){
@@ -246,7 +246,7 @@ if (isset($_SESSION['limit_per_page'])) {
 <script>
   function DeleteAjax(id) {
     //alert(id);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     //var deleteConfirm = confirm("Are you sure?");
     //if (deleteConfirm == true) {
     if (id != '') {
@@ -277,7 +277,7 @@ if (isset($_SESSION['limit_per_page'])) {
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       $('#deleteBulkBtn').html('Deleting...');
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -305,7 +305,7 @@ if (isset($_SESSION['limit_per_page'])) {
       var deleteConfirm = true;
     }
     if (deleteConfirm == true) {
-      var tbl = 'tbl_users';
+      var tbl = 'leads';
       var users_arr = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
@@ -350,7 +350,7 @@ if (isset($_SESSION['limit_per_page'])) {
 
   function ajaxMarkAsCall(id, col, val) {
     //alert(id+' '+val);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     if (id != '') {
       $.ajax({
         url: "<?php echo base_url(); ?>Admin/ajaxUpdate",

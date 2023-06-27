@@ -22,7 +22,7 @@ class AdminStudentLeads extends CI_Controller
 
   public function leads()
   {
-    $tbl = 'tbl_users';
+    $tbl = 'leads';
     $data['c_department_id'] = $this->uri->segment(3);
     $data['department'] = $this->mm->getDataById($data['c_department_id'], 'lead_departments');
     $data['limit_per_page'] = isset($_SESSION['limit_per_page']) ? $_SESSION['limit_per_page'] : '10';
@@ -108,7 +108,7 @@ class AdminStudentLeads extends CI_Controller
     $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     $output = '';
     foreach ($leadtype as $row) {
-      $tbl2d = 'tbl_users';
+      $tbl2d = 'leads';
       if (isset($_SESSION['ls']['start_date'])) {
         $wc['created_on >='] = $_SESSION['ls']['start_date'];
       }
@@ -166,7 +166,7 @@ class AdminStudentLeads extends CI_Controller
   {
     $rows = $this->mm->getDataByOWG('id', 'ASC', ['id !=' => 0], 'std_id', 'asigned_leads');
     foreach ($rows as $row) {
-      $chk = $this->mm->getCount(['id' => $row->std_id], 'tbl_users');
+      $chk = $this->mm->getCount(['id' => $row->std_id], 'leads');
       if ($chk == 0) {
         $this->mm->deleteByWhere(['std_id' => $row->std_id], 'asigned_leads');
       }

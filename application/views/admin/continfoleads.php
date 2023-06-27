@@ -56,7 +56,7 @@
                             'intrested_course !=' => '',
                             'lead_type' => 'contact-info'
                           );
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'intrested_course';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -76,7 +76,7 @@
                             'country !=' => '',
                             'lead_type' => 'contact-info'
                           );
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'country';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -96,7 +96,7 @@
                             'state !=' => '',
                             'lead_type' => 'contact-info'
                           );
-                          $tbl = 'tbl_users';
+                          $tbl = 'leads';
                           $groupby = 'state';
                           $program = $this->mm->getDataByGroup2($where, $order, $tbl, $groupby);
                           foreach ($program as $row) {
@@ -176,7 +176,7 @@
                   $wd['country'] = $_SESSION['country'];
                 }
                 $wd['lead_type'] = 'contact-info';
-                $tbl = 'tbl_users';
+                $tbl = 'leads';
                 $oc = 'id';
                 $ov = 'ASC';
                 if (isset($_SESSION['limit_per_page'])) {

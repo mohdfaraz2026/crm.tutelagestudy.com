@@ -169,7 +169,7 @@ if (isset($_GET['pn'])) {
                 foreach ($sl as $row) {
                   //$nos = $this->mm->getCount(['application_id' => $row->id], 'tbl_sended_applications');
                   $nos = 0;
-                  $std  = $this->mm->getDataById($row->std_id, 'tbl_users');
+                  $std  = $this->mm->getDataById($row->std_id, 'leads');
                   $uni  = $this->mm->getDataById($row->university_id, 'universities');
                   $wcmnt = ['app_id' => $row->id];
                   $ln = $this->mm->getAllData10($wcmnt, 'app_notes');
@@ -371,7 +371,7 @@ $this->load->view('common/view-app-notes');
 
   function ajaxMoveLead(col, val) {
     //alert(id+' '+val);
-    var tbl = 'tbl_users';
+    var tbl = 'leads';
     var id = moveToModelId;
     //alert(id+' '+col+' '+val);
     if (id != '') {

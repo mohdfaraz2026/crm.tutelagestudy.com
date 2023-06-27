@@ -31,7 +31,7 @@
 	                <h3 class="mb-2 CountNum">
 	                  <?php
                     $wr = array('lead_type' => 'contact-info');
-                    echo $countu = $this->mm->getCount($wr, 'tbl_users');
+                    echo $countu = $this->mm->getCount($wr, 'leads');
                     ?>
 	                </h3>
 	                <div class="mb-0 " style="font-size:20px"><b>Contact info Leads</b></div>
@@ -54,7 +54,7 @@
 	                <h3 class="mb-2 CountNum">
 	                  <?php
                     $wr = array('lead_type' => 'new');
-                    echo $countu = $this->mm->getCount($wr, 'tbl_users');
+                    echo $countu = $this->mm->getCount($wr, 'leads');
                     ?>
 	                </h3>
 	                <div class="mb-0 " style="font-size:20px"><b>New Lead</b></div>

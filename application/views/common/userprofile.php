@@ -15,7 +15,7 @@ if ($logger->role !== 'admin') {
 
 $col1 = 'id';
 $val1 = $this->uri->segment(3);
-$tbl1 = 'tbl_users';
+$tbl1 = 'leads';
 $student = $this->mm->getAllData3($col1, $val1, $tbl1);
 
 if (isset($_SESSION['emp_page_tab'])) {

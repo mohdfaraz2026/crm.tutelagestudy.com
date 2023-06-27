@@ -162,7 +162,7 @@ class Test_api extends CI_Controller
     if ($this->input->post('ids')) {
       $id = $this->input->post('ids');
       for ($count = 0; $count < count($id); $count++) {
-        $lead = $this->mm->getDataById($id[$count], 'tbl_users');
+        $lead = $this->mm->getDataById($id[$count], 'leads');
         //$api_url = "http://localhost/britannica/api/insertLead";
         $api_url = "https://www.britannicaoverseas.com/crm/Api/insertLead";
         $form_data = array(
@@ -208,7 +208,7 @@ class Test_api extends CI_Controller
     if ($this->input->post('ids')) {
       $id = $this->input->post('ids');
       for ($count = 0; $count < count($id); $count++) {
-        $lead = $this->mm->getDataById($id[$count], 'tbl_users');
+        $lead = $this->mm->getDataById($id[$count], 'leads');
         $api_url = "https://www.britannicaoverseas.com/britannicacoaching/Api/insertLead";
         $form_data = array(
           'name'  => $lead->name,
