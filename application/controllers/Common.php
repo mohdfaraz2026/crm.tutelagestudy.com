@@ -1928,7 +1928,7 @@ class Common extends CI_Controller
   {
     // printArray($_POST);
     // die;
-    $tbl = 'tbl_schoolattended';
+    $tbl = 'student_schools';
     $arr = [
       'std_id' => $this->input->post('std_id'),
       'country_of_institution' => $this->input->post('country_of_institution'),
@@ -1956,7 +1956,7 @@ class Common extends CI_Controller
   {
     // printArray($_POST);
     // die;
-    $tbl = 'tbl_schoolattended';
+    $tbl = 'student_schools';
     $arr = [
       'country_of_institution' => $this->input->post('country_of_institution'),
       'name_of_institution' => $this->input->post('name_of_institution'),

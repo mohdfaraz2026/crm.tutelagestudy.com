@@ -516,7 +516,7 @@
           </div>
           <div id="schoolattendedtbl">
             <?php
-            $schools = $this->mm->getAllData7(['std_id' => $student->id], 'tbl_schoolattended');
+            $schools = $this->mm->getAllData7(['std_id' => $student->id], 'student_schools');
             foreach ($schools as $row) {
             ?>
               <div class="row" id="schitem<?php echo $row->id; ?>">
@@ -918,7 +918,7 @@
   }
 
   function dltsch(id) {
-    var tbl = 'tbl_schoolattended';
+    var tbl = 'student_schools';
     var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       if (id != '') {
