@@ -2127,4 +2127,132 @@ class Counsellor extends CI_Controller
     $this->load->view('track/comment');
     $this->load->view('counsellor/footer');
   }
+  public function export_csv()
+  {
+    $wd['lead_type !='] = 'trash';
+    // file name
+    $filename = 'all_leads_' . date('Ymd_His') . '.csv';
+    header("Content-Description: File Transfer");
+    header("Content-Disposition: attachment; filename=$filename");
+    header("Content-Type: application/csv; ");
+    // get data
+    $usersData = $this->mm->getXLDataW($wd, 'leads');
+    // file creation
+    $file = fopen('php://output', 'w');
+    $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
+    fputcsv($file, $header);
+    foreach ($usersData as $key => $line) {
+      fputcsv($file, $line);
+    }
+    fclose($file);
+    exit;
+  }
+  public function export_csv4()
+  {
+    if (isset($_SESSION['ls']['intrested_course'])) {
+      $wd['intrested_course'] = $_SESSION['ls']['intrested_course'];
+    }
+    if (isset($_SESSION['ls']['country'])) {
+      $wd['country'] = $_SESSION['ls']['country'];
+    }
+    if (isset($_SESSION['ls']['state'])) {
+      $wd['state'] = $_SESSION['ls']['state'];
+    }
+    if (isset($_SESSION['ls']['event'])) {
+      $wd['event'] = $_SESSION['ls']['event'];
+    }
+    if (isset($_SESSION['ls']['lead_status'])) {
+      $wd['lead_status'] = $_SESSION['ls']['lead_status'];
+    }
+    if (isset($_SESSION['ls']['lead_sub_status'])) {
+      $wd['lead_sub_status'] = $_SESSION['ls']['lead_sub_status'];
+    }
+    if (isset($_SESSION['ls']['start_date'])) {
+      $wd['created_on >='] = $_SESSION['ls']['start_date'];
+    }
+    if (isset($_SESSION['ls']['end_date'])) {
+      $wd['created_on <='] = $_SESSION['ls']['end_date'];
+    }
+
+    $wd['lead_type !='] = 'trash';
+    $filename = 'leads_' . date('Ymd_His') . '.csv';
+    header("Content-Description: File Transfer");
+    header("Content-Disposition: attachment; filename=$filename");
+    header("Content-Type: application/csv; ");
+    // get data 
+    $usersData = $this->mm->getXLDataW2($wd);
+    // file creation 
+    $file = fopen('php://output', 'w');
+    $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type", "lead_status", "lead_sub_status");
+    fputcsv($file, $header);
+    foreach ($usersData as $key => $line) {
+      fputcsv($file, $line);
+    }
+    fclose($file);
+    exit;
+  }
+  public function export_csv2()
+  {
+    $wd['lead_type'] = $this->uri->segment(3);
+    $filename = $this->uri->segment(3) . '_leads_' . date('Ymd_His') . '.csv';
+    header("Content-Description: File Transfer");
+    header("Content-Disposition: attachment; filename=$filename");
+    header("Content-Type: application/csv; ");
+    // get data
+    $usersData = $this->mm->getXLData2($wd, 'leads');
+    // file creation
+    $file = fopen('php://output', 'w');
+    $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type");
+    fputcsv($file, $header);
+    foreach ($usersData as $key => $line) {
+      fputcsv($file, $line);
+    }
+    fclose($file);
+    exit;
+  }
+  public function export_csv3()
+  {
+    if (isset($_SESSION['ls']['intrested_course'])) {
+      $wd['intrested_course'] = $_SESSION['ls']['intrested_course'];
+    }
+    if (isset($_SESSION['ls']['country'])) {
+      $wd['country'] = $_SESSION['ls']['country'];
+    }
+    if (isset($_SESSION['ls']['state'])) {
+      $wd['state'] = $_SESSION['ls']['state'];
+    }
+    if (isset($_SESSION['ls']['event'])) {
+      $wd['event'] = $_SESSION['ls']['event'];
+    }
+    if (isset($_SESSION['ls']['lead_status'])) {
+      $wd['lead_status'] = $_SESSION['ls']['lead_status'];
+    }
+    if (isset($_SESSION['ls']['lead_sub_status'])) {
+      $wd['lead_sub_status'] = $_SESSION['ls']['lead_sub_status'];
+    }
+    if (isset($_SESSION['ls']['start_date'])) {
+      //$wd['created_on >='] = $_SESSION['ls']['start_date'];
+      $wd['created_on >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
+    }
+    if (isset($_SESSION['ls']['end_date'])) {
+      //$wd['created_on <='] = $_SESSION['ls']['end_date'];
+      $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+    }
+    $wd['lead_type'] = $this->uri->segment(3);
+    $filename = $this->uri->segment(3) . '_leads_' . date('Ymd_His') . '.csv';
+    header("Content-Description: File Transfer");
+    header("Content-Disposition: attachment; filename=$filename");
+    header("Content-Type: application/csv; ");
+    // get data 
+    $usersData = $this->mm->getXLDataW2($wd);
+    // file creation 
+    $file = fopen('php://output', 'w');
+    $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source", "lead_type", "lead_status", "lead_sub_status");
+    fputcsv($file, $header);
+    foreach ($usersData as $key => $line) {
+      fputcsv($file, $line);
+    }
+    fclose($file);
+    exit;
+  }
 }
