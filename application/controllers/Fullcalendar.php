@@ -19,9 +19,10 @@ class Fullcalendar extends CI_Controller
   function load()
   {
     if (isset($_SESSION['adminLoggedIn'])) {
-      $userid = 'admin';
+      //$userid = 'admin';
+      $userid = $this->session->userdata('userid');
     } else {
-      $userid = $this->session->userdata('loginid');
+      $userid = $this->session->userdata('userid');
     }
     $event_data = $this->fullcalendar_model->fetch_all_event($userid);
     foreach ($event_data->result_array() as $row) {
@@ -38,9 +39,10 @@ class Fullcalendar extends CI_Controller
   function insert()
   {
     if (isset($_SESSION['adminLoggedIn'])) {
-      $userid = 'admin';
+      //$userid = 'admin';
+      $userid = $this->session->userdata('userid');
     } else {
-      $userid = $this->session->userdata('loginid');
+      $userid = $this->session->userdata('userid');
     }
     if ($this->input->post('title')) {
       $data = array(
