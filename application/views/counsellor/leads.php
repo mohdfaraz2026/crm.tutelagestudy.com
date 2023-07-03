@@ -305,15 +305,15 @@
                   $wc['country'] = $_SESSION['country'];
                 }
                 if (isset($_SESSION['start_date'])) {
-                  //$wc = array('created_on >=' => $_SESSION['start_date'] );
-                  $wc['created_on >='] = $_SESSION['start_date'];
+                  //$wc = array('created_at >=' => $_SESSION['start_date'] );
+                  $wc['created_at >='] = $_SESSION['start_date'];
                 }
                 if (isset($_SESSION['end_date'])) {
-                  //$wc = array('created_on <=' => $_SESSION['end_date'] );
-                  $wc['created_on <='] = $_SESSION['end_date'];
+                  //$wc = array('created_at <=' => $_SESSION['end_date'] );
+                  $wc['created_at <='] = $_SESSION['end_date'];
                 }
                 if (isset($_SESSION['lead_date'])) {
-                  $wc = array('created_on' => $_SESSION['lead_date']);
+                  $wc = array('created_at' => $_SESSION['lead_date']);
                 }
                 $wc['userid'] = $this->session->userdata('userid');
                 $wc['lead_type'] = 'new';
@@ -328,7 +328,7 @@
 	              <a href="javascript:void()" onclick="myfunction2('finished')" data-toggle="tooltip" class="btn <?php echo $this->uri->segment(3) == 'finished' ? 'btn-success' : 'btn-outline-warning'; ?> loaderClass">FINISHED (<?php echo $numoffnhlead; ?>)</a>
 	              <?php
                 $tbl = 'lead_types';
-                $order = array('created_on' => 'ASC',);
+                $order = array('created_at' => 'ASC',);
                 $whl = array('userid' => 'admin',);
                 $leadtype = $this->mm->getAllData6($whl, $order, $tbl);
                 foreach ($leadtype as $row) {
@@ -343,15 +343,15 @@
                     $wc['country'] = $_SESSION['country'];
                   }
                   if (isset($_SESSION['start_date'])) {
-                    //$wc = array('created_on >=' => $_SESSION['start_date'] );
-                    $wc['created_on >='] = $_SESSION['start_date'];
+                    //$wc = array('created_at >=' => $_SESSION['start_date'] );
+                    $wc['created_at >='] = $_SESSION['start_date'];
                   }
                   if (isset($_SESSION['end_date'])) {
-                    //$wc = array('created_on <=' => $_SESSION['end_date'] );
-                    $wc['created_on <='] = $_SESSION['end_date'];
+                    //$wc = array('created_at <=' => $_SESSION['end_date'] );
+                    $wc['created_at <='] = $_SESSION['end_date'];
                   }
                   if (isset($_SESSION['lead_date'])) {
-                    $wc = array('created_on' => $_SESSION['lead_date']);
+                    $wc = array('created_at' => $_SESSION['lead_date']);
                   }
                   $wc['userid'] = $this->session->userdata('userid');
                   $wc['lead_type'] = $row->slug;
@@ -436,15 +436,15 @@
                     $wd['country'] = $_SESSION['country'];
                   }
                   if (isset($_SESSION['start_date'])) {
-                    //$wc = array('created_on >=' => $_SESSION['start_date'] );
-                    $wd['created_on >='] = $_SESSION['start_date'];
+                    //$wc = array('created_at >=' => $_SESSION['start_date'] );
+                    $wd['created_at >='] = $_SESSION['start_date'];
                   }
                   if (isset($_SESSION['end_date'])) {
-                    //$wc = array('created_on <=' => $_SESSION['end_date'] );
-                    $wd['created_on <='] = $_SESSION['end_date'];
+                    //$wc = array('created_at <=' => $_SESSION['end_date'] );
+                    $wd['created_at <='] = $_SESSION['end_date'];
                   }
                   if (isset($_SESSION['lead_date'])) {
-                    $wd = array('created_on' => $_SESSION['lead_date']);
+                    $wd = array('created_at' => $_SESSION['lead_date']);
                   }
                   $wd['userid'] = $this->session->userdata('userid');
                   $wd['lead_type'] = $this->uri->segment(3);
@@ -565,7 +565,7 @@
 												</div> -->
 	                      <!-- <a href="javascript:void()" data-toggle="modal" data-target="#commentListModel<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm" title="Comments"><i class="align-middle" data-feather="message-circle"></i></a> -->
 	                    </td>
-	                    <td><?php echo date('d M Y', strtotime($row->created_on)); ?></td>
+	                    <td><?php echo date('d M Y', strtotime($row->created_at)); ?></td>
 	                    <td>
 	                      <span data-toggle="tooltip" title="Click to edit" id="nametd<?php echo $row->id; ?>" onclick="shownameformtd('<?php echo $row->id; ?>')" style="display:block;">
 	                        <?php echo $row->name; ?>

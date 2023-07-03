@@ -63,9 +63,9 @@
                       <?php } ?>
                     </td>
                     <!-- <td>
-									<?php echo date("D", strtotime($row->created_on)); ?><br>
-									<?php echo date("d M Y", strtotime($row->created_on)); ?><br>
-									<?php echo date("h:i A", strtotime($row->created_on)); ?>
+									<?php echo date("D", strtotime($row->created_at)); ?><br>
+									<?php echo date("d M Y", strtotime($row->created_at)); ?><br>
+									<?php echo date("h:i A", strtotime($row->created_at)); ?>
 								</td> -->
                     <td><?php echo ucwords($row->name); ?></td>
                     <!-- <td><?php echo $row->father; ?></td>

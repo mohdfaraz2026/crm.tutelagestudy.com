@@ -212,7 +212,7 @@ if (isset($_SESSION['lead_ov'])) {
                 <?php
                 $i = 1;
 
-                $whr['created_on >='] = date("Y-m-d");
+                $whr['created_at >='] = date("Y-m-d");
                 $whr['id !='] = 0;
                 $tbllead = 'tbl_reminder';
                 $al = $this->mm->getAllData7($whr, $tbllead);
@@ -236,10 +236,10 @@ if (isset($_SESSION['lead_ov'])) {
                   $wd['source'] = $_SESSION['source'];
                 }
                 // if(isset($_SESSION['start_date'])){
-                // 	$wd['created_on >='] = $_SESSION['start_date'];
+                // 	$wd['created_at >='] = $_SESSION['start_date'];
                 // }
                 // if(isset($_SESSION['end_date'])){
-                // 	$wd['created_on <='] = $_SESSION['end_date'];
+                // 	$wd['created_at <='] = $_SESSION['end_date'];
                 // }
                 $wd['id !='] = 0;
                 $tbl = 'leads';
@@ -377,7 +377,7 @@ if (isset($_SESSION['lead_ov'])) {
                       <a href="javascript:void()" data-toggle="modal" data-target="#commentListModel<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm" title="Comments"><i class="align-middle" data-feather="message-circle"></i></a>
                       <a href="javascript:void()" data-toggle="modal" data-target="#followupListModel<?php echo $row->id; ?>" class="btn btn-outline-umair btn-sm" title="Comments"><i class="align-middle" data-feather="trending-up"></i></a>
                     </td>
-                    <td><?php echo date('d M Y', strtotime($row->created_on)); ?></td>
+                    <td><?php echo date('d M Y', strtotime($row->created_at)); ?></td>
                     <td>
                       <span data-toggle="tooltip" title="Click to edit" id="nametd<?php echo $row->id; ?>" onclick="showformtd('<?php echo $row->id; ?>','name')" style="display:block;">
                         <?php echo $row->name; ?>
@@ -453,7 +453,7 @@ if (isset($_SESSION['lead_ov'])) {
                           <b class="text-danger"><?php echo $cnsl->name; ?></b>
                         </small>
                         <br>
-                        <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                        <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                         <br>
                         <p style="width:200px"><?php echo $lc->comment; ?></p>
                       <?php } ?>
@@ -493,7 +493,7 @@ if (isset($_SESSION['lead_ov'])) {
                           <b class="text-danger"><?php echo $cnsl->name; ?></b>
                         </small>
                         <br>
-                        <small style="color:#000" data-toggle="tooltip" title="Created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                        <small style="color:#000" data-toggle="tooltip" title="Created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                         <br>
                         <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>"><?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
                         <br>
@@ -542,7 +542,7 @@ if (isset($_SESSION['lead_ov'])) {
                                           foreach ($sl as $sl) {
                                           ?>
                                             <li class="timeline-item">
-                                              <strong><?php echo date('d M , Y - h:i A', strtotime($sl->created_on)); ?></strong>
+                                              <strong><?php echo date('d M , Y - h:i A', strtotime($sl->created_at)); ?></strong>
                                               <p><?php echo $sl->comment; ?></p>
                                             </li>
                                           <?php } ?>

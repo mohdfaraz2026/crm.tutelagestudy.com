@@ -232,7 +232,7 @@ class Counsellor extends CI_Controller
       'std_id' => $this->uri->segment(3),
       'doc_name' => $this->input->post('doc_name'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files"]["name"] != '') {
       $fname = $this->input->post('doc_name') . "_" . date("Ymd_His");
@@ -408,7 +408,7 @@ class Counsellor extends CI_Controller
       'greeting' => $this->input->post('greeting'),
       'template' => $this->input->post('template'),
       'signature' => $signature,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $tbl = 'mail_templates';
     $this->mm->addData($arr, $tbl);
@@ -535,7 +535,7 @@ class Counsellor extends CI_Controller
     $tbl = 'email_headers';
     $arr = array(
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files2"]["name"] != '') {
       $fname = "IMG_" . date("Ymd_His");
@@ -613,7 +613,7 @@ class Counsellor extends CI_Controller
     $arr = array(
       'title' => $this->input->post('title'),
       'signature' => $this->input->post('signature'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     // if($_FILES["files2"]["name"]!=''){
     //  	$fname = "IMG_".date("Ymd_His");
@@ -702,7 +702,7 @@ class Counsellor extends CI_Controller
     $tbl = 'tbl_senderemail';
     $arr = array(
       'email' => $this->input->post('email'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -785,7 +785,7 @@ class Counsellor extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Reminder set Sucessfully.');
@@ -828,7 +828,7 @@ class Counsellor extends CI_Controller
       'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
       'slug' => $slug,
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -893,7 +893,7 @@ class Counsellor extends CI_Controller
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     if ($this->input->post('sendemail')) {
@@ -951,7 +951,7 @@ class Counsellor extends CI_Controller
         'clr_id' => $this->input->post('id'),
         'std_id' => $std,
         'status' => '1',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
 
       $this->mm->addData($arr, $tbl);
@@ -1017,7 +1017,7 @@ class Counsellor extends CI_Controller
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     if ($this->input->post('sendemail')) {
@@ -1085,7 +1085,7 @@ class Counsellor extends CI_Controller
     $arr = array(
       'name' => $this->input->post('name'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files"]["name"] != '') {
       $fname = $un . "_" . date("Ymd_His");
@@ -1186,7 +1186,7 @@ class Counsellor extends CI_Controller
       'name' => trim(preg_replace('/\s+/', ' ', $this->input->post('name'))),
       'uname' => $uname,
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
 
     $this->mm->addData($arr, $tbl);
@@ -1223,7 +1223,7 @@ class Counsellor extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
@@ -1426,7 +1426,7 @@ class Counsellor extends CI_Controller
         'std_id' => $rowid,
         'clr_id' => $this->input->post('clr_id'),
         'status' => '1',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl);
     }
@@ -1567,7 +1567,7 @@ class Counsellor extends CI_Controller
       'task' => $task,
       'task_date' => $task_date,
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
   }
@@ -1604,7 +1604,7 @@ class Counsellor extends CI_Controller
           $uploadData[$i]['title'] = $this->input->post('title');
           $uploadData[$i]['task'] = $this->input->post('task');
           $uploadData[$i]['task_date'] = $this->input->post('task_date');
-          $uploadData[$i]['created_on'] = date("Y-m-d H:i:s");
+          $uploadData[$i]['created_at'] = date("Y-m-d H:i:s");
         }
       }
       if (!empty($uploadData)) {
@@ -1622,7 +1622,7 @@ class Counsellor extends CI_Controller
         'title' => $this->input->post('title'),
         'task' => $this->input->post('task'),
         'task_date' => $this->input->post('task_date'),
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl2);
       $this->session->set_flashdata('smsg', 'Report submitted.');
@@ -1710,7 +1710,7 @@ class Counsellor extends CI_Controller
       'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
       'status' => '1',
       'userid' => $this->session->userdata('userid'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -1777,7 +1777,7 @@ class Counsellor extends CI_Controller
         'intrested_course' => $row["course"],
         'event'  => $row["source"],
         'lead_type'  => 'new',
-        'created_on' => date('Y-m-d H:i:s'),
+        'created_at' => date('Y-m-d H:i:s'),
         'userid' => $this->session->userdata('userid')
       );
     }
@@ -1813,7 +1813,7 @@ class Counsellor extends CI_Controller
         'neet_qualified' => $row["neet_qualified"],
         'event'  => $row["source"],
         'lead_type'  => $row["lead_type"] ?? 'new',
-        'created_on' => date('Y-m-d H:i:s'),
+        'created_at' => date('Y-m-d H:i:s'),
         'userid' => $this->session->userdata('userid'),
         'asign' => 1
       ];
@@ -1844,7 +1844,7 @@ class Counsellor extends CI_Controller
           'clr_id' => $this->session->userdata('userid'),
           'lead_type' => $row->lead_type,
           'status' => '1',
-          'created_on' => date('Y-m-d H:i:s')
+          'created_at' => date('Y-m-d H:i:s')
         );
         $this->mm->addData($arr, 'asigned_leads');
       }
@@ -1875,7 +1875,7 @@ class Counsellor extends CI_Controller
       'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
       'status' => '1',
       'userid' => $this->session->userdata('userid'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $last_id = $this->db->insert_id();
@@ -1884,7 +1884,7 @@ class Counsellor extends CI_Controller
         'userid' => $this->session->userdata('userid'),
         'std_id' => $last_id,
         'comment' => $this->input->post('comment'),
-        'created_on ' => date('Y-m-d H:i:s')
+        'created_at ' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr2, 'lead_followups');
     }
@@ -1893,7 +1893,7 @@ class Counsellor extends CI_Controller
       'std_id' => $last_id,
       'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
       'status' => 1,
-      'created_on ' => date('Y-m-d H:i:s')
+      'created_at ' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr3, 'asigned_leads');
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -1920,7 +1920,7 @@ class Counsellor extends CI_Controller
       'end_date' => $this->input->post('end_date'),
       'description' => $this->input->post('description'),
       'leave_type' => $this->input->post('leave_type'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $emp = $this->mm->getDataById($this->session->userdata('userid'), 'users');
     $reult = $this->mm->addData($arr, $tbl2);
@@ -2074,7 +2074,7 @@ class Counsellor extends CI_Controller
             'std_id' => $id[$count],
             'clr_id' => $this->input->post('clr_id'),
             'status' => '1',
-            'created_on' => date('Y-m-d H:i:s'),
+            'created_at' => date('Y-m-d H:i:s'),
           );
           $this->mm->addData($arr, 'asigned_leads');
           $ir++;
@@ -2168,10 +2168,10 @@ class Counsellor extends CI_Controller
       $wd['lead_sub_status'] = $_SESSION['ls']['lead_sub_status'];
     }
     if (isset($_SESSION['ls']['start_date'])) {
-      $wd['created_on >='] = $_SESSION['ls']['start_date'];
+      $wd['created_at >='] = $_SESSION['ls']['start_date'];
     }
     if (isset($_SESSION['ls']['end_date'])) {
-      $wd['created_on <='] = $_SESSION['ls']['end_date'];
+      $wd['created_at <='] = $_SESSION['ls']['end_date'];
     }
 
     $wd['lead_type !='] = 'trash';
@@ -2231,12 +2231,12 @@ class Counsellor extends CI_Controller
       $wd['lead_sub_status'] = $_SESSION['ls']['lead_sub_status'];
     }
     if (isset($_SESSION['ls']['start_date'])) {
-      //$wd['created_on >='] = $_SESSION['ls']['start_date'];
-      $wd['created_on >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
+      //$wd['created_at >='] = $_SESSION['ls']['start_date'];
+      $wd['created_at >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
     }
     if (isset($_SESSION['ls']['end_date'])) {
-      //$wd['created_on <='] = $_SESSION['ls']['end_date'];
-      $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+      //$wd['created_at <='] = $_SESSION['ls']['end_date'];
+      $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
     }
     $wd['lead_type'] = $this->uri->segment(3);
     $filename = $this->uri->segment(3) . '_leads_' . date('Ymd_His') . '.csv';

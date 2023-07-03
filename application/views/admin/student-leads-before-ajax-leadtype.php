@@ -28,10 +28,10 @@
               foreach ($leadtype as $row) {
                 $tbl2d = 'leads';
                 if (isset($_SESSION['ls']['start_date'])) {
-                  $wc['created_on >='] = $_SESSION['ls']['start_date'];
+                  $wc['created_at >='] = $_SESSION['ls']['start_date'];
                 }
                 if (isset($_SESSION['ls']['end_date'])) {
-                  $wc['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+                  $wc['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
                 }
                 if (isset($_SESSION['ls']['intr_result'])) {
                   $wc['intr_result >='] = $_SESSION['ls']['intr_result'];
@@ -281,7 +281,7 @@
                             <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                           <?php } ?>
                           &nbsp;
-                          <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_on)); ?></span>
+                          <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_at)); ?></span>
                         </div>
                       </div>
                       <div class="row tb-row">
@@ -362,7 +362,7 @@
                               <medium class="fleft">
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </medium>
-                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                               <br>
                               <p>
                                 <?php echo $lc->comment; ?>
@@ -428,7 +428,7 @@
                               <b class="text-danger"><?php echo $cnsl->name; ?></b>
                             </small>
                             <br>
-                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                             <br>
                             <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
                             <br>

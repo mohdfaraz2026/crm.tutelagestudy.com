@@ -66,7 +66,7 @@ if (isset($_SESSION['todo_tab'])) {
                     'status !=' => 1,
                     'empid' => $this->session->userdata('loginid')
                   );
-                  $oc = 'created_on';
+                  $oc = 'created_at';
                   $ov = 'DESC';
                 }
                 //$list = $this->mm->getAllData7($where, 'to_do_lists');
@@ -84,7 +84,7 @@ if (isset($_SESSION['todo_tab'])) {
                       <p><?php echo $row->task; ?></p>
                     </td>
                     <td><?php echo date('d M Y', strtotime($row->task_date)); ?></td>
-                    <td><?php echo date('d M Y : h:i:s A', strtotime($row->created_on)); ?></td>
+                    <td><?php echo date('d M Y : h:i:s A', strtotime($row->created_at)); ?></td>
                     <?php if ($todo_tab == 'complete') { ?>
                       <td><?php echo date('d M Y', strtotime($row->updated_on)); ?></td>
                     <?php } ?>

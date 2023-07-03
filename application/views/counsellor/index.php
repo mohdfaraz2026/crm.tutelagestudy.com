@@ -26,8 +26,8 @@
                   $where = array(
                     'empid' => $this->session->userdata('loginid')
                   );
-                  $where['created_on >='] = date('Y-m-d 00:00:00');
-                  $where['created_on <='] = date('Y-m-d 23:59:59');
+                  $where['created_at >='] = date('Y-m-d 00:00:00');
+                  $where['created_at <='] = date('Y-m-d 23:59:59');
                   echo $countu = $this->mm->getCount($where, $tbl);
                   ?>
                 </h3>
@@ -81,8 +81,8 @@
                     'status' => 0,
                     'task_date <' => date('Y-m-d')
                   );
-                  //$where['created_on >='] = date('Y-m-d 00:00:00');
-                  //$where['created_on <='] = date('Y-m-d 23:59:59');
+                  //$where['created_at >='] = date('Y-m-d 00:00:00');
+                  //$where['created_at <='] = date('Y-m-d 23:59:59');
                   echo $countu = $this->mm->getCount($where, $tbl);
                   ?>
                 </h3>
@@ -139,7 +139,7 @@
             foreach ($ann as $row) {
           ?>
               <div class="p-4 border-bottom">
-                <span style="float:left;text-decoration:underline;"><?php echo date('d M , Y - h:i A', strtotime($row->created_on)); ?></span>&nbsp;
+                <span style="float:left;text-decoration:underline;"><?php echo date('d M , Y - h:i A', strtotime($row->created_at)); ?></span>&nbsp;
                 <h3 class="">
                   <?php echo $row->message; ?>
                 </h3>

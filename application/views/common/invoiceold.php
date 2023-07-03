@@ -82,7 +82,7 @@ $std = $this->mm->getAllData10(array('id' => $std_id), 'leads');
                   Invoice
                 </div>
                 <div class="my-2"><i class="fa fa-circle text-blue-m2 text-xs mr-1"></i> <span class="text-600 text-90">ID:</span> #<?php echo $singdet->invoice_no; ?></div>
-                <div class="my-2"><i class="fa fa-circle text-blue-m2 text-xs mr-1"></i> <span class="text-600 text-90">Issue Date:</span> <?php echo date('M d, Y', strtotime($singdet->created_on)); ?></div>
+                <div class="my-2"><i class="fa fa-circle text-blue-m2 text-xs mr-1"></i> <span class="text-600 text-90">Issue Date:</span> <?php echo date('M d, Y', strtotime($singdet->created_at)); ?></div>
                 <div class="my-2"><i class="fa fa-circle text-blue-m2 text-xs mr-1"></i> <span class="text-600 text-90">Status:</span> <span class="badge badge-success badge-pill px-25">Paid</span></div>
               </div>
             </div>

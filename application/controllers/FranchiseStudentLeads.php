@@ -47,10 +47,10 @@ class FranchiseStudentLeads extends CI_Controller
     } else {
       if (isset($_SESSION['ls'])) {
         if (isset($_SESSION['ls']['start_date'])) {
-          $wd['created_on >='] = $_SESSION['ls']['start_date'];
+          $wd['created_at >='] = $_SESSION['ls']['start_date'];
         }
         if (isset($_SESSION['ls']['end_date'])) {
-          $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+          $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
         }
         if (isset($_SESSION['ls']['intr_result'])) {
           $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
@@ -114,10 +114,10 @@ class FranchiseStudentLeads extends CI_Controller
       // } else {
       if (isset($_SESSION['ls'])) {
         if (isset($_SESSION['ls']['start_date'])) {
-          $wd['created_on >='] = $_SESSION['ls']['start_date'];
+          $wd['created_at >='] = $_SESSION['ls']['start_date'];
         }
         if (isset($_SESSION['ls']['end_date'])) {
-          $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+          $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
         }
         if (isset($_SESSION['ls']['intr_result'])) {
           $wd['intr_result >='] = $_SESSION['ls']['intr_result'];

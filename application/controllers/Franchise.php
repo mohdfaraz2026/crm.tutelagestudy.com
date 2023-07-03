@@ -148,7 +148,7 @@ class Franchise extends CI_Controller
       'event' => $this->input->post('event'),
       'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $last_id = $this->db->insert_id();
@@ -157,7 +157,7 @@ class Franchise extends CI_Controller
         'userid' => $this->session->userdata('userid'),
         'std_id' => $last_id,
         'comment' => $this->input->post('comment'),
-        'created_on ' => date('Y-m-d H:i:s')
+        'created_at ' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr2, 'lead_followups');
     }
@@ -166,7 +166,7 @@ class Franchise extends CI_Controller
       'std_id' => $last_id,
       'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
       'status' => 1,
-      'created_on ' => date('Y-m-d H:i:s')
+      'created_at ' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr3, 'asigned_leads');
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -452,7 +452,7 @@ class Franchise extends CI_Controller
         'neet_qualified' => $row["neet_qualified"],
         'event'  => $row["source"],
         'lead_type'  => $row["lead-type"] == '' ? 'new' : $this->slugify3($row["lead-type"]),
-        'created_on' => date('Y-m-d H:i:s'),
+        'created_at' => date('Y-m-d H:i:s'),
         'userid' => $this->session->userdata('userid'),
         'asign' => 1
       ];
@@ -482,7 +482,7 @@ class Franchise extends CI_Controller
           'clr_id' => $this->session->userdata('userid'),
           'lead_type' => $row->lead_type,
           'status' => '1',
-          'created_on' => date('Y-m-d H:i:s')
+          'created_at' => date('Y-m-d H:i:s')
         );
         $this->mm->addData($arr, 'asigned_leads');
       }
@@ -502,7 +502,7 @@ class Franchise extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'leads');
@@ -545,7 +545,7 @@ class Franchise extends CI_Controller
       'title' => trim(preg_replace('/\s+/', ' ', $this->input->post('title'))),
       'slug' => $slug,
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -675,7 +675,7 @@ class Franchise extends CI_Controller
         'clr_id' => $this->input->post('id'),
         'std_id' => $std,
         'status' => '1',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
 
       $this->mm->addData($arr, $tbl);
@@ -703,7 +703,7 @@ class Franchise extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
@@ -905,7 +905,7 @@ class Franchise extends CI_Controller
         'std_id' => $rowid,
         'clr_id' => $this->input->post('clr_id'),
         'status' => '1',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl);
     }
@@ -1042,7 +1042,7 @@ class Franchise extends CI_Controller
       'task' => $task,
       'task_date' => $task_date,
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
   }
@@ -1079,7 +1079,7 @@ class Franchise extends CI_Controller
           $uploadData[$i]['title'] = $this->input->post('title');
           $uploadData[$i]['task'] = $this->input->post('task');
           $uploadData[$i]['task_date'] = $this->input->post('task_date');
-          $uploadData[$i]['created_on'] = date("Y-m-d H:i:s");
+          $uploadData[$i]['created_at'] = date("Y-m-d H:i:s");
         }
       }
       if (!empty($uploadData)) {
@@ -1097,7 +1097,7 @@ class Franchise extends CI_Controller
         'title' => $this->input->post('title'),
         'task' => $this->input->post('task'),
         'task_date' => $this->input->post('task_date'),
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl2);
       $this->session->set_flashdata('smsg', 'Report submitted.');
@@ -1136,7 +1136,7 @@ class Franchise extends CI_Controller
       'std_id' => $this->uri->segment(3),
       'doc_name' => $this->input->post('doc_name'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files"]["name"] != '') {
       $fname = str_replace(' ', '-', $this->input->post('doc_name')) . "_" . date("Ymd_His");
@@ -1191,7 +1191,7 @@ class Franchise extends CI_Controller
           $uploadData[$i]['title'] = $this->input->post('title');
           $uploadData[$i]['task'] = $this->input->post('task');
           $uploadData[$i]['task_date'] = $this->input->post('task_date');
-          $uploadData[$i]['created_on'] = date("Y-m-d H:i:s");
+          $uploadData[$i]['created_at'] = date("Y-m-d H:i:s");
         }
       }
       if (!empty($uploadData)) {
@@ -1209,7 +1209,7 @@ class Franchise extends CI_Controller
         'title' => $this->input->post('title'),
         'task' => $this->input->post('task'),
         'task_date' => $this->input->post('task_date'),
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl2);
       $this->session->set_flashdata('smsg', 'Report submitted.');
@@ -1298,7 +1298,7 @@ class Franchise extends CI_Controller
       'followup_date' => $this->input->post('followup_date'),
       'description' => $this->input->post('description'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'leads');
@@ -1376,7 +1376,7 @@ class Franchise extends CI_Controller
       'prog_id' => $this->input->post('prog_id'),
       'template' => $this->input->post('template'),
       'status' => 1,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $arr2 = array(
       'prog_id' => $this->input->post('prog_id'),
@@ -1428,7 +1428,7 @@ class Franchise extends CI_Controller
       'name' => $this->input->post('name'),
       'template' => $this->input->post('template'),
       'status' => 0,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($text == 0) {
       $this->mm->addData($arr, $tbl);
@@ -1469,7 +1469,7 @@ class Franchise extends CI_Controller
       'title' => $this->input->post('title'),
       'signature' => $this->input->post('signature'),
       'status' => 0,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -1529,7 +1529,7 @@ class Franchise extends CI_Controller
       'smtp_pass' => $this->input->post('smtp_pass'),
       'protocol' => $this->input->post('protocol'),
       'status' => 0,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -1591,7 +1591,7 @@ class Franchise extends CI_Controller
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     if (!empty($this->input->post('email'))) {
@@ -1690,7 +1690,7 @@ class Franchise extends CI_Controller
             'std_id' => $id[$count],
             'clr_id' => $this->input->post('clr_id'),
             'status' => '1',
-            'created_on' => date('Y-m-d H:i:s')
+            'created_at' => date('Y-m-d H:i:s')
           );
           $this->mm->addData($arr, 'asigned_leads');
         }
@@ -1731,7 +1731,7 @@ class Franchise extends CI_Controller
     $arr = array(
       'name' => $this->input->post('name'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files"]["name"] != '') {
       $fname = $un . "_" . date("Ymd_His");
@@ -1816,7 +1816,7 @@ class Franchise extends CI_Controller
       'end_date' => $this->input->post('end_date'),
       'description' => $this->input->post('description'),
       'leave_type' => $this->input->post('leave_type'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl2);
     $this->session->set_flashdata('smsg', 'Leave applied successfully.');
@@ -1913,10 +1913,10 @@ class Franchise extends CI_Controller
       $wd['lead_sub_status'] = $_SESSION['ls']['lead_sub_status'];
     }
     if (isset($_SESSION['ls']['start_date'])) {
-      $wd['created_on >='] = $_SESSION['ls']['start_date'];
+      $wd['created_at >='] = $_SESSION['ls']['start_date'];
     }
     if (isset($_SESSION['ls']['end_date'])) {
-      $wd['created_on <='] = $_SESSION['ls']['end_date'];
+      $wd['created_at <='] = $_SESSION['ls']['end_date'];
     }
 
     $wd['lead_type !='] = 'trash';
@@ -1976,12 +1976,12 @@ class Franchise extends CI_Controller
       $wd['lead_sub_status'] = $_SESSION['ls']['lead_sub_status'];
     }
     if (isset($_SESSION['ls']['start_date'])) {
-      //$wd['created_on >='] = $_SESSION['ls']['start_date'];
-      $wd['created_on >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
+      //$wd['created_at >='] = $_SESSION['ls']['start_date'];
+      $wd['created_at >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
     }
     if (isset($_SESSION['ls']['end_date'])) {
-      //$wd['created_on <='] = $_SESSION['ls']['end_date'];
-      $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+      //$wd['created_at <='] = $_SESSION['ls']['end_date'];
+      $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
     }
     $wd['lead_type'] = $this->uri->segment(3);
     $filename = $this->uri->segment(3) . '_leads_' . date('Ymd_His') . '.csv';

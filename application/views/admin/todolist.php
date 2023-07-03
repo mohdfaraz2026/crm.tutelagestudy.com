@@ -79,7 +79,7 @@ if (isset($_SESSION['todo_tab'])) {
                       <p><?php echo $row->task; ?></p>
                     </td>
                     <td><?php echo date('d M Y', strtotime($row->task_date)); ?></td>
-                    <td><?php echo date('d M Y : H:i:s A', strtotime($row->created_on)); ?></td>
+                    <td><?php echo date('d M Y : H:i:s A', strtotime($row->created_at)); ?></td>
                     <?php if ($todo_tab == 'complete') { ?>
                       <td><?php echo date('d M Y', strtotime($row->updated_on)); ?></td>
                     <?php } ?>

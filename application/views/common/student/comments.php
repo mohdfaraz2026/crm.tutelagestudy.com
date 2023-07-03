@@ -21,7 +21,7 @@
         foreach ($sl as $row) {
         ?>
           <li class="timeline-item">
-            <strong><?php echo date('d M , Y', strtotime($row->created_on)); ?></strong>
+            <strong><?php echo date('d M , Y', strtotime($row->created_at)); ?></strong>
             <p><?php echo $row->comment; ?></p>
           </li>
         <?php } ?>

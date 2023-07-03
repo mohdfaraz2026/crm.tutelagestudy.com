@@ -34,7 +34,7 @@ class Common extends CI_Controller
       'task' => $task,
       'task_date' => $task_date,
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
   }
@@ -88,7 +88,7 @@ class Common extends CI_Controller
       'title' => $title,
       'task_date' => $task_date,
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Task addded.');
@@ -410,7 +410,7 @@ class Common extends CI_Controller
       if ($lr != false) {
         $usrid = $lr->userid;
         $cnsl = $this->mm->getDataById($usrid, 'users');
-        $cron = getFormattedDate($lr->created_on, 'd M , Y - h:i A');
+        $cron = getFormattedDate($lr->created_at, 'd M , Y - h:i A');
         $fupdate = getFormattedDate($lr->followup_date, 'd M , Y');
 
         $output = '<small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : ' . $fupdate . '">Next Follow-up - ' . $fupdate . '</small>';
@@ -432,7 +432,7 @@ class Common extends CI_Controller
       $wcmnt = array('std_id' => $std_id);
       $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
       if ($lc != false) {
-        $cron = getFormattedDate($lc->created_on, 'd M , Y - h:i A');
+        $cron = getFormattedDate($lc->created_at, 'd M , Y - h:i A');
         $usrid = $lc->userid;
         $cnsl = $this->mm->getDataById($usrid, 'users');
 
@@ -467,7 +467,7 @@ class Common extends CI_Controller
       $wcmnt = array('std_id' => $std_id);
       $lc = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
       if ($lc != false) {
-        $cron = getFormattedDate($lc->created_on, 'd M , Y - h:i A');
+        $cron = getFormattedDate($lc->created_at, 'd M , Y - h:i A');
         $usrid = $lc->userid;
         $cnsl = $this->mm->getDataById($usrid, 'users');
 
@@ -506,7 +506,7 @@ class Common extends CI_Controller
         $tbl = 'lead_followups';
         $sl = $this->mm->getDataByOW('id', 'desc', $wl, $tbl);
         foreach ($sl as $sl) {
-          $fld = getFormattedDate($sl->created_on, 'd M , Y - h:i A');
+          $fld = getFormattedDate($sl->created_at, 'd M , Y - h:i A');
           $output .= '<li class="timeline-item"><strong>' . $fld . '</strong><p>' . $sl->comment . '</p></li>';
         }
         $output .= '</ul></div></div>';
@@ -547,7 +547,7 @@ class Common extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
@@ -564,7 +564,7 @@ class Common extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
@@ -585,7 +585,7 @@ class Common extends CI_Controller
         'followup' => $followup,
         'comment' => $comment,
         'status' => '0',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl);
       $this->mm->updateDataWhere(array('id' => $id[$count]), array('comment_date' => date('Y-m-d')), 'leads');
@@ -610,7 +610,7 @@ class Common extends CI_Controller
       'std_id' => $this->input->post('id'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('flag_send' => $flag_send, 'flag_rcv' => $flag_rcv,), 'leads');
@@ -629,7 +629,7 @@ class Common extends CI_Controller
       'followup_date' => $this->input->post('followup_date'),
       'description' => $this->input->post('description'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'leads');
@@ -648,7 +648,7 @@ class Common extends CI_Controller
       'followup_date' => $this->input->post('followup_date'),
       'description' => $this->input->post('description'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('std_id')), array('followup_date' => $this->input->post('followup_date')), 'leads');
@@ -673,7 +673,7 @@ class Common extends CI_Controller
         'followup_date' => $followup_date,
         'description' => $description,
         'status' => '0',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl);
       $this->mm->updateDataWhere(array('id' => $id[$count]), array('followup_date' => $followup_date), 'leads');
@@ -690,7 +690,7 @@ class Common extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'leads');
@@ -707,7 +707,7 @@ class Common extends CI_Controller
       'followup' => $this->input->post('followup'),
       'comment' => $this->input->post('comment'),
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('reminder_date' => $this->input->post('followup')), 'leads');
@@ -789,7 +789,7 @@ class Common extends CI_Controller
       'doc_name' => $this->input->post('doc_name'),
       'upload_by' => $this->session->userdata('userid'),
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files"]["name"] != '') {
       $fname = str_replace(' ', '-', $this->input->post('doc_name')) . "_" . date("Ymd_His");
@@ -821,7 +821,7 @@ class Common extends CI_Controller
       'stdid' => $stdid,
       'prog_id' => $prog_id,
       'status' => 1,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Courses added Sucessfully.');
@@ -1163,7 +1163,7 @@ class Common extends CI_Controller
             'std_id' => $lead->id,
             'clr_id' => $clr,
             'status' => '1',
-            'created_on' => $lead->created_on
+            'created_at' => $lead->created_at
           );
           //printArray($arr);
           $this->mm->addData($arr, 'asigned_leads');
@@ -1196,7 +1196,7 @@ class Common extends CI_Controller
         'amount' => $this->input->post('amount')[$i],
         'pay_to' => $this->input->post('pay_to'),
         'discount' => $this->input->post('discount'),
-        'created_on' => date('Y-m-d H:i:s'),
+        'created_at' => date('Y-m-d H:i:s'),
       );
     }
     $this->mm->insertBatch($arr, $tbl);
@@ -1247,7 +1247,7 @@ class Common extends CI_Controller
       'std_id' => $this->input->post('id'),
       'lead_status' => $lead_status,
       'lead_sub_status' => $lead_sub_status,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $ad = $this->mm->addData($arr, 'tbl_leadstatustimeline');
     if ($ad) {
@@ -1277,7 +1277,7 @@ class Common extends CI_Controller
         'std_id' => $this->input->post('id'),
         'lead_status' => $lead_status,
         'lead_sub_status' => $lead_sub_status,
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $ad = $this->mm->addData($arr, 'tbl_leadstatustimeline');
       if ($ad) {
@@ -1300,7 +1300,7 @@ class Common extends CI_Controller
         'std_id' => $this->input->post('id'),
         'comment' => $this->input->post('comment'),
         'status' => '0',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($comment_arr, 'lead_followups');
       $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
@@ -1317,7 +1317,7 @@ class Common extends CI_Controller
         'followup_date' => $this->input->post('followup_date'),
         'description' => $this->input->post('description'),
         'status' => '0',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($followup_arr, 'tbl_followup');
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'leads');
@@ -1342,7 +1342,7 @@ class Common extends CI_Controller
         'std_id' => $this->input->post('id'),
         'lead_status' => $lead_status,
         'lead_sub_status' => $lead_sub_status,
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       ];
       $ad = $this->mm->addData($arr, 'tbl_leadstatustimeline');
       if ($ad) {
@@ -1375,7 +1375,7 @@ class Common extends CI_Controller
         'description' => $this->input->post('description'),
         'call_answered_status' => $this->input->post('call_answered_status'),
         'status' => '0',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($comment_arr, 'lead_followups');
       $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
@@ -1392,7 +1392,7 @@ class Common extends CI_Controller
         'followup_date' => $this->input->post('followup_date'),
         'description' => $this->input->post('description'),
         'status' => '0',
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($followup_arr, 'tbl_followup');
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'leads');
@@ -1763,7 +1763,7 @@ class Common extends CI_Controller
       $output = '';
       foreach ($rows as $row) {
         $output .= '<ul class="timeline">';
-        $fld = getFormattedDate($row->created_on, 'd M Y | h:i A');
+        $fld = getFormattedDate($row->created_at, 'd M Y | h:i A');
         $output .= '<li class="timeline-item"><strong>' . $fld . '</strong><p>' . $row->description . '</p></li>';
 
         $output .= '</ul>';
@@ -1849,7 +1849,7 @@ class Common extends CI_Controller
           'std_id' => $ids[$i],
           'lead_status' => $lead_status,
           'lead_sub_status' => $lead_sub_status,
-          'created_on' => date('Y-m-d H:i:s')
+          'created_at' => date('Y-m-d H:i:s')
         ];
         $ad = $this->mm->addData($arr, 'tbl_leadstatustimeline');
         if ($ad) {
@@ -1883,7 +1883,7 @@ class Common extends CI_Controller
           'followup_date' => $this->input->post('followup_date'),
           'description' => $this->input->post('description'),
           'status' => '0',
-          'created_on' => date('Y-m-d H:i:s')
+          'created_at' => date('Y-m-d H:i:s')
         );
         $this->mm->addData($comment_arr, 'lead_followups');
         $this->mm->updateDataWhere(array('id' => $ids[$i]), array('comment_date' => date('Y-m-d')), 'leads');
@@ -1901,7 +1901,7 @@ class Common extends CI_Controller
           'followup_date' => $this->input->post('followup_date'),
           'description' => $this->input->post('description'),
           'status' => '0',
-          'created_on' => date('Y-m-d H:i:s')
+          'created_at' => date('Y-m-d H:i:s')
         );
         $this->mm->addData($followup_arr, 'tbl_followup');
         $this->mm->updateDataWhere(array('id' => $ids[$i]), array('followup_date' => $this->input->post('followup_date')), 'leads');
@@ -1946,7 +1946,7 @@ class Common extends CI_Controller
       'city' => $this->input->post('city'),
       'state' => $this->input->post('state'),
       'zipcode' => $this->input->post('zipcode'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     ];
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record added Sucessfully');
@@ -2178,24 +2178,24 @@ class Common extends CI_Controller
   public function getTodayLeadCount()
   {
     $created_at = date('Y-m-d');
-    $wc['created_on >='] = $created_at;
-    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+    $wc['created_at >='] = $created_at;
+    $wc['created_at <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
     echo $this->mm->getCount($wc, 'leads');
   }
   public function getLastWeekLeadCount()
   {
     $created_at = date('Y-m-d');
-    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
-    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+    $wc['created_at >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
+    $wc['created_at <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
     echo $this->mm->getCount($wc, 'leads');
   }
   public function getLastMonthLeadCount()
   {
     $created_at = date('Y-m-d');
-    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
-    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+    $wc['created_at >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
+    $wc['created_at <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
     echo $this->mm->getCount($wc, 'leads');
   }
@@ -2207,8 +2207,8 @@ class Common extends CI_Controller
   {
     $start_date = $_POST['start_date'];
     $end_date = $_POST['end_date'];
-    $wc['created_on >='] = $start_date;
-    $wc['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    $wc['created_at >='] = $start_date;
+    $wc['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
 
     echo $this->mm->getCount($wc, 'leads');
   }
@@ -2217,8 +2217,8 @@ class Common extends CI_Controller
   {
     $start_date = $_POST['start_date'];
     $end_date = $_POST['end_date'];
-    $wc['created_on >='] = $start_date;
-    $wc['created_on <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    $wc['created_at >='] = $start_date;
+    $wc['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
@@ -2233,8 +2233,8 @@ class Common extends CI_Controller
   public function getTodayLeadCountByWeb()
   {
     $created_at = date('Y-m-d');
-    $wc['created_on >='] = $created_at;
-    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+    $wc['created_at >='] = $created_at;
+    $wc['created_at <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
@@ -2247,8 +2247,8 @@ class Common extends CI_Controller
   public function getLastWeekLeadCountByWeb()
   {
     $created_at = date('Y-m-d');
-    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
-    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+    $wc['created_at >='] = date('Y-m-d', strtotime($created_at . '-9 day'));
+    $wc['created_at <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];
@@ -2261,8 +2261,8 @@ class Common extends CI_Controller
   public function getLastMonthLeadCountByWeb()
   {
     $created_at = date('Y-m-d');
-    $wc['created_on >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
-    $wc['created_on <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
+    $wc['created_at >='] = date('Y-m-d', strtotime($created_at . '-29 day'));
+    $wc['created_at <'] = date('Y-m-d', strtotime($created_at . '+1 day'));
 
     if ($_POST['value'] == 'other') {
       $notin = ['Tutelage Study'];

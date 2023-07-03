@@ -26,10 +26,10 @@
                 } else {
                   if (isset($_SESSION['ls'])) {
                     if (isset($_SESSION['ls']['start_date'])) {
-                      $wd['created_on >='] = $_SESSION['ls']['start_date'];
+                      $wd['created_at >='] = $_SESSION['ls']['start_date'];
                     }
                     if (isset($_SESSION['ls']['end_date'])) {
-                      $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+                      $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
                     }
                     if (isset($_SESSION['ls']['intr_result'])) {
                       $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
@@ -267,7 +267,7 @@
                           &nbsp;
                           <span class="fright">
                             <span>
-                              Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_on, 'd M, Y'); ?></span>
+                              Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_at, 'd M, Y'); ?></span>
                             </span>
                             &nbsp;
                             <span>
@@ -354,7 +354,7 @@
                               <medium class="fleft">
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </medium>
-                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                               <br>
                               <p>
                                 <?php echo $lc->comment; ?>
@@ -421,7 +421,7 @@
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </small>
                               <br>
-                              <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                              <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                               <br>
                               <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
                               <br>

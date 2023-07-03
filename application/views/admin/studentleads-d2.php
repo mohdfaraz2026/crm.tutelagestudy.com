@@ -124,11 +124,11 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                 $wd = '((name like"%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%") and lead_type != "trash")';
               } else {
                 if (isset($_SESSION['ls']['start_date'])) {
-                  $wd['created_on >='] = $_SESSION['ls']['start_date'];
-                  //$wd['created_on >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
+                  $wd['created_at >='] = $_SESSION['ls']['start_date'];
+                  //$wd['created_at >'] = date('Y-m-d', strtotime($_SESSION['ls']['start_date'] . '-1 day'));
                 }
                 if (isset($_SESSION['ls']['end_date'])) {
-                  $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+                  $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
                 }
                 $sarr4 = $_SESSION['ls'];
                 unset($sarr4['start_date']);
@@ -300,7 +300,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                           &nbsp;
                           <span class="text-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span> | <span class="text-danger" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                           &nbsp;
-                          <span class="fright badge badge-success"><?php echo date('d M, Y - H:i A', strtotime($row->created_on)); ?></span>
+                          <span class="fright badge badge-success"><?php echo date('d M, Y - H:i A', strtotime($row->created_at)); ?></span>
                         </div>
                       </div>
 
@@ -381,7 +381,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </small>
 
-                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                               <br>
                               <p>
                                 <?php echo $lc->comment; ?>
@@ -449,7 +449,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
 																	<b class="text-danger"><?php echo $cnsl->name; ?></b>
 																</small>
 																<br>
-																<small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+																<small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
 																<br>
 																<small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
 																<br>

@@ -50,7 +50,7 @@
         <tbody>
           <?php
           $where = array('loggerid' => $emp->loginid);
-          $order = "'created_on','desc'";
+          $order = "'created_at','desc'";
           $lhis = $this->mm->getAllData11($where, $order, 'login_details');
           foreach ($lhis as $lhis) {
           ?>

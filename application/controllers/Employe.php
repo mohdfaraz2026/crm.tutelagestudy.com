@@ -73,7 +73,7 @@ class Employe extends CI_Controller
       'task' => $task,
       'task_date' => $task_date,
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
   }
@@ -110,7 +110,7 @@ class Employe extends CI_Controller
           $uploadData[$i]['title'] = $this->input->post('title');
           $uploadData[$i]['task'] = $this->input->post('task');
           $uploadData[$i]['task_date'] = $this->input->post('task_date');
-          $uploadData[$i]['created_on'] = date("Y-m-d H:i:s");
+          $uploadData[$i]['created_at'] = date("Y-m-d H:i:s");
         }
       }
       if (!empty($uploadData)) {
@@ -128,7 +128,7 @@ class Employe extends CI_Controller
         'title' => $this->input->post('title'),
         'task' => $this->input->post('task'),
         'task_date' => $this->input->post('task_date'),
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($arr, $tbl2);
       $this->session->set_flashdata('smsg', 'Report submitted.');
@@ -181,7 +181,7 @@ class Employe extends CI_Controller
       'title' => $title,
       'task_date' => $task_date,
       'status' => '0',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Task addded.');
@@ -222,7 +222,7 @@ class Employe extends CI_Controller
       'lead_type' => $this->input->post('lead_type') == '' ? 'new' : $this->input->post('lead_type'),
       'status' => '1',
       'userid' => $this->session->userdata('empid'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -351,7 +351,7 @@ class Employe extends CI_Controller
         'intrested_course' => $row["course"],
         'event'  => $row["source"],
         'lead_type'  => $row["lead_type"] == '' ? 'new' : $row["lead_type"],
-        'created_on' => date('Y-m-d H:i:s'),
+        'created_at' => date('Y-m-d H:i:s'),
         'userid' => $this->session->userdata('empid')
       );
     }

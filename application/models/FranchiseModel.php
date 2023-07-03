@@ -22,7 +22,7 @@ class FranchiseModel extends CI_Model
 
   public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id, $clr_id = null)
   {
-    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('leads');
     $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
     $this->db->where('asigned_leads.clr_id', $staff_id);
@@ -61,7 +61,7 @@ class FranchiseModel extends CI_Model
   }
   public function getStaffLeadsBySearch($oc, $ov, $limit, $start, $department_id, $key, $staff_id)
   {
-    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('asigned_leads');
     $this->db->join('leads', 'leads.id = asigned_leads.std_id');
     $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');

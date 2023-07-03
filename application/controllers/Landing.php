@@ -36,7 +36,7 @@ class Landing extends CI_Controller
       'comment' => $this->input->post('comment'),
       'lead_type' => 'contact-info',
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
 
     );
     $this->mm->addData($arr, $tbl);
@@ -65,7 +65,7 @@ class Landing extends CI_Controller
       //'comment'=>$this->input->post('comment'),
       'lead_type' => 'get-info',
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
 
     );
     //$this->mm->addData($arr,$tbl);
@@ -96,7 +96,7 @@ class Landing extends CI_Controller
       'persuing_country' => $this->input->post('persuing_country'),
       'lead_type' => 'migration-info',
       'status' => '1',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
 
     );
     //$this->mm->addData($arr,$tbl);

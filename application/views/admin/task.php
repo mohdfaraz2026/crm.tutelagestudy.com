@@ -119,7 +119,7 @@
                           <td><?php echo $asto->name; ?></td>
                           <td>
                             <b><?php echo $asby->name; ?></b> <br>
-                            <?php echo date('d M Y, h:i A', strtotime($row->created_on)); ?>
+                            <?php echo date('d M Y, h:i A', strtotime($row->created_at)); ?>
                           </td>
                           <td style="width:30%!important;">
                             <b><?php echo $row->title; ?></b>

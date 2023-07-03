@@ -58,7 +58,7 @@ if (isset($_SESSION['cl_leadtype'])) {
         <tbody>
           <?php
           $where = array('loggerid' => $counsellor->loginid);
-          $lhis = $this->mm->getAllDataBywhereOrder($where, 'created_on', 'DESC', 'login_details');
+          $lhis = $this->mm->getAllDataBywhereOrder($where, 'created_at', 'DESC', 'login_details');
           foreach ($lhis as $lhis) {
           ?>
             <tr>

@@ -34,7 +34,7 @@ $std = $this->mm->getUserDetails3(['id' => $std_id], 'leads');
     </header>
     <main>
       <div class="row">
-        <div class="col-sm-6 col-6"><strong>Date:</strong> <?php echo date('M d, Y', strtotime($invcDet->created_on)); ?></div>
+        <div class="col-sm-6 col-6"><strong>Date:</strong> <?php echo date('M d, Y', strtotime($invcDet->created_at)); ?></div>
         <div class="col-sm-6 col-6 text-end"><strong>Invoice # :</strong> <?php echo $invcDet->id; ?></div>
       </div>
       <hr>

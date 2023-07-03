@@ -228,7 +228,7 @@
                             <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                           <?php } ?>
                           &nbsp;
-                          <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_on)); ?></span>
+                          <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_at)); ?></span>
                         </div>
                       </div>
                       <div class="row tb-row">
@@ -309,7 +309,7 @@
                               <medium class="fleft">
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </medium>
-                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                               <br>
                               <p>
                                 <?php echo $lc->comment; ?>
@@ -375,7 +375,7 @@
                               <b class="text-danger"><?php echo $cnsl->name; ?></b>
                             </small>
                             <br>
-                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                             <br>
                             <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
                             <br>

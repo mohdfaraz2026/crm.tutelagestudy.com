@@ -172,9 +172,9 @@ class TestController extends CI_Controller
     }
     // echo $page;
     // echo "<br>";
-    $wc['created_on >'] = date('2021-01-01');
+    $wc['created_at >'] = date('2021-01-01');
 
-    $wc['created_on <'] = date('2022-11-18');
+    $wc['created_at <'] = date('2022-11-18');
 
     $leads = $this->mm->getLeads($wc, $limit, $start);
     //$id = ['28320', '28319', '28318'];
@@ -196,7 +196,7 @@ class TestController extends CI_Controller
             'std_id' => $lead->id,
             'clr_id' => $clr,
             'status' => '1',
-            'created_on' => $lead->created_on,
+            'created_at' => $lead->created_at,
           );
           //printArray($arr);
           $this->mm->addData($arr, 'asigned_leads');
@@ -246,7 +246,7 @@ class TestController extends CI_Controller
   {
     $clr_id = '69';
 
-    $where = '(created_on >= "2021-01-01 00:00:00" and created_on < "2021-02-01 00:00:00")';
+    $where = '(created_at >= "2021-01-01 00:00:00" and created_at < "2021-02-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -266,7 +266,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2021-04-01 00:00:00" and created_on < "2021-05-01 00:00:00")';
+    $where = '(created_at >= "2021-04-01 00:00:00" and created_at < "2021-05-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -286,7 +286,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2021-07-01 00:00:00" and created_on < "2021-08-01 00:00:00")';
+    $where = '(created_at >= "2021-07-01 00:00:00" and created_at < "2021-08-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -306,7 +306,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2021-10-01 00:00:00" and created_on < "2021-11-01 00:00:00")';
+    $where = '(created_at >= "2021-10-01 00:00:00" and created_at < "2021-11-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -326,7 +326,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2022-01-01 00:00:00" and created_on < "2022-02-01 00:00:00")';
+    $where = '(created_at >= "2022-01-01 00:00:00" and created_at < "2022-02-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -346,7 +346,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2022-04-01 00:00:00" and created_on < "2022-05-01 00:00:00")';
+    $where = '(created_at >= "2022-04-01 00:00:00" and created_at < "2022-05-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -366,7 +366,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2022-07-01 00:00:00" and created_on < "2022-08-01 00:00:00")';
+    $where = '(created_at >= "2022-07-01 00:00:00" and created_at < "2022-08-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;
@@ -386,7 +386,7 @@ class TestController extends CI_Controller
     }
     echo $ir . '<br>';
 
-    $where = '(created_on >= "2022-10-01 00:00:00" and created_on < "2022-11-01 00:00:00")';
+    $where = '(created_at >= "2022-10-01 00:00:00" and created_at < "2022-11-01 00:00:00")';
     $leads = $this->mm->getLead($where);
     $tr = 0;
     $ir = 0;

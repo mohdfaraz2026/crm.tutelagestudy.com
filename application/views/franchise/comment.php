@@ -66,7 +66,7 @@
                     </td>
                     <td><?php echo $row->followup; ?></td>
                     <td><?php echo $row->comment; ?></td>
-                    <td><?php echo date('d M, Y - h:i A', strtotime($row->created_on)); ?></td>
+                    <td><?php echo date('d M, Y - h:i A', strtotime($row->created_at)); ?></td>
                     <td>
                       <a href="<?php echo base_url('Counsellor/user/' . $row->std_id); ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
                       <!-- <a onclick="return confirm('Are you sure?')" href="<?php echo base_url('Counsellor/DeleteComment/' . $row->id . '/' . $this->uri->segment(2)); ?>" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash-2"></i></a> -->

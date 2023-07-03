@@ -163,7 +163,7 @@ $qs = http_build_query($url_arr);
                       </p>
                     </td>
                     <td>
-                      <?php echo date('d M , Y - h:i A', strtotime($row->created_on)); ?>
+                      <?php echo date('d M , Y - h:i A', strtotime($row->created_at)); ?>
                     </td>
                   </tr>
                 <?php } ?>

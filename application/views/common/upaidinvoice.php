@@ -32,7 +32,7 @@ $invfd = $this->mm->getAllData7(['std_id' => $std_id], 'tbl_invoicelist');
     </header>
     <main>
       <div class="row">
-        <div class="col-sm-6 col-6"><strong>Date:</strong> <?php echo date('M d, Y', strtotime($singdet->created_on)); ?></div>
+        <div class="col-sm-6 col-6"><strong>Date:</strong> <?php echo date('M d, Y', strtotime($singdet->created_at)); ?></div>
         <div class="col-sm-6 col-6 text-end"><strong>Invoice No:</strong> <?php echo $singdet->std_id; ?></div>
       </div>
       <hr>

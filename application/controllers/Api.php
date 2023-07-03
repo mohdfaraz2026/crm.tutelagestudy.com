@@ -100,7 +100,7 @@ class Api extends CI_Controller
       $data[$key] = $value;
     }
     //echo json_encode($data, true);
-    $data['created_on'] = date('Y-m-d H:i:s');
+    $data['created_at'] = date('Y-m-d H:i:s');
     $this->api_model->insertLead($data);
     $array = array(
       'success'  => true

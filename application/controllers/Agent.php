@@ -70,7 +70,7 @@ class Agent extends CI_Controller
       'street' => $this->input->post('street'),
       'pincode' => $this->input->post('pincode'),
       'status' => 1,
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Request submitted Sucessfully.');
@@ -84,7 +84,7 @@ class Agent extends CI_Controller
     $arr = array(
       'title' => $this->input->post('title'),
       'agentid' => $this->session->userdata('agentid'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($_FILES["files"]["name"] != '') {
       $fname = $this->session->userdata('agentid') . "_" . date("Ymd_His");
@@ -150,7 +150,7 @@ class Agent extends CI_Controller
       'intrested_course' => $this->input->post('intrested_course'),
       'lead_type' => 'agent',
       'userid' => $this->session->userdata('agentid'),
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -196,7 +196,7 @@ class Agent extends CI_Controller
         'event'  => $row["source"],
         'lead_type'  => 'agent',
         'userid' => $this->session->userdata('agentid'),
-        'created_on' => date('Y-m-d H:i:s')
+        'created_at' => date('Y-m-d H:i:s')
       );
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');

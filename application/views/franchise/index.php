@@ -196,7 +196,7 @@
           foreach ($ann as $row) {
           ?>
             <div class="p-4 border-bottom">
-              <span style="float:left;text-decoration:underline;"><?php echo date('d M , Y - h:i A', strtotime($row->created_on)); ?></span>&nbsp;
+              <span style="float:left;text-decoration:underline;"><?php echo date('d M , Y - h:i A', strtotime($row->created_at)); ?></span>&nbsp;
               <h3 class="">
                 <?php echo $row->message; ?>
               </h3>

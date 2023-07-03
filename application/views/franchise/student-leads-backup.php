@@ -23,10 +23,10 @@
                 } else {
                   if (isset($_SESSION['ls'])) {
                     if (isset($_SESSION['ls']['start_date'])) {
-                      $wd['created_on >='] = $_SESSION['ls']['start_date'];
+                      $wd['created_at >='] = $_SESSION['ls']['start_date'];
                     }
                     if (isset($_SESSION['ls']['end_date'])) {
-                      $wd['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+                      $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
                     }
 
 
@@ -195,7 +195,7 @@
                         </td>
                         <td>
                           Asign Date : <?php echo date('d M Y', strtotime($row->asign_at)); ?><br>
-                          Lead Date : <?php echo date('d M Y', strtotime($row->created_on)); ?>
+                          Lead Date : <?php echo date('d M Y', strtotime($row->created_at)); ?>
                           <span data-toggle="tooltip" title="Click to edit city" id="citytd<?php echo $row->id; ?>" onclick="showformtd('<?php echo $row->id; ?>','city')" style="display:block;">
                             <?php echo $row->city == '' ? 'City' : $row->city; ?>
                           </span>
@@ -362,7 +362,7 @@
                                 <b class="text-danger"><?php echo $cnsl->name; ?></b>
                               </small>
                               <br>
-                              <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                              <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                               <br>
                               <p style="width:200px"><?php echo $lc->comment; ?></p>
                               <a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
@@ -383,7 +383,7 @@
                               <b class="text-danger"><?php echo $cnsl->name; ?></b>
                             </small>
                             <br>
-                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                             <br>
                             <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
                             <br>
@@ -405,7 +405,7 @@
                               <b class="text-danger"><?php echo $cnsl->name; ?></b>
                             </small>
                             <br>
-                            <small style="color:#000" data-toggle="tooltip" title="created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                            <small style="color:#000" data-toggle="tooltip" title="created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                             <br>
                             <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>"><?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
                             <br>

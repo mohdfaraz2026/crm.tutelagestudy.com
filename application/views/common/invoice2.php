@@ -205,7 +205,7 @@ $std = $this->mm->getAllData10(array('id' => $std_id), 'leads');
       <div class="add">
         <div><b>Invoice</b><br></div>
         <div><i></i><b>ID:</b> #<?php echo $singdet->invoice_no; ?></div>
-        <div><i></i><b>Issue Date:</b> <?php echo date('M d, Y', strtotime($singdet->created_on)); ?></div>
+        <div><i></i><b>Issue Date:</b> <?php echo date('M d, Y', strtotime($singdet->created_at)); ?></div>
         <div><i></i><b>Status:</b> <span>Paid</span></div>
       </div>
     </div>

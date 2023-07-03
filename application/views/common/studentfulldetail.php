@@ -291,7 +291,7 @@ $student = $this->mm->getAllData3($col1, $val1, $tbl1);
                           <tr>
                             <td><?php echo $i;
                                 $i++; ?></td>
-                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_on)); ?></td>
+                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_at)); ?></td>
                             <td><?php echo $usr->name; ?></td>
                             <td><?php echo $row->comment; ?></td>
                           </tr>
@@ -334,7 +334,7 @@ $student = $this->mm->getAllData3($col1, $val1, $tbl1);
                           <tr>
                             <td><?php echo $i;
                                 $i++; ?></td>
-                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_on)); ?></td>
+                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_at)); ?></td>
                             <td><?php echo $usr->name; ?></td>
                             <td><?php echo date("d M, Y", strtotime($row->followup)); ?></td>
                             <td><?php echo $row->comment; ?></td>
@@ -379,7 +379,7 @@ $student = $this->mm->getAllData3($col1, $val1, $tbl1);
                           <tr>
                             <td><?php echo $i;
                                 $i++; ?></td>
-                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_on)); ?></td>
+                            <td><?php echo date("d M, Y - h:i A", strtotime($row->created_at)); ?></td>
                             <td><?php echo $usr->name; ?></td>
                             <td><?php echo date("d M, Y", strtotime($row->followup_date)); ?></td>
                             <td>

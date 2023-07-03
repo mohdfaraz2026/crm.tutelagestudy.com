@@ -179,7 +179,7 @@ class MasterModel extends CI_Model
       $this->db->where($where);
     }
     $this->db->limit($limit, $start);
-    $this->db->select("id,created_on");
+    $this->db->select("id,created_at");
     $this->db->from('leads');
     $query = $this->db->get();
     return $query->result();
@@ -654,7 +654,7 @@ class MasterModel extends CI_Model
   }
   public function getAllDataByLimit($tbl, $lmt)
   {
-    $this->db->order_by('created_on', 'desc');
+    $this->db->order_by('created_at', 'desc');
     $this->db->limit($lmt);
     $query = $this->db->get($tbl);
     if ($query->num_rows() > 0) {
@@ -857,7 +857,7 @@ class MasterModel extends CI_Model
 
   public function getAllSubject($sg)
   {
-    $this->db->order_by('created_on', 'desc');
+    $this->db->order_by('created_at', 'desc');
     $this->db->where('sg', $sg);
     //$this->db->limit('3');
     $query = $this->db->get('tbl_subject');
@@ -1074,7 +1074,7 @@ class MasterModel extends CI_Model
       $output = '';
       foreach ($query->result() as $row) {
         $user = $this->getDataById($row->userid, 'users');
-        $output .= '<li class="timeline-item"><strong>' . $user->name . '</strong><br><small data-toggle="tooltip" title="Created on ' . $row->userid . '">' . date("d M , Y h:i A", strtotime($row->created_on)) . '</small><br><p>' . $row->comment . '</p></li>';
+        $output .= '<li class="timeline-item"><strong>' . $user->name . '</strong><br><small data-toggle="tooltip" title="Created on ' . $row->userid . '">' . date("d M , Y h:i A", strtotime($row->created_at)) . '</small><br><p>' . $row->comment . '</p></li>';
       }
     } else {
       $output = '';
@@ -1201,7 +1201,7 @@ class MasterModel extends CI_Model
   {
     $this->db->order_by('id', 'DESC');
     $this->db->limit($limit, $start);
-    $this->db->like('created_on', $date);
+    $this->db->like('created_at', $date);
     if ($user_id != null) {
       $this->db->where('userid', $user_id);
     }
@@ -1216,7 +1216,7 @@ class MasterModel extends CI_Model
   public function getAllCommentByUserByDateCount($date, $user_id = null)
   {
     $this->db->order_by('id', 'DESC');
-    $this->db->like('created_on', $date);
+    $this->db->like('created_at', $date);
     if ($user_id != null) {
       $this->db->where('userid', $user_id);
     }
@@ -1282,7 +1282,7 @@ class MasterModel extends CI_Model
   public function getTodayCountLead($user_id)
   {
     $this->db->order_by('id', 'DESC');
-    $this->db->like('created_on', date('Y-m-d'));
+    $this->db->like('created_at', date('Y-m-d'));
     $this->db->where('userid', $user_id);
     $this->db->group_by('std_id');
     $this->db->from('lead_followups');
@@ -1309,7 +1309,7 @@ class MasterModel extends CI_Model
   public function getTodayCountCmnt($user_id)
   {
     $this->db->order_by('id', 'DESC');
-    $this->db->like('created_on', date('Y-m-d'));
+    $this->db->like('created_at', date('Y-m-d'));
     $this->db->where('userid', $user_id);
     $this->db->from('lead_followups');
     $query = $this->db->get();
@@ -1371,7 +1371,7 @@ class MasterModel extends CI_Model
   {
     $this->db->limit($limit, $start);
 
-    $this->db->select('leads.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
+    $this->db->select('leads.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_at as lead_asigned_at');
     $this->db->from('asigned_leads');
     $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
@@ -1415,7 +1415,7 @@ class MasterModel extends CI_Model
   {
     $this->db->limit($limit, $start);
 
-    $this->db->select('leads.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_on as lead_asigned_at');
+    $this->db->select('leads.*,asigned_leads.called as c_called,asigned_leads.wapp as c_wapp,asigned_leads.created_at as lead_asigned_at');
     $this->db->from('asigned_leads');
     $this->db->join('leads', 'asigned_leads.std_id = leads.id');
 
@@ -1568,7 +1568,7 @@ class MasterModel extends CI_Model
 
   public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
   {
-    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
     $this->db->from('leads');
     $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
     $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
@@ -1588,7 +1588,7 @@ class MasterModel extends CI_Model
   }
   public function getLastFollowUp($id)
   {
-    $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_on as lf_created_at,users.name as counsellor_name');
+    $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
     $this->db->from('lead_followups');
     $this->db->join('users', 'users.id = lead_followups.userid');
     $this->db->where('lead_followups.std_id', $id);
@@ -1602,7 +1602,7 @@ class MasterModel extends CI_Model
   }
   public function getStaffLeadsByCondition__new($oc, $ov, $limit, $start, $wd, $staff_id)
   {
-    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_on as lf_created_at,users.name as counsellor_name');
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
     $this->db->from('leads');
     $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
 
@@ -1629,7 +1629,7 @@ class MasterModel extends CI_Model
   }
   public function CountStaffLeadsByCondition($wd, $staff_id)
   {
-    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('leads');
     $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
     $this->db->where('asigned_leads.clr_id', $staff_id);
@@ -1647,7 +1647,7 @@ class MasterModel extends CI_Model
   }
   public function getStaffLeadsBySearch($oc, $ov, $limit, $start, $department_id, $key, $staff_id)
   {
-    $this->db->select('leads.*,asigned_leads.created_on as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('asigned_leads');
     $this->db->join('leads', 'asigned_leads.std_id = leads.id');
     $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');

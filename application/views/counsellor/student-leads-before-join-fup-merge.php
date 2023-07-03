@@ -165,7 +165,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                         <?php } ?>
                         &nbsp;
                         <span class="fright">
-                          Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_on, 'd M, Y'); ?></span>
+                          Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_at, 'd M, Y'); ?></span>
                           &nbsp;
                           Asign at - <span class="badge badge-success"><?php echo getFormattedDate($row->asign_at, 'd M, Y'); ?></span>
                         </span>
@@ -249,7 +249,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                             <medium class="fleft">
                               <b class="text-danger"><?php echo $cnsl->name; ?></b>
                             </medium>
-                            <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                            <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                             <br>
                             <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lc->followup_date)); ?></small>
                             <br>

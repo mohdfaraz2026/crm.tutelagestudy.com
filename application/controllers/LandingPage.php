@@ -34,7 +34,7 @@ class LandingPage extends CI_Controller
       'timeslot' => $this->input->post('timeslot'),
       'message' => $this->input->post('message'),
       'source' => 'webnar',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($this->mm->addData($arr, $tbl) == true) {
       $name = $this->input->post('name');
@@ -95,7 +95,7 @@ class LandingPage extends CI_Controller
       'state' => $this->input->post('state'),
       'message' => $this->input->post('message'),
       'source' => 'delegate',
-      'created_on' => date('Y-m-d H:i:s')
+      'created_at' => date('Y-m-d H:i:s')
     );
     if ($this->mm->addData($arr, $tbl) == true) {
       $name = $this->input->post('name');

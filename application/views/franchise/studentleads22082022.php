@@ -201,10 +201,10 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                   //'lead_type' => $row->slug
                 );
                 if (isset($_SESSION['ls']['start_date'])) {
-                  $whr['created_on >='] = $_SESSION['ls']['start_date'];
+                  $whr['created_at >='] = $_SESSION['ls']['start_date'];
                 }
                 if (isset($_SESSION['ls']['end_date'])) {
-                  $whr['created_on <='] = $_SESSION['ls']['end_date'];
+                  $whr['created_at <='] = $_SESSION['ls']['end_date'];
                 }
                 $tbllead = 'asigned_leads';
                 $al = $this->mm->getAllData7($whr, $tbllead);
@@ -289,10 +289,10 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                 $whr = ['clr_id' => $this->session->userdata('userid')];
 
                 if (isset($_SESSION['ls']['start_date'])) {
-                  $whr['created_on >='] = $_SESSION['ls']['start_date'];
+                  $whr['created_at >='] = $_SESSION['ls']['start_date'];
                 }
                 if (isset($_SESSION['ls']['end_date'])) {
-                  $whr['created_on <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+                  $whr['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
                 }
                 $tbllead = 'asigned_leads';
                 $al = $this->mm->getAllData7($whr, $tbllead);
@@ -439,7 +439,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                         'std_id' => $row->id
                       );
                       $ld = $this->mm->getAllData10($whld, 'asigned_leads');
-                      echo date('d M Y', strtotime($ld->created_on));
+                      echo date('d M Y', strtotime($ld->created_at));
                       ?>
                       <span data-toggle="tooltip" title="Click to edit" id="crstd<?php echo $row->id; ?>" onclick="showcrsformtd('<?php echo $row->id; ?>')" style="display:block;">
                         <?php if (empty($row->intrested_course)) {
@@ -547,7 +547,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                           <b class="text-danger"><?php echo $cnsl->name; ?></b>
                         </small>
                         <br>
-                        <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_on)); ?></small>
+                        <small><?php echo date('d M , Y - h:i A', strtotime($lc->created_at)); ?></small>
                         <br>
                         <p style="width:200px"><?php echo $lc->comment; ?></p>
                         <a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="" title="Comments">View All</a>
@@ -568,7 +568,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                           <b class="text-danger"><?php echo $cnsl->name; ?></b>
                         </small>
                         <br>
-                        <small style="color:#000" data-toggle="tooltip" title="created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                        <small style="color:#000" data-toggle="tooltip" title="created on : <?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?>"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                         <br>
                         <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lr->followup_date)); ?>"><?php echo date('d M , Y', strtotime($lr->followup_date)); ?></small>
                         <br>
@@ -606,7 +606,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                           <b class="text-danger"><?php echo $cnsl->name; ?></b>
                         </small>
                         <br>
-                        <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_on)); ?></small>
+                        <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
                         <br>
                         <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
                         <br>

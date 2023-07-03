@@ -110,7 +110,7 @@ if (isset($_SESSION['todo_tab'])) {
                       <a href="<?php echo $row->imgpath; ?>" target="_blank">view</a> | <a href="<?php echo $row->imgpath; ?>" download>download</a>
                     </td>
                     <td><?php echo date('d M Y', strtotime($row->task_date)); ?></td>
-                    <td><?php echo date('d M Y, h:i A', strtotime($row->created_on)); ?></td>
+                    <td><?php echo date('d M Y, h:i A', strtotime($row->created_at)); ?></td>
                     <td>
                       <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
                       <a href="<?php echo base_url("franchise-report") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>

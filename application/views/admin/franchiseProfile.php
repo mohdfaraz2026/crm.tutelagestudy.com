@@ -139,7 +139,7 @@ if (isset($_SESSION['c_page_tab'])) {
                               </div>
                             </span>
                           </td>
-                          <td><?php echo date('d M Y, h:i A', strtotime($row->created_on)); ?></td>
+                          <td><?php echo date('d M Y, h:i A', strtotime($row->created_at)); ?></td>
                           <td>
                             <?php
                             if ($row->status == 0) {
@@ -235,7 +235,7 @@ if (isset($_SESSION['c_page_tab'])) {
                             <?php } ?>
                           </td>
                           <td><?php echo date('d M Y', strtotime($row->task_date)); ?></td>
-                          <td><?php echo date('d M Y, h:i A', strtotime($row->created_on)); ?></td>
+                          <td><?php echo date('d M Y, h:i A', strtotime($row->created_at)); ?></td>
                         </tr>
                       <?php } ?>
                     </tbody>
