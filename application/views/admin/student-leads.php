@@ -1152,6 +1152,7 @@ $this->load->view('common/update-info-model');
   function showLoad() {
     $('#filterBtn').html('Loading....');
   }
+
   $(document).ready(function() {
     $('#filterBtn').on('click', function() {
       var myForm = $("#filterForm");
