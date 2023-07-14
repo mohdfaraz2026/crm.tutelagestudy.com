@@ -1348,6 +1348,8 @@ class Common extends CI_Controller
       if ($ad) {
         $arrr['lead_status'] = $lead_status;
         $arrr['lead_sub_status'] = $lead_sub_status;
+        $arrr['lead_status_id'] = $ldss->id;
+        $arrr['lead_sub_status_id'] = $leadsubsts->id;
         $arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
         $arrr['call_answered_status'] = $this->input->post('call_answered_status');
         if ($leadsubsts->move_to != null) {
