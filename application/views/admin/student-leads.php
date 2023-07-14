@@ -360,28 +360,6 @@
                               </medium>
                             </span>
                           </span>
-                          <!-- <hr>
-                        <span id="remindertd<?php echo $row->id; ?>">
-                          <?php
-                          $wcmnt = array('std_id' => $row->id);
-                          $oc = 'id';
-                          $ov = 'DESC';
-                          $lr = $this->mm->getAllData10($wcmnt, 'tbl_reminder');
-                          if ($lr != false) {
-                            $usrid = $lr->userid;
-                            $cnsl = $this->mm->getDataById($usrid, 'users');
-                          ?>
-                            <small>
-                              <b class="text-danger"><?php echo $cnsl->name; ?></b>
-                            </small>
-                            <br>
-                            <small data-toggle="tooltip" title="created on"><?php echo date('d M , Y - h:i A', strtotime($lr->created_at)); ?></small>
-                            <br>
-                            <small data-toggle="tooltip" title="Follow up"><?php echo date('d M , Y', strtotime($lr->followup)); ?></small>
-                            <br>
-                            <p style="width:200px"><?php echo $lr->comment; ?></p>
-                          <?php } ?>
-                        </span> -->
                         </div>
                       </div>
                     </div>
@@ -584,14 +562,9 @@
   </div>
 </div>
 <?php
-//$this->load->view('common/addcommentmodel');
-$this->load->view('common/addremindermodel');
-//$this->load->view('common/addfollowupmodel');
 $this->load->view('common/movetomodel');
 $this->load->view('common/changestatusmodel');
 $this->load->view('common/addflagmodel');
-//$this->load->view('common/addbulkcommentmodel');
-//$this->load->view('common/addbulkfollowup');
 $this->load->view('common/viewfollowupmodel');
 $this->load->view('common/viewcommentsmodel');
 //$this->load->view('common/changestatusmodelbulk');

@@ -2158,6 +2158,9 @@ class Counsellor extends CI_Controller
     if (isset($_SESSION['ls']['state'])) {
       $wd['state'] = $_SESSION['ls']['state'];
     }
+    if (isset($_SESSION['ls']['city'])) {
+      $wd['city'] = $_SESSION['ls']['city'];
+    }
     if (isset($_SESSION['ls']['event'])) {
       $wd['event'] = $_SESSION['ls']['event'];
     }
@@ -2220,6 +2223,9 @@ class Counsellor extends CI_Controller
     }
     if (isset($_SESSION['ls']['state'])) {
       $wd['state'] = $_SESSION['ls']['state'];
+    }
+    if (isset($_SESSION['ls']['city'])) {
+      $wd['city'] = $_SESSION['ls']['city'];
     }
     if (isset($_SESSION['ls']['event'])) {
       $wd['event'] = $_SESSION['ls']['event'];

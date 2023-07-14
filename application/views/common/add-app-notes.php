@@ -17,14 +17,14 @@
                   <input type="hidden" id="student_id" name="student_id">
                   <div class="row">
                     <div class="form-group col-md-12 col-sm-12 hidden-btn">
-											<div class="input-group mb-1">
-												<input id="title" name="title" type="text" class="form-control" placeholder="Enter Title">
-											</div>
-										</div>
-										<div class="form-group col-md-12 col-sm-12">
-											<label class="form-label sr-only" for="description">Paragraph</label>
-											<textarea rows="8" class="form-control mb-2 mr-sm-2" id="description" name="description" placeholder="Enter description" required></textarea>
-										</div>
+                      <div class="input-group mb-1">
+                        <input id="title" name="title" type="text" class="form-control" placeholder="Enter Title">
+                      </div>
+                    </div>
+                    <div class="form-group col-md-12 col-sm-12">
+                      <label class="form-label sr-only" for="description">Paragraph</label>
+                      <textarea rows="8" class="form-control mb-2 mr-sm-2" id="description" name="description" placeholder="Enter description" required></textarea>
+                    </div>
                     <div class="form-group col-md-4">
                       <button type="submit" id="changeStatusForm_btn" class="btn btn-primary mb-2">Save</button>
                     </div>

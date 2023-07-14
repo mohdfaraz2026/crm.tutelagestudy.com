@@ -61,13 +61,13 @@
                   <div class="dropdown-menu dropdown-menu-right">
                     <a class="dropdown-item" href="<?php echo base_url('Counsellor/export_csv/') ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download All</a>
 
-                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
+                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date']) || isset($_SESSION['ls']['city']) || isset($_SESSION['ls']['state']) || isset($_SESSION['ls']['lead_status'])) { ?>
                       <a class="dropdown-item" href="<?php echo base_url('Counsellor/export_csv4/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all Filtered</a>
                     <?php } ?>
 
                     <a class="dropdown-item" href="<?php echo base_url('Counsellor/export_csv2/' . $clt) ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all from <?php echo $clt; ?></a>
 
-                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
+                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date']) || isset($_SESSION['ls']['city']) || isset($_SESSION['ls']['state']) || isset($_SESSION['ls']['lead_status'])) { ?>
                       <a class="dropdown-item" href="<?php echo base_url('Counsellor/export_csv3/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;download all from
                         <?php echo $clt; ?> Filtered</a>
                     <?php } ?>
