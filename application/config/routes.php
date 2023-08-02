@@ -85,10 +85,18 @@ $route['counsellor-task'] = 'Counsellor/Task';
 $route['counsellor-report'] = 'Counsellor/report';
 $route['counsellor-report/(:any)/(:any)'] = 'Counsellor/report/$1/$2';
 
+// BEFORE LEAD TYPE REMOVE
 $route['staff/leads'] = 'StaffStudentLeads/leads';
 $route['staff/leads/(:any)'] = 'StaffStudentLeads/leads/$1';
 $route['staff/leads/(:any)/(:any)'] = 'StaffStudentLeads/leads/$1/$2';
 $route['leads/departments'] = 'StaffStudentLeads/Departments';
+
+// AFTER LEAD TYPE REMOVE
+$route['stafff/leads'] = 'StaffLeads/leads';
+$route['stafff/leads/(:any)'] = 'StaffLeads/leads/$1';
+$route['stafff/leads/(:any)/(:any)'] = 'StaffLeads/leads/$1/$2';
+$route['leads/departments'] = 'StaffLeads/Departments';
+
 $route['c/chat'] = 'Counsellor/Chats';
 $route['c/unlock-chat'] = 'Counsellor/viewUnlockChat';
 $route['c/l/unlock-chat'] = 'Counsellor/UnlockChat';

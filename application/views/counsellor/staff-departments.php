@@ -37,6 +37,24 @@
         </div>
       </div>
     </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h5 style="font-size:20px;color:#cd2122" class="card-title">Department</h5>
+          </div>
+          <div class="card-body">
+            <div style="float:left;" class="mb-3">
+              <?php foreach ($departments as $row) { ?>
+                <a href="<?php echo base_url('stafff/leads/' . $row->department_id); ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info ">
+                  <?php echo ucwords($row->name); ?>
+                </a>
+              <?php } ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </main>
 <script>

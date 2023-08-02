@@ -127,7 +127,7 @@
       }
     })
   }
-  
+
   $(document).ready(function() {
     $('#leadStatusForm').on('submit', function(event) {
       event.preventDefault();

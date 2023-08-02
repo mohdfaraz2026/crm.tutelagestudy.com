@@ -1327,7 +1327,7 @@ class Common extends CI_Controller
 
     echo $sc > 0 ? 'success' : 'failed';
   }
-  public function changeStatusAjaxNew()
+  public function changeStatusAjaxNewX()
   {
     // print_r($_POST);die();
     /** UPDATE LEAD STATUS **/
@@ -1401,6 +1401,83 @@ class Common extends CI_Controller
       $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
       $sc = 1;
     }
+
+    echo $sc > 0 ? 'success' : 'failed';
+  }
+  public function changeStatusAjaxNew()
+  {
+    // print_r($_POST);die();
+    /** UPDATE LEAD STATUS **/
+    $sc = 0;
+    if ($this->input->post('lead_status') != '') {
+      $ls = $this->input->post('lead_status');
+      $ldss = $this->mm->getDataById($ls, 'lead_statuses');
+      $lead_status = $ldss->title;
+      $lead_sub_status = $this->input->post('lead_sub_status');
+      $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'lead_sub_statuses');
+
+      $arrr['lead_status_id'] = $ldss->id;
+      $arrr['lead_sub_status_id'] = $leadsubsts->id;
+      $arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
+      $arrr['call_answered_status'] = $this->input->post('call_answered_status');
+      if ($leadsubsts->move_to != null) {
+        $lt = $this->mm->getDataById($leadsubsts->move_to, 'lead_types');
+        $arrr['lead_type'] = $lt->slug;
+        $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $lt->slug], 'asigned_leads');
+      }
+      if ($leadsubsts->department_id != null) {
+        $arrr['department_id'] = $leadsubsts->department_id;
+      }
+      $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], $arrr, 'asigned_leads');
+
+      $arrr['lead_status'] = $lead_status;
+      $arrr['lead_sub_status'] = $lead_sub_status;
+      if ($this->input->post('followup_date') != null) {
+        $arrr['followup_date'] = $this->input->post('followup_date');
+      }
+      $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
+
+      //$msg = 'success';
+      $sc = 1;
+    }
+    /** ADD COMMENT **/
+    if ($this->input->post('comment') != '') {
+      $comment_arr = array(
+        'lead_status_id' => $ls,
+        'lead_sub_status_id' => $leadsubsts->id,
+        'userid' => $this->session->userdata('userid'),
+        'std_id' => $this->input->post('id'),
+        'comment' => $this->input->post('comment'),
+        'type' => $this->input->post('type'),
+        'f_status' => $this->input->post('status'),
+        'followup_date' => $this->input->post('followup_date'),
+        'description' => $this->input->post('description'),
+        'call_answered_status' => $this->input->post('call_answered_status'),
+        'status' => '0',
+        'created_at' => date('Y-m-d H:i:s')
+      );
+      $this->mm->addData($comment_arr, 'lead_followups');
+      $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
+      $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
+      $sc = 1;
+    }
+    /** ADD NEXT FOLLOWUP DATE **/
+    // if ($this->input->post('followup_date') != '') {
+    //   $followup_arr = array(
+    //     'userid' => $this->session->userdata('userid'),
+    //     'std_id' => $this->input->post('id'),
+    //     'type' => $this->input->post('type'),
+    //     'f_status' => $this->input->post('status'),
+    //     'followup_date' => $this->input->post('followup_date'),
+    //     'description' => $this->input->post('description'),
+    //     'status' => '0',
+    //     'created_at' => date('Y-m-d H:i:s')
+    //   );
+    //   $this->mm->addData($followup_arr, 'tbl_followup');
+    //   $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'leads');
+    //   $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
+    //   $sc = 1;
+    // }
 
     echo $sc > 0 ? 'success' : 'failed';
   }

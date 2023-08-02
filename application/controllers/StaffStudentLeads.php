@@ -120,8 +120,8 @@ class StaffStudentLeads extends CI_Controller
     // die;
     $output = '<div class="card"><div class="card-header">
     <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">Leadtype</h5>
-  </div>
-  <div class="card-body">
+    </div>
+    <div class="card-body">
     <div style="float:left;margin-right: 1rem!important;" class="mb-3">';
     if ($leadtype != false) {
       foreach ($leadtype as $row) {
@@ -254,7 +254,6 @@ class StaffStudentLeads extends CI_Controller
     //echo json_encode($leadtype);
     echo $output;
   }
-
   public function getProgram()
   {
     $staff_id = $_POST['staff_id'];
