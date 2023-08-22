@@ -27,6 +27,7 @@ class StaffLeads extends CI_Controller
   }
   public function leads()
   {
+    $data['departments'] = $this->mm->getUserDepartment($this->session->userdata('userid'));
     $tbl = 'leads';
     $data['c_department_id'] = $this->uri->segment(3);
     $data['department'] = $this->mm->getDataById($data['c_department_id'], 'lead_departments');

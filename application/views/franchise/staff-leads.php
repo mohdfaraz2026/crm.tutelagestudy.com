@@ -12,6 +12,18 @@
 
     <div class="row">
       <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <div style="float:left;" class="mb-3">
+              <?php foreach ($departments as $row) { ?>
+                <a href="<?php echo base_url('franchisee/leads/' . $row->department_id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_department_id == $row->department_id ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                  <?php echo ucwords($row->name); ?>
+                </a>
+              <?php } ?>
+            </div>
+          </div>
+        </div>
+
         <?php $this->load->view('franchise/student-lead-filter'); ?>
         <div class="card">
           <div class="card-header">

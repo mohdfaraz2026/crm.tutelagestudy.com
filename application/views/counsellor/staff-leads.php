@@ -11,8 +11,16 @@
     <?php } ?>
     <div class="row">
       <div class="col-md-12">
-        <div style="float:right;" class="mb-3">
-          <a href="<?php echo base_url('counsellor/add-leads'); ?>" data-toggle="tooltip" class="btn btn-success btn-sm" title="Add Leads"><i class="align-middle" data-feather="plus"></i> Add Leads</a>
+        <div class="card">
+          <div class="card-body">
+            <div style="float:left;" class="mb-3">
+              <?php foreach ($departments as $row) { ?>
+                <a href="<?php echo base_url('stafff/leads/' . $row->department_id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_department_id == $row->department_id ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                  <?php echo ucwords($row->name); ?>
+                </a>
+              <?php } ?>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -20,10 +28,6 @@
       <div class="col-12">
         <?php $this->load->view('counsellor/student-lead-filter'); ?>
         <div class="card">
-          <div class="card-header">
-            <div style="float:left;margin-right: 1rem!important;" class="mb-3 testingLTList">
-            </div>
-          </div>
           <div class="card-header">
             <label>
               Select All
