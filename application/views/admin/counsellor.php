@@ -117,15 +117,6 @@ if ($this->uri->segment(3) == 'update') {
                       </select>
                     </div>
 
-                    <?php if ($this->uri->segment(3) != 'update') { ?>
-                      <div class="form-group col-md-4 col-sm-12 hidden-btn">
-                        <label class="custom-control custom-checkbox d-block">
-                          <input type="checkbox" class="custom-control-input" name="sendemail" value="yes" checked>
-                          <span class="custom-control-label">Send Mail</span>
-                        </label>
-                      </div>
-                    <?php } ?>
-
                     <div class="form-group col-md-12 col-sm-12">
                       <button type="submit" class="btn btn-primary mb-2">
                         <?php

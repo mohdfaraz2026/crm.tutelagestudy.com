@@ -105,6 +105,7 @@
     </div>
   </div>
 </div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script>
   function changeStatusModelFunc(id) {
     $('#leadStatusForm')[0].reset();
@@ -122,7 +123,7 @@
         $('#lead_status').html(result);
         $('#lead_sub_status').html('<option value="">Select</option>');
         getLeadSubStatus();
-        getLastComment(id);
+        //getLastComment(id);
         getLFS(id);
       }
     })
@@ -208,6 +209,7 @@
         id: id,
       },
       success: function(result) {
+        //alert(result);
         $('#lead_follow_status').html(result);
       }
     })
@@ -306,7 +308,7 @@
         },
         success: function(data) {
           //alert(data);
-          $('#form_comment').val(data);
+          //$('#form_comment').val(data);
         }
       });
     }

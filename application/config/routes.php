@@ -55,6 +55,12 @@ $route['admin/leads/(:any)'] = 'AdminStudentLeads/leads/$1';
 $route['admin/leads/(:any)/(:any)'] = 'AdminStudentLeads/leads/$1/$2';
 $route['admin/leads-details'] = 'Admin/leadStatics';
 
+// AFTER REMOVE LEADTYPE
+$route['admin/lead/departments'] = 'AdminLeads/Departments';
+//$route['ad/leads'] = 'AdminLeads/leads';
+$route['ad/leads/(:num)'] = 'AdminLeads/leads/$1';
+//$route['ad/leads/(:any)/(:any)'] = 'AdminLeads/leads/$1/$2';
+
 // Agent
 $route['agent-login'] = 'AgentLogin/login';
 $route['agent-signup'] = 'AgentLogin/Signup';
@@ -108,10 +114,16 @@ $route['franchise/leads'] = 'FranchiseStudentLeads/leads';
 $route['franchise/leads/(:any)'] = 'FranchiseStudentLeads/leads/$1';
 $route['franchise/leads/(:any)/(:any)'] = 'FranchiseStudentLeads/leads/$1/$2';
 
+// BEFORE LEAD TYPE REMOVE
 $route['franchise/track/comments'] = 'Franchise/TrackComment';
 $route['franchise-task'] = 'Franchise/task';
 $route['franchise-report'] = 'Franchise/report';
 $route['franchise-report/(:any)/(:any)'] = 'Franchise/report/$1/$2';
+// AFTER LEAD TYPE REMOVE
+$route['franchisee/departments'] = 'FranchiseLeads/Departments';
+$route['franchisee/leads'] = 'FranchiseLeads/leads';
+$route['franchisee/leads/(:any)'] = 'FranchiseLeads/leads/$1';
+$route['franchisee/leads/(:any)/(:any)'] = 'FranchiseLeads/leads/$1/$2';
 
 //LANDING
 $route['contact-information'] = 'Landing/index';

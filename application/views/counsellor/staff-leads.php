@@ -87,7 +87,7 @@
               $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
               $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
               //$lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
-              $lastFollowUp = $this->mm->getLastFollowUp($row->id);
+              $lastFollowUp = $this->mm->getLastFollowUp($staff->branch_id, $row->id);
             ?>
               <div class="row row-box" id="row<?php echo $row->id; ?>">
                 <div class="col-md-12 col-sm-12">
@@ -169,7 +169,7 @@
                       <div class="btn btn-sm btn-outline-info">
                         <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
                           <span id="lsspan<?php echo $row->id; ?>">
-                            <?php echo $row->lead_status == '' ? 'Status' : $row->lead_status; ?> | <?php echo $row->lead_sub_status; ?>
+                            <?php echo $row->c_lead_status == '' ? 'Status' : $row->c_lead_status; ?> | <?php echo $row->c_sub_status; ?>
                           </span>
                         </span>
                       </div>
@@ -362,7 +362,6 @@
 </main>
 <!-- BEGIN  modal -->
 <?php
-$this->load->view('common/viewfollowupmodel');
 $this->load->view('common/viewcommentsmodel');
 $this->load->view('common/changestatusmodel');
 $this->load->view('common/update-info-model');
@@ -442,29 +441,6 @@ $this->load->view('common/update-info-model');
     }
   }
 
-  //getLeadTypeCount();
-
-  // function getLeadTypeCount() {
-  //   var c_department_id = '<?php echo $c_department_id; ?>';
-  //   var clt = '<?php echo $clt; ?>';
-  //   var staff_id = '<?php echo $staff_id; ?>';
-  //   //alert(c_department_id);
-  //   $.ajax({
-  //     url: "<?= base_url('StaffStudentLeads/getLeadTypeCount'); ?>",
-  //     type: "post",
-  //     data: {
-  //       c_department_id: c_department_id,
-  //       clt: clt,
-  //       staff_id: staff_id,
-  //     },
-  //     success: function(response) {
-  //       $('.testingLTList').html(response);
-  //       //alert(response);
-  //     }
-  //   });
-  // }
-
-
   function toggleBtnClass(id) {
     $('.actionBtn').removeClass('btn-success');
     $('.actionBtn').addClass('btn-outline-faraz');
@@ -516,30 +492,11 @@ $this->load->view('common/update-info-model');
     }
   }
 
-
-
-  function viewAllFollowUp(id) {
-    //alert(id);
-    if (id != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Common/viewAllFollowUp",
-        method: "POST",
-        data: {
-          std_id: id
-        },
-        success: function(data) {
-          //alert(data);
-          $('#allfollowupmodelid').html(data);
-        }
-      });
-    }
-  }
-
   function viewAllCommentsList(id) {
     //alert(id);
     if (id != '') {
       $.ajax({
-        url: "<?php echo base_url(); ?>Common/viewAllCommentsList",
+        url: "<?php echo base_url(); ?>Common/viewAllCommentsListCounsellor",
         method: "POST",
         data: {
           std_id: id

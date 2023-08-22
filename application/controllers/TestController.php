@@ -42,6 +42,54 @@ class TestController extends CI_Controller
     }
     echo $result;
   }
+  public function updateLeadStatus()
+  {
+    $ls = $this->mm->getAllData('lead_statuses');
+    // printArray($ls);
+    // die;
+    $result = 0;
+    foreach ($ls as $row) {
+      $where = ['lead_status' => $row->title];
+      $arr = ['lead_status_id' => $row->id];
+      $this->mm->updateDataWhere($where, $arr, 'leads');
+      $result++;
+    }
+    echo $result;
+  }
+  public function updateLeadSubStatus()
+  {
+    $ls = $this->mm->getAllData('lead_sub_statuses');
+    // printArray($ls);
+    // die;
+    $result = 0;
+    foreach ($ls as $row) {
+      $where = ['lead_status_id' => $row->status_id, 'lead_sub_status' => $row->sub_status];
+      $arr = ['lead_sub_status_id' => $row->id];
+      $this->mm->updateDataWhere($where, $arr, 'leads');
+      $result++;
+    }
+    echo $result;
+  }
+  public function updateLead()
+  {
+    $ls = $this->mm->getAllData('leads');
+    // printArray($ls);
+    // die;
+    $result = 0;
+    foreach ($ls as $row) {
+      $where = ['std_id' => $row->id];
+      $arr = [
+        'lead_status_id' => $row->lead_status_id,
+        'lead_sub_status_id' => $row->lead_sub_status_id,
+        'lead_follow_up_status_id' => $row->lead_follow_status,
+        'call_answered_status' => $row->call_answered_status,
+        'department_id' => $row->department_id,
+      ];
+      $this->mm->updateDataWhere($where, $arr, 'asigned_leads');
+      $result++;
+    }
+    echo $result;
+  }
   public function getBlankLead()
   {
     $lead = $this->mm->getAllData7(['lead_type' => ''], 'leads');

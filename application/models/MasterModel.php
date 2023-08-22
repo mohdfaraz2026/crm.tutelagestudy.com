@@ -1139,10 +1139,10 @@ class MasterModel extends CI_Model
   }
   public function getLeadSubStatus()
   {
-    $this->db->select('lead_sub_statuses.id,lead_sub_statuses.sub_status, lead_statuses.title, lead_sub_statuses.move_to');
+    $this->db->select('lead_sub_statuses.id,lead_sub_statuses.sub_status, lead_statuses.title, lead_sub_statuses.department_id,lead_departments.name as department_name');
     $this->db->from('lead_sub_statuses');
     $this->db->join('lead_statuses', 'lead_sub_statuses.status_id = lead_statuses.id');
-    //$this->db->where('lead_sub_statuses.where', $where);
+    $this->db->join('lead_departments', 'lead_sub_statuses.department_id = lead_departments.id', 'left');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
@@ -1566,32 +1566,27 @@ class MasterModel extends CI_Model
     }
   }
 
-  public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
-  {
-    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
-    $this->db->from('leads');
-    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
-    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
-    $this->db->order_by('leads.' . $oc, $ov);
-    $this->db->where('asigned_leads.clr_id', $staff_id);
-    foreach ($wd as $key => $value) {
-      $this->db->where('leads.' . $key, $value);
-    }
-    $this->db->limit($limit, $start);
-    //$this->db->group_by('asigned_leads.std_id');
-    $query = $this->db->get();
-    if ($query->num_rows() > 0) {
-      return $query->result();
-    } else {
-      return false;
-    }
-  }
-  public function getLastFollowUp($id)
+  public function getAdminLastFollowUp($id)
   {
     $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
     $this->db->from('lead_followups');
     $this->db->join('users', 'users.id = lead_followups.userid');
     $this->db->where('lead_followups.std_id', $id);
+    $this->db->order_by('lead_followups.id', 'DESC');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->row();
+    } else {
+      return false;
+    }
+  }
+  public function getLastFollowUp($branch_id, $id)
+  {
+    $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
+    $this->db->from('lead_followups');
+    $this->db->join('users', 'users.id = lead_followups.userid');
+    $this->db->where('lead_followups.std_id', $id);
+    $this->db->where('users.branch_id', $branch_id);
     $this->db->order_by('lead_followups.id', 'DESC');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
@@ -1615,6 +1610,26 @@ class MasterModel extends CI_Model
     //$this->db->order_by('lead_followups.id', 'DESC');
     $this->db->order_by('leads.' . $oc, $ov);
     $this->db->group_by('leads.id');
+    foreach ($wd as $key => $value) {
+      $this->db->where('leads.' . $key, $value);
+    }
+    $this->db->limit($limit, $start);
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function getStaffLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id)
+  {
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followup_statuses.status as lf_status');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
+    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->where('asigned_leads.clr_id', $staff_id);
     foreach ($wd as $key => $value) {
       $this->db->where('leads.' . $key, $value);
     }
@@ -1689,6 +1704,85 @@ class MasterModel extends CI_Model
     }
   }
 
+  public function getStaffLeadsByConditionNew($oc, $ov, $limit, $start, $wd, $staff_id)
+  {
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,asigned_leads.lead_status_id as c_status_id,asigned_leads.lead_sub_status_id as c_sub_status_id,lead_statuses.title as c_lead_status,lead_sub_statuses.sub_status as c_sub_status,lead_followup_statuses.status as lf_status');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
+    $this->db->join('lead_statuses', 'lead_statuses.id = asigned_leads.lead_status_id', 'left');
+    $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = asigned_leads.lead_sub_status_id', 'left');
+    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+    foreach ($wd as $key => $value) {
+      $this->db->where('leads.' . $key, $value);
+    }
+    $this->db->limit($limit, $start);
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountStaffLeadsByConditionNew($wd, $staff_id)
+  {
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+
+    foreach ($wd as $key => $value) {
+      $this->db->where('leads.' . $key, $value);
+    }
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+  public function getStaffLeadsBySearchNew($oc, $ov, $limit, $start, $department_id, $key, $staff_id)
+  {
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,asigned_leads.lead_status_id as c_status_id,asigned_leads.lead_sub_status_id as c_sub_status_id,lead_statuses.title as c_lead_status,lead_sub_statuses.sub_status as c_sub_status');
+    $this->db->from('asigned_leads');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
+    //$this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
+    $this->db->join('lead_statuses', 'lead_statuses.id = asigned_leads.lead_status_id', 'left');
+    $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = asigned_leads.lead_sub_status_id', 'left');
+    $this->db->where('leads.department_id', $department_id);
+    $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
+    $this->db->order_by('leads.' . $oc, $ov);
+
+    $this->db->limit($limit, $start);
+    $this->db->group_by('asigned_leads.std_id');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountStaffLeadsBySearchNew($department_id, $key, $staff_id)
+  {
+    $this->db->from('asigned_leads');
+    $this->db->join('leads', 'asigned_leads.std_id = leads.id');
+    //$this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+    //$this->db->where('lead_types.department_id', $department_id);
+    $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
+    $this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+
   public function getLead($where)
   {
     $this->db->where($where);
@@ -1737,6 +1831,58 @@ class MasterModel extends CI_Model
     $this->db->group_by('leads.lead_type');
     //$this->db->where('lead_types.status', '1');
     $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+
+  public function getStdFollowuplist($userIds, $std_id)
+  {
+    //$this->db->where('std_id', $std_id);
+    //$query = $this->db->get('lead_followups');
+
+    $this->db->select('lead_followups.*,lead_statuses.title as c_lead_status,lead_sub_statuses.sub_status as c_sub_status,users.name as user_name');
+    $this->db->from('lead_followups');
+    $this->db->join('lead_statuses', 'lead_statuses.id = lead_followups.lead_status_id', 'left');
+    $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = lead_followups.lead_sub_status_id', 'left');
+    $this->db->join('users', 'users.id = lead_followups.userid');
+    // $this->db->where('users.branch_id', $branch_id,);
+    $this->db->where('lead_followups.std_id', $std_id);
+    //$this->db->where('lead_followups.userid', $this->session->userdata('userid'));
+    $this->db->where_in('lead_followups.userid', $userIds);
+
+    $this->db->order_by('lead_followups.id', 'desc');
+    $query = $this->db->get();
+
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function getAdminStdFollowuplist($std_id)
+  {
+    $this->db->select('lead_followups.*,lead_statuses.title as c_lead_status,lead_sub_statuses.sub_status as c_sub_status,users.name as user_name');
+    $this->db->from('lead_followups');
+    $this->db->join('lead_statuses', 'lead_statuses.id = lead_followups.lead_status_id', 'left');
+    $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = lead_followups.lead_sub_status_id', 'left');
+    $this->db->join('users', 'users.id = lead_followups.userid');
+    $this->db->where('lead_followups.std_id', $std_id);
+    $this->db->order_by('lead_followups.id', 'desc');
+    $query = $this->db->get();
+
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function getAllDataByO($oc, $ov, $tbl)
+  {
+    $this->db->order_by($oc, $ov);
+    $query = $this->db->get($tbl);
     if ($query->num_rows() > 0) {
       return $query->result();
     } else {

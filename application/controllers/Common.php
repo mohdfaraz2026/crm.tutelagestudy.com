@@ -399,7 +399,7 @@ class Common extends CI_Controller
       echo $output;
     }
   }
-  public function fetchLastFollowup()
+  public function fetchLastFollowupXX()
   {
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
@@ -425,11 +425,53 @@ class Common extends CI_Controller
       }
     }
   }
-  public function fetchLastComment()
+  public function fetchLastFollowup()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['std_id' => $std_id, 'userid' => $this->session->userdata('userid')];
+      $lr = $this->mm->getAllData10($wcmnt, 'lead_followups');
+
+      if ($lr != false) {
+        $fupdate = getFormattedDate($lr->followup_date, 'd M , Y');
+
+        $output = '<small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : ' . $fupdate . '">Next Follow-up - ' . $fupdate . '</small>';
+        if ($lr->type != '' || $lr->f_status != '') {
+          $output .= '<br>
+					<small style="color:#5e09e6" data-toggle="tooltip" title="Type : ' . $lr->type . '">' . $lr->type . '</small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : ' . $lr->f_status . '">' . $lr->f_status . '</small><br>';
+        }
+        $output .= '<p>' . $lr->description . '</p>';
+        echo $output;
+      }
+    }
+  }
+  public function fetchLastCommentX()
   {
     if ($this->input->post('std_id')) {
       $std_id = $this->input->post('std_id');
       $wcmnt = array('std_id' => $std_id);
+      $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
+      if ($lc != false) {
+        $cron = getFormattedDate($lc->created_at, 'd M , Y - h:i A');
+        $usrid = $lc->userid;
+        $cnsl = $this->mm->getDataById($usrid, 'users');
+
+        $output = '<medium class="fleft">
+					<b class="text-danger">' . $cnsl->name . '</b>
+				</medium>
+				<small class="fright">' . $cron . '</small>
+				<br>
+				<p>' . $lc->comment . '&nbsp; <small><a onclick="viewAllCommentsList(' . $std_id . ')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small></p>';
+
+        echo $output;
+      }
+    }
+  }
+  public function fetchLastComment()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['std_id' => $std_id, 'userid' => $this->session->userdata('userid')];
       $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
       if ($lc != false) {
         $cron = getFormattedDate($lc->created_at, 'd M , Y - h:i A');
@@ -513,6 +555,39 @@ class Common extends CI_Controller
       }
       echo $output;
     }
+  }
+  public function viewAllCommentsListAdmin()
+  {
+    $std_id = $this->input->post('std_id');
+
+    $rows = $this->mm->getAdminStdFollowuplist($std_id);
+    // printArray($rows);
+    // die;
+    $output = '<div class="card flex-fill w-100"><div class="card-body"><ul class="timeline">';
+
+    if (count($rows) > 0) {
+      foreach ($rows as $row) {
+        $fld = getFormattedDate($row->created_at, 'd M , Y - h:i A');
+
+        $output .= '<li class="timeline-item"><strong>' . $row->user_name . '</strong><strong class="text-primary" style="float:right">' . $fld . '</strong></li>';
+        if (!empty($row->c_lead_status)) {
+          $output .= '<li class=""><strong class="btn btn-sm btn-info">' . $row->c_lead_status . '</strong>';
+        }
+        if (!empty($row->c_sub_status)) {
+          $output .= '&nbsp; <strong class="btn btn-sm btn-primary">' . $row->c_sub_status . '</strong></li>';
+        }
+        if (!empty($row->followup_date)) {
+          $nfd = getFormattedDate($row->followup_date, 'd M , Y');
+          $output .= '<li class="">Next Follow-up : <strong class="text-danger">' . $nfd . '</strong></li>';
+        }
+        $output .= '<li class=""><p>' . $row->comment . '</p></li>';
+      }
+    } else {
+      $output .= 'No Data Found';
+    }
+    $output .= '</ul></div></div>';
+
+    echo $output;
   }
   public function viewFlag()
   {
@@ -1406,6 +1481,7 @@ class Common extends CI_Controller
   }
   public function changeStatusAjaxNew()
   {
+    $user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
     // print_r($_POST);die();
     /** UPDATE LEAD STATUS **/
     $sc = 0;
@@ -1418,23 +1494,29 @@ class Common extends CI_Controller
 
       $arrr['lead_status_id'] = $ldss->id;
       $arrr['lead_sub_status_id'] = $leadsubsts->id;
-      $arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
+      $arrr['lead_follow_up_status_id'] = $this->input->post('lead_follow_status');
       $arrr['call_answered_status'] = $this->input->post('call_answered_status');
       if ($leadsubsts->move_to != null) {
         $lt = $this->mm->getDataById($leadsubsts->move_to, 'lead_types');
         $arrr['lead_type'] = $lt->slug;
-        $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], ['lead_type' => $lt->slug], 'asigned_leads');
       }
       if ($leadsubsts->department_id != null) {
         $arrr['department_id'] = $leadsubsts->department_id;
       }
-      $this->mm->updateDataWhere(['std_id' => $this->input->post('id')], $arrr, 'asigned_leads');
+      if ($user->role != 'admin') {
+        $this->mm->updateDataWhere(['std_id' => $this->input->post('id'), 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
+      }
 
       $arrr['lead_status'] = $lead_status;
       $arrr['lead_sub_status'] = $lead_sub_status;
+      $arrr['lead_follow_status'] = $this->input->post('lead_follow_status');
       if ($this->input->post('followup_date') != null) {
         $arrr['followup_date'] = $this->input->post('followup_date');
       }
+      if ($this->input->post('comment') != '') {
+        $arrr['comment_date'] = date('Y-m-d');
+      }
+      unset($arrr['lead_follow_up_status_id']);
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
 
       //$msg = 'success';
@@ -1457,27 +1539,10 @@ class Common extends CI_Controller
         'created_at' => date('Y-m-d H:i:s')
       );
       $this->mm->addData($comment_arr, 'lead_followups');
-      $this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
-      $this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
+      //$this->mm->updateDataWhere(array('id' => $this->input->post('id')), array('comment_date' => date('Y-m-d')), 'leads');
+      //$this->session->set_flashdata('smsg', 'Comment added Sucessfully.');
       $sc = 1;
     }
-    /** ADD NEXT FOLLOWUP DATE **/
-    // if ($this->input->post('followup_date') != '') {
-    //   $followup_arr = array(
-    //     'userid' => $this->session->userdata('userid'),
-    //     'std_id' => $this->input->post('id'),
-    //     'type' => $this->input->post('type'),
-    //     'f_status' => $this->input->post('status'),
-    //     'followup_date' => $this->input->post('followup_date'),
-    //     'description' => $this->input->post('description'),
-    //     'status' => '0',
-    //     'created_at' => date('Y-m-d H:i:s')
-    //   );
-    //   $this->mm->addData($followup_arr, 'tbl_followup');
-    //   $this->mm->updateDataWhere(['id' => $this->input->post('id')], ['followup_date' => $this->input->post('followup_date')], 'leads');
-    //   $this->session->set_flashdata('smsg', 'Follow added Sucessfully.');
-    //   $sc = 1;
-    // }
 
     echo $sc > 0 ? 'success' : 'failed';
   }
@@ -1611,14 +1676,14 @@ class Common extends CI_Controller
     $output = '<option value="">Select</option>';
     foreach ($leadss as $row) {
       $sel = $ls == $row->title ? 'Selected' : '';
-      $output .= '<option value="' . $row->id . '" ' . $sel . '>' . $row->title . '</option>';
+      $output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
     }
 
     if (count($leadss) < 5) {
       $leadss = $this->mm->getStdLeadSts('0', '2');
       foreach ($leadss as $row) {
         $sel = $ls == $row->title ? 'Selected' : '';
-        $output .= '<option value="' . $row->id . '" ' . $sel . '>' . $row->title . '</option>';
+        $output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
       }
     }
     echo $output;
@@ -2470,5 +2535,41 @@ class Common extends CI_Controller
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
     redirect(base_url($this->input->post('retpath')));
+  }
+  public function viewAllCommentsListCounsellor()
+  {
+    $std_id = $this->input->post('std_id');
+    //$std_id = $_GET['std_id'];
+    $user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
+    $branch_id = $user->branch_id;
+    $allusers = $this->mm->getAllData7(['branch_id' => $branch_id], 'users');
+    $userIds = [];
+    foreach ($allusers as $row) {
+      $userIds[] = $row->id;
+    }
+    $userIds = json_encode($userIds);
+    $userIds = json_decode($userIds);
+    $rows = $this->mm->getStdFollowuplist($userIds, $std_id);
+    // printArray($rows);
+    // printArray($userIds);
+    // die;
+
+    $output = '<div class="card flex-fill w-100"><div class="card-body"><ul class="timeline">';
+
+    if ($rows != false) {
+      foreach ($rows as $row) {
+        $fld = getFormattedDate($row->created_at, 'd M , Y - h:i A');
+        $nfd = getFormattedDate($row->followup_date, 'd M , Y');
+        $output .= '<li class="timeline-item"><strong>' . $row->user_name . '</strong><strong class="text-primary" style="float:right">' . $fld . '</strong></li>';
+        $output .= '<li class=""><strong class="btn btn-sm btn-info">' . $row->c_lead_status . '</strong> &nbsp; <strong class="btn btn-sm btn-primary">' . $row->c_sub_status . '</strong></li>';
+        $output .= '<li class="">Next Follow-up : <strong class="text-danger">' . $nfd . '</strong></li>';
+        $output .= '<li class=""><p>' . $row->comment . '</p></li>';
+      }
+    } else {
+      $output .= 'No Data Found';
+    }
+    $output .= '</ul></div></div>';
+
+    echo $output;
   }
 }

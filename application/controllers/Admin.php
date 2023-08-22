@@ -1386,27 +1386,25 @@ class Admin extends CI_Controller
         }
       }
     }
-    if ($this->input->post('sendemail')) {
-      if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = [
-          'protocol' => 'sendmail',
-          'mailtype' => 'html',
-          'charset' => 'utf-8',
-          'wordwrap' => TRUE,
-          'priority' => '1'
-        ];
+    if (!empty($this->input->post('email'))) {
+      // send mail
+      $config = [
+        'protocol' => 'sendmail',
+        'mailtype' => 'html',
+        'charset' => 'utf-8',
+        'wordwrap' => TRUE,
+        'priority' => '1'
+      ];
 
-        $dataMail = $arr;
+      $dataMail = $arr;
 
-        $this->email->initialize($config);
-        $this->email->from("noreply", "Create Id");
-        $this->email->to($this->input->post('email'));
-        $this->email->subject('Login details');
-        $message = $this->load->view('mailTemplate/sendlogindetail', $dataMail, true);
-        $this->email->message($message);
-        $this->email->send();
-      }
+      $this->email->initialize($config);
+      $this->email->from("noreply", "Create Id");
+      $this->email->to($this->input->post('email'));
+      $this->email->subject('Login details');
+      $message = $this->load->view('mailTemplate/sendlogindetail', $dataMail, true);
+      $this->email->message($message);
+      $this->email->send();
     }
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
     redirect(base_url('Admin/counsellor/'));
@@ -3343,6 +3341,8 @@ class Admin extends CI_Controller
   {
     $tbl = 'lead_sub_statuses';
     $data['leadsubstatus'] = $this->mm->getLeadSubStatus();
+    //printArray($data['leadsubstatus']);
+    //die;
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }
@@ -3354,12 +3354,13 @@ class Admin extends CI_Controller
   {
     $slug = slugify($this->input->post('sub_status'));
     $tbl = 'lead_sub_statuses';
-    $arr = array(
+    $arr = [
       'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
       'sub_status_slug' => $slug,
       'status_id' => $this->input->post('status_id'),
-      'move_to' => $this->input->post('move_to')
-    );
+      // 'move_to' => $this->input->post('move_to'),
+      'department_id' => $this->input->post('move_to'),
+    ];
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
     redirect(base_url('Admin/leadsubstatus/'));
@@ -3368,12 +3369,12 @@ class Admin extends CI_Controller
   {
     $slug = slugify($this->input->post('sub_status'));
     $tbl = 'lead_sub_statuses';
-    $arr = array(
+    $arr = [
       'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
       'sub_status_slug' => $slug,
       'status_id' => $this->input->post('status_id'),
-      'move_to' => $this->input->post('move_to')
-    );
+      'department_id' => $this->input->post('move_to')
+    ];
     $this->mm->updateData($arr, $this->input->post('id'), $tbl);
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');
     redirect(base_url('Admin/leadsubstatus/'));

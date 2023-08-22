@@ -49,8 +49,8 @@ class StaffLeads extends CI_Controller
     if (isset($_GET['search'])) {
       $key = $_GET['search'];
       //$wd = '((name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%") and lead_type != "trash")';
-      $data['rows'] = $this->mm->getStaffLeadsBySearch($oc, $ov, $data['limit_per_page'], $start_from, $data['c_department_id'], $key, $data['staff_id']);
-      $data['count'] = $this->mm->CountStaffLeadsBySearch($data['c_department_id'], $key, $data['staff_id']);
+      $data['rows'] = $this->mm->getStaffLeadsBySearchNew($oc, $ov, $data['limit_per_page'], $start_from, $data['c_department_id'], $key, $data['staff_id']);
+      $data['count'] = $this->mm->CountStaffLeadsBySearchNew($data['c_department_id'], $key, $data['staff_id']);
     } else {
       if (isset($_SESSION['ls'])) {
         if (isset($_SESSION['ls']['start_date'])) {
@@ -76,8 +76,8 @@ class StaffLeads extends CI_Controller
         }
       }
       $wd['department_id'] = $data['c_department_id'];
-      $data['rows'] = $this->mm->getStaffLeadsByCondition($oc, $ov, $data['limit_per_page'], $start_from, $wd, $data['staff_id']);
-      $data['count'] = $this->mm->CountStaffLeadsByCondition($wd, $data['staff_id']);
+      $data['rows'] = $this->mm->getStaffLeadsByConditionNew($oc, $ov, $data['limit_per_page'], $start_from, $wd, $data['staff_id']);
+      $data['count'] = $this->mm->CountStaffLeadsByConditionNew($wd, $data['staff_id']);
     }
 
     // printArray($data['rows']);

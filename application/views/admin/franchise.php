@@ -176,26 +176,21 @@ if ($this->uri->segment(3) == 'update') {
                               </span>
                             </td>
                           </tr>
-                          <tr>
-                            <td>Brochure</td>
-                            <td>
-                              <span>
-                                <a class="<?php echo $row->ub == 1 ? '' : 'hidden-btn'; ?>" id="bpon<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
+                          <?php
+                          $actions = ['Brochure' => 'ub', 'Auto Asign Leads' => 'automatic_asign_lead', 'Asign Lead' => 'asign_lead_permission', 'Un-Asign Lead' => 'unasign_lead_permission'];
+                          foreach ($actions as $key => $value) {
+                          ?>
+                            <tr>
+                              <td><?php echo $key; ?></td>
+                              <td>
+                                <span>
+                                  <a class="<?php echo $row->$value == 1 ? '' : 'hidden-btn'; ?>" id="<?php echo $value; ?>_on<?php echo $row->id; ?>" onclick="changePermission('<?php echo $row->id; ?>','<?php echo $value; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
 
-                                <a class="<?php echo $row->ub == 0 ? '' : 'hidden-btn'; ?>" id="bpoff<?php echo $row->id; ?>" onclick="onOffAjax('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                              </span>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Auto Asign Leads</td>
-                            <td>
-                              <span>
-                                <a class="<?php echo $row->automatic_asign_lead == 1 ? '' : 'hidden-btn'; ?>" id="aalpon<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','0')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-success">On</span></a>
-
-                                <a class="<?php echo $row->automatic_asign_lead == 0 ? '' : 'hidden-btn'; ?>" id="aalpoff<?php echo $row->id; ?>" onclick="onOffAjax3('<?php echo $row->id; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
-                              </span>
-                            </td>
-                          </tr>
+                                  <a class="<?php echo $row->$value == 0 ? '' : 'hidden-btn'; ?>" id="<?php echo $value; ?>_off<?php echo $row->id; ?>" onclick="changePermission('<?php echo $row->id; ?>','<?php echo $value; ?>','1')" data-toggle="tooltip" title="Click to Change Status"><span class="badge badge-danger">Off</span></a>
+                                </span>
+                              </td>
+                            </tr>
+                          <?php } ?>
                         </tbody>
                       </table>
                     </td>
@@ -251,6 +246,34 @@ if ($this->uri->segment(3) == 'update') {
   </div>
 </main>
 <script>
+  function changePermission(id, col, val) {
+    //alert(id+' , '+val);
+    var tbl = 'users';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          if (val == 0) {
+            $('#' + col + '_on' + id).hide();
+            $('#' + col + '_off' + id).show();
+          }
+          if (val == 1) {
+            $('#' + col + '_on' + id).show();
+            $('#' + col + '_off' + id).hide();
+          }
+        }
+      });
+    }
+  }
+
   function deleteAjax(id) {
     //alert(id);
     var tbl = 'asign_departments';
@@ -291,64 +314,6 @@ if ($this->uri->segment(3) == 'update') {
       });
     }
     //}
-  }
-
-  function onOffAjax(id, val) {
-    //alert(id+' , '+val);
-    var tbl = 'users';
-    var col = 'ub';
-    if (id != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Admin/onOffAjax",
-        method: "POST",
-        data: {
-          id: id,
-          tbl: tbl,
-          col: col,
-          val: val
-        },
-        success: function(data) {
-          //location.reload(true);
-          if (val == 0) {
-            $('#bpon' + id).hide();
-            $('#bpoff' + id).show();
-          }
-          if (val == 1) {
-            $('#bpon' + id).show();
-            $('#bpoff' + id).hide();
-          }
-        }
-      });
-    }
-  }
-
-  function onOffAjax3(id, val) {
-    //alert(id+' , '+val);
-    var tbl = 'users';
-    var col = 'automatic_asign_lead';
-    if (id != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Admin/onOffAjax",
-        method: "POST",
-        data: {
-          id: id,
-          tbl: tbl,
-          col: col,
-          val: val
-        },
-        success: function(data) {
-          //location.reload(true);
-          if (val == 0) {
-            $('#aalpon' + id).hide();
-            $('#aalpoff' + id).show();
-          }
-          if (val == 1) {
-            $('#aalpon' + id).show();
-            $('#aalpoff' + id).hide();
-          }
-        }
-      });
-    }
   }
 
   function changeStatus(id, val) {

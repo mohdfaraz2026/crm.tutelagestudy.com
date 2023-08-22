@@ -20,27 +20,6 @@
       <div class="col-12">
         <div class="card">
           <div class="card-header">
-            <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">Department</h5>
-          </div>
-          <div class="card-body">
-            <div style="float:left;" class="mb-3">
-              <?php foreach ($departments as $row) { ?>
-                <a onclick="getLeadTypeCount('<?php echo $row->department_id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info ">
-                  <?php echo ucwords($row->name); ?>
-                </a>
-              <?php } ?>
-            </div>
-          </div>
-        </div>
-        <div class="testingLTList">
-
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <div class="card">
-          <div class="card-header">
             <h5 style="font-size:20px;color:#cd2122" class="card-title">Department</h5>
           </div>
           <div class="card-body">
@@ -58,19 +37,4 @@
   </div>
 </main>
 <script>
-  function getLeadTypeCount(c_department_id) {
-    //alert(c_department_id);
-    $.ajax({
-      url: "<?= base_url('StaffStudentLeads/getLeadTypeCount2'); ?>",
-      type: "post",
-      data: {
-        c_department_id: c_department_id,
-      },
-      success: function(response) {
-        $('.testingLTList').html(response);
-
-        //alert(response);
-      }
-    });
-  }
 </script>

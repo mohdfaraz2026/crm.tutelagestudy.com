@@ -137,22 +137,27 @@ $project = $this->mm->getUserDetails($id);
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
               </ul>
             </li>
-          <?php } ?>
-          <li class="sidebar-item active">
-            <a href="#leads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
-            </a>
-            <ul id="leads" class="sidebar-dropdown list-unstyled collapse ">
-              <?php
-              $rows = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
-              foreach ($rows as $row) {
-              ?>
-                <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->id ? 'active' : ''; ?>">
-                  <a class="sidebar-link" href="<?php echo base_url('admin/leads/' . $row->id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
+            <li class="sidebar-item active">
+              <a href="#leads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
+              </a>
+              <ul id="leads" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
                 </li>
-              <?php } ?>
-            </ul>
-          </li>
+
+                <?php
+                //$rows = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
+                //foreach ($rows as $row) {
+                ?>
+                <!-- <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->id ? 'active' : ''; ?>">
+                    <a class="sidebar-link" href="<?php echo base_url('admin/leads/' . $row->id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
+                  </li> -->
+                <?php //} 
+                ?>
+              </ul>
+            </li>
+          <?php } ?>
           <?php if ($this->session->userdata('role') == 'admin') { ?>
             <li class="sidebar-item active">
               <a href="#leadstatus" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
