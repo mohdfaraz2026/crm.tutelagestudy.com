@@ -174,7 +174,7 @@
                       <?php } ?>
                       &nbsp;
                       <span class="fright">
-                        Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_on, 'd M, Y'); ?></span>
+                        Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_at, 'd M, Y'); ?></span>
                         &nbsp;
                         Asign at - <span class="badge badge-primary"><?php echo getFormattedDate($row->asign_at, 'd M, Y'); ?></span>
                       </span>

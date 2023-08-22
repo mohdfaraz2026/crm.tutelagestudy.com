@@ -184,7 +184,7 @@
                           <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                         <?php } ?>
                         &nbsp;
-                        <span class="fright badge badge-info"><?php echo date('d M, Y - H:i A', strtotime($row->created_on)); ?></span>
+                        <span class="fright badge badge-info"><?php echo date('d M, Y - H:i A', strtotime($row->created_at)); ?></span>
                       </div>
                     </div>
                     <div class="row tb-row">
