@@ -44,7 +44,7 @@ class Common extends CI_Controller
     if ($this->input->post('id')) {
       $arr = array(
         'status' => 1,
-        'updated_on' => date('Y-m-d H:i:s')
+        'updated_at' => date('Y-m-d H:i:s')
       );
       $this->mm->updateData($arr, $this->input->post('id'), $this->input->post('tbl'));
     }
@@ -55,7 +55,7 @@ class Common extends CI_Controller
     if ($this->input->post('id')) {
       $arr = array(
         'status' => $this->input->post('val'),
-        'updated_on' => date('Y-m-d H:i:s')
+        'updated_at' => date('Y-m-d H:i:s')
       );
       echo $this->mm->updateData($arr, $this->input->post('id'), $this->input->post('tbl'));
     }
