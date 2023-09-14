@@ -1659,7 +1659,7 @@ class Common extends CI_Controller
     if ($ls != '') {
       $leadsts = $this->mm->getUserDetails3(['title' => $ls], 'lead_statuses');
       if ($leadsts != false) {
-        $lsp = $leadsts->priority;
+        $lsp = $leadsts->priority - 1;
       } else {
         $lsp = 0;
       }
