@@ -2560,9 +2560,20 @@ class Common extends CI_Controller
       foreach ($rows as $row) {
         $fld = getFormattedDate($row->created_at, 'd M , Y - h:i A');
         $nfd = getFormattedDate($row->followup_date, 'd M , Y');
+
         $output .= '<li class="timeline-item"><strong>' . $row->user_name . '</strong><strong class="text-primary" style="float:right">' . $fld . '</strong></li>';
-        $output .= '<li class=""><strong class="btn btn-sm btn-info">' . $row->c_lead_status . '</strong> &nbsp; <strong class="btn btn-sm btn-primary">' . $row->c_sub_status . '</strong></li>';
-        $output .= '<li class="">Next Follow-up : <strong class="text-danger">' . $nfd . '</strong></li>';
+
+        if (!empty($row->c_lead_status)) {
+          $output .= '<li class=""><strong class="btn btn-sm btn-info">' . $row->c_lead_status . '</strong>';
+        }
+        if (!empty($row->c_sub_status)) {
+          $output .= '&nbsp; <strong class="btn btn-sm btn-primary">' . $row->c_sub_status . '</strong></li>';
+        }
+
+        if ($row->followup_date != null) {
+          $output .= '<li class="">Next Follow-up : <strong class="text-danger">' . $nfd . '</strong></li>';
+        }
+
         $output .= '<li class=""><p>' . $row->comment . '</p></li>';
       }
     } else {
