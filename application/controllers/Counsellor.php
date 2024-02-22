@@ -2261,4 +2261,10 @@ class Counsellor extends CI_Controller
     fclose($file);
     exit;
   }
+  public function leadStatics()
+  {
+    $this->load->view('counsellor/header');
+    $this->load->view('common/lead-details');
+    $this->load->view('counsellor/footer');
+  }
 }

@@ -91,6 +91,8 @@ $route['counsellor-task'] = 'Counsellor/Task';
 $route['counsellor-report'] = 'Counsellor/report';
 $route['counsellor-report/(:any)/(:any)'] = 'Counsellor/report/$1/$2';
 
+$route['counsellor/leads-details'] = 'Counsellor/leadStatics';
+
 // BEFORE LEAD TYPE REMOVE
 $route['staff/leads'] = 'StaffStudentLeads/leads';
 $route['staff/leads/(:any)'] = 'StaffStudentLeads/leads/$1';
