@@ -18,167 +18,131 @@
         </button>
       </div>
     <?php } ?>
-    <?php
-    if ($this->uri->segment(3) == 'update') {
-      $formv->form = 1;
-    } else {
-      $col = 'uri';
-      $val = $this->uri->segment(2);
-      $tbl = 'tbl_uri';
-      $formv = $this->mm->getAllData3($col, $val, $tbl);
-    }
-    ?>
+
     <div class="row">
       <div class="col-md-12">
         <div class="card">
           <div class="card-header" style="background-color:#fff">
-            <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title"><?php
-                                                                                              echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add';
-                                                                                              ?> Template</h5>
+            <h5 style="display:inline-block;font-size:20px;color:#cd2122" class="card-title">
+              <?php
+              echo $this->uri->segment(3) == 'update' ? 'Update' : 'Add';
+              ?> Template</h5>
             <div style="display:<?php echo $this->uri->segment(3) == 'update' ? 'none' : 'inline-block' ?>;float:right;" class="mb-3">
-              <?php if ($formv->form == 0) { ?>
-                <a href="<?php echo base_url("Admin/updateForm1/"); ?><?php echo $formv->form == 0 ? 1 : 0 ?>/<?php echo $this->uri->segment(2); ?>" data-toggle="tooltip" class="btn btn-outline-danger plus" title="Maximize"><i class="align-middle" data-feather="plus"></i></a>
-              <?php } elseif ($formv->form == 1) { ?>
-                <a href="<?php echo base_url("Admin/updateForm1/"); ?><?php echo $formv->form == 0 ? 1 : 0 ?>/<?php echo $this->uri->segment(2); ?>" data-toggle="tooltip" class="btn btn-outline-danger minus" title="Minimize"><i class="align-middle" data-feather="minus"></i></a>
-              <?php } ?>
+
             </div>
           </div>
           <div class="row">
             <div class="col-md-6">
-              <div class="card-body mydiv" style="display:<?php if ($formv->form == 0) {
-                                                            echo 'none';
-                                                          } ?>;">
-                <?php
-                if ($this->uri->segment(3) == 'update') {
-                  echo form_open_multipart('Admin/updateEmailTemplate/');
-                ?>
-                  <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
-                <?php
-                } else {
-                  echo form_open_multipart('Admin/addEmailTemplate/');
-                }
-                ?>
-                <div class="row">
-
-
-                  <div class="form-group col-md-12">
-                    <label class="form-label sr-only" for="course_name">
-                      Course</label>
-                    <select class="form-control mb-2 mr-sm-2 select2" id="course_name" name="course_name" onchange="showDiv()" required>
-                      <?php if ($this->uri->segment(3) == 'update') { ?>
-                        <option value="<?php echo $rec->program; ?>"><?php echo $rec->program; ?></option>
-                      <?php } ?>
-                      <option value="">Select Course..</option>
-                      <option value="empty">Add Other..</option>
-                      <?php
-                      foreach ($courses as $row) {
-                        $wp = array('program' => $row->coursename);
-                        $tblp = 'mail_templates';
-                        $pcount = $this->mm->getCount($wp, $tblp);
-                      ?>
-                        <option value="<?php echo $row->coursename; ?>" <?php if ($rec->program == $row->coursename) {
-                                                                          echo 'Selected';
-                                                                        } ?><?php if ($pcount > 0) {
-                                                                              echo 'disabled';
-                                                                            } ?>><?php echo $row->coursename; ?></option>
-                      <?php } ?>
-                    </select>
-                  </div>
-                  <div id="custumCourse" class="form-group col-md-12" style="display: none">
-                    <label class="form-label sr-only" for="duration">Add Custom Course</label>
-                    <input name="cuscourse" placeholder="Enter Name" class="form-control" type="text" id="cuscourse">
-                  </div>
-
-                  <div class="form-group col-md-12">
-                    <div>
-                      <label class="form-label" for="greeting"><b>Greeting :</b> Dear &nbsp;</label>
-                      <label class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" id="greeting" name="greeting" value="first_name" onclick="showGreeting()" <?php if ($rec->greeting == 'first_name') {
-                                                                                                                                                  echo 'checked';
-                                                                                                                                                } ?> <?php if ($this->uri->segment(3) == '') {
-                                                                                                                                                        echo 'checked';
-                                                                                                                                                      } ?>>
-                        <span class="form-check-label">
-                          First Name
-                        </span>
-                      </label>
-                      <label class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" id="greeting" name="greeting" value="full_name" onclick="showGreeting2()" <?php if ($rec->greeting == 'full_name') {
-                                                                                                                                                  echo 'checked';
-                                                                                                                                                } ?>>
-                        <span class="form-check-label">
-                          Full Name
-                        </span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div class="form-group col-md-12 col-sm-12">
-                    <label class="form-label sr-only" for="template">Template </label>
-                    <textarea rows="6" class="form-control mb-2 mr-sm-2" id="template" name="template" placeholder="Enter Template"><?php echo $this->uri->segment(3) == 'update' ? $rec->template : ''; ?></textarea>
-                  </div>
-                  <?php
-                  $where121 = array('is_default' => '0',);
-                  $tbl4 = 'signatures';
-                  $extsign = $this->mm->getCount($where121, $tbl4);
-                  ?>
-                  <div class="form-group col-md-12">
-                    <div>
-                      <label class="form-label" for="stype"><b>Use Default Signature : </b></label>
-                      <label class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" id="stype" name="stype" value="yes" onclick="showField()" <?php if ($this->uri->segment(3) == 'update') {
-                                                                                                                                  if ($extsign > 0) {
-                                                                                                                                    echo "";
-                                                                                                                                  } else {
-                                                                                                                                    echo "checked";
-                                                                                                                                  }
-                                                                                                                                } else {
-                                                                                                                                  echo "checked";
-                                                                                                                                } ?>>
-                        <span class="form-check-label">
-                          Yes
-                        </span>
-                      </label>
-                      <?php
-                      if ($extsign > 0) {
-                      ?>
-                        <label class="form-check form-check-inline">
-                          <input class="form-check-input" type="radio" id="stype" name="stype" value="no" onclick="showField2()" <?php echo $this->uri->segment(3) == 'update' ? 'checked' : ''; ?>>
-                          <span class="form-check-label">
-                            No
-                          </span>
-                        </label>
-                      <?php } ?>
-                    </div>
-                  </div>
-                  <?php
-                  if ($extsign > 0) {
-                  ?>
-                    <div class="form-group col-md-12" id="sign" style="display:  <?php echo $this->uri->segment(3) == 'update' ? 'block' : 'none'; ?>">
-                      <label class="form-label" for="signature">
-                        Select Signature</label>
-                      <select class="form-control mb-2 mr-sm-2 select2" id="signature" name="signature" <?php echo $this->uri->segment(3) == 'update' ? 'required' : ''; ?>>
-                        <option value="">Select Signature..</option>
-                        <?php foreach ($signature as $row) { ?>
-                          <option value="<?php echo $row->id; ?>" <?php if ($rec->signature == $row->id) {
-                                                                    echo 'Selected';
-                                                                  } ?>><?php echo $row->title; ?></option>
+              <div class="card-body mydiv">
+                <form action="<?php echo $this->uri->segment(3) == 'update' ? 'Admin/updateEmailTemplate/' : 'Admin/addEmailTemplate/' ?>" method="post" enctype="multipart/form-data">
+                  <?php if ($this->uri->segment(3) == 'update') { ?>
+                    <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
+                  <?php } ?>
+                  <div class="row">
+                    <div class="form-group col-md-12">
+                      <label class="form-label sr-only" for="course_name">
+                        Course</label>
+                      <select class="form-control mb-2 mr-sm-2 select2" id="course_name" name="course_name" onchange="showDiv()" required>
+                        <?php if ($this->uri->segment(3) == 'update') { ?>
+                          <option value="<?php echo $rec->program; ?>"><?php echo $rec->program; ?></option>
+                        <?php } ?>
+                        <option value="">Select Course..</option>
+                        <option value="empty">Add Other..</option>
+                        <?php
+                        foreach ($courses as $row) {
+                          $wp = array('program' => $row->coursename);
+                          $tblp = 'mail_templates';
+                          $pcount = $this->mm->getCount($wp, $tblp);
+                        ?>
+                          <option value="<?php echo $row->coursename; ?>" <?php echo $rec->program == $row->coursename ? 'Selected' : ''; ?><?php echo $pcount > 0 ? 'disabled' : ''; ?>><?php echo $row->coursename; ?></option>
                         <?php } ?>
                       </select>
                     </div>
-                  <?php } ?>
+                    <div id="custumCourse" class="form-group col-md-12" style="display: none">
+                      <label class="form-label sr-only" for="duration">Add Custom Course</label>
+                      <input name="cuscourse" placeholder="Enter Name" class="form-control" type="text" id="cuscourse">
+                    </div>
 
+                    <div class="form-group col-md-12">
+                      <div>
+                        <label class="form-label" for="greeting"><b>Greeting :</b> Dear &nbsp;</label>
+                        <label class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="greeting" name="greeting" value="first_name" onclick="showGreeting()" <?php echo $rec->greeting == 'first_name' ? 'checked' : ''; ?> <?php echo $this->uri->segment(3) == '' ? 'checked' : ''; ?>>
+                          <span class="form-check-label">
+                            First Name
+                          </span>
+                        </label>
+                        <label class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="greeting" name="greeting" value="full_name" onclick="showGreeting2()" <?php echo $rec->greeting == 'full_name' ? 'checked' : ''; ?>>
+                          <span class="form-check-label">
+                            Full Name
+                          </span>
+                        </label>
+                      </div>
+                    </div>
 
-                  <div class="form-group col-md-4">
+                    <div class="form-group col-md-12 col-sm-12">
+                      <label class="form-label sr-only" for="template">Template </label>
+                      <textarea rows="6" class="form-control mb-2 mr-sm-2" id="template" name="template" placeholder="Enter Template"><?php echo $this->uri->segment(3) == 'update' ? $rec->template : ''; ?></textarea>
+                    </div>
+                    <?php
+                    $where121 = array('is_default' => '0',);
+                    $tbl4 = 'signatures';
+                    $extsign = $this->mm->getCount($where121, $tbl4);
+                    ?>
+                    <div class="form-group col-md-12">
+                      <div>
+                        <label class="form-label" for="stype"><b>Use Default Signature : </b></label>
+                        <label class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="stype" name="stype" value="yes" onclick="showField()" <?php if ($this->uri->segment(3) == 'update') {
+                                                                                                                                    if ($extsign > 0) {
+                                                                                                                                      echo "";
+                                                                                                                                    } else {
+                                                                                                                                      echo "checked";
+                                                                                                                                    }
+                                                                                                                                  } else {
+                                                                                                                                    echo "checked";
+                                                                                                                                  } ?>>
+                          <span class="form-check-label">
+                            Yes
+                          </span>
+                        </label>
+                        <?php
+                        if ($extsign > 0) {
+                        ?>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="stype" name="stype" value="no" onclick="showField2()" <?php echo $this->uri->segment(3) == 'update' ? 'checked' : ''; ?>>
+                            <span class="form-check-label">
+                              No
+                            </span>
+                          </label>
+                        <?php } ?>
+                      </div>
+                    </div>
+                    <?php if ($extsign > 0) { ?>
+                      <div class="form-group col-md-12" id="sign" style="display:  <?php echo $this->uri->segment(3) == 'update' ? 'block' : 'none'; ?>">
+                        <label class="form-label" for="signature">
+                          Select Signature</label>
+                        <select class="form-control mb-2 mr-sm-2 select2" id="signature" name="signature" <?php echo $this->uri->segment(3) == 'update' ? 'required' : ''; ?>>
+                          <option value="">Select Signature..</option>
+                          <?php foreach ($signature as $row) { ?>
+                            <option value="<?php echo $row->id; ?>" <?php echo $rec->signature == $row->id ? 'Selected' : ''; ?>><?php echo $row->title; ?></option>
+                          <?php } ?>
+                        </select>
+                      </div>
+                    <?php } ?>
 
-                    <button type="submit" class="btn btn-primary mb-2">
-                      <?php
-                      echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save';
-                      ?>
-                    </button>
+                    <div class="form-group col-md-4">
 
+                      <button type="submit" class="btn btn-primary mb-2">
+                        <?php
+                        echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save';
+                        ?>
+                      </button>
+
+                    </div>
                   </div>
-                </div>
+                </form>
               </div>
             </div>
             <div class="col-md-6">
