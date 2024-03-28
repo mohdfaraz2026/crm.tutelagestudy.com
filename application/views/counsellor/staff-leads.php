@@ -184,6 +184,9 @@
                       <?php if ($row->country != '' || $row->country != null) { ?>
                         <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                       <?php } ?>
+                      <?php if ($row->neet_qualified != '' || $row->neet_qualified != null) { ?>
+                        <span class="badge badge-primary" title="NEET Status" data-toggle="tooltip"><?php echo $row->neet_qualified; ?></span>
+                      <?php } ?>
                       &nbsp;
                       <span class="fright">
                         Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_at, 'd M, Y'); ?></span>
@@ -237,8 +240,10 @@
                           <th>State</th>
                           <td><?php echo $row->state; ?></td>
 
-                          <th>Neet Qualified ?</th>
-                          <td><?php echo $row->neet_qualified; ?></td>
+                          <th>Neet</th>
+                          <td>
+                            <span title="Neet Status"><?php echo $row->neet_qualified; ?></span> <span title="Neet Passing Year"><?php echo $row->neet_passing_year; ?></span> <span title="Neet Result"><?php echo $row->neet_result; ?></span>
+                          </td>
                           <th>12th Result (%)</th>
                           <td><?php echo $row->intr_result ? $row->intr_result . ' %' : ''; ?></td>
                         </tr>

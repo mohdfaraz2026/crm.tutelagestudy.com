@@ -184,6 +184,9 @@
                       <?php if ($row->country != '' || $row->country != null) { ?>
                         <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
                       <?php } ?>
+                      <?php if ($row->neet_qualified != '' || $row->neet_qualified != null) { ?>
+                        <span class="badge badge-primary" title="NEET Status" data-toggle="tooltip"><?php echo $row->neet_qualified; ?></span>
+                      <?php } ?>
                       &nbsp;
                       <span class="fright">
                         Created at - <span class="badge badge-info"><?php echo getFormattedDate($row->created_at, 'd M, Y'); ?></span>
