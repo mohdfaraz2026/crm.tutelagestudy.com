@@ -84,6 +84,10 @@ if ($this->uri->segment(3) == 'update') {
                         <label class="form-label sr-onl" for="password">Password</label>
                         <input name="password" placeholder="Enter password" class="form-control" type="password" id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
                       </div>
+                      <div class="form-group col-md-4 col-sm-12 hidden-btn hide-this">
+                        <label class="form-label sr-onl" for="loginid">Password</label>
+                        <input name="loginid" placeholder="Enter loginid" class="form-control" type="loginid" id="loginid" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->loginid : ''; ?>">
+                      </div>
                     <?php } ?>
                     <div class="form-group col-md-9 col-sm-12">
                       <label class="form-label sr-onl" for="department_id">Select Department</label>
@@ -149,8 +153,8 @@ if ($this->uri->segment(3) == 'update') {
               <thead>
                 <tr>
                   <th>S.No.</th>
-                  <th>User</th>
                   <th>Login Details</th>
+                  <th>Emp</th>
                   <th>Permission</th>
                   <th>Department</th>
                   <th>Branch Access</th>
@@ -170,18 +174,15 @@ if ($this->uri->segment(3) == 'update') {
                     <td><?php echo $i;
                         $i++; ?></td>
                     <td>
+                      Loging Id : <b><?php echo $row->loginid; ?></b><br>
+                      Password : <b><?php echo $row->password; ?></b><br>
+                      Role : <b><?php echo $row->role; ?></b><br>
+                      Branch : <b><?php echo $branch->branch_name; ?></b><br>
+                    </td>
+                    <td>
                       Name : <b><?php echo $row->name; ?></b><br>
                       Email : <b><?php echo $row->email; ?></b><br>
                       Mobile : <b><?php echo $row->mobile; ?></b><br>
-                      Role : <b><?php echo $row->role; ?></b><br>
-                      Branch : <b><?php echo $branch->branch_name; ?></b><br>
-                      <?php if ($row->created_by != '28') { ?>
-                        Created By : <b><?php echo $createdBy->name; ?></b>
-                      <?php } ?>
-                    </td>
-                    <td>
-                      Loging Id : <b><?php echo $row->loginid; ?></b><br>
-                      Password : <b><?php echo $row->password; ?></b><br>
                     </td>
                     <td>
                       <table class="table table-sm">

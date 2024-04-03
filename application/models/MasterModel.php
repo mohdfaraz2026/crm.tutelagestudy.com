@@ -489,6 +489,7 @@ class MasterModel extends CI_Model
   }
   public function getAllData7($where, $tbl)
   {
+    $this->db->order_by('id', 'desc');
     $this->db->where($where);
     $query = $this->db->get($tbl);
     if ($query->num_rows() > 0) {
