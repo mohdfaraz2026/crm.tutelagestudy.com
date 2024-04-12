@@ -101,6 +101,8 @@
                       <div class="col-md-12 col-sm-12">
                         <?php echo $i;
                         $i++; ?>. <input type="checkbox" name="selected_id[]" class="checkbox check-chkbox" value="<?php echo $row->id; ?>" />
+                        &nbsp;
+                        <span class="badge badge-info">Id - <?php echo $row->id; ?></span>
 
                         <?php if ($row->called == 1) { ?>
                           <span class="permCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
