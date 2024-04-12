@@ -144,17 +144,9 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
             </ul>
           </li>
           <li class="sidebar-item active">
-            <a href="#trackFollowUp" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-              <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Track
-                Follow Up</span>
+            <a target="_blank" href="<?php echo base_url('franchise/track/comments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'comments' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#dead0d" class="align-middle" data-feather="file"></i>
+              <span class="align-middle">Track Follow Up</span>
             </a>
-            <ul id="trackFollowUp" class="sidebar-dropdown list-unstyled collapse">
-
-              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'comments' ? 'active' : ''; ?>">
-                <a class="sidebar-link" href="<?php echo base_url('franchise/track/comments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'comments' ? '#e62e00' : ''; ?>">Comment</a>
-              </li>
-
-            </ul>
           </li>
           <li class="sidebar-item active">
             <a href="#mails" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">

@@ -1851,7 +1851,7 @@ class Franchise extends CI_Controller
   public function TrackComment()
   {
     $this->load->view('franchise/header');
-    $this->load->view('track/comment');
+    $this->load->view('track/franchise-comment');
     $this->load->view('franchise/footer');
   }
   public function student()
