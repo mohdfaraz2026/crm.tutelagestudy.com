@@ -464,8 +464,6 @@ $this->load->view('common/update-info-model');
     }
   }
 
-
-
   function toggleBtnClass(id) {
     $('.actionBtn').removeClass('btn-success');
     $('.actionBtn').addClass('btn-outline-faraz');

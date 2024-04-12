@@ -729,6 +729,12 @@ class MasterModel extends CI_Model
     $this->db->update($tbl, $arr);
     return true;
   }
+  public function updateLeadStatus($where, $arr, $tbl)
+  {
+    $this->db->where($where);
+    $this->db->update($tbl, $arr);
+    return $this->db->affected_rows();
+  }
   public function updateTable($arr, $tbl)
   {
     $this->db->update($tbl, $arr);
