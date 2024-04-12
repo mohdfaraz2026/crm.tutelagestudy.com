@@ -835,7 +835,7 @@ class Admin extends CI_Controller
 
   public function EmailHeader()
   {
-    $tbl = 'tbl_emailheader';
+    $tbl = 'email_headers';
     $data['emailheader'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
@@ -846,7 +846,7 @@ class Admin extends CI_Controller
   }
   public function addEmailHeader()
   {
-    $tbl = 'tbl_emailheader';
+    $tbl = 'email_headers';
     $arr = array(
       'status' => '1',
       'created_at' => date('Y-m-d H:i:s'),
@@ -880,7 +880,7 @@ class Admin extends CI_Controller
   }
   public function updateEmailHeader()
   {
-    $tbl = 'tbl_emailheader';
+    $tbl = 'email_headers';
     if ($_FILES["files2"]["name"] != '') {
       $fname = "header";
       $ext = $file_ext = pathinfo($_FILES["files2"]["name"], PATHINFO_EXTENSION);
@@ -1112,6 +1112,9 @@ class Admin extends CI_Controller
         'approximate_budget' => $row["approximate_budget"],
         'neet_qualified' => $row["neet_qualified"],
         'event' => $row["source"],
+        'dob' => $row["dob"],
+        'cast_category' => $row["cast_category"],
+        'neet_rank' => $row["neet_rank"],
         'lead_type' => $row["lead-type"] == '' ? 'new' : $row["lead-type"],
         'created_at' => date('Y-m-d H:i:s'),
         'asign' => 1,

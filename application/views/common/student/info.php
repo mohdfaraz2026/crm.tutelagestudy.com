@@ -110,7 +110,7 @@
               </div>
               <div class="form-group col-md-3 col-sm-12">
                 <label class="form-label sr-onl" for="dob">D.O.B</label>
-                <input type="date" class="form-control pif" name="dob" id="dob" placeholder="Enter date of birth" value="<?php echo $student->dob; ?>" readonly>
+                <input type="text" class="form-control pif" name="dob" id="dob" placeholder="Enter date of birth" value="<?php echo $student->dob; ?>" readonly>
               </div>
               <div class="form-group col-md-3 col-sm-12">
                 <label class="form-label sr-onl" for="first_language">First Language</label>
@@ -137,6 +137,10 @@
               <div class="form-group col-md-3 col-sm-12">
                 <label class="form-label sr-onl" for="religion">Religion</label>
                 <input type="text" class="form-control pif" name="religion" id="religion" placeholder="Enter religion" value="<?php echo $student->religion; ?>" readonly>
+              </div>
+              <div class="form-group col-md-3 col-sm-12">
+                <label class="form-label sr-onl" for="cast_category">Category</label>
+                <input type="text" class="form-control pif" name="cast_category" id="cast_category" placeholder="Enter cast_category" value="<?php echo $student->cast_category; ?>" readonly>
               </div>
             </div>
             <hr>
@@ -262,11 +266,17 @@
                 <input type="text" class="form-control pif" name="neet_result" id="neet_result" value="<?php echo $student->neet_result; ?>">
               </div>
               <div class="form-group col-md-3 col-sm-12 neetScoreField">
+                <label class="form-label sr-onl" for="neet_rank">Neet Rank</label>
+                <input type="text" class="form-control pif" name="neet_rank" id="neet_rank" value="<?php echo $student->neet_rank; ?>">
+              </div>
+              <div class="form-group col-md-3 col-sm-12 neetScoreField">
                 <label class="form-label sr-onl" for="neet_qualified">Neet Qualified ?</label>
                 <select name="neet_qualified" id="neet_qualified" class="form-control pif select2">
                   <option value="">Select</option>
                   <option value="yes" <?php echo $student->neet_qualified == 'yes' ? "Selected" : ''; ?>>Yes</option>
                   <option value="no" <?php echo $student->neet_qualified == 'no' ? "Selected" : ''; ?>>No</option>
+                  <option value="Neet Appearing" <?php echo $student->neet_qualified == 'Neet Appearing' ? "Selected" : ''; ?>>Neet Appearing</option>
+                  <option value="Neet Re-Attempting" <?php echo $student->neet_qualified == 'Neet Re-Attempting' ? "Selected" : ''; ?>>Neet Re-Attempting</option>
                 </select>
               </div>
 
