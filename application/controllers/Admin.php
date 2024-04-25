@@ -357,7 +357,7 @@ class Admin extends CI_Controller
       foreach ($tids as $tid) {
         $arr = [
           'std_id' => $last_id,
-          'userid' => $tid->id,
+          'clr_id' => $tid->id,
           'status' => '1',
           'created_at' => date('Y-m-d H:i:s'),
         ];
