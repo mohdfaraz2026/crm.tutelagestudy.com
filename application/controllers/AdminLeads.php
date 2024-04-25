@@ -28,10 +28,16 @@ class AdminLeads extends CI_Controller
 
   public function leads()
   {
+    $clt = $this->uri->segment(4) ?? null;
+    $data['lead_types'] = $this->mm->getByWO(['department_id' => $this->uri->segment(3)], 'position', 'ASC', 'lead_department_leadtypes');
     $data['departments'] = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
     $tbl = 'leads';
     $data['c_department_id'] = $this->uri->segment(3);
     $data['department'] = $this->mm->getDataById($data['c_department_id'], 'lead_departments');
+
+    $data['c_status_lead_type_id'] = $clt;
+    $data['c_lead_type'] = $this->mm->getDataById($data['c_status_lead_type_id'], 'lead_department_leadtypes');
+
     $data['limit_per_page'] = isset($_SESSION['limit_per_page']) ? $_SESSION['limit_per_page'] : '10';
     $data['lead_oc'] = isset($_SESSION['lead_oc']) ? $_SESSION['lead_oc'] : 'id';
     $data['lead_ov'] = isset($_SESSION['lead_ov']) ? $_SESSION['lead_ov'] : 'DESC';
@@ -40,7 +46,7 @@ class AdminLeads extends CI_Controller
     $whrlt = ['department_id' => $data['c_department_id']];
     $data['leadtype'] = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
     //printArray($data['leadtype']);
-    $data['clt'] = $this->uri->segment(4);
+    $data['clt'] = $clt;
     //die;
     $clr_id = null;
     $oc = $data['lead_oc'];
@@ -80,6 +86,7 @@ class AdminLeads extends CI_Controller
         }
       }
       $wd['department_id'] = $data['c_department_id'];
+      $wd['status_lead_type_id'] = $data['c_status_lead_type_id'];
       $data['rows'] = $this->mm->getLeadsByCondition($oc, $ov, $data['limit_per_page'], $start_from, $wd, $clr_id);
       $data['count'] = $this->mm->CountLeadsByCondition($wd, $clr_id);
     }

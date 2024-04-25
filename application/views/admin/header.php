@@ -142,19 +142,17 @@ $project = $this->mm->getUserDetails($id);
                 <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
               </a>
               <ul id="leads" class="sidebar-dropdown list-unstyled collapse ">
-                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
+                <!-- <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
                   <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
-                </li>
-
+                </li> -->
                 <?php
-                //$rows = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
-                //foreach ($rows as $row) {
+                $rows = $this->mm->getByWO(['status' => 1], 'position', 'ASC', 'lead_departments');
+                foreach ($rows as $row) {
                 ?>
-                <!-- <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->id ? 'active' : ''; ?>">
-                    <a class="sidebar-link" href="<?php echo base_url('admin/leads/' . $row->id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
-                  </li> -->
-                <?php //} 
-                ?>
+                  <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->id ? 'active' : ''; ?>">
+                    <a class="sidebar-link" href="<?php echo base_url('ad/leads/' . $row->id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
+                  </li>
+                <?php } ?>
               </ul>
             </li>
           <?php } ?>
@@ -168,7 +166,9 @@ $project = $this->mm->getUserDetails($id);
                   <a class="sidebar-link" href="<?php echo base_url('Admin/Departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Departments' ? '#e62e00' : ''; ?>">Departments</a>
                 </li>
 
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadtype' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadtype'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadtype' ? '#e62e00' : ''; ?>">Leadtype</a></li>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'lead-types' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('admin/status/lead-types'); ?>" style="color:<?php echo $this->uri->segment(3) == 'lead-types' ? '#e62e00' : ''; ?>">Lead Types</a></li>
+
+                <!-- <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadtype' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadtype'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadtype' ? '#e62e00' : ''; ?>">Leadtype</a></li> -->
 
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'leadstatus' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/leadstatus'); ?>" style="color:<?php echo $this->uri->segment(2) == 'leadstatus' ? '#e62e00' : ''; ?>">Status</a></li>
 

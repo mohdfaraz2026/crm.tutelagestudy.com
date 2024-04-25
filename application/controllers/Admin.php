@@ -357,7 +357,7 @@ class Admin extends CI_Controller
       foreach ($tids as $tid) {
         $arr = [
           'std_id' => $last_id,
-          'clr_id' => $tid->id,
+          'userid' => $tid->id,
           'status' => '1',
           'created_at' => date('Y-m-d H:i:s'),
         ];
@@ -371,7 +371,7 @@ class Admin extends CI_Controller
         'comment' => $this->input->post('comment'),
         'created_at ' => date('Y-m-d H:i:s'),
       );
-      $this->mm->addData($arr2, 'tbl_comment');
+      $this->mm->addData($arr2, 'lead_followups');
     }
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
     redirect(base_url('Admin/add_leads'));
@@ -1127,7 +1127,7 @@ class Admin extends CI_Controller
         'comment' =>  $row["comment"],
       ];
       if ($row["comment"] != '') {
-        $this->mm->addData($arr2, 'tbl_comment');
+        $this->mm->addData($arr2, 'lead_followups');
       }
     }
     $this->session->set_flashdata('smsg', 'Data import Sucessfully');
@@ -1191,7 +1191,7 @@ class Admin extends CI_Controller
   public function AddComment()
   {
     //print_r($_POST);die();
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $arr = array(
       'std_id' => $this->input->post('id'),
       'followup' => $this->input->post('followup'),
@@ -1211,7 +1211,7 @@ class Admin extends CI_Controller
   // }
   public function deleteComment()
   {
-    $tbl = 'tbl_comment';
+    $tbl = 'lead_followups';
     $id = $this->uri->segment('3');
     $res = $this->mm->deleteData($id, $tbl);
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
@@ -2988,7 +2988,7 @@ class Admin extends CI_Controller
     foreach ($leads as $row) {
       $whr = array('std_id' => $row->id);
       //$al = $this->mm->getAllData7($whr,$tbllead);
-      $al = $this->mm->getAllData10($whr, 'tbl_comment');
+      $al = $this->mm->getAllData10($whr, 'lead_followups');
       if ($al != false) {
         $this->mm->updateDataWhere(array('id' => $al->std_id), array('comment_date' => date("Y-m-d")), 'leads');
       }
@@ -3361,8 +3361,8 @@ class Admin extends CI_Controller
       'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
       'sub_status_slug' => $slug,
       'status_id' => $this->input->post('status_id'),
-      // 'move_to' => $this->input->post('move_to'),
-      'department_id' => $this->input->post('move_to'),
+      'department_id' => $this->input->post('department_id'),
+      'status_lead_type_id' => $this->input->post('status_lead_type_id'),
     ];
     $this->mm->addData($arr, $tbl);
     $this->session->set_flashdata('smsg', 'Record Submitted Sucessfully.');
@@ -3376,7 +3376,8 @@ class Admin extends CI_Controller
       'sub_status' => trim(preg_replace('/\s+/', ' ', $this->input->post('sub_status'))),
       'sub_status_slug' => $slug,
       'status_id' => $this->input->post('status_id'),
-      'department_id' => $this->input->post('move_to')
+      'department_id' => $this->input->post('department_id'),
+      'status_lead_type_id' => $this->input->post('status_lead_type_id'),
     ];
     $this->mm->updateData($arr, $this->input->post('id'), $tbl);
     $this->session->set_flashdata('smsg', 'Record updated Sucessfully');

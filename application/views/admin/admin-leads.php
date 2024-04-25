@@ -13,438 +13,450 @@
     <?php } ?>
     <div class="row">
       <div class="col-md-12 col-sm-12 col-lg-12">
-        <div class="card">
+        <div class="card hide-this">
           <div class="card-header">
-            <?php foreach ($departments as $row) { ?>
-              <a href="<?php echo base_url('ad/leads/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_department_id == $row->id ? 'btn-primary' : 'btn-outline-info'; ?> ">
-                <?php echo ucwords($row->name); ?>
-              </a>
-            <?php } ?>
+
           </div>
         </div>
         <?php $this->load->view('admin/student-leads-filters'); ?>
         <div class="card">
           <div class="card-header">
             <div style="float:left;" class="mb-3 testingLTList">
+              <a href="<?php echo base_url('ad/leads/' . $c_department_id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_status_lead_type_id == null ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                Default
+              </a>
+              <?php foreach ($lead_types as $row) { ?>
+                <a href="<?php echo base_url('ad/leads/' . $c_department_id . '/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_status_lead_type_id == $row->id ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                  <?php echo ucwords($row->name); ?>
+                </a>
+              <?php } ?>
             </div>
           </div>
-          <div class="card-header">
-            <label>
-              Select All
-              <input type="checkbox" name="check_all" id="check_all" value="" class="check-all-chkbox" />
-            </label>
-            <label>
-              Show
-              <select name="limit_per_page" id="limit_per_page" class="">
-                <option value="10" <?php echo $limit_per_page == '10' ? 'selected' : ''; ?>>10</option>
-                <option value="25" <?php echo $limit_per_page == '25' ? 'selected' : ''; ?>>25</option>
-                <option value="50" <?php echo $limit_per_page == '50' ? 'selected' : ''; ?>>50</option>
-                <option value="100" <?php echo $limit_per_page == '100' ? 'selected' : ''; ?>>100</option>
+          <?php if ($count > 0) { ?>
+            <div class="card-header">
+              <label>
+                Select All
+                <input type="checkbox" name="check_all" id="check_all" value="" class="check-all-chkbox" />
+              </label>
+              <label>
+                Show
+                <select name="limit_per_page" id="limit_per_page" class="">
+                  <option value="10" <?php echo $limit_per_page == '10' ? 'selected' : ''; ?>>10</option>
+                  <option value="25" <?php echo $limit_per_page == '25' ? 'selected' : ''; ?>>25</option>
+                  <option value="50" <?php echo $limit_per_page == '50' ? 'selected' : ''; ?>>50</option>
+                  <option value="100" <?php echo $limit_per_page == '100' ? 'selected' : ''; ?>>100</option>
+                </select>
+                entries
+              </label>
+              <select name="lead_oc" id="lead_oc">
+                <option value="id" <?php echo $lead_oc == 'id' ? 'selected' : ''; ?>>Date</option>
+                <option value="name" <?php echo $lead_oc == 'name' ? 'selected' : ''; ?>>Name</option>
+                <option value="mobile" <?php echo $lead_oc == 'mobile' ? 'selected' : ''; ?>>mobile</option>
+                <option value="email" <?php echo $lead_oc == 'email' ? 'selected' : ''; ?>>email</option>
               </select>
-              entries
-            </label>
-            <select name="lead_oc" id="lead_oc">
-              <option value="id" <?php echo $lead_oc == 'id' ? 'selected' : ''; ?>>Date</option>
-              <option value="name" <?php echo $lead_oc == 'name' ? 'selected' : ''; ?>>Name</option>
-              <option value="mobile" <?php echo $lead_oc == 'mobile' ? 'selected' : ''; ?>>mobile</option>
-              <option value="email" <?php echo $lead_oc == 'email' ? 'selected' : ''; ?>>email</option>
-            </select>
-            <select name="lead_ov" id="lead_ov">
-              <option value="ASC" <?php echo $lead_ov == 'ASC' ? 'selected' : ''; ?>>ASC</option>
-              <option value="DESC" <?php echo $lead_ov == 'DESC' ? 'selected' : ''; ?>>DESC</option>
-            </select>
-            <div style="float:right;">
-              <div class="btn-group btn-group-sm">
-                <button class="btn btn-outline-warning btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  Export <i class="align-middle" data-feather="chevron-down"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-right">
-                  <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download All</a>
+              <select name="lead_ov" id="lead_ov">
+                <option value="ASC" <?php echo $lead_ov == 'ASC' ? 'selected' : ''; ?>>ASC</option>
+                <option value="DESC" <?php echo $lead_ov == 'DESC' ? 'selected' : ''; ?>>DESC</option>
+              </select>
+              <div style="float:right;">
+                <div class="btn-group btn-group-sm">
+                  <button class="btn btn-outline-warning btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Export <i class="align-middle" data-feather="chevron-down"></i>
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download All</a>
 
-                  <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
-                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv4/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all Filtered</a>
-                  <?php } ?>
+                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
+                      <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv4/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all Filtered</a>
+                    <?php } ?>
 
-                  <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv2/' . $clt) ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all from <?php echo $clt; ?></a>
+                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv2/' . $clt) ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all from <?php echo $clt; ?></a>
 
-                  <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
-                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv3/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;download all from
-                      <?php echo $clt; ?> Filtered</a>
-                  <?php } ?>
+                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
+                      <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv3/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;download all from
+                        <?php echo $clt; ?> Filtered</a>
+                    <?php } ?>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div>
-            <div class="card-body">
-              <?php
-              $requiredFieldArr = ['name', 'email', 'mobile', 'father', 'mother', 'city', 'state', 'nationality', 'parent_occupation', 'dob', 'gender', 'religion', 'student_type', 'neet_passing_year', 'neet_result', 'neet_qualified', 'approximate_budget'];
-              $requiredFieldArrCount = count($requiredFieldArr);
-              foreach ($rows as $row) {
-                $pcs = 0;
-                foreach ($requiredFieldArr as $rfa) {
-                  if ($row->rfa != null || $row->$rfa != '') {
-                    $pcs = $pcs + 1;
+            <div>
+              <div class="card-body">
+                <?php
+                $requiredFieldArr = ['name', 'email', 'mobile', 'father', 'mother', 'city', 'state', 'nationality', 'parent_occupation', 'dob', 'gender', 'religion', 'student_type', 'neet_passing_year', 'neet_result', 'neet_qualified', 'approximate_budget'];
+                $requiredFieldArrCount = count($requiredFieldArr);
+                foreach ($rows as $row) {
+                  $pcs = 0;
+                  foreach ($requiredFieldArr as $rfa) {
+                    if ($row->rfa != null || $row->$rfa != '') {
+                      $pcs = $pcs + 1;
+                    }
                   }
-                }
-                $pcsr = ($pcs * 100) / $requiredFieldArrCount;
+                  $pcsr = ($pcs * 100) / $requiredFieldArrCount;
 
-                $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
-                $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
+                  $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
+                  $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
 
-                $ln = $this->mm->getAllData10(['student_id' => $row->id], 'lead_notes');
-                $lastFollowUp = $this->mm->getAdminLastFollowUp($row->id);
-              ?>
-                <div class="row row-box" id="row<?php echo $row->id; ?>">
-                  <div class="col-md-12 col-sm-12">
-                    <div class="row button-row">
-                      <div class="col-md-12 col-sm-12">
-                        <?php echo $i;
-                        $i++; ?>. <input type="checkbox" name="selected_id[]" class="checkbox check-chkbox" value="<?php echo $row->id; ?>" />
-                        &nbsp;
-                        <span class="badge badge-info">Id - <?php echo $row->id; ?></span>
+                  $ln = $this->mm->getAllData10(['student_id' => $row->id], 'lead_notes');
+                  $lastFollowUp = $this->mm->getAdminLastFollowUp($row->id);
+                ?>
+                  <div class="row row-box" id="row<?php echo $row->id; ?>">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="row button-row">
+                        <div class="col-md-12 col-sm-12">
+                          <?php echo $i;
+                          $i++; ?>. <input type="checkbox" name="selected_id[]" class="checkbox check-chkbox" value="<?php echo $row->id; ?>" />
+                          &nbsp;
+                          <span class="badge badge-info">Id - <?php echo $row->id; ?></span>
 
-                        <?php if ($row->called == 1) { ?>
-                          <span class="permCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
-                        <?php } ?>
+                          <?php if ($row->called == 1) { ?>
+                            <span class="permCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
+                          <?php } ?>
 
-                        <span style="display:none;" class="tempCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
+                          <span style="display:none;" class="tempCalled" title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
 
-                        <?php if ($row->wapp == 1) { ?>
-                          <a class="permWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
-                        <?php } ?>
+                          <?php if ($row->wapp == 1) { ?>
+                            <a class="permWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
+                          <?php } ?>
 
-                        <a style="display:none;" class="tempWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
+                          <a style="display:none;" class="tempWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
 
-                        <?php if ($setrem > 0) { ?>
-                          <span title="On Reminder" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="bell"></i></span>
-                        <?php } ?>
+                          <?php if ($setrem > 0) { ?>
+                            <span title="On Reminder" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="bell"></i></span>
+                          <?php } ?>
 
-                        <?php if ($mailsent > 0) { ?>
-                          <span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
-                        <?php } ?>
+                          <?php if ($mailsent > 0) { ?>
+                            <span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
+                          <?php } ?>
 
-                        <?php if ($docd > 0) { ?>
-                          <span title="<?php echo $docd; ?> documents uploaded" data-toggle="tooltip"><i style="color:#ff801f;" class="align-middle" data-feather="check-circle"></i></span>
-                        <?php } ?>
+                          <?php if ($docd > 0) { ?>
+                            <span title="<?php echo $docd; ?> documents uploaded" data-toggle="tooltip"><i style="color:#ff801f;" class="align-middle" data-feather="check-circle"></i></span>
+                          <?php } ?>
 
-                        <?php
-                        $wr3 = ['std_id' => $row->id];
-                        $ord = ['id' => 'ASC'];
-                        $asnl = $this->mm->getDataByGroup2($wr3, $ord, 'asigned_leads', 'clr_id');
-                        if ($asnl != false) {
-                          $atc = count($asnl);
-                          $nameofc = '';
-                          foreach ($asnl as $altc) {
-                            $cid = $altc->clr_id;
-                            $clr = $this->mm->getAllData3('id', $cid, 'users');
-                            $nameofc .= $clr->name;
-                            if ($atc > 1) {
-                              $nameofc .= ' , ';
+                          <?php
+                          $wr3 = ['std_id' => $row->id];
+                          $ord = ['id' => 'ASC'];
+                          $asnl = $this->mm->getDataByGroup2($wr3, $ord, 'asigned_leads', 'clr_id');
+                          if ($asnl != false) {
+                            $atc = count($asnl);
+                            $nameofc = '';
+                            foreach ($asnl as $altc) {
+                              $cid = $altc->clr_id;
+                              $clr = $this->mm->getAllData3('id', $cid, 'users');
+                              $nameofc .= $clr->name;
+                              if ($atc > 1) {
+                                $nameofc .= ' , ';
+                              }
                             }
+                          ?>
+                            <span class="badge badge-info" title="<?php echo $nameofc; ?>" data-toggle="tooltip"><?php echo $atc; ?></span>
+                          <?php } ?>
+
+                          <?php
+                          if ($pcsr <= 50) {
+                            $perc = 'danger';
+                          } else if ($pcsr > 50 && $pcsr <= 70) {
+                            $perc = 'warning';
+                          } else if ($pcsr > 80) {
+                            $perc = 'success';
                           }
-                        ?>
-                          <span class="badge badge-info" title="<?php echo $nameofc; ?>" data-toggle="tooltip"><?php echo $atc; ?></span>
-                        <?php } ?>
+                          ?>
+                          <span class="badge badge-<?php echo $perc; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
 
-                        <?php
-                        if ($pcsr <= 50) {
-                          $perc = 'danger';
-                        } else if ($pcsr > 50 && $pcsr <= 70) {
-                          $perc = 'warning';
-                        } else if ($pcsr > 80) {
-                          $perc = 'success';
-                        }
-                        ?>
-                        <span class="badge badge-<?php echo $perc; ?>" data-toggle="tooltip" title="<?php echo (int)$pcsr; ?>% profile complete"><?php echo (int)$pcsr; ?>%</span>
+                          <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
 
-                        <a target="_blank" href="<?php echo base_url('Admin/student/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-nazia btn-sm " title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
+                          <a href="javascript:void()" onclick="editInfoModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#updateInfoModel" class="btn btn-outline-umair btn-sm " title="Edit"><i class="align-middle" data-feather="edit"></i></a>
 
-                        <a href="javascript:void()" onclick="editInfoModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#updateInfoModel" class="btn btn-outline-umair btn-sm " title="Edit"><i class="align-middle" data-feather="edit"></i></a>
+                          <a class="btn btn-outline-warning btn-sm" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>&text=Hello" target="_blank">
+                            <span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span>
+                          </a>
 
-                        <a class="btn btn-outline-warning btn-sm" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>&text=Hello" target="_blank">
-                          <span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span>
-                        </a>
+                          <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
+                            <span title="make a call`" data-toggle="tooltip"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                          </a>
 
-                        <a class="btn btn-outline-warning btn-sm" href="tel:<?php echo $row->mobile; ?>" target="_blank">
-                          <span title="make a call`" data-toggle="tooltip"><i class="fa fa-phone" aria-hidden="true"></i></span>
-                        </a>
+                          &nbsp;
+                          <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status == 1 ? '' : 'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
+                            <i class="align-middle" data-feather="phone-missed"></i>
+                          </span>
+                          &nbsp;
+                          <div class="btn btn-sm btn-outline-info">
+                            <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
+                              <span id="lsspan<?php echo $row->id; ?>">
+                                <?php echo $row->lead_status == '' ? 'Status' : $row->lead_status; ?> | <?php echo $row->lead_sub_status; ?>
+                              </span>
+                            </span>
+                          </div>
+                          &nbsp;
+                          <?php if ($row->event != '' || $row->event != null) { ?>
+                            <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
+                          <?php } ?>
+                          <?php if ($row->country != '' || $row->country != null) { ?>
+                            <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
+                          <?php } ?>
+                          <?php if ($row->neet_qualified != '' || $row->neet_qualified != null) { ?>
+                            <span class="badge badge-primary" title="NEET Status" data-toggle="tooltip"><?php echo $row->neet_qualified; ?></span>
+                          <?php } ?>
+                          &nbsp;
+                          <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_at)); ?></span>
+                        </div>
+                      </div>
+                      <div class="row tb-row">
+                        <div class="col-md-12 col-sm-12">
+                          <table class="table table-sm table-bordered" id="quickInfoTable<?php echo $row->id; ?>">
+                            <tr>
+                              <th>Name</td>
+                              <td><?php echo $row->name; ?></td>
 
-                        &nbsp;
-                        <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status == 1 ? '' : 'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
-                          <i class="align-middle" data-feather="phone-missed"></i>
-                        </span>
-                        &nbsp;
-                        <div class="btn btn-sm btn-outline-info">
-                          <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
-                            <span id="lsspan<?php echo $row->id; ?>">
-                              <?php echo $row->lead_status == '' ? 'Status' : $row->lead_status; ?> | <?php echo $row->lead_sub_status; ?>
+                              <th>Mobile</th>
+                              <td>
+                                <?php echo $row->mobile; ?>
+                                <?php
+                                if ($row->mobile != '') {
+                                  $wcmed = ['mobile' => $row->mobile];
+                                  $cmed = $this->mm->getCount($wcmed, 'leads');
+                                  if ($cmed > 1) {
+                                ?>
+                                    <span class="badge badge-danger">Dup</span>
+                                <?php }
+                                } ?>
+                              </td>
+
+                              <th>Email</td>
+                              <td>
+                                <?php echo $row->email; ?>
+                                <?php
+                                if ($row->email != '') {
+                                  $wceed = array('email' => $row->email);
+                                  $ceed = $this->mm->getCount($wceed, 'leads');
+                                  if ($ceed > 1) {
+                                ?>
+                                    <span class="badge badge-danger">Dup</span>
+                                <?php }
+                                } ?>
+                              </td>
+
+                              <th>Course</td>
+                              <td><?php echo $row->intrested_course; ?></td>
+                            </tr>
+                            <tr>
+                              <th>City</th>
+                              <td><?php echo $row->city; ?></td>
+
+                              <th>State</th>
+                              <td><?php echo $row->state; ?></td>
+
+                              <th>Neet</th>
+                              <td>
+                                <span title="Neet Status"><?php echo $row->neet_qualified; ?></span> <span title="Neet Passing Year"><?php echo $row->neet_passing_year; ?></span> <span title="Neet Result"><?php echo $row->neet_result; ?></span>
+                              </td>
+                              <th>12th Result (%)</th>
+                              <td><?php echo $row->intr_result ? $row->intr_result . ' %' : ''; ?> </td>
+                            </tr>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="row button-row">
+                        <div class="col-md-5 col-sm-12">
+                          <span class="fleft">
+                            <medium id="lfsb<?php echo $row->id; ?>">
+                              <?php if ($row->lf_status != null) { ?>
+                                <b class="badge badge-warning">
+                                  <?php echo $row->lf_status ?? ''; ?>
+                                </b>
+                              <?php } ?>
+                            </medium>
+                          </span>
+                          &nbsp;
+                          <span id="commenttd<?php echo $row->id; ?>">
+                            <?php if ($lastFollowUp->lf_comment != '') { ?>
+                              <medium class="fleft">
+                                <b class="text-danger"><?php echo $lastFollowUp->counsellor_name; ?></b>
+                              </medium>
+                              <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lastFollowUp->lf_created_at)); ?></small>
+                              <br>
+                              <p>
+                                <?php echo $lastFollowUp->lf_comment; ?>
+                                &nbsp; <small><a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small>
+                              </p>
+                            <?php } ?>
+                          </span>
+                        </div>
+                        <div class="col-md-4 col-sm-12 vertical-sep">
+                          <span id="followuptd<?php echo $row->id; ?>" class="">
+                            <?php if ($lastFollowUp->lf_next_follow_up_date != null) { ?>
+                              <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lastFollowUp->lf_next_follow_up_date)); ?>">Next Follow-up - <?php echo date('d M , Y', strtotime($lastFollowUp->lf_next_follow_up_date)); ?></small>
+                              <?php if ($lastFollowUp->lf_type != '' || $lastFollowUp->lf_status != '') { ?>
+                                <br>
+                                <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lastFollowUp->lf_type; ?>"><?php echo $lastFollowUp->lf_type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lastFollowUp->lf_status; ?>"><?php echo $lastFollowUp->lf_status; ?></small><br>
+                              <?php } ?>
+                              <p><?php echo $lastFollowUp->lf_description; ?></p>
+                            <?php } ?>
+                          </span>
+                        </div>
+                        <div class="col-md-3 col-sm-12 vertical-sep">
+                          <span class="">
+                            <span id="notesSpace<?php echo $row->id; ?>">
+                              <?php if ($ln != '') { ?>
+                                <h4><?php echo $ln->title ?></h4>
+                                <p><?php echo $ln->description ?></p>
+                              <?php } else { ?>
+                                <small>Not added</small>
+                              <?php } ?>
+                            </span>
+                            <span class="app-note-space">
+                              <medium>
+                                <a href="javascript:void()" onclick="addNotesToApp('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#addNotesToAppModel" class="badge badge-success">Add</a> | <a id="viewNotesBtn<?php echo $row->id; ?>" href="javascript:void()" onclick="viewAppNotes('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#viewNotesToAppModel" class="badge badge-info <?php echo $ln != false ? '' : 'hidden-btn'; ?>">View</a>
+                              </medium>
                             </span>
                           </span>
                         </div>
-                        &nbsp;
-                        <?php if ($row->event != '' || $row->event != null) { ?>
-                          <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
-                        <?php } ?>
-                        <?php if ($row->country != '' || $row->country != null) { ?>
-                          <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
-                        <?php } ?>
-                        <?php if ($row->neet_qualified != '' || $row->neet_qualified != null) { ?>
-                          <span class="badge badge-primary" title="NEET Status" data-toggle="tooltip"><?php echo $row->neet_qualified; ?></span>
-                        <?php } ?>
-                        &nbsp;
-                        <span class="fright badge badge-success"><?php echo date('d M, Y - h:i A', strtotime($row->created_at)); ?></span>
-                      </div>
-                    </div>
-                    <div class="row tb-row">
-                      <div class="col-md-12 col-sm-12">
-                        <table class="table table-sm table-bordered" id="quickInfoTable<?php echo $row->id; ?>">
-                          <tr>
-                            <th>Name</td>
-                            <td><?php echo $row->name; ?></td>
-
-                            <th>Mobile</th>
-                            <td>
-                              <?php echo $row->mobile; ?>
-                              <?php
-                              if ($row->mobile != '') {
-                                $wcmed = ['mobile' => $row->mobile];
-                                $cmed = $this->mm->getCount($wcmed, 'leads');
-                                if ($cmed > 1) {
-                              ?>
-                                  <span class="badge badge-danger">Dup</span>
-                              <?php }
-                              } ?>
-                            </td>
-
-                            <th>Email</td>
-                            <td>
-                              <?php echo $row->email; ?>
-                              <?php
-                              if ($row->email != '') {
-                                $wceed = array('email' => $row->email);
-                                $ceed = $this->mm->getCount($wceed, 'leads');
-                                if ($ceed > 1) {
-                              ?>
-                                  <span class="badge badge-danger">Dup</span>
-                              <?php }
-                              } ?>
-                            </td>
-
-                            <th>Course</td>
-                            <td><?php echo $row->intrested_course; ?></td>
-                          </tr>
-                          <tr>
-                            <th>City</th>
-                            <td><?php echo $row->city; ?></td>
-
-                            <th>State</th>
-                            <td><?php echo $row->state; ?></td>
-
-                            <th>Neet</th>
-                            <td>
-                              <span title="Neet Status"><?php echo $row->neet_qualified; ?></span> <span title="Neet Passing Year"><?php echo $row->neet_passing_year; ?></span> <span title="Neet Result"><?php echo $row->neet_result; ?></span>
-                            </td>
-                            <th>12th Result (%)</th>
-                            <td><?php echo $row->intr_result ? $row->intr_result . ' %' : ''; ?> </td>
-                          </tr>
-                        </table>
-                      </div>
-                    </div>
-                    <div class="row button-row">
-                      <div class="col-md-5 col-sm-12">
-                        <span class="fleft">
-                          <medium id="lfsb<?php echo $row->id; ?>">
-                            <?php if ($row->lf_status != null) { ?>
-                              <b class="badge badge-warning">
-                                <?php echo $row->lf_status ?? ''; ?>
-                              </b>
-                            <?php } ?>
-                          </medium>
-                        </span>
-                        &nbsp;
-                        <span id="commenttd<?php echo $row->id; ?>">
-                          <?php if ($lastFollowUp->lf_comment != '') { ?>
-                            <medium class="fleft">
-                              <b class="text-danger"><?php echo $lastFollowUp->counsellor_name; ?></b>
-                            </medium>
-                            <small class="fright"><?php echo date('d M , Y - h:i A', strtotime($lastFollowUp->lf_created_at)); ?></small>
-                            <br>
-                            <p>
-                              <?php echo $lastFollowUp->lf_comment; ?>
-                              &nbsp; <small><a onclick="viewAllCommentsList('<?php echo $row->id; ?>')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small>
-                            </p>
-                          <?php } ?>
-                        </span>
-                      </div>
-                      <div class="col-md-4 col-sm-12 vertical-sep">
-                        <span id="followuptd<?php echo $row->id; ?>" class="">
-                          <?php if ($lastFollowUp->lf_next_follow_up_date != null) { ?>
-                            <small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : <?php echo date('d M , Y', strtotime($lastFollowUp->lf_next_follow_up_date)); ?>">Next Follow-up - <?php echo date('d M , Y', strtotime($lastFollowUp->lf_next_follow_up_date)); ?></small>
-                            <?php if ($lastFollowUp->lf_type != '' || $lastFollowUp->lf_status != '') { ?>
-                              <br>
-                              <small style="color:#5e09e6" data-toggle="tooltip" title="Type : <?php echo $lastFollowUp->lf_type; ?>"><?php echo $lastFollowUp->lf_type; ?></small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : <?php echo $lastFollowUp->lf_status; ?>"><?php echo $lastFollowUp->lf_status; ?></small><br>
-                            <?php } ?>
-                            <p><?php echo $lastFollowUp->lf_description; ?></p>
-                          <?php } ?>
-                        </span>
-                      </div>
-                      <div class="col-md-3 col-sm-12 vertical-sep">
-                        <span class="">
-                          <span id="notesSpace<?php echo $row->id; ?>">
-                            <?php if ($ln != '') { ?>
-                              <h4><?php echo $ln->title ?></h4>
-                              <p><?php echo $ln->description ?></p>
-                            <?php } else { ?>
-                              <small>Not added</small>
-                            <?php } ?>
-                          </span>
-                          <span class="app-note-space">
-                            <medium>
-                              <a href="javascript:void()" onclick="addNotesToApp('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#addNotesToAppModel" class="badge badge-success">Add</a> | <a id="viewNotesBtn<?php echo $row->id; ?>" href="javascript:void()" onclick="viewAppNotes('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#viewNotesToAppModel" class="badge badge-info <?php echo $ln != false ? '' : 'hidden-btn'; ?>">View</a>
-                            </medium>
-                          </span>
-                        </span>
                       </div>
                     </div>
                   </div>
-                </div>
-                <hr class="row-se">
-              <?php } ?>
-            </div>
-            <?php if ($count > 0) { ?>
-              <div class="card-body">
-                <div style="float:left;" class="mb-3">
-                  <?php echo 'Showing ' . $start . ' to ' . $end . ' of ' . $count . ' entries'; ?>
-                </div>
-                <div style="float:right;" class="mb-3">
-                  <ul class="pagination pagination-md">
-                    <?php if ($ppage > 0) { ?>
-                      <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $ppage; ?>)"><i class="fas fa-angle-left"></i></a></li>
-                    <?php } ?>
-                    <?php if ($b1 > 0) { ?>
-                      <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b1; ?>)"><?php echo $b1; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b2 > 0) { ?>
-                      <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b2; ?>)"><?php echo $b2; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b3 > 0) { ?>
-                      <li class="page-item active"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b3; ?>)"><?php echo $b3; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b4 <= $tp) { ?>
-                      <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b4; ?>)"><?php echo $b4; ?></a></li>
-                    <?php } ?>
-                    <?php if ($b5 <= $tp) { ?>
-                      <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b5; ?>)"><?php echo $b5; ?></a></li>
-                    <?php } ?>
-                    <?php if ($npage <= $tp) { ?>
-                      <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $npage; ?>)"><i class="fas fa-angle-right"></i></a></li>
-                    <?php } ?>
-                    <select name="c_pagenum" id="c_pagenum" onchange="myfunction(this.value)">
-                      <?php for ($i = 1; $i <= $tp; $i++) { ?>
-                        <option value="<?php echo $i; ?>" <?php echo $i == $page_number ? 'selected' : ''; ?>>
-                          <?php echo $i; ?></option>
+                  <hr class="row-se">
+                <?php } ?>
+              </div>
+              <?php if ($count > 0) { ?>
+                <div class="card-body">
+                  <div style="float:left;" class="mb-3">
+                    <?php echo 'Showing ' . $start . ' to ' . $end . ' of ' . $count . ' entries'; ?>
+                  </div>
+                  <div style="float:right;" class="mb-3">
+                    <ul class="pagination pagination-md">
+                      <?php if ($ppage > 0) { ?>
+                        <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $ppage; ?>)"><i class="fas fa-angle-left"></i></a></li>
                       <?php } ?>
-                    </select>
-                  </ul>
+                      <?php if ($b1 > 0) { ?>
+                        <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b1; ?>)"><?php echo $b1; ?></a></li>
+                      <?php } ?>
+                      <?php if ($b2 > 0) { ?>
+                        <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b2; ?>)"><?php echo $b2; ?></a></li>
+                      <?php } ?>
+                      <?php if ($b3 > 0) { ?>
+                        <li class="page-item active"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b3; ?>)"><?php echo $b3; ?></a></li>
+                      <?php } ?>
+                      <?php if ($b4 <= $tp) { ?>
+                        <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b4; ?>)"><?php echo $b4; ?></a></li>
+                      <?php } ?>
+                      <?php if ($b5 <= $tp) { ?>
+                        <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $b5; ?>)"><?php echo $b5; ?></a></li>
+                      <?php } ?>
+                      <?php if ($npage <= $tp) { ?>
+                        <li class="page-item"><a class="page-link " href="javascript:void()" onclick="myfunction(<?php echo $npage; ?>)"><i class="fas fa-angle-right"></i></a></li>
+                      <?php } ?>
+                      <select name="c_pagenum" id="c_pagenum" onchange="myfunction(this.value)">
+                        <?php for ($i = 1; $i <= $tp; $i++) { ?>
+                          <option value="<?php echo $i; ?>" <?php echo $i == $page_number ? 'selected' : ''; ?>>
+                            <?php echo $i; ?></option>
+                        <?php } ?>
+                      </select>
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            <?php } ?>
-            <div class="card-body">
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="submitBtn">
-                <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
-                <a onclick="moveToBritannica()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Tutelage">Move To Tutelage<i class="align-middle" data-feather="move"></i></a>
-                <a onclick="moveToCoaching()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Coaching">Move To Coaching<i class="align-middle" data-feather="move"></i></a>
-                <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto"> Asign <i class="align-middle" data-feather="move"></i></a>
-                <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Un Asign" value="moveto">Un Asign <i class="align-middle" data-feather="move"></i></a>
-                <a onclick="ajaxBulkUpdate('lead_type','trash')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete"><i class="align-middle" data-feather="trash-2"></i> Delete</a>
+              <?php } ?>
+              <div class="card-body">
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="submitBtn">
+                  <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="moveToBritannica()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Tutelage">Move To Tutelage<i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="moveToCoaching()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Coaching">Move To Coaching<i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto"> Asign <i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Un Asign" value="moveto">Un Asign <i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="ajaxBulkUpdate('lead_type','trash')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete"><i class="align-middle" data-feather="trash-2"></i> Delete</a>
 
-                <button type="submit" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" name="btn_delete1" value="view" title="Send Email">Send Email</button>
+                  <button type="submit" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" name="btn_delete1" value="view" title="Send Email">Send Email</button>
 
 
-                <a onclick="ajaxBulkUpdate('called','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Mark as called" value="markcall"><i class="align-middle" data-feather="phone"></i></a>
+                  <a onclick="ajaxBulkUpdate('called','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Mark as called" value="markcall"><i class="align-middle" data-feather="phone"></i></a>
 
-                <a onclick="ajaxBulkUpdate('called','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Mark as not called" value="marknotcall"><i class="align-middle" data-feather="phone-off"></i></a>
+                  <a onclick="ajaxBulkUpdate('called','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Mark as not called" value="marknotcall"><i class="align-middle" data-feather="phone-off"></i></a>
 
-                <a onclick="ajaxBulkUpdate('wapp','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Mark as whatsapp" value="wapp"><i class="align-middle fab fa-fw fa-whatsapp"></i></a>
+                  <a onclick="ajaxBulkUpdate('wapp','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Mark as whatsapp" value="wapp"><i class="align-middle fab fa-fw fa-whatsapp"></i></a>
 
-                <a onclick="ajaxBulkUpdate('wapp','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Remove from Whatsapp" value="uwapp"><i class="align-middle fab fa-fw fa-whatsapp-square"></i></a>
+                  <a onclick="ajaxBulkUpdate('wapp','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Remove from Whatsapp" value="uwapp"><i class="align-middle fab fa-fw fa-whatsapp-square"></i></a>
 
-                <span title="Change Status" data-toggle="tooltip">
-                  <a href="javascript:void()" data-toggle="modal" data-target="#bulkFollowUp" class="btn btn-sm btn-outline-info" title="Update Status">Status</a>
-                </span>
-              </div>
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="ltypeBtnDiv">
-                <?php foreach ($leadtype as $lt) { ?>
-                  <a onclick="ajaxBulkUpdate('lead_type','<?php echo $lt->slug; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning "> <?php echo ucwords($lt->title); ?></a>
-                <?php } ?>
-              </div>
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv">
-                <hr>
-                <h3 class="text-info">Counsellor</h3>
-                <?php
-                $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1], 'users');
-                foreach ($cnslr as $cnslr) {
-                ?>
-                  <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                <?php } ?>
-              </div>
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="frnchsBtnDiv">
-                <hr>
-                <h3 class="text-info">Franchisor</h3>
-                <?php
-                $frnchs = $this->mm->getAllData7(['role' => 'franchise', 'status' => 1], 'users');
-                foreach ($frnchs as $frnchs) {
-                ?>
-                  <a onclick="ajaxAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a> --->
+                  <span title="Change Status" data-toggle="tooltip">
+                    <a href="javascript:void()" data-toggle="modal" data-target="#bulkFollowUp" class="btn btn-sm btn-outline-info" title="Update Status">Status</a>
+                  </span>
+                </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="ltypeBtnDiv">
+                  <?php foreach ($leadtype as $lt) { ?>
+                    <a onclick="ajaxBulkUpdate('lead_type','<?php echo $lt->slug; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning "> <?php echo ucwords($lt->title); ?></a>
+                  <?php } ?>
+                </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv">
+                  <hr>
+                  <h3 class="text-info">Counsellor</h3>
                   <?php
-                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1], 'users');
+                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1], 'users');
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                  <?php } ?><br>
-                <?php } ?>
-              </div>
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="UniBtnDiv">
-                <hr>
-                <h3 class="text-info">University</h3>
-                <?php
-                $cnslr = $this->mm->getAllData7(array('role' => 'uni-admin'), 'users');
-                foreach ($cnslr as $cnslr) {
-                ?>
-                  <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','uni-admin','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                <?php } ?>
-                <br><br>
-              </div>
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv2">
-                <hr>
-                <h3 class="text-info">Counsellor</h3>
-                <?php
-                $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
-                foreach ($cnslr as $cnslr) {
-                ?>
-                  <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                <?php } ?>
-              </div>
-              <div class="hidden-btn w100 float-left sbmtBtndiv" id="frnchsBtnDiv2">
-                <hr>
-                <h3 class="text-info">Franchisor</h3>
-                <?php
-                $frnchs = $this->mm->getAllData7(array('role' => 'franchise'), 'users');
-                foreach ($frnchs as $frnchs) {
-                ?>
-                  <a onclick="ajaxUnAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="uns<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a>
+                  <?php } ?>
+                </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="frnchsBtnDiv">
+                  <hr>
+                  <h3 class="text-info">Franchisor</h3>
                   <?php
-                  $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id), 'users');
+                  $frnchs = $this->mm->getAllData7(['role' => 'franchise', 'status' => 1], 'users');
+                  foreach ($frnchs as $frnchs) {
+                  ?>
+                    <a onclick="ajaxAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a> --->
+                    <?php
+                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1], 'users');
+                    foreach ($cnslr as $cnslr) {
+                    ?>
+                      <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <?php } ?><br>
+                  <?php } ?>
+                </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="UniBtnDiv">
+                  <hr>
+                  <h3 class="text-info">University</h3>
+                  <?php
+                  $cnslr = $this->mm->getAllData7(array('role' => 'uni-admin'), 'users');
+                  foreach ($cnslr as $cnslr) {
+                  ?>
+                    <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','uni-admin','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                  <?php } ?>
+                  <br><br>
+                </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="CnslrBtnDiv2">
+                  <hr>
+                  <h3 class="text-info">Counsellor</h3>
+                  <?php
+                  $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                  <?php } ?><br>
-                <?php } ?>
+                  <?php } ?>
+                </div>
+                <div class="hidden-btn w100 float-left sbmtBtndiv" id="frnchsBtnDiv2">
+                  <hr>
+                  <h3 class="text-info">Franchisor</h3>
+                  <?php
+                  $frnchs = $this->mm->getAllData7(array('role' => 'franchise'), 'users');
+                  foreach ($frnchs as $frnchs) {
+                  ?>
+                    <a onclick="ajaxUnAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="uns<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a>
+                    <?php
+                    $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id), 'users');
+                    foreach ($cnslr as $cnslr) {
+                    ?>
+                      <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
+                    <?php } ?><br>
+                  <?php } ?>
+                </div>
+                <br><br>
               </div>
-              <br><br>
             </div>
-          </div>
+          <?php } else { ?>
+            <div class="card-body">
+              <center>
+                <h4>No data found</h4>
+              </center>
+            </div>
+          <?php } ?>
         </div>
       </div>
     </div>

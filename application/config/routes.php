@@ -54,12 +54,14 @@ $route['admin/leads'] = 'AdminStudentLeads/leads';
 $route['admin/leads/(:any)'] = 'AdminStudentLeads/leads/$1';
 $route['admin/leads/(:any)/(:any)'] = 'AdminStudentLeads/leads/$1/$2';
 $route['admin/leads-details'] = 'Admin/leadStatics';
+$route['admin/status/lead-types'] = 'StatusLeadTypes/leadtype';
+$route['admin/status/lead-types/update/(:num)'] = 'StatusLeadTypes/leadtype';
 
 // AFTER REMOVE LEADTYPE
 $route['admin/lead/departments'] = 'AdminLeads/Departments';
 //$route['ad/leads'] = 'AdminLeads/leads';
 $route['ad/leads/(:num)'] = 'AdminLeads/leads/$1';
-//$route['ad/leads/(:any)/(:any)'] = 'AdminLeads/leads/$1/$2';
+$route['ad/leads/(:any)/(:any)'] = 'AdminLeads/leads/$1/$2';
 
 // Agent
 $route['agent-login'] = 'AgentLogin/login';

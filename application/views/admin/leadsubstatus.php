@@ -21,52 +21,67 @@
           <div class="row">
             <div class="col-md-12">
               <div class="card-body">
-                <?php
-                if ($this->uri->segment(3) == 'update') {
-                  echo form_open_multipart('Admin/updateleadsubstatus/');
-                ?>
-                  <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
-                <?php
-                } else {
-                  echo form_open_multipart('Admin/addleadsubstatus/');
-                }
-                ?>
-                <div class="row">
-                  <div class="form-group col-md-4">
-                    <label class="form-label sr-onl" for="sub_status">Select Status</label>
-                    <select name="status_id" id="status_id" class="form-control select2" required>
-                      <option value="">Select</option>
-                      <?php
-                      $status = $this->mm->getAllData('lead_statuses');
-                      foreach ($status as $row) {
-                      ?>
-                        <option value="<?php echo $row->id; ?>" <?php echo $row->id == $rec->status_id ? 'Selected' : ''; ?>><?php echo $row->title; ?></option>
-                      <?php } ?>
-                    </select>
-                  </div>
-                  <div class="form-group col-md-4">
-                    <label class="form-label sr-onl" for="sub_status">Enter Sub Status</label>
-                    <input name="sub_status" placeholder="Enter sub status" class="form-control" type="text" id="sub_status" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->sub_status : ''; ?>">
-                  </div>
+                <form action="<?php echo base_url('Admin/'); ?><?php echo $this->uri->segment(3) == 'update' ? 'updateleadsubstatus' : 'addleadsubstatus'; ?>" method="post">
+                  <?php if ($this->uri->segment(3) == 'update') { ?>
+                    <input type="hidden" name="id" value="<?php echo $this->uri->segment(4); ?>">
+                  <?php } ?>
+                  <div class="row">
+                    <div class="form-group col-md-3">
+                      <label class="form-label sr-onl" for="sub_status">Select Status</label>
+                      <select name="status_id" id="status_id" class="form-control select2" required>
+                        <option value="">Select</option>
+                        <?php
+                        $status = $this->mm->getAllData('lead_statuses');
+                        foreach ($status as $row) {
+                        ?>
+                          <option value="<?php echo $row->id; ?>" <?php echo $row->id == $rec->status_id ? 'Selected' : ''; ?>><?php echo $row->title; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="form-label sr-onl" for="sub_status">Enter Sub Status</label>
+                      <input name="sub_status" placeholder="Enter sub status" class="form-control" type="text" id="sub_status" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->sub_status : ''; ?>">
+                    </div>
 
-                  <div class="form-group col-md-4">
-                    <label class="form-label sr-onl" for="move_to">Move Lead to (optional)</label>
-                    <select name="move_to" class="form-control select2" id="move_to">
-                      <option value="">Select</option>
-                      <?php
-                      $lt = $this->mm->getAllDataByO('position', 'asc', 'lead_departments');
-                      foreach ($lt as $lt) {
-                      ?>
-                        <option value="<?php echo $lt->id; ?>" <?php echo $rec->move_to == $lt->id ? 'Selected' : ''; ?>><?php echo $lt->name; ?></option>
-                      <?php } ?>
-                    </select>
+                    <div class="form-group col-md-3">
+                      <label class="form-label sr-onl" for="department_id">Move to Department</label>
+                      <select name="department_id" class="form-control select2" id="department_id">
+                        <option value="">Select</option>
+                        <?php
+                        $ld = $this->mm->getAllDataByO('position', 'asc', 'lead_departments');
+                        foreach ($ld as $ld) {
+                        ?>
+                          <option value="<?php echo $ld->id; ?>" <?php echo $rec->department_id == $ld->id ? 'Selected' : ''; ?>><?php echo $ld->name; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="form-label sr-onl" for="status_lead_type_id">Move to Lead Type</label>
+                      <select name="status_lead_type_id" class="form-control select2" id="status_lead_type_id">
+                        <option value="">Select</option>
+                        <?php
+                        $ld = $this->mm->getAllDataByO('position', 'asc', 'lead_departments');
+                        foreach ($ld as $ld) {
+                        ?>
+                          <optgroup label="<?php echo $ld->name; ?>">
+                            <?php
+                            $lt = $this->mm->getAllDataByWO('position', 'asc', ['department_id' => $ld->id], 'lead_department_leadtypes');
+                            foreach ($lt as $lt) {
+                            ?>
+                              <option value="<?php echo $lt->id; ?>" <?php echo $rec->status_lead_type_id == $lt->id ? 'Selected' : ''; ?>><?php echo $lt->name; ?></option>
+                            <?php } ?>
+                          </optgroup>
+                        <?php } ?>
+
+                      </select>
+                    </div>
+                    <div class="form-group col-md-4">
+                      <button type="submit" class="btn btn-primary mb-2">
+                        <?php echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save'; ?>
+                      </button>
+                    </div>
                   </div>
-                  <div class="form-group col-md-4">
-                    <button type="submit" class="btn btn-primary mb-2">
-                      <?php echo $this->uri->segment(3) == 'update' ? 'Update' : 'Save'; ?>
-                    </button>
-                  </div>
-                </div>
+                </form>
               </div>
             </div>
           </div>
@@ -87,6 +102,7 @@
                   <th>Status</th>
                   <th>Sub Status</th>
                   <th>Move To (Department)</th>
+                  <th>Move To (Lead Type)</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -101,6 +117,7 @@
                     <td><?php echo $row->title; ?></td>
                     <td><?php echo $row->sub_status; ?></td>
                     <td><?php echo $row->department_name; ?></td>
+                    <td><?php echo $row->lead_type_name; ?></td>
                     <td>
                       <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
                       <a href="<?php echo base_url("Admin/leadsubstatus") ?>/update/<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-outline-primary btn-sm" title="Edit"><i class="align-middle" data-feather="edit"></i></a>

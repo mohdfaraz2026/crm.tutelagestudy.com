@@ -1503,6 +1503,9 @@ class Common extends CI_Controller
       if ($leadsubsts->department_id != null) {
         $arrr['department_id'] = $leadsubsts->department_id;
       }
+      if ($leadsubsts->status_lead_type_id != null) {
+        $arrr['status_lead_type_id'] = $leadsubsts->status_lead_type_id;
+      }
       if ($user->role != 'admin') {
         $this->mm->updateDataWhere(['std_id' => $this->input->post('id'), 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
       }
