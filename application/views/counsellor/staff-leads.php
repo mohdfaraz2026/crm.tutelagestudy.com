@@ -9,7 +9,7 @@
         <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
       </div>
     <?php } ?>
-    <div class="row">
+    <div class="row hide-thi">
       <div class="col-md-12">
         <div class="card">
           <div class="card-body">
@@ -28,6 +28,18 @@
       <div class="col-12">
         <?php $this->load->view('counsellor/student-lead-filter'); ?>
         <div class="card">
+          <div class="card-header">
+            <div style="float:left;margin-right: 1rem!important;" class="mb-3 testingLTList">
+              <a href="<?php echo base_url('stafff/leads/' . $c_department_id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_status_lead_type_id == null ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                Default
+              </a>
+              <?php foreach ($lead_types as $row) { ?>
+                <a href="<?php echo base_url('stafff/leads/' . $c_department_id . '/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_status_lead_type_id == $row->id ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                  <?php echo ucwords($row->name); ?>
+                </a>
+              <?php } ?>
+            </div>
+          </div>
           <div class="card-header">
             <label>
               Select All
