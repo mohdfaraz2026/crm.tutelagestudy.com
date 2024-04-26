@@ -131,16 +131,15 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
             <ul id="newleads" class="sidebar-dropdown list-unstyled collapse ">
               <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('franchise/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add leads</a>
               </li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'departments' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('franchisee/departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'departments' ? '#e62e00' : ''; ?>">Leads</a></li>
+              <!-- <li class="sidebar-item <?php echo $this->uri->segment(2) == 'departments' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('franchisee/departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'departments' ? '#e62e00' : ''; ?>">Leads</a></li> -->
               <?php
-              // $rows = $this->fm->getUserDepartment($consdet->id);
-              // foreach ($rows as $row) {
+              $rows = $this->fm->getUserDepartment($consdet->id);
+              foreach ($rows as $row) {
               ?>
-              <!-- <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->department_id ? 'active' : ''; ?>">
-                  <a class="sidebar-link" href="<?php echo base_url('franchise/leads/' . $row->department_id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->department_id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
-                </li> -->
-              <?php //} 
-              ?>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == $row->department_id ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('franchisee/leads/' . $row->department_id); ?>" style="color:<?php echo $this->uri->segment(3) == $row->department_id ? '#e62e00' : ''; ?>"><?php echo $row->name; ?></a>
+                </li>
+              <?php } ?>
             </ul>
           </li>
           <li class="sidebar-item active">

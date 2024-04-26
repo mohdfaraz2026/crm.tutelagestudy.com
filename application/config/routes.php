@@ -75,6 +75,7 @@ $route['agent-documents'] = 'Agent/AgentDocument';
 $route['brochure-request'] = 'Agent/BrochureRequest';
 $route['downloads'] = 'Agent/Downloads';
 $route['your-students'] = 'Agent/AgentStudent';
+
 //EMPLOYEE
 $route['employee-login'] = 'EmployeeLogin/login';
 $route['employee-logout'] = 'EmployeeLogin/logout';

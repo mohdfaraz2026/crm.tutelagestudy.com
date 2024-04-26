@@ -12,7 +12,7 @@
 
     <div class="row">
       <div class="col-12">
-        <div class="card">
+        <div class="card hide-this">
           <div class="card-body">
             <div style="float:left;" class="mb-3">
               <?php foreach ($departments as $row) { ?>
@@ -28,6 +28,14 @@
         <div class="card">
           <div class="card-header">
             <div style="float:left;margin-right: 1rem!important;" class="mb-3 testingLTList">
+              <a href="<?php echo base_url('franchisee/leads/' . $c_department_id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_status_lead_type_id == null ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                Default
+              </a>
+              <?php foreach ($lead_types as $row) { ?>
+                <a href="<?php echo base_url('franchisee/leads/' . $c_department_id . '/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_status_lead_type_id == $row->id ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                  <?php echo ucwords($row->name); ?>
+                </a>
+              <?php } ?>
             </div>
           </div>
           <div class="card-header">
