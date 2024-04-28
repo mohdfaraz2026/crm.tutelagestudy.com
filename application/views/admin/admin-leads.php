@@ -13,9 +13,13 @@
     <?php } ?>
     <div class="row">
       <div class="col-md-12 col-sm-12 col-lg-12">
-        <div class="card hide-this">
+        <div class="card">
           <div class="card-header">
-
+            <?php foreach ($departments as $row) { ?>
+              <a href="<?php echo base_url('ad/leads/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-sm <?php echo $c_department_id == $row->id ? 'btn-primary' : 'btn-outline-info'; ?> ">
+                <?php echo ucwords($row->name); ?>
+              </a>
+            <?php } ?>
           </div>
         </div>
         <?php $this->load->view('admin/student-leads-filters'); ?>

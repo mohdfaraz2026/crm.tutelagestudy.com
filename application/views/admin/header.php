@@ -123,21 +123,17 @@ $project = $this->mm->getUserDetails($id);
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
 
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads</a></li>
-                <?php
-                $whr = array('quick' => 1,);
-                $lt = $this->mm->getAllData7($whr, 'lead_types');
-                foreach ($lt as $lt) {
-                ?>
-                  <li class="sidebar-item <?php echo $this->uri->segment(3) == $lt->title ? 'active' : ''; ?>">
-                    <a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/' . $lt->slug); ?>" style="color:<?php echo $this->uri->segment(3) == $lt->title ? '#e62e00' : ''; ?>"><?php echo ucwords($lt->title); ?></a>
-                  </li>
-                <?php } ?>
+                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
+                  <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
+                </li>
+
 
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
+
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads (Old Version)</a></li>
               </ul>
             </li>
-            <li class="sidebar-item active">
+            <li class="sidebar-item active hide-this">
               <a href="#leads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
                 <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
               </a>

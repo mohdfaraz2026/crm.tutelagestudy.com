@@ -12,7 +12,7 @@
 
     <div class="row">
       <div class="col-12">
-        <div class="card hide-this">
+        <div class="card hide-thi">
           <div class="card-body">
             <div style="float:left;" class="mb-3">
               <?php foreach ($departments as $row) { ?>
