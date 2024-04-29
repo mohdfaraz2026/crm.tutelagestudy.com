@@ -123,16 +123,6 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
             </a>
           </li>
           <?php if ($leadcount > 0) { ?>
-            <li class="sidebar-item active hide-this">
-              <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-                <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
-              </a>
-              <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('counsellor/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
-
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Counsellor/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">Leads</a></li>
-              </ul>
-            </li>
             <li class="sidebar-item active">
               <a href="#newleads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
                 <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
@@ -144,6 +134,15 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'departments' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('leads/departments'); ?>" style="color:<?php echo $this->uri->segment(2) == 'departments' ? '#e62e00' : ''; ?>">Leads</a></li>
 
 
+              </ul>
+            </li>
+          <?php } else { ?>
+            <li class="sidebar-item active">
+              <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+                <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
+              </a>
+              <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
+                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('counsellor/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
               </ul>
             </li>
           <?php } ?>
