@@ -1655,6 +1655,17 @@ class Common extends CI_Controller
   }
   public function getStdLeadSts()
   {
+    $leadss = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $_REQUEST['department_id']], 'lead_statuses');
+    //echo json_encode($leadss);
+    $output = '<option value="">Select</option>';
+    foreach ($leadss as $row) {
+      $output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
+    }
+
+    echo $output;
+  }
+  public function getStdLeadSts__OLD()
+  {
     // echo "Hello";
     // die;
     $id = $_REQUEST['id'];

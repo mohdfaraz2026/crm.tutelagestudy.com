@@ -106,11 +106,9 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                 <div class="form-group col-md-3">
                   <label class="form-label" for="country">Country</label>
                   <select class="form-control select2" id="country" name="country">
-                    <?php if ($this->uri->segment(3) == 'update') { ?>
-                      <option value="<?php echo $rec->country; ?>"><?php echo $rec->country; ?></option>
-                    <?php } else { ?>
-                      <option value="">Select Country..</option>
-                    <?php } ?>
+
+                    <option value="">Select Country..</option>
+
                     <?php
                     $oc = 'name';
                     $ov = 'ASC';
@@ -119,7 +117,7 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                     $country = $this->mm->getDataByGroup3($oc, $ov, $tbl, $groupby);
                     foreach ($country as $row) {
                     ?>
-                      <option value="<?php echo $row->name; ?>"><?php echo $row->name; ?></option>
+                      <option value="<?php echo $row->name; ?>" <?php echo $row->name == 'INDIA' ? 'selected' : ''; ?>><?php echo $row->name; ?></option>
                     <?php } ?>
                   </select>
                 </div>

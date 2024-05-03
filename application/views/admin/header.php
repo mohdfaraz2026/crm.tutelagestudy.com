@@ -110,29 +110,32 @@ $project = $this->mm->getUserDetails($id);
           <span class="align-middle" style="color:#ff9705">Tutelage CRM</span>
         </a>
         <ul class="sidebar-nav">
-          <?php if ($this->session->userdata('role') == 'admin') { ?>
-            <li class="sidebar-item active">
-              <a href="<?php echo base_url('Admin'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Dashboard</span>
-              </a>
-            </li>
-            <li class="sidebar-item active">
-              <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-                <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
-              </a>
-              <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
+          <li class="sidebar-item active">
+            <a href="<?php echo base_url('Admin'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar-item active">
+            <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+              <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
+            </a>
+            <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
 
-                <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
-                  <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
-                </li>
+              <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
+                <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
+              </li>
 
 
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
 
+              <?php if ($this->session->userdata('role') == 'admin') { ?>
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'StudentLeads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/StudentLeads/new'); ?>" style="color:<?php echo $this->uri->segment(2) == 'StudentLeads' ? '#e62e00' : ''; ?>">leads (Old Version)</a></li>
-              </ul>
-            </li>
+              <?php } ?>
+            </ul>
+          </li>
+          <?php if ($this->session->userdata('role') == 'admin') { ?>
+
             <li class="sidebar-item active hide-this">
               <a href="#leads" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
                 <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>

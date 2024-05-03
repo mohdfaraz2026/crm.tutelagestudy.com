@@ -36,6 +36,7 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+
   public function getUserDetails3($where, $tbl)
   {
     $this->db->where($where);

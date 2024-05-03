@@ -110,13 +110,15 @@
   function changeStatusModelFunc(id) {
     $('#leadStatusForm')[0].reset();
     //$('#leadStatusForm').reset();
+    var department_id = '<?php echo $this->uri->segment(3); ?>';
     $('#csId').val(id);
     //alert(id);
     $.ajax({
       url: "<?php echo base_url('Common/getStdLeadSts'); ?>",
       method: "POST",
       data: {
-        id: id
+        id: id,
+        department_id: department_id,
       },
       success: function(result) {
         //alert(result);
