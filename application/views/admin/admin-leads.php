@@ -531,6 +531,26 @@ $this->load->view('common/update-info-model');
 ?>
 <!-- END  modal -->
 <script>
+  getLeadTypeCount();
+
+  function getLeadTypeCount() {
+    var c_department_id = '<?php echo $c_department_id; ?>';
+    var clt = '<?php echo $clt; ?>';
+    //alert(c_department_id);
+    $.ajax({
+      url: "<?= base_url('AdminLeads/getLeadTypeCount'); ?>",
+      type: "post",
+      data: {
+        c_department_id: c_department_id,
+        clt: clt,
+      },
+      success: function(response) {
+        $('.testingLTList').html(response);
+        //alert(response);
+      }
+    });
+  }
+
   function addNotesToApp(student_id) {
     //$('#app_id').val(id);
     $('#student_id').val(student_id);
