@@ -180,11 +180,16 @@ class StaffLeads extends CI_Controller
   {
     $c_department_id = $_POST['c_department_id'];
     $clt = $_POST['clt'];
-    $staff_id = $_POST['staff_id'];
+    $staff_id = $this->session->userdata('userid');
 
     $whrlt = ['department_id' => $c_department_id];
-    $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
-    $output = '';
+    $leadtype = $this->mm->getDataByOW('position', 'ASC', $whrlt, 'lead_department_leadtypes');
+    if ($clt == null) {
+      $clsd = 'btn-success';
+    } else {
+      $clsd = 'btn-outline-warning';
+    }
+    $output = '<a href="' . base_url('stafff/leads/' . $c_department_id) . '" data-toggle="tooltip" class="btn btn-sm ' . $clsd . ' "> Default </a>';
     foreach ($leadtype as $row) {
       // if (isset($_GET['search'])) {
       //   $key = $_GET['search'];
@@ -213,11 +218,11 @@ class StaffLeads extends CI_Controller
           }
         }
       }
-      $wd['lead_type'] = $row->slug;
+      $wd['status_lead_type_id'] = $row->id;
       $numoflead = $this->mm->CountStaffLeadsByCondition($wd, $staff_id);
       //}
 
-      if ($clt == $row->slug) {
+      if ($clt == $row->id) {
         $cls = 'btn-success';
       } else if ($numoflead == 0) {
         $cls = 'btn-outline-nazia';
@@ -225,7 +230,7 @@ class StaffLeads extends CI_Controller
         $cls = 'btn-outline-warning';
       }
 
-      $output .= '<a href="' . base_url('staff/leads/' . $c_department_id . '/' . $row->slug) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->title) . ' (' . $numoflead . ')' . ' </a>';
+      $output .= '<a href="' . base_url('stafff/leads/' . $c_department_id . '/' . $row->id) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->name) . ' (' . $numoflead . ')' . ' </a>';
     }
     //echo json_encode($leadtype);
     echo $output;
