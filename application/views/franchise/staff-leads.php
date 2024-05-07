@@ -399,6 +399,28 @@ $this->load->view('common/changestatusmodel');
 $this->load->view('common/update-info-model');
 ?>
 <script>
+  getLeadTypeCount();
+
+  function getLeadTypeCount() {
+    var c_department_id = '<?php echo $c_department_id; ?>';
+    var clt = '<?php echo $clt; ?>';
+    var staff_id = '<?php echo $staff_id; ?>';
+    //alert(c_department_id);
+    $.ajax({
+      url: "<?= base_url('FranchiseLeads/getLeadTypeCount'); ?>",
+      type: "post",
+      data: {
+        c_department_id: c_department_id,
+        clt: clt,
+        staff_id: staff_id,
+      },
+      success: function(response) {
+        $('.testingLTList').html(response);
+        //alert(response);
+      }
+    });
+  }
+
   function fetchAllCounsellor() {
     var staff_id = '<?php echo $staff_id; ?>';
     $.ajax({

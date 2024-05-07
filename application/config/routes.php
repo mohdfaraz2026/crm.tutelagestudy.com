@@ -114,16 +114,19 @@ $route['c/l/unlock-chat'] = 'Counsellor/UnlockChat';
 $route['c/lock'] = 'Counsellor/lockChat';
 
 //FRANCHISE
+
+// BEFORE LEAD TYPE REMOVE
 $route['franchise/add-leads'] = 'Franchise/addLeads';
 $route['franchise/leads'] = 'FranchiseStudentLeads/leads';
 $route['franchise/leads/(:any)'] = 'FranchiseStudentLeads/leads/$1';
 $route['franchise/leads/(:any)/(:any)'] = 'FranchiseStudentLeads/leads/$1/$2';
 
-// BEFORE LEAD TYPE REMOVE
+
 $route['franchise/track/comments'] = 'Franchise/TrackComment';
 $route['franchise-task'] = 'Franchise/task';
 $route['franchise-report'] = 'Franchise/report';
 $route['franchise-report/(:any)/(:any)'] = 'Franchise/report/$1/$2';
+
 // AFTER LEAD TYPE REMOVE
 $route['franchisee/departments'] = 'FranchiseLeads/Departments';
 $route['franchisee/leads'] = 'FranchiseLeads/leads';
