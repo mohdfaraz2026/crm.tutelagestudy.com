@@ -128,45 +128,47 @@ class AdminLeads extends CI_Controller
     }
 
     $output = '<a href="' . base_url('ad/leads/' . $c_department_id) . '" data-toggle="tooltip" class="btn btn-sm ' . $clsd . ' "> Default </a>';
-    foreach ($leadtype as $row) {
-      if (isset($_SESSION['ls'])) {
-        if (isset($_SESSION['ls']['start_date'])) {
-          $wd['created_at >='] = $_SESSION['ls']['start_date'];
-        }
-        if (isset($_SESSION['ls']['end_date'])) {
-          $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
-        }
-        if (isset($_SESSION['ls']['intr_result'])) {
-          $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
-        }
+    if ($leadtype != false) {
+      foreach ($leadtype as $row) {
+        if (isset($_SESSION['ls'])) {
+          if (isset($_SESSION['ls']['start_date'])) {
+            $wd['created_at >='] = $_SESSION['ls']['start_date'];
+          }
+          if (isset($_SESSION['ls']['end_date'])) {
+            $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+          }
+          if (isset($_SESSION['ls']['intr_result'])) {
+            $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+          }
 
-        if (isset($_SESSION['ls']['asigned'])) {
-          $clr_id = $_SESSION['ls']['asigned'];
-        }
+          if (isset($_SESSION['ls']['asigned'])) {
+            $clr_id = $_SESSION['ls']['asigned'];
+          }
 
-        $sarr4 = $_SESSION['ls'];
-        unset($sarr4['start_date']);
-        unset($sarr4['end_date']);
-        unset($sarr4['asigned']);
-        unset($sarr4['intr_result']);
-        if (!empty($sarr4)) {
-          foreach ($sarr4 as $key => $value) {
-            $wd[$key] = $value;
+          $sarr4 = $_SESSION['ls'];
+          unset($sarr4['start_date']);
+          unset($sarr4['end_date']);
+          unset($sarr4['asigned']);
+          unset($sarr4['intr_result']);
+          if (!empty($sarr4)) {
+            foreach ($sarr4 as $key => $value) {
+              $wd[$key] = $value;
+            }
           }
         }
-      }
-      $wd['department_id'] = $c_department_id;
-      $wd['status_lead_type_id'] = $row->id;
-      $numoflead = $this->mm->CountLeadsByCondition($wd, $clr_id);
-      if ($clt == $row->id) {
-        $cls = 'btn-success';
-      } else if ($numoflead == 0) {
-        $cls = 'btn-outline-nazia';
-      } else {
-        $cls = 'btn-outline-warning';
-      }
+        $wd['department_id'] = $c_department_id;
+        $wd['status_lead_type_id'] = $row->id;
+        $numoflead = $this->mm->CountLeadsByCondition($wd, $clr_id);
+        if ($clt == $row->id) {
+          $cls = 'btn-success';
+        } else if ($numoflead == 0) {
+          $cls = 'btn-outline-nazia';
+        } else {
+          $cls = 'btn-outline-warning';
+        }
 
-      $output .= '<a href="' . base_url('ad/leads/' . $c_department_id . '/' . $row->id) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->name) . ' (' . $numoflead . ')' . ' </a>';
+        $output .= '<a href="' . base_url('ad/leads/' . $c_department_id . '/' . $row->id) . '" data-toggle="tooltip" class="btn btn-sm ' . $cls . ' "> ' . ucwords($row->name) . ' (' . $numoflead . ')' . ' </a>';
+      }
     }
     //echo json_encode($leadtype);
     echo $output;
