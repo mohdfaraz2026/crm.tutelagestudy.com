@@ -134,6 +134,12 @@ $project = $this->mm->getUserDetails($id);
               <?php } ?>
             </ul>
           </li>
+
+          <li class="sidebar-item active">
+            <a target="_blank" href="<?php echo base_url('Admin/TrackComment'); ?>" style="color:<?php echo $this->uri->segment(2) == 'TrackComment' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#dead0d" class="align-middle" data-feather="file"></i>
+              <span class="align-middle">Track Follow Up</span>
+            </a>
+          </li>
           <?php if ($this->session->userdata('role') == 'admin') { ?>
 
             <li class="sidebar-item active hide-this">
@@ -175,11 +181,6 @@ $project = $this->mm->getUserDetails($id);
 
                 <li class="sidebar-item <?php echo $this->uri->segment(2) == 'lead_followup_status' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/lead_followup_status'); ?>" style="color:<?php echo $this->uri->segment(2) == 'lead_followup_status' ? '#e62e00' : ''; ?>">Lead Followup Status</a></li>
               </ul>
-            </li>
-            <li class="sidebar-item active">
-              <a target="_blank" href="<?php echo base_url('Admin/TrackComment'); ?>" style="color:<?php echo $this->uri->segment(2) == 'TrackComment' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#dead0d" class="align-middle" data-feather="file"></i>
-                <span class="align-middle">Track Follow Up</span>
-              </a>
             </li>
             <li class="sidebar-item active">
               <a href="<?php echo base_url('Admin/applications'); ?>" class="font-weight-bold sidebar-link"><i style="color:#055e0b" class="align-middle" data-feather="home"></i> <span class="align-middle">Applications</span>
@@ -345,7 +346,7 @@ $project = $this->mm->getUserDetails($id);
               cntrlr: cntrlr
             },
             success: function(data) {
-              window.open('<?php echo base_url(); ?>' + cntrlr + '/StudentLeads/new', '_SELF');
+              window.open('<?php echo base_url(); ?>' + '/ad/leads/2', '_SELF');
             }
           });
         }
@@ -361,7 +362,7 @@ $project = $this->mm->getUserDetails($id);
               flag_field: flag_field
             },
             success: function(data) {
-              window.open("<?php echo base_url(); ?>" + cntrlr + "/StudentLeads/new", "_SELF");
+              window.open("<?php echo base_url(); ?>" + "/ad/leads/2", "_SELF");
             }
           });
         }

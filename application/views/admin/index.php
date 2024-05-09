@@ -24,30 +24,7 @@
 	    <div class="row">
 
 	      <div class="col-md-3 col-sm-6 col-xl-3 d-flex">
-	        <div class="card flex-fill carda" onclick="window.location.href = '<?php echo base_url('Admin/ContactInfoLeads') ?>';">
-	          <div class="card-body py-4">
-	            <div class="row">
-	              <div class="col-8">
-	                <h3 class="mb-2 CountNum">
-	                  <?php
-                    $wr = array('lead_type' => 'contact-info');
-                    echo $countu = $this->mm->getCount($wr, 'leads');
-                    ?>
-	                </h3>
-	                <div class="mb-0 " style="font-size:20px"><b>Contact info Leads</b></div>
-	              </div>
-	              <div class="col-4 ml-auto text-right">
-	                <div class="d-inline-block mt-2">
-	                  <i class="feather-lg text-primary" data-feather="user"></i>
-	                </div>
-	              </div>
-	            </div>
-	          </div>
-	        </div>
-	      </div>
-
-	      <div class="col-md-3 col-sm-6 col-xl-3 d-flex">
-	        <div class="card flex-fill carda" onclick="window.location.href = '<?php echo base_url('Admin/StudentLeads/new') ?>';">
+	        <div class="card flex-fill carda" onclick="window.location.href = '<?php echo base_url('admin/lead/departments') ?>';">
 	          <div class="card-body py-4">
 	            <div class="row">
 	              <div class="col-8">
@@ -69,55 +46,7 @@
 	        </div>
 	      </div>
 
-	      <div class="col-md-3 col-sm-6 col-xl-3 d-flex">
-	        <div class="card flex-fill carda" onclick="window.location.href = '<?php echo base_url('Admin/Counsellor') ?>';">
-	          <div class="card-body py-4">
-	            <div class="row">
-	              <div class="col-8">
-	                <h3 class="mb-2 CountNum">
-	                  <?php
-                    echo $countc = $this->mm->getTotalCount('users');
-                    ?>
-	                </h3>
-	                <div class="mb-0 " style="font-size:20px"><b>Counsellor</b></div>
-	              </div>
-	              <div class="col-4 ml-auto text-right">
-	                <div class="d-inline-block mt-2">
-	                  <i class="feather-lg text-warning" data-feather="user-plus"></i>
-	                </div>
-	              </div>
-	            </div>
-	          </div>
-	        </div>
-	      </div>
-
-	      <div class="col-md-3 col-sm-6 col-xl-3 d-flex">
-	        <div class="card flex-fill" onclick="window.location.href = '<?php echo base_url('to-do-list') ?>';">
-	          <div class="card-body py-4">
-	            <div class="row">
-	              <div class="col-8">
-	                <h3 class="mb-2 CountNum">
-	                  <?php
-                    $tbl = 'tbl_todolist';
-                    $where = [
-                      'userid' => 'admin',
-                      'status' => 0
-                    ];
-                    echo $countuser = $this->mm->getCount($where, $tbl);
-                    ?>
-	                </h3>
-	                <div class="mb-0 " style="font-size:20px"><b>Incomplete Task</b></div>
-	              </div>
-	              <div class="col-4 ml-auto text-right">
-	                <div class="d-inline-block mt-2">
-	                  <i style="color:#f07fa6;font-size:45px" class="align-middle mr-2 fas fa-fw fa-tasks"></i>
-	                </div>
-	              </div>
-	            </div>
-	          </div>
-	        </div>
-	      </div>
-	      <?php if ($this->session->userdata('role') == 'admin') { ?>
+	      <?php if ($this->session->userdata('role') == 'admin' || $this->session->userdata('role') == 'sub-admin') { ?>
 	        <div class="col-12 col-lg-12 col-xl-12 d-flex">
 	          <div class="card flex-fill">
 	            <div class="card-header">

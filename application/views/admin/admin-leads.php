@@ -392,7 +392,7 @@
                   <hr>
                   <h3 class="text-info">Counsellor</h3>
                   <?php
-                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $this->session->userdata('userid'), 'status' => 1], 'users');
+                  $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'status' => 1], 'users');
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
@@ -405,13 +405,7 @@
                   $frnchs = $this->mm->getAllData7(['role' => 'franchise', 'status' => 1], 'users');
                   foreach ($frnchs as $frnchs) {
                   ?>
-                    <a onclick="ajaxAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a> --->
-                    <?php
-                    $cnslr = $this->mm->getAllData7(['role' => 'counsellor', 'created_by' => $frnchs->id, 'status' => 1], 'users');
-                    foreach ($cnslr as $cnslr) {
-                    ?>
-                      <a onclick="ajaxAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                    <?php } ?><br>
+                    <a onclick="ajaxAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a>
                   <?php } ?>
                 </div>
                 <div class="hidden-btn w100 float-left sbmtBtndiv" id="UniBtnDiv">
@@ -429,7 +423,7 @@
                   <hr>
                   <h3 class="text-info">Counsellor</h3>
                   <?php
-                  $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $this->session->userdata('userid')), 'users');
+                  $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'status' => 1), 'users');
                   foreach ($cnslr as $cnslr) {
                   ?>
                     <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
@@ -439,16 +433,11 @@
                   <hr>
                   <h3 class="text-info">Franchisor</h3>
                   <?php
-                  $frnchs = $this->mm->getAllData7(array('role' => 'franchise'), 'users');
+                  $frnchs = $this->mm->getAllData7(array('role' => 'franchise', 'status' => 1), 'users');
                   foreach ($frnchs as $frnchs) {
                   ?>
                     <a onclick="ajaxUnAsignLeads('<?php echo $frnchs->id; ?>','franchise','<?php echo $frnchs->email; ?>')" href="javascript:void()" id="uns<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-nazia"> <?php echo ucwords($frnchs->name); ?></a>
-                    <?php
-                    $cnslr = $this->mm->getAllData7(array('role' => 'counsellor', 'created_by' => $frnchs->id), 'users');
-                    foreach ($cnslr as $cnslr) {
-                    ?>
-                      <a onclick="ajaxUnAsignLeads('<?php echo $cnslr->id; ?>','counsellor','<?php echo $cnslr->email; ?>')" href="javascript:void()" id="uns<?php echo $cnslr->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-warning"> <?php echo ucwords($cnslr->name); ?></a>
-                    <?php } ?><br>
+
                   <?php } ?>
                 </div>
                 <br><br>
