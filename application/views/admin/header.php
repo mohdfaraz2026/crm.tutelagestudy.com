@@ -98,6 +98,10 @@ $project = $this->mm->getUserDetails($id);
     .hide-this {
       display: none;
     }
+
+    .set-btn {
+      margin-top: 32px;
+    }
   </style>
 </head>
 
@@ -119,13 +123,15 @@ $project = $this->mm->getUserDetails($id);
               <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
             </a>
             <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
-
               <li class="sidebar-item <?php echo $this->uri->segment(3) == 'departments' ? 'active' : ''; ?>">
                 <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
               </li>
 
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
+
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'update-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('admin/update-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'update-leads' ? '#e62e00' : ''; ?>">Update Leads</a></li>
+
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add_leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/add_leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add_leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
 
               <li class="sidebar-item <?php echo $this->uri->segment(2) == 'Trash' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/Trash'); ?>" style="color:<?php echo $this->uri->segment(2) == 'Trash' ? '#e62e00' : ''; ?>">Trash</a></li>
 

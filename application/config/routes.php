@@ -63,6 +63,8 @@ $route['admin/lead/departments'] = 'AdminLeads/Departments';
 $route['ad/leads/(:num)'] = 'AdminLeads/leads/$1';
 $route['ad/leads/(:any)/(:any)'] = 'AdminLeads/leads/$1/$2';
 
+$route['admin/update-leads'] = 'LeadUpdateController/index';
+
 // Agent
 $route['agent-login'] = 'AgentLogin/login';
 $route['agent-signup'] = 'AgentLogin/Signup';
