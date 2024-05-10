@@ -275,6 +275,9 @@ class Api extends CI_Controller
 
   function createNewUser()
   {
+    $officeBranch = $this->mm->getRowByWhere(['branch_name' => $_POST['officeBranchName']], 'branches');
+    $branchId = $officeBranch->id;
+
     $data = [
       'name' => $_POST['name'],
       'email' => $_POST['email'],
@@ -283,9 +286,29 @@ class Api extends CI_Controller
       'loginid' => $_POST['loginid'],
       'password' => $_POST['password'],
       'new_applicant' => $_POST['new_applicant'],
+      'branch_id' => $branchId,
       'status' => '1',
     ];
     $done = $this->api_model->createNewUser($data);
+    $user_id = $this->db->insert_id();
+
+
+
+    $asignBranchArr = [
+      'user_id' => $user_id,
+      'office_branch_id' => $branchId,
+    ];
+    $this->mm->addData($asignBranchArr, 'asign_branches');
+
+    $default_department_ids = $this->mm->get_default_department_ids();
+    foreach ($default_department_ids as $department_id) {
+      $data = array(
+        'user_id' => $user_id,
+        'department_id' => $department_id
+      );
+      $this->db->insert('asign_departments', $data);
+    }
+
     if ($done == true) {
       $array = ['success'  => true];
     } else {

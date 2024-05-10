@@ -33,6 +33,7 @@ class LoginModel extends CI_Model
     $where = '(loginid="' . $username . '" or email = "' . $username . '")';
     $this->db->where($where);
     $this->db->where('password', $password);
+    $this->db->where('status', 1);
     $where2 = '(role="counsellor" or role = "employee" or role = "other")';
     $this->db->where($where2);
     $res = $this->db->get();

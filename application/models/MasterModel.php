@@ -556,6 +556,16 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+  public function getRowByWhere($where, $tbl)
+  {
+    $this->db->where($where);
+    $query = $this->db->get($tbl);
+    if ($query->num_rows() > 0) {
+      return $query->row();
+    } else {
+      return false;
+    }
+  }
   public function getAllData11($where, $order, $tbl)
   {
     $this->db->where($where);
@@ -1896,6 +1906,32 @@ class MasterModel extends CI_Model
       return $query->result();
     } else {
       return false;
+    }
+  }
+  public function get_default_department_ids()
+  {
+    // Select only the 'id' column where 'asign_default' is 1
+    $this->db->select('id');
+    $this->db->where('asign_default', 1);
+    $query = $this->db->get('lead_departments');
+
+    // Check if there are any rows returned
+    if ($query->num_rows() > 0) {
+      // Fetch the result as an array of objects
+      $result = $query->result();
+
+      // Initialize an array to store IDs
+      $ids = array();
+
+      // Loop through the results and extract IDs
+      foreach ($result as $row) {
+        $ids[] = $row->id;
+      }
+
+      return $ids;
+    } else {
+      // If no rows found, return an empty array
+      return array();
     }
   }
 }
