@@ -217,7 +217,7 @@
                                 <?php echo $row->mobile; ?>
                                 <?php
                                 if ($row->mobile != '') {
-                                  $wcmed = ['mobile' => $row->mobile];
+                                  $wcmed = ['mobile' => $row->mobile, 'trash' => 0];
                                   $cmed = $this->mm->getCount($wcmed, 'leads');
                                   if ($cmed > 1) {
                                 ?>
@@ -231,7 +231,7 @@
                                 <?php echo $row->email; ?>
                                 <?php
                                 if ($row->email != '') {
-                                  $wceed = array('email' => $row->email);
+                                  $wceed = ['email' => $row->email, 'trash' => 0];
                                   $ceed = $this->mm->getCount($wceed, 'leads');
                                   if ($ceed > 1) {
                                 ?>
@@ -366,7 +366,7 @@
                   <a onclick="moveToCoaching()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Coaching">Move To Coaching<i class="align-middle" data-feather="move"></i></a>
                   <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto"> Asign <i class="align-middle" data-feather="move"></i></a>
                   <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Un Asign" value="moveto">Un Asign <i class="align-middle" data-feather="move"></i></a>
-                  <a onclick="ajaxBulkUpdate('lead_type','trash')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete"><i class="align-middle" data-feather="trash-2"></i> Delete</a>
+                  <a onclick="ajaxBulkUpdate('trash','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete"><i class="align-middle" data-feather="trash-2"></i> Delete</a>
 
                   <button type="submit" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" name="btn_delete1" value="view" title="Send Email">Send Email</button>
 
@@ -773,7 +773,7 @@ $this->load->view('common/update-info-model');
   }
 
   function ajaxBulkUpdate(col, val) {
-    if (val == 'trash') {
+    if (col == 'trash') {
       var deleteConfirm = confirm("Are you sure?");
     } else {
       var deleteConfirm = true;

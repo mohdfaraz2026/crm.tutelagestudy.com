@@ -1494,6 +1494,7 @@ class MasterModel extends CI_Model
       $this->db->where('leads.' . $key, $value);
     }
     $this->db->limit($limit, $start);
+    $this->db->where('leads.trash', 0);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
@@ -1512,6 +1513,7 @@ class MasterModel extends CI_Model
     foreach ($wd as $key => $value) {
       $this->db->where('leads.' . $key, $value);
     }
+    $this->db->where('leads.trash', 0);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->num_rows();
@@ -1526,6 +1528,7 @@ class MasterModel extends CI_Model
     $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->order_by('leads.' . $oc, $ov);
     $this->db->where('lead_types.department_id', $department_id);
+    $this->db->where('leads.trash', 0);
     $this->db->like('leads.name', $key);
     $this->db->or_like('leads.email', $key);
     $this->db->or_like('leads.mobile', $key);
@@ -1544,6 +1547,7 @@ class MasterModel extends CI_Model
     $this->db->from('leads');
     $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->where('lead_types.department_id', $department_id);
+    $this->db->where('leads.trash', 0);
     $this->db->like('leads.name', $key);
     $this->db->or_like('leads.email', $key);
     $this->db->or_like('leads.mobile', $key);

@@ -1,9 +1,5 @@
 <?php
-if (isset($_SESSION['limit_per_page'])) {
-  $limit_per_page = $_SESSION['limit_per_page'];
-} else {
-  $limit_per_page = '10';
-}
+
 ?>
 <main class="content">
   <div class="container-fluid p-0">
@@ -38,24 +34,10 @@ if (isset($_SESSION['limit_per_page'])) {
             <label>
               Show
               <select name="limit_per_page" id="limit_per_page" class="">
-                <option value="10" <?php if ($limit_per_page == '10') {
-                                      echo "selected";
-                                    } ?>>10</option>
-                <option value="25" <?php if ($limit_per_page == '25') {
-                                      echo "selected";
-                                    } ?>>25</option>
-                <option value="50" <?php if ($limit_per_page == '50') {
-                                      echo "selected";
-                                    } ?>>50</option>
-                <option value="100" <?php if ($limit_per_page == '100') {
-                                      echo "selected";
-                                    } ?>>100</option>
-                <option value="150" <?php if ($limit_per_page == '150') {
-                                      echo "selected";
-                                    } ?>>150</option>
-                <option value="200" <?php if ($limit_per_page == '200') {
-                                      echo "selected";
-                                    } ?>>200</option>
+                <option value="10" <?php echo $limit_per_page == '10' ? 'selected' : ''; ?>>10</option>
+                <option value="25" <?php echo $limit_per_page == '25' ? 'selected' : ''; ?>>25</option>
+                <option value="50" <?php echo $limit_per_page == '50' ? 'selected' : ''; ?>>50</option>
+                <option value="100" <?php echo $limit_per_page == '100' ? 'selected' : ''; ?>>100</option>
               </select>
               entries
             </label>
@@ -68,52 +50,14 @@ if (isset($_SESSION['limit_per_page'])) {
                   <th>S.No.</th>
                   <th>Action</th>
                   <th>Name</th>
-                  <th>Comment</th>
                   <th>mobile</th>
-                  <th>Course</th>
                   <th>Email</th>
                 </tr>
               </thead>
               <tbody>
                 <?php
-                $i = 1;
-                $wd['lead_type'] = 'trash';
-                $tbl = 'leads';
-                $oc = 'id';
-                $ov = 'ASC';
-                // if(isset($_SESSION['limit_per_page'])){
-                // 	$limit_per_page = $_SESSION['limit_per_page'];
-                // }else{
-                // 	$limit_per_page = '100';
-                // }
-                if (isset($_SESSION['page_number'])) {
-                  $page_number = $_SESSION['page_number'];
-                } else {
-                  $page_number = 1;
-                }
-                $page = is_numeric($page_number) ? ($page_number - 1) : 0;
-                $count = $this->mm->getCount($wd, $tbl);
-                $sl = $this->mm->getAllData9PerPage($limit_per_page, $page * $limit_per_page, $wd, $tbl);
 
-                if ($page_number == '') {
-                  $pn = 1;
-                } else {
-                  $pn =  $page_number;
-                }
-                $start = ((($pn - 1) * $limit_per_page) + 1);
-                $tp = intval(($count / $limit_per_page));
-                if ($pn > $tp) {
-                  $end = $count;
-                } else {
-                  $end = $start + ($limit_per_page - 1);
-                }
-                foreach ($sl as $row) {
-                  $t = 'tbl_reminder';
-                  $wr = array('std_id' => $row->id, 'status' => '0');
-                  $setrem = $this->mm->getCount($wr, $t);
-                  $t2 = 'sent_mails';
-                  $wr2 = array('enq_id' => $row->id);
-                  $mailsent = $this->mm->getCount($wr2, $t2);
+                foreach ($rows as $row) {
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><input type="checkbox" name="selected_id[]" class="checkbox" value="<?php echo $row->id; ?>" />
@@ -121,48 +65,12 @@ if (isset($_SESSION['limit_per_page'])) {
                     <td>
                       <?php echo $i;
                       $i++; ?>
-                      <?php if ($row->called == 1) { ?>
-                        <span title="Called" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="phone-outgoing"></i></span>
-                      <?php } ?>
-                      <?php if ($row->wapp == 1) { ?>
-                        <a href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
-                      <?php } ?>
-                      <?php if ($setrem > 0) { ?>
-                        <span title="On Reminder" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="bell"></i></span>
-                      <?php } ?>
-                      <?php if ($mailsent > 0) { ?>
-                        <span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
-                      <?php } ?>
-                      <?php
-                      $t3 = 'asigned_leads';
-                      $wr3 = array('std_id' => $row->id);
-                      $ord = array('id' => 'ASC');
-                      $groupby = 'clr_id';
-                      $asnl = $this->mm->getDataByGroup2($wr3, $ord, $t3, $groupby);
-                      foreach ($asnl as $asnl) {
-                        $clr_id = $asnl->clr_id;
-                        $clr = $this->mm->getAllData3('id', $clr_id, 'users');
-                      ?>
-                        <span title="Asigned to <?= $clr->name; ?> (<?= $clr->loginid; ?>)" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="user-plus"></i></span>
-                      <?php } ?>
                     </td>
                     <td>
-                      <a href="<?php echo base_url('Admin/Communication/' . $row->id); ?>" data-toggle="tooltip" class="btn btn-outline-warning btn-sm" title="Go to profile"><i class="align-middle" data-feather="user"></i></a>
                       <a onclick="DeleteAjax('<?php echo $row->id ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-danger btn-sm" title="Delete"><i class="align-middle" data-feather="trash"></i></a>
                     </td>
                     <td><?php echo $row->name; ?></td>
-                    <td>
-                      <?php
-                      $cwhr = array(
-                        'userid' => 'admin',
-                        'std_id' => $row->id
-                      );
-                      $ucmnt = $this->mm->getAllData10($cwhr, 'lead_followups');
-                      echo $ucmnt->comment;
-                      ?>
-                    </td>
                     <td><?php echo $row->mobile; ?></td>
-                    <td><?php echo $row->intrested_course; ?></td>
                     <td><?php echo $row->email; ?></td>
                   </tr>
                 <?php } ?>
@@ -175,13 +83,7 @@ if (isset($_SESSION['limit_per_page'])) {
             </div>
             <div style="float:right;" class="mb-3">
               <?php
-              if ($page_number == '') {
-                $segment4 = 1;
-              } else {
-                $segment4 = $page_number;
-              }
-              $count;
-              $tp = intval(($count / $limit_per_page) + 1);
+              $segment4 = $pn;
 
               $b1 = $segment4 - 2;
               $ppage = $b1 - 1;
@@ -191,7 +93,7 @@ if (isset($_SESSION['limit_per_page'])) {
               $b5 = $segment4 + 2;
               $npage = $b5 + 1;
               ?>
-              <ul class="pagination pagination-lg">
+              <ul class="pagination pagination-md">
                 <?php if ($ppage > 0) { ?>
                   <li class="page-item"><a class="page-link" href="javascript:void()" onclick="myfunction(<?php echo $ppage; ?>)"><i class="fas fa-angle-left"></i></a></li>
                 <?php } ?>
@@ -219,23 +121,12 @@ if (isset($_SESSION['limit_per_page'])) {
           </div>
           <div class="card-body">
             <div style="display:none;float:left;" class="mb-3" id="submitBtn">
-              <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
+              <!-- <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a> -->
+
+              <a onclick="restored('trash','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-success" title="Restore" value="Restore">Restore</a>
+
               <a onclick="ajaxBulkDelete()" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-faraz" value="delete" title="Click to delete" id="deleteBulkBtn"><i class="align-middle" data-feather="trash-2"></i> Delete</a>
             </div>
-            <div style="display:none;float:left;" class="mb-3" id="ltypeBtnDiv">
-              <a onclick="ajaxBulkUpdate('lead_type','new')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> New</a>
-              <a onclick="ajaxBulkUpdate('lead_type','ongoing')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> Ongoing</a>
-              <a onclick="ajaxBulkUpdate('lead_type','finished')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> Finished</a>
-              <?php
-              $tbl = 'lead_types';
-              $whrl = array('userid' => 'admin');
-              $leadtype = $this->mm->getAllData7($whrl, $tbl);
-              foreach ($leadtype as $lt) {
-              ?>
-                <a onclick="ajaxBulkUpdate('lead_type','<?php echo $lt->slug; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn btn-outline-warning"> <?php echo ucwords($lt->title); ?></a>
-              <?php } ?>
-            </div>
-
           </div>
         </div>
       </div>
@@ -265,13 +156,6 @@ if (isset($_SESSION['limit_per_page'])) {
     //}
   }
 
-  function showLtypeBtnDiv() {
-    $('#ltypeBtnDiv').toggle();
-  }
-
-  function showCnslrBtnDiv() {
-    $('#CnslrBtnDiv').toggle();
-  }
 
   function ajaxBulkDelete() {
     var deleteConfirm = confirm("Are you sure?");
@@ -298,12 +182,8 @@ if (isset($_SESSION['limit_per_page'])) {
     }
   }
 
-  function ajaxBulkUpdate(col, val) {
-    if (val == 'trash') {
-      var deleteConfirm = confirm("Are you sure?");
-    } else {
-      var deleteConfirm = true;
-    }
+  function restored(col, val) {
+    var deleteConfirm = confirm("Are you sure?");
     if (deleteConfirm == true) {
       var tbl = 'leads';
       var users_arr = [];
@@ -328,45 +208,6 @@ if (isset($_SESSION['limit_per_page'])) {
     }
   }
 
-  function ajaxAsignLeads(clr_id) {
-    var users_arr = [];
-    $(".checkbox:checked").each(function() {
-      var userid = $(this).val();
-      //$('#showImgPath').text(userid);
-      users_arr.push(userid);
-    });
-    $.ajax({
-      url: '<?= base_url() ?>/Admin/ajaxAsignLeads',
-      type: 'post',
-      data: {
-        ids: users_arr,
-        clr_id: clr_id
-      },
-      success: function(response) {
-        location.reload(true);
-      }
-    });
-  }
-
-  function ajaxMarkAsCall(id, col, val) {
-    //alert(id+' '+val);
-    var tbl = 'leads';
-    if (id != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Admin/ajaxUpdate",
-        method: "POST",
-        data: {
-          id: id,
-          val: val,
-          tbl: tbl,
-          col: col
-        },
-        success: function(data) {
-          location.reload(true);
-        }
-      });
-    }
-  }
 
   function myfunction(id1) {
     //var limit_per_page = $('#limit_per_page').val();
@@ -384,25 +225,7 @@ if (isset($_SESSION['limit_per_page'])) {
     }
   }
 
-  function myfunction2(uri3) {
-    //alert(uri3);
-    //var limit_per_page = $('#limit_per_page').val();
-    if (uri3 != '') {
-      $.ajax({
-        url: "<?php echo base_url(); ?>Admin/setPageNumber2",
-        method: "POST",
-        data: {
-          uri3: uri3
-        },
-        success: function(data) {
-          //location.reload(true);
-          window.open('<?php echo base_url('Admin/StudentLeads/'); ?>' + uri3, '_SELF');
-        }
-      });
-    }
-  }
-</script>
-<script>
+
   $(document).ready(function() {
     $('#limit_per_page').change(function() {
       var limit_per_page = $('#limit_per_page').val();
@@ -420,31 +243,6 @@ if (isset($_SESSION['limit_per_page'])) {
       }
     });
   });
-</script>
-<script>
-  function showLoad() {
-    $('#filterBtn').html('Loading....');
-  }
-
-  $(document).ready(function() {
-    $('#filterBtn').on('click', function() {
-      var myForm = $("#filterForm");
-      if (myForm) {
-        $(this).prop('disabled', true);
-        $(myForm).submit();
-      }
-    });
-  });
-
-  // $(document).ready(function () {   
-  // 	$('#moveToBtnBF').on('click', function () {   
-  // 		var myForm = $("#bigForm");   
-  // 		if (myForm) {   
-  // 			$(this).prop('disabled', true);   
-  // 			$(myForm).submit();   
-  // 		}   
-  // 	});   
-  // });   
 
   $(document).ready(function() {
     $('#check_all').on('click', function() {
@@ -483,119 +281,5 @@ if (isset($_SESSION['limit_per_page'])) {
       }
     });
 
-  });
-
-  $(document).ready(function() {
-
-    // load_data();
-
-    // function load_data()
-    // {
-    // 	$.ajax({
-    // 		url:"<?php echo base_url(); ?>csv_import/load_data",
-    // 		method:"POST",
-    // 		success:function(data)
-    // 		{
-    // 			$('#imported_csv_data').html(data);
-    // 		}
-    // 	})
-    // }
-
-    $('#import_csv').on('submit', function(event) {
-      event.preventDefault();
-      $.ajax({
-        url: "<?php echo base_url(); ?>Admin/import",
-        method: "POST",
-        data: new FormData(this),
-        contentType: false,
-        cache: false,
-        processData: false,
-        beforeSend: function() {
-          $('#import_csv_btn').html('Importing...');
-        },
-        success: function(data) {
-          $('#import_csv')[0].reset();
-          $('#import_csv_btn').attr('disabled', false);
-          $('#import_csv_btn').html('Import Done');
-          load_data();
-        }
-      })
-    });
-
-  });
-
-  function showCsvDiv() {
-    $('.minus').show();
-    $('.csvDiv').show();
-    $('.manualDiv').hide();
-    $('.plus').hide();
-  }
-
-  function showManualDiv() {
-    $('.minus').hide();
-    $('.csvDiv').hide();
-    $('.manualDiv').show();
-    $('.plus').show();
-  }
-
-  document.addEventListener("DOMContentLoaded", function(event) {
-    // Trigger validation on tagsinput change
-    $('input[name="validation-bs-tagsinput"]').on('itemAdded itemRemoved', function() {
-      $(this).valid();
-    });
-    // Initialize validation
-    $('#validation-form').validate({
-      ignore: '.ignore, .select2-input',
-      focusInvalid: false,
-      rules: {
-        'name': {
-          //required: true
-        },
-        'father': {
-          //required: true
-        },
-        'mother': {
-          //required: true
-        },
-        'email': {
-          //required: true,
-          email: true
-        },
-        'email2': {
-          //required: true,
-          email: true
-        },
-        'mobile': {
-          //required: true
-        },
-        'mobile2': {
-          //required: true
-        },
-
-      },
-      // Errors
-      errorPlacement: function errorPlacement(error, element) {
-        var $parent = $(element).parents('.form-group');
-        // Do not duplicate errors
-        if ($parent.find('.jquery-validation-error').length) {
-          return;
-        }
-        $parent.append(
-          error.addClass('jquery-validation-error small form-text invalid-feedback')
-        );
-      },
-      highlight: function(element) {
-        var $el = $(element);
-        var $parent = $el.parents('.form-group');
-        $el.addClass('is-invalid');
-        // Select2 and Tagsinput
-        if ($el.hasClass('select2-hidden-accessible') || $el.attr('data-role') === 'tagsinput') {
-          $el.parent().addClass('is-invalid');
-        }
-      },
-      unhighlight: function(element) {
-        $(element).parents('.form-group').find('.is-invalid').removeClass('is-invalid');
-      }
-    });
   });
 </script>

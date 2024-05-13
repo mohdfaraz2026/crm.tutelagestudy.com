@@ -2602,7 +2602,29 @@ class Admin extends CI_Controller
   }
   public function Trash()
   {
-    $this->load->view('admin/header');
+    $limit_per_page = isset($_SESSION['limit_per_page']) ? $_SESSION['limit_per_page'] : '10';
+    $page_number = isset($_SESSION['page_number']) ? $_SESSION['page_number'] : '1';
+    $data['limit_per_page'] = $limit_per_page;
+
+    $wd['trash'] = 1;
+    $tbl = 'leads';
+
+    $page = is_numeric($page_number) ? ($page_number - 1) : 0;
+    $data['count'] = $this->mm->getCount($wd, $tbl);
+    $data['rows'] = $this->mm->getAllData9PerPage($limit_per_page, $page * $limit_per_page, $wd, $tbl);
+
+    $data['pn'] = $page_number;
+    $data['start'] = ((($data['pn'] - 1) * $limit_per_page) + 1);
+    $tp = intval(($data['count'] / $data['limit_per_page']));
+    if ($data['pn'] > $tp) {
+      $data['end'] = $data['count'];
+    } else {
+      $data['end'] = $data['start'] + ($limit_per_page - 1);
+    }
+    $data['i'] = $data['start'];
+    $data['tp'] = ceil($data['count'] / $data['limit_per_page']);
+
+    $this->load->view('admin/header', $data);
     $this->load->view('admin/trash');
     $this->load->view('admin/footer');
   }
