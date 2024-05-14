@@ -41,7 +41,7 @@ $qs = http_build_query($url_arr);
           <div class="card-body <?php echo $af == 'hide' ? 'hidden-btn' : ''; ?>" id="filterDiv">
             <form id="filterForm" method="get">
               <div class="row">
-                <?php if ($ud->role == 'admin') { ?>
+                <?php if ($ud->role == 'admin' || $ud->role == 'sub-admin') { ?>
                   <div class="form-group col-md-3 col-sm-12">
                     <label class="form-label" for="user">User</label>
                     <select name="user" class="form-control mb-2 mr-sm-2 select2" id="user">

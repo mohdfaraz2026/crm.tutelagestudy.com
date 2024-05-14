@@ -127,7 +127,7 @@ $project = $this->mm->getUserDetails($id);
                 <a class="sidebar-link" href="<?php echo base_url('admin/lead/departments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'departments' ? '#e62e00' : ''; ?>">Leads</a>
               </li>
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/asign_lead_by_date'); ?>" style="color:<?php echo $this->uri->segment(2) == 'asign_lead_by_date' ? '#e62e00' : ''; ?>">Asign Leads</a></li>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'bulk-lead-management' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('admin/bulk-lead-management'); ?>" style="color:<?php echo $this->uri->segment(2) == 'bulk-lead-management' ? '#e62e00' : ''; ?>">Bulk Lead Management</a></li>
 
               <li class="sidebar-item <?php echo $this->uri->segment(2) == 'update-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('admin/update-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'update-leads' ? '#e62e00' : ''; ?>">Update Leads</a></li>
 
