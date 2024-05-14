@@ -201,4 +201,40 @@ class BulkLeadManagementController extends CI_Controller
     $afr = $this->mm->updateLeadStatus($wd, $arr, 'leads');
     echo $msg = "$afr out of $tr leads updated.";
   }
+  public function deleteLeads()
+  {
+    $start_date = $this->input->post('start_date');
+    $end_date = $this->input->post('end_date');
+    $department_id = $this->input->post('department_id');
+    $status_lead_type_id = $this->input->post('status_lead_type_id');
+    $event = $this->input->post('event');
+    $state = $this->input->post('state');
+    $to = $this->input->post('to');
+
+    if ($department_id != null) {
+      $wd['department_id'] = $department_id;
+    }
+    if ($status_lead_type_id != null) {
+      $wd['status_lead_type_id'] = $status_lead_type_id;
+    }
+    if ($event != null) {
+      $wd['event'] = $event;
+    }
+    if ($state != null) {
+      $wd['state'] = $state;
+    }
+    if ($start_date != null) {
+      $wd['created_at >='] = $start_date;
+    }
+    if ($end_date != null) {
+      $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+
+    $arr = [
+      'trash' => 1,
+    ];
+    $tr = $this->mm->getCount($wd, 'leads');
+    $afr = $this->mm->updateLeadStatus($wd, $arr, 'leads');
+    echo $msg = "$afr out of $tr leads deleted.";
+  }
 }

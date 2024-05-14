@@ -76,8 +76,6 @@
                 <div class="row">
                   <div class="col-md-12">
                     <div style="float:left;" class="mb-3">
-                      <!-- <a onclick="deleteAllLead()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Click to delete" id="unAsignBtn"><i class="align-middle" data-feather="trash-2"></i> Un Asign All Lead</a> -->
-
                       <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Asign all leads to other emp" id="AsignBtn">
                         Asign
                       </a>
@@ -87,6 +85,8 @@
                       </a>
 
                       <a onclick="setStatus()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" title="Set Status Fresh" id="setStatusBtn">Set Status Fresh</a>
+
+                      <a onclick="deleteLeads()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" title="Delete Leads" id="deleteButton">Delete</a>
 
                     </div>
 
@@ -287,6 +287,54 @@
           setTimeout(() => {
             $.ajax({
               url: "<?php echo base_url('BulkLeadManagementController/setStatusFresh'); ?>",
+              method: "POST",
+              data: {
+                start_date: start_date,
+                end_date: end_date,
+                department_id: department,
+                status_lead_type_id: lead_type,
+                event: source,
+                state: state,
+              },
+              success: function(data) {
+                //alert(data);
+                $("#cAsignLeadCount").text(data);
+              }
+            }).fail(err => {
+              console('Failed');
+            });
+          }, 2000);
+        });
+      }
+    } else {
+      if (start_date == '') {
+        $("#errsd").text('Please select start date');
+      }
+      if (end_date == '') {
+        $("#erred").text('Please select end date');
+      }
+      if (department == '') {
+        $("#err_department").text('Please select Department');
+      }
+    }
+  }
+
+  function deleteLeads() {
+    var start_date = $("#start_date").val();
+    var end_date = $("#end_date").val();
+    var department = $("#department").val();
+    var lead_type = $("#lead_type").val();
+    var source = $("#source").val();
+    var state = $("#state").val();
+    //alert(`${start_date} ${to}`);
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '') {
+      var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
+      if (deleteConfirm == true) {
+        return new Promise(function(resolve, reject) {
+          $("#cAsignLeadCount").text('Processing...');
+          setTimeout(() => {
+            $.ajax({
+              url: "<?php echo base_url('BulkLeadManagementController/deleteLeads'); ?>",
               method: "POST",
               data: {
                 start_date: start_date,
