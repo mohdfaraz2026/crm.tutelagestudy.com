@@ -35,7 +35,27 @@
                         <option value="">Select...</option>
                       </select>
                     </div>
-
+                    <div class="form-group col-md-6">
+                      <label class="form-label sr-onl" for="lead_follow_status">Lead Followup Status <span class="text-danger">*</span></label>
+                      <select name="lead_follow_status" id="lead_follow_status" class="form-control select2" required>
+                        <option value="">Select</option>
+                        <?php
+                        $lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
+                        foreach ($lfs as $row) {
+                        ?>
+                          <option value="<?php echo $row->id; ?>"><?php echo $row->status; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label class="form-label sr-onl" for="call_answered_status">&nbsp</label>
+                      <label class="form-check">
+                        <input class="form-check-input" type="checkbox" name="call_answered_status" id="call_answered_status" value="1">
+                        <span class="form-check-label">
+                          Call Not Answered
+                        </span>
+                      </label>
+                    </div>
                   </div>
                   <hr>
                   <h5>Follow Up</h5>
