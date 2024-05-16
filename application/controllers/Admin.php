@@ -56,7 +56,7 @@ class Admin extends CI_Controller
   }
   public function export_csv()
   {
-    $wd['lead_type !='] = 'trash';
+    $wd['trash !='] = '1';
     // file name
     $filename = 'all_leads_' . date('Ymd_His') . '.csv';
     header("Content-Description: File Transfer");

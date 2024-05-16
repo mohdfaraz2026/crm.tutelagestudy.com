@@ -1526,13 +1526,15 @@ class MasterModel extends CI_Model
     $this->db->select('leads.*');
     $this->db->from('leads');
     $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
-    $this->db->order_by('leads.' . $oc, $ov);
-    $this->db->where('lead_types.department_id', $department_id);
     $this->db->where('leads.trash', 0);
+    $this->db->where('lead_types.department_id', $department_id);
+    $this->db->group_start();
     $this->db->like('leads.name', $key);
     $this->db->or_like('leads.email', $key);
     $this->db->or_like('leads.mobile', $key);
     $this->db->or_like('leads.id', $key);
+    $this->db->group_end();
+    $this->db->order_by('leads.' . $oc, $ov);
     $this->db->limit($limit, $start);
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
@@ -1541,17 +1543,21 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+
+
   public function CountLeadsBySearch($department_id, $key)
   {
     $this->db->select('leads.*');
     $this->db->from('leads');
+    $this->db->where('leads.trash', 0);
     $this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->where('lead_types.department_id', $department_id);
-    $this->db->where('leads.trash', 0);
+    $this->db->group_start();
     $this->db->like('leads.name', $key);
     $this->db->or_like('leads.email', $key);
     $this->db->or_like('leads.mobile', $key);
     $this->db->or_like('leads.id', $key);
+    $this->db->group_end();
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->num_rows();
@@ -1937,5 +1943,16 @@ class MasterModel extends CI_Model
       // If no rows found, return an empty array
       return array();
     }
+  }
+
+  function exportSelectedLeads($ids)
+  {
+    $response = array();
+    $this->db->select('name,father,mother,email,mobile,city,state,country,intrested_course,event');
+    $this->db->where('trash', 0);
+    $this->db->where_in('id', $ids);
+    $q = $this->db->get('leads');
+    $response = $q->result_array();
+    return $response;
   }
 }

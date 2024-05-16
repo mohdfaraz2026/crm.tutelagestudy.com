@@ -173,4 +173,26 @@ class AdminLeads extends CI_Controller
     //echo json_encode($leadtype);
     echo $output;
   }
+  public function exportSelectedData()
+  {
+    // printArray($_POST);
+    // die;
+    $ids = $this->input->post('ids');
+    $ids = explode(',', $ids);
+    $filename = 'leads_' . date('Ymd_His') . '.csv';
+    header("Content-Description: File Transfer");
+    header("Content-Disposition: attachment; filename=$filename");
+    header("Content-Type: application/csv; ");
+    // get data
+    $usersData = $this->mm->exportSelectedLeads($ids);
+    // file creation
+    $file = fopen('php://output', 'w');
+    $header = array("name", "father", "mother", "email", "mobile", "city", "state", "country", "intrested_course", "source");
+    fputcsv($file, $header);
+    foreach ($usersData as $key => $line) {
+      fputcsv($file, $line);
+    }
+    fclose($file);
+    exit;
+  }
 }

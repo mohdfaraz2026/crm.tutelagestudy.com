@@ -68,9 +68,9 @@
                     Export <i class="align-middle" data-feather="chevron-down"></i>
                   </button>
                   <div class="dropdown-menu dropdown-menu-right">
-                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download All</a>
+                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>">Download All</a>
 
-                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
+                    <!-- <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
                       <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv4/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all Filtered</a>
                     <?php } ?>
 
@@ -79,7 +79,7 @@
                     <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
                       <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv3/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;download all from
                         <?php echo $clt; ?> Filtered</a>
-                    <?php } ?>
+                    <?php } ?> -->
                   </div>
                 </div>
               </div>
@@ -380,8 +380,10 @@
                   <a onclick="ajaxBulkUpdate('wapp','0')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Remove from Whatsapp" value="uwapp"><i class="align-middle fab fa-fw fa-whatsapp-square"></i></a>
 
                   <span title="Change Status" data-toggle="tooltip">
-                    <a href="javascript:void()" data-toggle="modal" data-target="#bulkFollowUp" class="btn btn-sm btn-outline-info" title="Update Status">Status</a>
+                    <a href="javascript:void()" data-toggle="modal" data-target="#bulkFollowUp" class="btn btn-sm btn-outline-info" title="Update Status">Follow-up</a>
                   </span>
+
+                  <a onclick="exportSelectedLeads()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Export" id="exportBtn">Export</a>
                 </div>
                 <div class="hidden-btn w100 float-left sbmtBtndiv" id="ltypeBtnDiv">
                   <?php foreach ($leadtype as $lt) { ?>
@@ -510,6 +512,10 @@
     </div>
   </div>
 </div>
+<form id="exportForm" method="post" action="<?= base_url() ?>/AdminLeads/exportSelectedData">
+  <input type="hidden" name="ids" id="ids">
+</form>
+
 <?php
 $this->load->view('common/changestatusmodel');
 $this->load->view('common/viewcommentsmodel');
@@ -1038,5 +1044,41 @@ $this->load->view('common/update-info-model');
     $('.csvDiv').hide();
     $('.manualDiv').show();
     $('.plus').show();
+  }
+
+
+
+  function exportSelectedLeads() {
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      users_arr.push(userid);
+    });
+
+    // Set the value of hidden input
+    $('#ids').val(users_arr);
+
+    // Submit the form
+    $('#exportForm').submit();
+  }
+
+  function exportSelectedLeadsss() {
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      //$('#showImgPath').text(userid);
+      users_arr.push(userid);
+    });
+    $.ajax({
+      url: '<?= base_url() ?>/AdminLeads/exportSelectedData',
+      type: 'post',
+      data: {
+        ids: users_arr,
+      },
+      success: function(response) {
+        $("#exportBtn").attr("class", "btn btn-success");
+        //location.reload(true);
+      }
+    });
   }
 </script>
