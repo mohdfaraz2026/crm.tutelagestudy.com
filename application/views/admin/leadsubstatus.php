@@ -60,19 +60,13 @@
                       <select name="status_lead_type_id" class="form-control select2" id="status_lead_type_id">
                         <option value="">Select</option>
                         <?php
-                        $ld = $this->mm->getAllDataByO('position', 'asc', 'lead_departments');
-                        foreach ($ld as $ld) {
+                        if ($this->uri->segment(3) == 'update' && $rec->department_id != '') {
+                          $lt = $this->mm->getAllDataByWO('position', 'asc', ['department_id' => $rec->department_id], 'lead_department_leadtypes');
+                          foreach ($lt as $lt) {
                         ?>
-                          <optgroup label="<?php echo $ld->name; ?>">
-                            <?php
-                            $lt = $this->mm->getAllDataByWO('position', 'asc', ['department_id' => $ld->id], 'lead_department_leadtypes');
-                            foreach ($lt as $lt) {
-                            ?>
-                              <option value="<?php echo $lt->id; ?>" <?php echo $rec->status_lead_type_id == $lt->id ? 'Selected' : ''; ?>><?php echo $lt->name; ?></option>
-                            <?php } ?>
-                          </optgroup>
+                            <option value="<?php echo $lt->id; ?>" <?php echo $rec->status_lead_type_id == $lt->id ? 'Selected' : ''; ?>><?php echo $lt->name; ?></option>
+                          <?php } ?>
                         <?php } ?>
-
                       </select>
                     </div>
                     <div class="form-group col-md-4">
@@ -133,6 +127,24 @@
   </div>
 </main>
 <script>
+  $(document).ready(function() {
+    $('#department_id').change(function() {
+      var department = $('#department_id').val();
+      if (department != '') {
+        $.ajax({
+          url: "<?php echo base_url('BulkLeadManagementController/getLeadType'); ?>",
+          method: "POST",
+          data: {
+            department_id: department
+          },
+          success: function(data) {
+            $('#status_lead_type_id').html(data);
+          }
+        });
+      }
+    });
+  });
+
   function DeleteAjax(id) {
     var tbl = 'lead_sub_statuses';
     if (id != '') {
