@@ -1955,4 +1955,16 @@ class MasterModel extends CI_Model
     $response = $q->result_array();
     return $response;
   }
+  function exportLeads($where)
+  {
+    $response = array();
+    $this->db->select('name,father,mother,email,mobile,city,state,country,intrested_course,event');
+    //$this->db->where('trash', 0);
+    foreach ($where as $key => $value) {
+      $this->db->where($key, $value);
+    }
+    $q = $this->db->get('leads');
+    $response = $q->result_array();
+    return $response;
+  }
 }

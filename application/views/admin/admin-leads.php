@@ -68,18 +68,15 @@
                     Export <i class="align-middle" data-feather="chevron-down"></i>
                   </button>
                   <div class="dropdown-menu dropdown-menu-right">
-                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>">Download All</a>
+                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>">All</a>
 
-                    <!-- <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
-                      <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv4/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all Filtered</a>
+                    <a class="dropdown-item" href="<?php echo base_url('AdminLeads/export/?department_id=' . $department->id); ?>">All from <?php echo $department->name; ?></a>
+
+                    <?php if ($this->uri->segment(4) == null) { ?>
+                      <a class="dropdown-item" href="<?php echo base_url('AdminLeads/export/?department_id=' . $department->id . '&status_lead_type_id=null'); ?>">All from Default</a>
+                    <?php } else { ?>
+                      <a class="dropdown-item" href="<?php echo base_url('AdminLeads/export/?department_id=' . $department->id . '&status_lead_type_id=' . $c_lead_type->id); ?>">All from <?php echo $c_lead_type->name; ?></a>
                     <?php } ?>
-
-                    <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv2/' . $clt) ?>"><i class="align-middle" data-feather="download"></i>&nbsp;Download all from <?php echo $clt; ?></a>
-
-                    <?php if (isset($_SESSION['ls']['intrested_course']) || isset($_SESSION['ls']['website']) || isset($_SESSION['ls']['nationality']) || isset($_SESSION['ls']['event']) || isset($_SESSION['ls']['start_date']) || isset($_SESSION['ls']['end_date'])) { ?>
-                      <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv3/' . $clt); ?>"><i class="align-middle" data-feather="download"></i>&nbsp;download all from
-                        <?php echo $clt; ?> Filtered</a>
-                    <?php } ?> -->
                   </div>
                 </div>
               </div>
