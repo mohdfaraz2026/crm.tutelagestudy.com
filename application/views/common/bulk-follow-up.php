@@ -13,7 +13,6 @@
             <div class="card">
               <div class="card-body">
                 <form id="bulkFollowUpForm" method="post">
-                  <!-- <input type="hidden" id="csId" name="id" value="<?php echo $row->id; ?>"> -->
                   <input type="hidden" name="retpath" value="<?php echo $this->uri->uri_string(); ?>">
                   <h5>Lead Status</h5>
                   <div class="row">
@@ -30,14 +29,14 @@
                       </select>
                     </div>
                     <div class=" form-group col-md-6">
-                      <label class="form-label sr-onl" for="b_lead_sub_status">Lead Sub Status</label>
+                      <label class="form-label sr-onl" for="b_lead_sub_status">Lead Sub Status <span class="text-danger">*</span></label>
                       <select name="lead_sub_status" id="b_lead_sub_status" class="form-control select2">
                         <option value="">Select...</option>
                       </select>
                     </div>
                     <div class="form-group col-md-6">
-                      <label class="form-label sr-onl" for="lead_follow_status">Lead Followup Status <span class="text-danger">*</span></label>
-                      <select name="lead_follow_status" id="lead_follow_status" class="form-control select2" required>
+                      <label class="form-label sr-onl" for="lead_follow_status">Lead Followup Status </label>
+                      <select name="lead_follow_status" id="lead_follow_status" class="form-control select2">
                         <option value="">Select</option>
                         <?php
                         $lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
@@ -94,10 +93,9 @@
                     </div>
                   </div>
                   <hr>
-                  <h5>Comments</h5>
                   <div class="row">
                     <div class="form-group col-md-12 col-sm-12">
-                      <label class="form-label sr-onl" for="comment">Comment</label>
+                      <label class="form-label sr-onl" for="comment">Comment <span class="text-danger">*</span></label>
                       <textarea rows="6" class="form-control mb-2 mr-sm-2" id="comment" name="comment" placeholder="Add Comment"></textarea>
                     </div>
                   </div>
