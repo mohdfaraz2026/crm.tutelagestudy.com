@@ -67,6 +67,16 @@
                           </select>
                           <span id="err_state" class="text-danger"></span>
                         </div>
+                        <div class="form-group col-md-3 col-sm-12">
+                          <label class="form-label sr-onl" for="intrested_course">Program</label>
+                          <select name="intrested_course" class="form-control select2" id="intrested_course">
+                            <option value="">Select</option>
+                            <?php foreach ($programs as $row) { ?>
+                              <option value="<?php echo $row->intrested_course; ?>"><?php echo $row->intrested_course; ?></option>
+                            <?php } ?>
+                          </select>
+                          <span id="err_state" class="text-danger"></span>
+                        </div>
                       </div>
                     </form>
                   </div>
@@ -178,8 +188,9 @@
     var lead_type = $("#lead_type").val();
     var source = $("#source").val();
     var state = $("#state").val();
+    var intrested_course = $("#intrested_course").val();
     //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '') {
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
       var deleteConfirm = confirm("Are you sure? All leads will be assigned.");
       if (deleteConfirm == true) {
         return new Promise(function(resolve, reject) {
@@ -195,6 +206,7 @@
                 status_lead_type_id: lead_type,
                 event: source,
                 state: state,
+                intrested_course: intrested_course,
                 to: to,
               },
               success: function(data) {
@@ -228,8 +240,9 @@
     var lead_type = $("#lead_type").val();
     var source = $("#source").val();
     var state = $("#state").val();
+    var intrested_course = $("#intrested_course").val();
     //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '') {
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
       var deleteConfirm = confirm("Are you sure? All leads will be un-asigned.");
       if (deleteConfirm == true) {
         return new Promise(function(resolve, reject) {
@@ -245,6 +258,7 @@
                 status_lead_type_id: lead_type,
                 event: source,
                 state: state,
+                intrested_course: intrested_course,
                 to: to,
               },
               success: function(data) {
@@ -278,8 +292,9 @@
     var lead_type = $("#lead_type").val();
     var source = $("#source").val();
     var state = $("#state").val();
+    var intrested_course = $("#intrested_course").val();
     //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '') {
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
       var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
       if (deleteConfirm == true) {
         return new Promise(function(resolve, reject) {
@@ -295,6 +310,7 @@
                 status_lead_type_id: lead_type,
                 event: source,
                 state: state,
+                intrested_course: intrested_course,
               },
               success: function(data) {
                 //alert(data);
@@ -326,8 +342,9 @@
     var lead_type = $("#lead_type").val();
     var source = $("#source").val();
     var state = $("#state").val();
+    var intrested_course = $("#intrested_course").val();
     //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '') {
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
       var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
       if (deleteConfirm == true) {
         return new Promise(function(resolve, reject) {
@@ -343,6 +360,7 @@
                 status_lead_type_id: lead_type,
                 event: source,
                 state: state,
+                intrested_course: intrested_course,
               },
               success: function(data) {
                 //alert(data);

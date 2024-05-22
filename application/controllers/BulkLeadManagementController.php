@@ -25,6 +25,7 @@ class BulkLeadManagementController extends CI_Controller
     $data['sources'] = $this->mm->getByWOG(['event !=' => ''], 'event', 'ASC', 'leads', 'event');
     $data['states'] = $this->mm->getByWOG(['state !=' => ''], 'state', 'ASC', 'leads', 'state');
     $data['cities'] = $this->mm->getByWOG(['city !=' => ''], 'city', 'ASC', 'leads', 'city');
+    $data['programs'] = $this->mm->getByWOG(['intrested_course !=' => ''], 'intrested_course', 'ASC', 'leads', 'intrested_course');
     $this->load->view('admin/header', $data);
     $this->load->view('admin/bulk-lead-management');
     $this->load->view('admin/footer');
@@ -47,6 +48,7 @@ class BulkLeadManagementController extends CI_Controller
     $status_lead_type_id = $this->input->post('status_lead_type_id');
     $event = $this->input->post('event');
     $state = $this->input->post('state');
+    $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
 
     if ($department_id != null) {
@@ -60,6 +62,9 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($state != null) {
       $wd['state'] = $state;
+    }
+    if ($intrested_course != null) {
+      $wd['intrested_course'] = $intrested_course;
     }
     if ($start_date != null) {
       $wd['created_at >='] = $start_date;
@@ -99,6 +104,7 @@ class BulkLeadManagementController extends CI_Controller
     $status_lead_type_id = $this->input->post('status_lead_type_id');
     $event = $this->input->post('event');
     $state = $this->input->post('state');
+    $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
 
     if ($department_id != null) {
@@ -112,6 +118,9 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($state != null) {
       $wd['state'] = $state;
+    }
+    if ($intrested_course != null) {
+      $wd['intrested_course'] = $intrested_course;
     }
     if ($start_date != null) {
       $wd['created_at >='] = $start_date;
@@ -149,6 +158,7 @@ class BulkLeadManagementController extends CI_Controller
     $status_lead_type_id = $this->input->post('status_lead_type_id');
     $event = $this->input->post('event');
     $state = $this->input->post('state');
+    $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
 
     if ($department_id != null) {
@@ -162,6 +172,9 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($state != null) {
       $wd['state'] = $state;
+    }
+    if ($intrested_course != null) {
+      $wd['intrested_course'] = $intrested_course;
     }
     if ($start_date != null) {
       $wd['created_at >='] = $start_date;
@@ -209,6 +222,7 @@ class BulkLeadManagementController extends CI_Controller
     $status_lead_type_id = $this->input->post('status_lead_type_id');
     $event = $this->input->post('event');
     $state = $this->input->post('state');
+    $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
 
     if ($department_id != null) {
@@ -222,6 +236,9 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($state != null) {
       $wd['state'] = $state;
+    }
+    if ($intrested_course != null) {
+      $wd['intrested_course'] = $intrested_course;
     }
     if ($start_date != null) {
       $wd['created_at >='] = $start_date;
