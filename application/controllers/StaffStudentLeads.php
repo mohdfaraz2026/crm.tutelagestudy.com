@@ -347,8 +347,19 @@ class StaffStudentLeads extends CI_Controller
 
     $output = '<option value="">Select Source</option><option value="Fresh">Fresh</option>';
     foreach ($ldsts as $row) {
-      $output .= '<option value="' . $row->title . '">' . ucwords($row->title) . '</option>';
+      $output .= '<option value="' . $row->id . '">' . ucwords($row->title) . '</option>';
     }
     echo $output;
+  }
+  public function getLeadSubStatus()
+  {
+    if ($this->input->post('lead_status')) {
+      $leadss = $this->mm->getAllData7(['status_id' => $this->input->post('lead_status')], 'lead_sub_statuses');
+      $output = '<option value="">Select</option>';
+      foreach ($leadss as $row) {
+        $output .= '<option value="' . $row->id . '">' . $row->sub_status . '</option>';
+      }
+      echo $output;
+    }
   }
 }

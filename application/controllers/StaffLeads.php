@@ -69,6 +69,12 @@ class StaffLeads extends CI_Controller
         if (isset($_SESSION['ls']['intr_result'])) {
           $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
         }
+        if (isset($_SESSION['ls']['lead_status'])) {
+          $wd['lead_status_id'] = $_SESSION['ls']['lead_status'] == 'Fresh' ? null : $_SESSION['ls']['lead_status'];
+        }
+        if (isset($_SESSION['ls']['lead_sub_status'])) {
+          $wd['lead_sub_status_id'] = $_SESSION['ls']['lead_sub_status'] == 'Fresh' ? null : $_SESSION['ls']['lead_sub_status'];
+        }
 
 
         $sarr4 = $_SESSION['ls'];
@@ -76,6 +82,8 @@ class StaffLeads extends CI_Controller
         unset($sarr4['end_date']);
         unset($sarr4['asigned']);
         unset($sarr4['intr_result']);
+        unset($sarr4['lead_status']);
+        unset($sarr4['lead_sub_status']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;

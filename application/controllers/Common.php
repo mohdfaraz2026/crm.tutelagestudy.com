@@ -2635,8 +2635,12 @@ class Common extends CI_Controller
     $user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
     $branch_id = $user->branch_id;
     $allusers = $this->mm->getAllData7(['branch_id' => $branch_id], 'users');
+    $allAdmin = $this->mm->getAdmin();
     $userIds = [];
     foreach ($allusers as $row) {
+      $userIds[] = $row->id;
+    }
+    foreach ($allAdmin as $row) {
       $userIds[] = $row->id;
     }
     $userIds = json_encode($userIds);

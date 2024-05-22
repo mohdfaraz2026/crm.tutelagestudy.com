@@ -241,7 +241,7 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
               crl: crl
             },
             success: function(data) {
-              window.open('<?php echo base_url(); ?>' + crl + '/StudentLeads/new', '_SELF');
+              window.open('<?php echo base_url(); ?>' + '/leads/departments', '_SELF');
             }
           });
         }
@@ -257,7 +257,7 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
               flag_field: flag_field
             },
             success: function(data) {
-              window.open('<?php echo base_url(); ?>' + cntrlr + '/StudentLeads/new', '_SELF');
+              window.open('<?php echo base_url(); ?>' + '/leads/departments', '_SELF');
             }
           });
         }

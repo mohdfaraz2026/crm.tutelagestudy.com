@@ -1967,4 +1967,14 @@ class MasterModel extends CI_Model
     $response = $q->result_array();
     return $response;
   }
+  public function getAdmin()
+  {
+    $this->db->where_in('role', ['admin', 'sub-admin']);
+    $query = $this->db->get('users');
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
 }

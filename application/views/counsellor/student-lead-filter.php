@@ -125,14 +125,14 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="followup_date">Follow up Date</label>
           <input type="date" name="followup_date" id="followup_date" class="form-control">
         </div>
-        <div class="form-group col-md-2 col-sm-12">
+        <!-- <div class="form-group col-md-2 col-sm-12">
           <label class="form-label" for="comment_date">Comment</label>
           <input type="date" name="comment_date" id="comment_date" class="form-control" max="<?php echo date("Y-m-d"); ?>">
         </div>
         <div class="form-group col-md-2 col-sm-12">
           <label class="form-label" for="reminder_date">Reminder</label>
           <input type="date" name="reminder_date" id="reminder_date" class="form-control">
-        </div>
+        </div> -->
 
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="lead_status">Lead Status</label>
@@ -308,7 +308,7 @@ if (isset($_SESSION['af'])) {
       var lead_status = $('#f_lead_status').val();
       //alert(lead_status);
       $.ajax({
-        url: "<?php echo base_url(); ?>Common/getLeadSubStatus2",
+        url: "<?php echo base_url(); ?>StaffStudentLeads/getLeadSubStatus",
         method: "POST",
         data: {
           lead_status: lead_status

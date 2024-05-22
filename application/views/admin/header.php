@@ -196,17 +196,19 @@ $project = $this->mm->getUserDetails($id);
               <a href="<?php echo base_url('Admin/LandingPage'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'LandingPage' ? '#e62e00' : ''; ?>"><i style="color:#4287f5" class="align-middle" data-feather="info"></i> <span class="align-middle">Landing Page</span>
               </a>
             </li>
-            <li class="sidebar-item active">
-              <a href="#Emailtemplate" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-                <i style="color:#e33a0b" class="align-middle" data-feather="mail"></i> <span class="align-middle">Template</span>
-              </a>
-              <ul id="Emailtemplate" class="sidebar-dropdown list-unstyled collapse ">
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailHeader' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailHeader/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailHeader' ? '#e62e00' : ''; ?>">Headers</a></li>
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailTemplate' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailTemplate/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailTemplate' ? '#e62e00' : ''; ?>">Templates</a></li>
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailSignature' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailSignature/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailSignature' ? '#e62e00' : ''; ?>">Signature</a></li>
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'SenderEmail' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/SenderEmail/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'SenderEmail' ? '#e62e00' : ''; ?>">Sender Email</a></li>
-              </ul>
-            </li>
+          <?php } ?>
+          <li class="sidebar-item active">
+            <a href="#Emailtemplate" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
+              <i style="color:#e33a0b" class="align-middle" data-feather="mail"></i> <span class="align-middle">Template</span>
+            </a>
+            <ul id="Emailtemplate" class="sidebar-dropdown list-unstyled collapse ">
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailHeader' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailHeader/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailHeader' ? '#e62e00' : ''; ?>">Headers</a></li>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailTemplate' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailTemplate/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailTemplate' ? '#e62e00' : ''; ?>">Templates</a></li>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailSignature' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/EmailSignature/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailSignature' ? '#e62e00' : ''; ?>">Signature</a></li>
+              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'SenderEmail' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Admin/SenderEmail/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'SenderEmail' ? '#e62e00' : ''; ?>">Sender Email</a></li>
+            </ul>
+          </li>
+          <?php if ($this->session->userdata('role') == 'admin') { ?>
             <li class="sidebar-item active">
               <a href="<?php echo base_url('Admin/Branches'); ?>" class="font-weight-bold sidebar-link" style="color:<?php echo $this->uri->segment(2) == 'Branches' ? '#e62e00' : ''; ?>"><i style="color:#f07fa6" class="align-middle mr-2 fas fa-fw fa-tasks"></i> <span class="align-middle">Branches</span>
               </a>
