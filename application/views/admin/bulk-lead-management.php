@@ -5,15 +5,11 @@
         <div class="tab-content">
 
           <div class="tab-pane fade show active" id="asignlead" role="tabpanel">
+            <div id="cAsignLeadCount">
+
+            </div>
             <div class="card">
-              <div class="card-header">
-                <div class="mb-3">
-                  <h3 style="float:left;" class="text-danger"></h3>
-                  <span style="float:right;">
-                    <span id="cAsignLeadCount" class="text-success">0</span>
-                  </span>
-                </div>
-              </div>
+
               <div class="row">
                 <div class="col-md-12">
                   <div class="card-body">
@@ -86,12 +82,16 @@
                 <div class="row">
                   <div class="col-md-12">
                     <div style="float:left;" class="mb-3">
-                      <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" value="delete" title="Asign all leads to other emp" id="AsignBtn">
+                      <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" title="Asign all leads to other emp" id="AsignBtn">
                         Asign
                       </a>
 
-                      <a onclick="showEmpList2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning" value="delete" title="un-asign all leads to other emp" id="AsignBtn">
+                      <a onclick="showEmpList2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning" title="un-asign all leads to other emp" id="AsignBtn">
                         Un-Asign
+                      </a>
+
+                      <a onclick="showDepartmentList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" value="move" title="Move" id="AsignBtn">
+                        Move
                       </a>
 
                       <a onclick="setStatus()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" title="Set Status Fresh" id="setStatusBtn">Set Status Fresh</a>
@@ -138,6 +138,24 @@
                         <a onclick="UnAsignLeads('<?php echo $frnchs->id; ?>')" href="javascript:void()" id="empBtnT<?php echo $frnchs->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-info"> <?php echo ucwords($frnchs->name); ?></a>
                       <?php } ?>
                     </div>
+                    <div class="hidden-btn w100 float-left sbmtBtndiv" id="departmentListDiv">
+                      <hr>
+                      <h3 class="text-info">Departments : Leadtypes</h3>
+                      <?php
+                      foreach ($departments as $dep) {
+                      ?>
+                        <div>
+                          <a onclick="showLeadType('<?php echo $dep->id; ?>')" href="javascript:void()" id="departmentBtn<?php echo $dep->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-info"> <?php echo ucwords($dep->name); ?></a> :
+                          <?php
+                          $leadtypes = $this->mm->getAllData7(['department_id' => $dep->id], 'lead_department_leadtypes');
+                          foreach ($leadtypes as $row) {
+                          ?>
+                            <a onclick="moveLeads('<?php echo $dep->id; ?>','<?php echo $row->id; ?>')" href="javascript:void()" id="ltBtn<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-umair"> <?php echo ucwords($row->name); ?></a>
+                          <?php } ?>
+                        </div>
+                        <br>
+                      <?php } ?>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -171,14 +189,26 @@
     });
   });
 
+  function showLeadType(id) {
+    $("#leadTypeListDiv" + id).toggle();
+  }
+
+  function showDepartmentList() {
+    $("#departmentListDiv").toggle();
+    $("#allEmpList2").hide();
+    $("#allEmpList").hide();
+  }
+
   function showEmpList() {
     $("#allEmpList").toggle();
     $("#allEmpList2").hide();
+    $("#departmentListDiv").hide();
   }
 
   function showEmpList2() {
     $("#allEmpList2").toggle();
     $("#allEmpList").hide();
+    $("#departmentListDiv").hide();
   }
 
   function AsignLeads(to) {
@@ -211,7 +241,7 @@
               },
               success: function(data) {
                 //alert(data);
-                $("#cAsignLeadCount").text(data);
+                showMessage(data);
                 $("#empBtn" + to).attr("class", "btn btn-sm btn-success");
               }
             }).fail(err => {
@@ -263,7 +293,7 @@
               },
               success: function(data) {
                 //alert(data);
-                $("#cAsignLeadCount").text(data);
+                showMessage(data);
                 $("#empBtnT" + to).attr("class", "btn btn-sm btn-success");
               }
             }).fail(err => {
@@ -314,7 +344,7 @@
               },
               success: function(data) {
                 //alert(data);
-                $("#cAsignLeadCount").text(data);
+                showMessage(data);
               }
             }).fail(err => {
               console('Failed');
@@ -364,7 +394,7 @@
               },
               success: function(data) {
                 //alert(data);
-                $("#cAsignLeadCount").text(data);
+                showMessage(data);
               }
             }).fail(err => {
               console('Failed');
@@ -383,5 +413,63 @@
         $("#err_department").text('Please select Department');
       }
     }
+  }
+
+  function moveLeads(m_department_id, m_status_lead_type_id) {
+    var start_date = $("#start_date").val();
+    var end_date = $("#end_date").val();
+    var department = $("#department").val();
+    var lead_type = $("#lead_type").val();
+    var source = $("#source").val();
+    var state = $("#state").val();
+    var intrested_course = $("#intrested_course").val();
+    // alert(`${department_id} ${status_lead_type_id}`);
+    // die;
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
+      var deleteConfirm = confirm("Are you sure? All leads will be assigned.");
+      if (deleteConfirm == true) {
+        return new Promise(function(resolve, reject) {
+          $("#cAsignLeadCount").text('Asigning...');
+          setTimeout(() => {
+            $.ajax({
+              url: "<?php echo base_url('BulkLeadManagementController/moveLeads'); ?>",
+              method: "POST",
+              data: {
+                start_date: start_date,
+                end_date: end_date,
+                department_id: department,
+                status_lead_type_id: lead_type,
+                event: source,
+                state: state,
+                intrested_course: intrested_course,
+                m_department_id: m_department_id,
+                m_status_lead_type_id: m_status_lead_type_id,
+              },
+              success: function(data) {
+                //alert(data);
+                showMessage(data);
+                $("#ltBtn" + m_status_lead_type_id).attr("class", "btn btn-sm btn-success");
+              }
+            }).fail(err => {
+              console('Failed');
+            });
+          }, 2000);
+        });
+      }
+    } else {
+      if (start_date == '') {
+        $("#errsd").text('Please select start date');
+      }
+      if (end_date == '') {
+        $("#erred").text('Please select end date');
+      }
+      if (department == '') {
+        $("#err_department").text('Please select Department');
+      }
+    }
+  }
+
+  function showMessage(data) {
+    $("#cAsignLeadCount").html('<div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert"><div class="alert-icon"><i class="far fa-fw fa-bell"></i></div><div class="alert-message"><strong>' + data + '</strong></div><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
   }
 </script>
