@@ -114,7 +114,7 @@
     $('#csId').val(id);
     //alert(id);
     $.ajax({
-      url: "<?php echo base_url('Common/getStdLeadSts'); ?>",
+      url: "<?php echo base_url('CommonLeadFollowupController/getLeadStatusesByDepartments'); ?>",
       method: "POST",
       data: {
         id: id,
@@ -125,7 +125,9 @@
         $('#lead_status').html(result);
         $('#lead_sub_status').html('<option value="">Select</option>');
         getLeadSubStatus();
-        //getLastComment(id);
+
+        getLastComment(id);
+
         getLFS(id);
       }
     })
@@ -136,7 +138,7 @@
       event.preventDefault();
       var std_id = $('#csId').val();
       $.ajax({
-        url: "<?php echo base_url(); ?>Common/changeStatusAjaxNew",
+        url: "<?php echo base_url(); ?>CommonLeadFollowupController/addLeadFollowup",
         method: "POST",
         data: new FormData(this),
         contentType: false,
@@ -167,15 +169,15 @@
   });
 
   function getLeadSubStatus() {
-    var lead_status = $('#lead_status').val();
-    var id = $('#csId').val();
-    //alert(id);
+    var lead_status_id = $('#lead_status').val();
+    var student_id = $('#csId').val();
+    //alert(student_id);
     $.ajax({
-      url: "<?php echo base_url(); ?>Common/getLeadSubStatus",
+      url: "<?php echo base_url(); ?>CommonLeadFollowupController/getLeadSubStatus",
       method: "POST",
       data: {
-        id: id,
-        lead_status: lead_status,
+        student_id: student_id,
+        lead_status_id: lead_status_id,
       },
       success: function(result) {
         $('#lead_sub_status').html(result);
@@ -310,7 +312,7 @@
         },
         success: function(data) {
           //alert(data);
-          //$('#form_comment').val(data);
+          $('#form_comment').val(data);
         }
       });
     }

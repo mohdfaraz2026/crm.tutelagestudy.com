@@ -1977,4 +1977,29 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+
+  public function get_student_last_followup_by_branch($branch_id, $student_id)
+  {
+    $this->db->select('lf.*');
+    $this->db->from('lead_followups lf');
+    $this->db->join('users u', 'u.id = lf.userid');
+    $this->db->where('u.branch_id', $branch_id);
+    $this->db->where('lf.std_id', $student_id);
+    $this->db->order_by('lf.id', 'DESC');
+    $this->db->limit(1);
+
+    $query = $this->db->get();
+    return $query->row();  // Return a single row
+  }
+  public function get_student_last_followup($student_id)
+  {
+    $this->db->select('lf.*');
+    $this->db->from('lead_followups lf');
+    $this->db->where('lf.std_id', $student_id);
+    $this->db->order_by('lf.id', 'DESC');
+    $this->db->limit(1);
+
+    $query = $this->db->get();
+    return $query->row();  // Return a single row
+  }
 }
