@@ -1609,21 +1609,6 @@ class MasterModel extends CI_Model
       return false;
     }
   }
-  public function getLastFollowUp($branch_id, $id)
-  {
-    $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
-    $this->db->from('lead_followups');
-    $this->db->join('users', 'users.id = lead_followups.userid');
-    $this->db->where('lead_followups.std_id', $id);
-    $this->db->where('users.branch_id', $branch_id);
-    $this->db->order_by('lead_followups.id', 'DESC');
-    $query = $this->db->get();
-    if ($query->num_rows() > 0) {
-      return $query->row();
-    } else {
-      return false;
-    }
-  }
   public function getStaffLeadsByCondition__new($oc, $ov, $limit, $start, $wd, $staff_id)
   {
     $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
@@ -1978,6 +1963,21 @@ class MasterModel extends CI_Model
     }
   }
 
+  public function getLastFollowUp($branch_id, $id)
+  {
+    $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name');
+    $this->db->from('lead_followups');
+    $this->db->join('users', 'users.id = lead_followups.userid');
+    $this->db->where('users.branch_id', $branch_id);
+    $this->db->where('lead_followups.std_id', $id);
+    $this->db->order_by('lead_followups.id', 'DESC');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->row();
+    } else {
+      return false;
+    }
+  }
   public function get_student_last_followup_by_branch($branch_id, $student_id)
   {
     $this->db->select('lf.*');
