@@ -100,7 +100,8 @@
 
               $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
               $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
-              $lastFollowUp = $this->mm->getLastFollowUp($staff->branch_id, $row->id);
+              //$lastFollowUp = $this->mm->getLastFollowUp($staff->branch_id, $row->id);
+              $lastFollowUp = $this->mm->getAdminLastFollowUp($row->id);
             ?>
               <div class="row row-box" id="row<?php echo $row->id; ?>">
                 <div class="col-md-12 col-sm-12">

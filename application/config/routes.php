@@ -121,9 +121,9 @@ $route['c/lock'] = 'Counsellor/lockChat';
 
 // BEFORE LEAD TYPE REMOVE
 $route['franchise/add-leads'] = 'Franchise/addLeads';
-$route['franchise/leads'] = 'FranchiseStudentLeads/leads';
-$route['franchise/leads/(:any)'] = 'FranchiseStudentLeads/leads/$1';
-$route['franchise/leads/(:any)/(:any)'] = 'FranchiseStudentLeads/leads/$1/$2';
+// $route['franchise/leads'] = 'FranchiseStudentLeads/leads';
+// $route['franchise/leads/(:any)'] = 'FranchiseStudentLeads/leads/$1';
+// $route['franchise/leads/(:any)/(:any)'] = 'FranchiseStudentLeads/leads/$1/$2';
 
 
 $route['franchise/track/comments'] = 'Franchise/TrackComment';
