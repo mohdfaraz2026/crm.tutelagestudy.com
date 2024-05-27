@@ -193,7 +193,7 @@
                             <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
                           <?php } ?>
                           <?php if ($row->country != '' || $row->country != null) { ?>
-                            <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
+                            <span class="badge badge-warning" title="Country" data-toggle="tooltip"><?php echo $row->country; ?></span>
                           <?php } ?>
                           <?php if ($row->neet_qualified != '' || $row->neet_qualified != null) { ?>
                             <span class="badge badge-primary" title="NEET Status" data-toggle="tooltip"><?php echo $row->neet_qualified; ?></span>

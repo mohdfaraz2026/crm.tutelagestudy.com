@@ -187,8 +187,8 @@
                         </span>
                       </div>
                       &nbsp;
-                      <?php if ($row->source != '' || $row->source != null) { ?>
-                        <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->source; ?></span>
+                      <?php if ($row->event != '' || $row->event != null) { ?>
+                        <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
                       <?php } ?>
                       <?php if ($row->country != '' || $row->country != null) { ?>
                         <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
