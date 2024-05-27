@@ -127,4 +127,100 @@ class CommonLeadFollowupController extends CI_Controller
 
     echo $sc > 0 ? 'success' : 'failed';
   }
+  public function getLastCallAnsweredStatus()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['id' => $std_id];
+      $lc = $this->mm->getAllData10($wcmnt, 'leads');
+      echo $lc->call_answered_status;
+    }
+  }
+  public function getLeadFollowupStatuses()
+  {
+    $id = $_REQUEST['id'];
+    $lead = $this->mm->getUserDetails3(['id' => $id], 'leads');
+    $ls = $lead->lead_follow_status;
+
+    $lfs = $this->mm->getDataByOW('id', 'ASC', ['id !=' => 0], 'lead_followup_statuses');
+    $output = '<option value="">Select</option>';
+    foreach ($lfs as $row) {
+      $sel = $ls == $row->id ? 'Selected' : '';
+      $output .= '<option value="' . $row->id . '" ' . $sel . '>' . $row->status . '</option>';
+    }
+    echo $output;
+  }
+  public function getUpdatedStatus()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = array('id' => $std_id);
+      $lc = $this->mm->getAllData10($wcmnt, 'leads');
+      echo $lc->lead_status . ' | ' . $lc->lead_sub_status;
+    }
+  }
+  public function getUpdatedLeadFollowupStatus()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['id' => $std_id];
+      $lc = $this->mm->getAllData10($wcmnt, 'leads');
+      $lfs = $this->mm->getDataById($lc->lead_follow_status, 'lead_followup_statuses');
+      echo '<b class="badge badge-warning">' . $lfs->status . '</b>';
+    }
+  }
+  public function getUpdatedFollowupDate()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['std_id' => $std_id, 'userid' => $this->session->userdata('userid')];
+      $lr = $this->mm->getAllData10($wcmnt, 'lead_followups');
+
+      if ($lr != false) {
+        $fupdate = getFormattedDate($lr->followup_date, 'd M , Y');
+
+        $output = '<small style="color:#000" data-toggle="tooltip" title="Next Follow UP Date : ' . $fupdate . '">Next Follow-up - ' . $fupdate . '</small>';
+        if ($lr->type != '' || $lr->f_status != '') {
+          $output .= '<br>
+					<small style="color:#5e09e6" data-toggle="tooltip" title="Type : ' . $lr->type . '">' . $lr->type . '</small>&nbsp;|&nbsp;<small style="color:#04b361" data-toggle="tooltip" title="Status : ' . $lr->f_status . '">' . $lr->f_status . '</small><br>';
+        }
+        $output .= '<p>' . $lr->description . '</p>';
+        echo $output;
+      }
+    }
+  }
+  public function getUpdatedComment()
+  {
+    if ($this->input->post('std_id')) {
+      $std_id = $this->input->post('std_id');
+      $wcmnt = ['std_id' => $std_id, 'userid' => $this->session->userdata('userid')];
+      $lc = $this->mm->getAllData10($wcmnt, 'lead_followups');
+      if ($lc != false) {
+        $cron = getFormattedDate($lc->created_at, 'd M , Y - h:i A');
+        $usrid = $lc->userid;
+        $cnsl = $this->mm->getDataById($usrid, 'users');
+
+        $output = '<medium class="fleft">
+					<b class="text-danger">' . $cnsl->name . '</b>
+				</medium>
+				<small class="fright">' . $cron . '</small>
+				<br>
+				<p>' . $lc->comment . '&nbsp; <small><a onclick="viewAllCommentsList(' . $std_id . ')" href="javascript:void()" data-toggle="modal" data-target="#commentListModel" class="badge badge-danger" title="Comments">View All</a></small></p>';
+
+        echo $output;
+      }
+    }
+  }
+  public function getLastComment()
+  {
+    $std_id = $_REQUEST['std_id'];
+    $user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
+    $userRole = $user->role;
+    if ($userRole == 'counsellor') {
+      $lastFollowup = $this->mm->get_student_last_followup_by_branch($user->branch_id, $std_id);
+    } else {
+      $lastFollowup = $this->mm->get_student_last_followup($std_id);
+    }
+    echo $lastFollowup->comment;
+  }
 }
