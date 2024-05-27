@@ -523,7 +523,7 @@ $this->load->view('common/update-info-model');
     //alert(id);
     if (id != '') {
       $.ajax({
-        url: "<?php echo base_url(); ?>Common/viewAllCommentsListCounsellor",
+        url: "<?php echo base_url(); ?>Common/viewAllCommentsListAdmin",
         method: "POST",
         data: {
           std_id: id
