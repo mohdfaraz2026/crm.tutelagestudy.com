@@ -291,7 +291,7 @@
     //alert(id);
     if (id != '') {
       $.ajax({
-        url: "<?php echo base_url(); ?>CommonLeadFollowupController/getLastComment",
+        url: "<?php echo base_url('CommonLeadFollowupController/getLastComment'); ?>",
         method: "POST",
         data: {
           std_id: id

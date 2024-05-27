@@ -2202,4 +2202,20 @@ class Common extends CI_Controller
 
     echo $output;
   }
+  public function getLeadSubStatus()
+  {
+    $id = $_REQUEST['id'];
+    $lead = $this->mm->getUserDetails3(['id' => $id], 'leads');
+    $ls = $lead->lead_sub_status;
+
+    if ($this->input->post('lead_status')) {
+      $leadss = $this->mm->getAllData7(['status_id' => $this->input->post('lead_status')], 'lead_sub_statuses');
+      $output = '<option value="">Select</option>';
+      foreach ($leadss as $row) {
+        $sel = $ls == $row->sub_status ? 'Selected' : '';
+        $output .= '<option value="' . $row->sub_status . '" ' . $sel . '>' . $row->sub_status . '</option>';
+      }
+      echo $output;
+    }
+  }
 }
