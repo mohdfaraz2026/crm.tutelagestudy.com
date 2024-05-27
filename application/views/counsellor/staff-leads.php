@@ -125,8 +125,6 @@
 
                       <a style="display:none;" class="tempWapp" href="https://api.whatsapp.com/send?phone=<?php echo $row->mobile; ?>" target="_blank"><span title="Whatsapp" data-toggle="tooltip"><i style="color:green;" class="align-middle fab fa-fw fa-whatsapp"></i></span></a>
 
-
-
                       <?php if ($mailsent > 0) { ?>
                         <span title="Mail Sent" data-toggle="tooltip"><i style="color:green;" class="align-middle" data-feather="mail"></i></span>
                       <?php } ?>
@@ -186,7 +184,7 @@
                       <div class="btn btn-sm btn-outline-info">
                         <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
                           <span id="lsspan<?php echo $row->id; ?>">
-                            <?php echo $row->c_lead_status == '' ? 'Status' : $row->c_lead_status; ?> | <?php echo $row->c_sub_status; ?>
+                            <?php echo $lastFollowUp->last_lead_status == '' ? 'Status' : $lastFollowUp->last_lead_status; ?> | <?php echo $lastFollowUp->last_lead_sub_status; ?>
                           </span>
                         </span>
                       </div>
