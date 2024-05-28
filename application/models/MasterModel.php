@@ -1963,6 +1963,22 @@ class MasterModel extends CI_Model
     }
   }
 
+  public function getLastFollowUpAdmin($id)
+  {
+    $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name,ls.title as last_lead_status,lss.sub_status as last_lead_sub_status');
+    $this->db->from('lead_followups');
+    $this->db->join('users', 'users.id = lead_followups.userid');
+    $this->db->join('lead_statuses ls', 'ls.id = lead_followups.lead_status_id');
+    $this->db->join('lead_sub_statuses lss', 'lss.id = lead_followups.lead_sub_status_id');
+    $this->db->where('lead_followups.std_id', $id);
+    $this->db->order_by('lead_followups.id', 'DESC');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->row();
+    } else {
+      return false;
+    }
+  }
   public function getLastFollowUp($branch_id, $id)
   {
     $this->db->select('lead_followups.userid as counsellor_id, lead_followups.comment as lf_comment,lead_followups.type as lf_type,lead_followups.f_status as lf_status,lead_followups.description as lf_description,lead_followups.followup_date as lf_next_follow_up_date,lead_followups.created_at as lf_created_at,users.name as counsellor_name,ls.title as last_lead_status,lss.sub_status as last_lead_sub_status');

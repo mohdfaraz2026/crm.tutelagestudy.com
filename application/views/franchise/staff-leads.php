@@ -101,7 +101,8 @@
               $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
               $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
               //$lastFollowUp = $this->mm->getLastFollowUp($staff->branch_id, $row->id);
-              $lastFollowUp = $this->mm->getAdminLastFollowUp($row->id);
+              //$lastFollowUp = $this->mm->getAdminLastFollowUp($row->id);
+              $lastFollowUp = $this->mm->getLastFollowUpAdmin($row->id);
             ?>
               <div class="row row-box" id="row<?php echo $row->id; ?>">
                 <div class="col-md-12 col-sm-12">
@@ -183,7 +184,7 @@
                       <div class="btn btn-sm btn-outline-info">
                         <span style="font-weight: bold;" href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $row->id; ?>')" data-toggle="modal" data-target="#changeStatusModel">
                           <span id="lsspan<?php echo $row->id; ?>">
-                            <?php echo $row->c_lead_status == '' ? 'Status' : $row->c_lead_status; ?> | <?php echo $row->c_sub_status; ?>
+                            <?php echo $lastFollowUp->last_lead_status == '' ? 'Status' : $lastFollowUp->last_lead_status; ?> | <?php echo $lastFollowUp->last_lead_sub_status; ?>
                           </span>
                         </span>
                       </div>
