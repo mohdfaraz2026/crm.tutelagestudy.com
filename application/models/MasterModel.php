@@ -1462,6 +1462,7 @@ class MasterModel extends CI_Model
     $this->db->where('asigned_leads.clr_id', $user_id);
 
     $this->db->where('leads.followup_date', $today);
+    $this->db->where('leads.trash', 0);
 
 
     $query = $this->db->get();
@@ -1726,13 +1727,16 @@ class MasterModel extends CI_Model
     $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
     $this->db->join('lead_statuses', 'lead_statuses.id = asigned_leads.lead_status_id', 'left');
     $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = asigned_leads.lead_sub_status_id', 'left');
-    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->group_start();
     $this->db->where('asigned_leads.clr_id', $staff_id);
+    $this->db->group_end();
+    $this->db->group_start();
     foreach ($wd as $key => $value) {
       $this->db->where('leads.' . $key, $value);
     }
+    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->group_end();
     $this->db->limit($limit, $start);
-    //$this->db->group_by('asigned_leads.std_id');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->result();
