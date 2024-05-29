@@ -82,6 +82,9 @@ class CommonLeadFollowupController extends CI_Controller
       if ($leadSubStatus->department_id != null) {
         $arrr['department_id'] = $leadSubStatus->department_id;
       }
+      if ($leadSubStatus->status_lead_type_id != null) {
+        $arrr['status_lead_type_id'] = $leadSubStatus->status_lead_type_id;
+      }
       if ($user->role != 'admin') {
         $this->mm->updateDataWhere(['std_id' => $this->input->post('id'), 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
       }
@@ -96,9 +99,7 @@ class CommonLeadFollowupController extends CI_Controller
         $arrr['comment_date'] = date('Y-m-d');
       }
 
-      if ($leadSubStatus->status_lead_type_id != null) {
-        $arrr['status_lead_type_id'] = $leadSubStatus->status_lead_type_id;
-      }
+
       unset($arrr['lead_follow_up_status_id']);
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
 
@@ -118,6 +119,8 @@ class CommonLeadFollowupController extends CI_Controller
         'followup_date' => $this->input->post('followup_date'),
         'description' => $this->input->post('description'),
         'call_answered_status' => $this->input->post('call_answered_status'),
+        'department_id' => $leadSubStatus->department_id,
+        'status_lead_type_id' => $leadSubStatus->status_lead_type_id,
         'status' => '1',
         'created_at' => date('Y-m-d H:i:s')
       );
