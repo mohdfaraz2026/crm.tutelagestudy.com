@@ -100,17 +100,17 @@ $route['counsellor-report/(:any)/(:any)'] = 'Counsellor/report/$1/$2';
 
 $route['counsellor/leads-details'] = 'Counsellor/leadStatics';
 
-// BEFORE LEAD TYPE REMOVE
-$route['staff/leads'] = 'StaffStudentLeads/leads';
-$route['staff/leads/(:any)'] = 'StaffStudentLeads/leads/$1';
-$route['staff/leads/(:any)/(:any)'] = 'StaffStudentLeads/leads/$1/$2';
-$route['leads/departments'] = 'StaffStudentLeads/Departments';
-
 // AFTER LEAD TYPE REMOVE
 $route['stafff/leads'] = 'StaffLeads/leads';
 $route['stafff/leads/(:any)'] = 'StaffLeads/leads/$1';
 $route['stafff/leads/(:any)/(:any)'] = 'StaffLeads/leads/$1/$2';
 $route['leads/departments'] = 'StaffLeads/Departments';
+
+// AFTER LEAD TYPE REMOVE
+$route['user/leads'] = 'UserLeadController/leads';
+$route['user/leads/(:any)'] = 'UserLeadController/leads/$1';
+$route['user/leads/(:any)/(:any)'] = 'UserLeadController/leads/$1/$2';
+//$route['leads/departments'] = 'UserLeadController/Departments';
 
 $route['c/chat'] = 'Counsellor/Chats';
 $route['c/unlock-chat'] = 'Counsellor/viewUnlockChat';

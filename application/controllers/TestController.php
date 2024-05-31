@@ -96,4 +96,26 @@ class TestController extends CI_Controller
     echo count($lead);
     die;
   }
+  public function updateAsignleads()
+  {
+    $user = $this->mm->getAllCF();
+
+    $ls = $this->mm->getAllData('asigned_leads');
+    // printArray($ls);
+    // die;
+    $result = 0;
+    foreach ($ls as $row) {
+      $where = ['std_id' => $row->id];
+      $arr = [
+        'lead_status_id' => $row->lead_status_id,
+        'lead_sub_status_id' => $row->lead_sub_status_id,
+        'lead_follow_up_status_id' => $row->lead_follow_status,
+        'call_answered_status' => $row->call_answered_status,
+        'department_id' => $row->department_id,
+      ];
+      $this->mm->updateDataWhere($where, $arr, 'asigned_leads');
+      $result++;
+    }
+    echo $result;
+  }
 }

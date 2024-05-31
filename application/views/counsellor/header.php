@@ -14,7 +14,7 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
   <meta name="description" content="">
   <meta name="author" content="">
   <title>Tutelage CRM - Counsellor Dashboard</title>
-  <link rel="icon" href="img/icon/xm.png" type="image/x-icon">
+  <link rel="icon" href="<?php echo base_url("assets/icon.png"); ?>" type="image/x-icon">
   <link href="<?php echo base_url("assets/admin/") ?>css/app.css" rel="stylesheet">
   <link href="<?php echo base_url("assets/admin/") ?>css/faraz.css" rel="stylesheet">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
