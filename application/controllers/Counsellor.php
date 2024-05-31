@@ -2124,7 +2124,7 @@ class Counsellor extends CI_Controller
   {
     $data['ud'] = $this->mm->getDataById($this->session->userdata('userid'), 'users');
     $this->load->view('counsellor/header', $data);
-    $this->load->view('track/comment');
+    $this->load->view('track/counsellor-comment');
     $this->load->view('counsellor/footer');
   }
   public function export_csv()

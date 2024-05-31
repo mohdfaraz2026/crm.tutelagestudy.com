@@ -136,17 +136,13 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
 
               </ul>
             </li>
-            <?php //} else { 
-            ?>
-            <!-- <li class="sidebar-item active">
-              <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
-                <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
-              </a>
-              <ul id="student" class="sidebar-dropdown list-unstyled collapse ">
-                <li class="sidebar-item <?php echo $this->uri->segment(2) == 'add-leads' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('counsellor/add-leads'); ?>" style="color:<?php echo $this->uri->segment(2) == 'add-leads' ? '#e62e00' : ''; ?>">Add Leads</a></li>
-              </ul>
-            </li> -->
+
           <?php } ?>
+          <li class="sidebar-item active">
+            <a target="_blank" href="<?php echo base_url('counsellor/track/comments'); ?>" style="color:<?php echo $this->uri->segment(3) == 'comments' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#dead0d" class="align-middle" data-feather="file"></i>
+              <span class="align-middle">Track Follow Up</span>
+            </a>
+          </li>
           <li class="sidebar-item active" style="display:<?php echo $consdet->ub == '1' ? 'block' : 'none'; ?>;">
             <a href="#University" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
               <i style="color:#ff05a8" class="align-middle mr-2 fas fa-fw fa-school"></i> <span class="align-middle">Brochure</span>

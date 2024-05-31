@@ -93,6 +93,7 @@ $route['asign-task/(:any)'] = 'Employe/asignTask/$1';
 $route['asign-task'] = 'Employe/asignTask';
 
 //COUNSELLOR
+$route['counsellor/track/comments'] = 'Counsellor/TrackComment';
 $route['counsellor/add-leads'] = 'Counsellor/addLeads';
 $route['counsellor-task'] = 'Counsellor/Task';
 $route['counsellor-report'] = 'Counsellor/report';
