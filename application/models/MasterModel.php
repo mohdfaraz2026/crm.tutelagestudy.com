@@ -1801,6 +1801,50 @@ class MasterModel extends CI_Model
     }
   }
 
+  public function getFrLeadsByCondition($oc, $ov, $limit, $start, $wd, $staff_id, $clr_id)
+  {
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp,asigned_leads.lead_status_id as c_status_id,asigned_leads.lead_sub_status_id as c_sub_status_id,lead_statuses.title as c_lead_status,lead_sub_statuses.sub_status as c_sub_status,lead_followup_statuses.status as lf_status');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+    $this->db->join('lead_followup_statuses', 'lead_followup_statuses.id = leads.lead_follow_status', 'left');
+    $this->db->join('lead_statuses', 'lead_statuses.id = asigned_leads.lead_status_id', 'left');
+    $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = asigned_leads.lead_sub_status_id', 'left');
+    $this->db->group_start();
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+    $this->db->group_end();
+    $this->db->group_start();
+    foreach ($wd as $key => $value) {
+      $this->db->where('leads.' . $key, $value);
+    }
+    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->group_end();
+    $this->db->limit($limit, $start);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
+  public function CountFrLeadsByCondition($wd, $staff_id, $clr_id)
+  {
+    $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
+    $this->db->from('leads');
+    $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+    $this->db->where('asigned_leads.clr_id', $staff_id);
+
+    foreach ($wd as $key => $value) {
+      $this->db->where('leads.' . $key, $value);
+    }
+    //$this->db->group_by('asigned_leads.std_id');
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->num_rows();
+    } else {
+      return $query->num_rows();
+    }
+  }
+
   public function getLead($where)
   {
     $this->db->where($where);

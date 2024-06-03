@@ -41,8 +41,9 @@ class FranchiseLeads extends CI_Controller
     //printArray($data['leadtype']);
     $data['clt'] = $clt;
     $data['staff_id'] = $this->session->userdata('userid');
+
     $data['staff'] = $this->mm->getDataById($data['staff_id'], 'users');
-    $clr_id = null;
+    //$clr_id = null;
     $oc = $data['lead_oc'];
     $ov = $data['lead_ov'];
     $page = is_numeric($data['page_number']) ? ($data['page_number'] - 1) : 0;
@@ -64,7 +65,6 @@ class FranchiseLeads extends CI_Controller
           $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
         }
 
-
         $sarr4 = $_SESSION['ls'];
         unset($sarr4['start_date']);
         unset($sarr4['end_date']);
@@ -76,10 +76,16 @@ class FranchiseLeads extends CI_Controller
           }
         }
       }
+
+      if (isset($_SESSION['ls']['asigned'])) {
+        $clr_id = $_SESSION['ls']['asigned'];
+      } else {
+        $clr_id = $data['staff_id'];
+      }
       $wd['department_id'] = $data['c_department_id'];
       $wd['status_lead_type_id'] = $data['c_status_lead_type_id'];
-      $data['rows'] = $this->mm->getStaffLeadsByConditionNew($oc, $ov, $data['limit_per_page'], $start_from, $wd, $data['staff_id']);
-      $data['count'] = $this->mm->CountStaffLeadsByConditionNew($wd, $data['staff_id']);
+      $data['rows'] = $this->mm->getStaffLeadsByConditionNew($oc, $ov, $data['limit_per_page'], $start_from, $wd, $clr_id);
+      $data['count'] = $this->mm->CountStaffLeadsByConditionNew($wd, $clr_id);
     }
 
     // printArray($data['rows']);
@@ -152,8 +158,13 @@ class FranchiseLeads extends CI_Controller
           }
         }
       }
+      if (isset($_SESSION['ls']['asigned'])) {
+        $clr_id = $_SESSION['ls']['asigned'];
+      } else {
+        $clr_id = $staff_id;
+      }
       $wd['status_lead_type_id'] = $row->id;
-      $numoflead = $this->mm->CountStaffLeadsByCondition($wd, $staff_id);
+      $numoflead = $this->mm->CountStaffLeadsByCondition($wd, $clr_id);
       //}
 
       if ($clt == $row->id) {

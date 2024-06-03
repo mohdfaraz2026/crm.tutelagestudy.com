@@ -206,14 +206,7 @@ class Franchise extends CI_Controller
     $this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
     redirect(base_url('franchise/StudentLeads/' . $this->uri->segment(4)));
   }
-  // public function DeleteDocument(){
-  // 	$tbl = 'student_documents';
-  // 	$id= $this->uri->segment('3');
-  // 	$img= $this->uri->segment('5');
-  // 	$res=$this->mm->deleteDataImg2($id,$img,$tbl);
-  // 	$this->session->set_flashdata('smsg', 'Record deleted Sucessfully.');
-  // 	redirect(base_url().'franchise/Communication/'.$this->uri->segment(4));
-  // }
+
   public function uploadCSV()
   {
     $this->mm->uploadData();
@@ -271,7 +264,7 @@ class Franchise extends CI_Controller
       //print_r($data);
       $_SESSION['page_number'] = '1';
     }
-    redirect(base_url() . 'franchise/StudentLeads/' . $this->uri->segment(3));
+    redirect(base_url('franchise/StudentLeads/' . $this->uri->segment(3)));
   }
   public function NotRelevant()
   {
