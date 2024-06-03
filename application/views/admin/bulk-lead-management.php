@@ -216,26 +216,24 @@
   }
 
   function toggleList(listType) {
-    $("#departmentListDiv").hide();
-    $("#statusListDiv").hide();
-    $("#allEmpList").hide();
-    $("#allEmpList2").hide();
+    var lists = {
+      'department': "#departmentListDiv",
+      'status': "#statusListDiv",
+      'employee': "#allEmpList",
+      'employee2': "#allEmpList2"
+    };
 
-    switch (listType) {
-      case 'department':
-        $("#departmentListDiv").toggle();
-        break;
-      case 'status':
-        $("#statusListDiv").toggle();
-        break;
-      case 'employee':
-        $("#allEmpList").toggle();
-        break;
-      case 'employee2':
-        $("#allEmpList2").toggle();
-        break;
+    // Hide all lists
+    for (var key in lists) {
+      if (lists.hasOwnProperty(key) && key !== listType) {
+        $(lists[key]).hide();
+      }
     }
+
+    // Toggle the selected list
+    $(lists[listType]).toggle();
   }
+
 
 
   function AsignLeads(to) {
@@ -531,6 +529,7 @@
               },
               success: function(data) {
                 //alert(data);
+                $("#ssBtn" + lead_sub_status_id).attr("class", "btn btn-sm btn-success");
                 showMessage(data);
               }
             }).fail(err => {
