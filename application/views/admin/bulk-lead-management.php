@@ -234,320 +234,176 @@
     $(lists[listType]).toggle();
   }
 
-
-
-  function AsignLeads(to) {
-    var start_date = $("#start_date").val();
-    var end_date = $("#end_date").val();
-    var department = $("#department").val();
-    var lead_type = $("#lead_type").val();
-    var source = $("#source").val();
-    var state = $("#state").val();
-    var intrested_course = $("#intrested_course").val();
-    //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
-      var deleteConfirm = confirm("Are you sure? All leads will be assigned.");
-      if (deleteConfirm == true) {
-        return new Promise(function(resolve, reject) {
-          $("#cAsignLeadCount").text('Asigning...');
-          setTimeout(() => {
-            $.ajax({
-              url: "<?php echo base_url('BulkLeadManagementController/AsignAllLeadByDate'); ?>",
-              method: "POST",
-              data: {
-                start_date: start_date,
-                end_date: end_date,
-                department_id: department,
-                status_lead_type_id: lead_type,
-                event: source,
-                state: state,
-                intrested_course: intrested_course,
-                to: to,
-              },
-              success: function(data) {
-                //alert(data);
-                showMessage(data);
-                $("#empBtn" + to).attr("class", "btn btn-sm btn-success");
-              }
-            }).fail(err => {
-              console('Failed');
-            });
-          }, 2000);
-        });
-      }
-    } else {
-      if (start_date == '') {
-        $("#errsd").text('Please select start date');
-      }
-      if (end_date == '') {
-        $("#erred").text('Please select end date');
-      }
-      if (department == '') {
-        $("#err_department").text('Please select Department');
-      }
-    }
-  }
-
-  function UnAsignLeads(to) {
-    var start_date = $("#start_date").val();
-    var end_date = $("#end_date").val();
-    var department = $("#department").val();
-    var lead_type = $("#lead_type").val();
-    var source = $("#source").val();
-    var state = $("#state").val();
-    var intrested_course = $("#intrested_course").val();
-    //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
-      var deleteConfirm = confirm("Are you sure? All leads will be un-asigned.");
-      if (deleteConfirm == true) {
-        return new Promise(function(resolve, reject) {
-          $("#cAsignLeadCount").text('Finding...');
-          setTimeout(() => {
-            $.ajax({
-              url: "<?php echo base_url('BulkLeadManagementController/UnAsignAllLeadByDate'); ?>",
-              method: "POST",
-              data: {
-                start_date: start_date,
-                end_date: end_date,
-                department_id: department,
-                status_lead_type_id: lead_type,
-                event: source,
-                state: state,
-                intrested_course: intrested_course,
-                to: to,
-              },
-              success: function(data) {
-                //alert(data);
-                showMessage(data);
-                $("#empBtnT" + to).attr("class", "btn btn-sm btn-success");
-              }
-            }).fail(err => {
-              console('Failed');
-            });
-          }, 2000);
-        });
-      }
-    } else {
-      if (start_date == '') {
-        $("#errsd").text('Please select start date');
-      }
-      if (end_date == '') {
-        $("#erred").text('Please select end date');
-      }
-      if (department == '') {
-        $("#err_department").text('Please select Department');
-      }
-    }
-  }
-
-  function setStatus() {
-    var start_date = $("#start_date").val();
-    var end_date = $("#end_date").val();
-    var department = $("#department").val();
-    var lead_type = $("#lead_type").val();
-    var source = $("#source").val();
-    var state = $("#state").val();
-    var intrested_course = $("#intrested_course").val();
-    //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
-      var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
-      if (deleteConfirm == true) {
-        return new Promise(function(resolve, reject) {
-          $("#cAsignLeadCount").text('Processing...');
-          setTimeout(() => {
-            $.ajax({
-              url: "<?php echo base_url('BulkLeadManagementController/setStatusFresh'); ?>",
-              method: "POST",
-              data: {
-                start_date: start_date,
-                end_date: end_date,
-                department_id: department,
-                status_lead_type_id: lead_type,
-                event: source,
-                state: state,
-                intrested_course: intrested_course,
-              },
-              success: function(data) {
-                //alert(data);
-                showMessage(data);
-              }
-            }).fail(err => {
-              console('Failed');
-            });
-          }, 2000);
-        });
-      }
-    } else {
-      if (start_date == '') {
-        $("#errsd").text('Please select start date');
-      }
-      if (end_date == '') {
-        $("#erred").text('Please select end date');
-      }
-      if (department == '') {
-        $("#err_department").text('Please select Department');
-      }
-    }
-  }
-
-  function deleteLeads() {
-    var start_date = $("#start_date").val();
-    var end_date = $("#end_date").val();
-    var department = $("#department").val();
-    var lead_type = $("#lead_type").val();
-    var source = $("#source").val();
-    var state = $("#state").val();
-    var intrested_course = $("#intrested_course").val();
-    //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
-      var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
-      if (deleteConfirm == true) {
-        return new Promise(function(resolve, reject) {
-          $("#cAsignLeadCount").text('Processing...');
-          setTimeout(() => {
-            $.ajax({
-              url: "<?php echo base_url('BulkLeadManagementController/deleteLeads'); ?>",
-              method: "POST",
-              data: {
-                start_date: start_date,
-                end_date: end_date,
-                department_id: department,
-                status_lead_type_id: lead_type,
-                event: source,
-                state: state,
-                intrested_course: intrested_course,
-              },
-              success: function(data) {
-                //alert(data);
-                showMessage(data);
-              }
-            }).fail(err => {
-              console('Failed');
-            });
-          }, 2000);
-        });
-      }
-    } else {
-      if (start_date == '') {
-        $("#errsd").text('Please select start date');
-      }
-      if (end_date == '') {
-        $("#erred").text('Please select end date');
-      }
-      if (department == '') {
-        $("#err_department").text('Please select Department');
-      }
-    }
-  }
-
-  function moveLeads(m_department_id, m_status_lead_type_id) {
-    var start_date = $("#start_date").val();
-    var end_date = $("#end_date").val();
-    var department = $("#department").val();
-    var lead_type = $("#lead_type").val();
-    var source = $("#source").val();
-    var state = $("#state").val();
-    var intrested_course = $("#intrested_course").val();
-    // alert(`${department_id} ${status_lead_type_id}`);
-    // die;
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
-      var deleteConfirm = confirm("Are you sure? All leads will be assigned.");
-      if (deleteConfirm == true) {
-        return new Promise(function(resolve, reject) {
-          $("#cAsignLeadCount").text('Asigning...');
-          setTimeout(() => {
-            $.ajax({
-              url: "<?php echo base_url('BulkLeadManagementController/moveLeads'); ?>",
-              method: "POST",
-              data: {
-                start_date: start_date,
-                end_date: end_date,
-                department_id: department,
-                status_lead_type_id: lead_type,
-                event: source,
-                state: state,
-                intrested_course: intrested_course,
-                m_department_id: m_department_id,
-                m_status_lead_type_id: m_status_lead_type_id,
-              },
-              success: function(data) {
-                //alert(data);
-                showMessage(data);
-                $("#ltBtn" + m_status_lead_type_id).attr("class", "btn btn-sm btn-success");
-              }
-            }).fail(err => {
-              console('Failed');
-            });
-          }, 2000);
-        });
-      }
-    } else {
-      if (start_date == '') {
-        $("#errsd").text('Please select start date');
-      }
-      if (end_date == '') {
-        $("#erred").text('Please select end date');
-      }
-      if (department == '') {
-        $("#err_department").text('Please select Department');
-      }
-    }
-  }
-
   function showMessage(data) {
     $("#cAsignLeadCount").html('<div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert"><div class="alert-icon"><i class="far fa-fw fa-bell"></i></div><div class="alert-message"><strong>' + data + '</strong></div><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
   }
 
-  function updateStatus(lead_status_id, lead_sub_status_id) {
-    var start_date = $("#start_date").val();
-    var end_date = $("#end_date").val();
-    var department = $("#department").val();
-    var lead_type = $("#lead_type").val();
-    var source = $("#source").val();
-    var state = $("#state").val();
-    var intrested_course = $("#intrested_course").val();
-    //alert(`${start_date} ${to}`);
-    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
-      var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
-      if (deleteConfirm == true) {
-        return new Promise(function(resolve, reject) {
-          $("#cAsignLeadCount").text('Processing...');
-          setTimeout(() => {
-            $.ajax({
-              url: "<?php echo base_url('BulkLeadManagementController/updateStatus'); ?>",
-              method: "POST",
-              data: {
-                start_date: start_date,
-                end_date: end_date,
-                department_id: department,
-                status_lead_type_id: lead_type,
-                event: source,
-                state: state,
-                intrested_course: intrested_course,
-                lead_status_id: lead_status_id,
-                lead_sub_status_id: lead_sub_status_id,
-              },
-              success: function(data) {
-                //alert(data);
-                $("#ssBtn" + lead_sub_status_id).attr("class", "btn btn-sm btn-success");
-                showMessage(data);
-              }
-            }).fail(err => {
-              console('Failed');
-            });
-          }, 2000);
-        });
-      }
-    } else {
-      if (start_date == '') {
+  function getFormData() {
+    return {
+      start_date: $("#start_date").val(),
+      end_date: $("#end_date").val(),
+      department_id: $("#department").val(),
+      status_lead_type_id: $("#lead_type").val(),
+      event: $("#source").val(),
+      state: $("#state").val(),
+      intrested_course: $("#intrested_course").val()
+    };
+  }
+
+  function validateForm(data) {
+    let valid = true;
+
+    // Check if both start_date and end_date are not empty or any of the other fields are not empty
+    if ((data.start_date == '' || data.end_date == '') &&
+      data.intrested_course == '' &&
+      data.state == '' &&
+      data.source == '' &&
+      data.lead_type == '' &&
+      data.department == '') {
+      if (data.start_date == '') {
         $("#errsd").text('Please select start date');
+      } else {
+        $("#errsd").text('');
       }
-      if (end_date == '') {
+      if (data.end_date == '') {
         $("#erred").text('Please select end date');
+      } else {
+        $("#erred").text('');
       }
-      if (department == '') {
+      if (data.department == '') {
         $("#err_department").text('Please select Department');
+      } else {
+        $("#err_department").text('');
+      }
+      if (data.intrested_course == '') {
+        $("#err_course").text('Please select interested course');
+      } else {
+        $("#err_course").text('');
+      }
+      if (data.state == '') {
+        $("#err_state").text('Please select state');
+      } else {
+        $("#err_state").text('');
+      }
+      if (data.source == '') {
+        $("#err_source").text('Please select source');
+      } else {
+        $("#err_source").text('');
+      }
+      if (data.lead_type == '') {
+        $("#err_lead_type").text('Please select lead type');
+      } else {
+        $("#err_lead_type").text('');
+      }
+      valid = false;
+    } else {
+      $("#errsd").text('');
+      $("#erred").text('');
+      $("#err_department").text('');
+      $("#err_course").text('');
+      $("#err_state").text('');
+      $("#err_source").text('');
+      $("#err_lead_type").text('');
+    }
+
+    return valid;
+  }
+
+  function performAjaxRequest(url, data, btnId, btnClass) {
+    return new Promise(function(resolve, reject) {
+      $("#cAsignLeadCount").text('Processing...');
+      setTimeout(() => {
+        $.ajax({
+          url: url,
+          method: "POST",
+          data: data,
+          success: function(response) {
+            showMessage(response);
+            if (btnId) {
+              $(btnId).attr("class", btnClass);
+            }
+          }
+        }).fail(err => {
+          console.log('Failed');
+        });
+      }, 2000);
+    });
+  }
+
+  function handleLeadAction(action, additionalData, btnId, btnClass) {
+    let data = getFormData();
+    if (validateForm(data)) {
+      let confirmationMessage;
+      let url;
+      switch (action) {
+        case 'AsignLeads':
+          confirmationMessage = "Are you sure? All leads will be assigned.";
+          url = "<?php echo base_url('BulkLeadManagementController/AsignAllLeadByDate'); ?>";
+          break;
+        case 'UnAsignLeads':
+          confirmationMessage = "Are you sure? All leads will be un-assigned.";
+          url = "<?php echo base_url('BulkLeadManagementController/UnAsignAllLeadByDate'); ?>";
+          break;
+        case 'setStatus':
+          confirmationMessage = "Are you sure? All leads will be set as Fresh.";
+          url = "<?php echo base_url('BulkLeadManagementController/setStatusFresh'); ?>";
+          break;
+        case 'deleteLeads':
+          confirmationMessage = "Are you sure? All leads will be deleted.";
+          url = "<?php echo base_url('BulkLeadManagementController/deleteLeads'); ?>";
+          break;
+        case 'moveLeads':
+          confirmationMessage = "Are you sure? All leads will be moved.";
+          url = "<?php echo base_url('BulkLeadManagementController/moveLeads'); ?>";
+          break;
+        case 'updateStatus':
+          confirmationMessage = "Are you sure? All leads will be updated.";
+          url = "<?php echo base_url('BulkLeadManagementController/updateStatus'); ?>";
+          break;
+      }
+      if (confirm(confirmationMessage)) {
+        if (additionalData) {
+          data = {
+            ...data,
+            ...additionalData
+          };
+        }
+        return performAjaxRequest(url, data, btnId, btnClass);
       }
     }
+  }
+
+  function AsignLeads(to) {
+    return handleLeadAction('AsignLeads', {
+      to: to
+    }, "#empBtn" + to, "btn btn-sm btn-success");
+  }
+
+  function UnAsignLeads(to) {
+    return handleLeadAction('UnAsignLeads', {
+      to: to
+    }, "#empBtnT" + to, "btn btn-sm btn-success");
+  }
+
+  function setStatus() {
+    return handleLeadAction('setStatus');
+  }
+
+  function deleteLeads() {
+    return handleLeadAction('deleteLeads');
+  }
+
+  function moveLeads(m_department_id, m_status_lead_type_id) {
+    return handleLeadAction('moveLeads', {
+      m_department_id: m_department_id,
+      m_status_lead_type_id: m_status_lead_type_id
+    }, "#ltBtn" + m_status_lead_type_id, "btn btn-sm btn-success");
+  }
+
+  function updateStatus(lead_status_id, lead_sub_status_id) {
+    return handleLeadAction('updateStatus', {
+      lead_status_id: lead_status_id,
+      lead_sub_status_id: lead_sub_status_id
+    }, "#ssBtn" + lead_sub_status_id, "btn btn-sm btn-success");
   }
 </script>
