@@ -21,6 +21,7 @@ class BulkLeadManagementController extends CI_Controller
   public function index()
   {
     $data['departments'] = $this->mm->getAllDataByO('position', 'asc', 'lead_departments');
+    $data['statuses'] = $this->mm->getAllDataByO('id', 'asc', 'lead_statuses');
 
     $data['sources'] = $this->mm->getByWOG(['event !=' => ''], 'event', 'ASC', 'leads', 'event');
     $data['states'] = $this->mm->getByWOG(['state !=' => ''], 'state', 'ASC', 'leads', 'state');
@@ -314,5 +315,76 @@ class BulkLeadManagementController extends CI_Controller
     }
     $afr = $this->mm->updateLeadStatus($wd, $arr, 'leads');
     echo $msg = "$afr out of $tr leads moved.";
+  }
+  public function updateStatus()
+  {
+    $start_date = $this->input->post('start_date');
+    $end_date = $this->input->post('end_date');
+    $department_id = $this->input->post('department_id');
+    $status_lead_type_id = $this->input->post('status_lead_type_id');
+    $event = $this->input->post('event');
+    $state = $this->input->post('state');
+    $intrested_course = $this->input->post('intrested_course');
+
+    $lead_status_id = $this->input->post('lead_status_id');
+    $leadStatus = $this->mm->getDataById($lead_status_id, 'lead_statuses');
+    $lead_sub_status_id = $this->input->post('lead_sub_status_id');
+    $leadSubStatus = $this->mm->getDataById($lead_sub_status_id, 'lead_sub_statuses');
+
+    if ($department_id != null) {
+      $wd['department_id'] = $department_id;
+    }
+    if ($status_lead_type_id != null) {
+      $wd['status_lead_type_id'] = $status_lead_type_id == 'default' ? null : $status_lead_type_id;
+    }
+    if ($event != null) {
+      $wd['event'] = $event;
+    }
+    if ($state != null) {
+      $wd['state'] = $state;
+    }
+    if ($intrested_course != null) {
+      $wd['intrested_course'] = $intrested_course;
+    }
+    if ($start_date != null) {
+      $wd['created_at >='] = $start_date;
+    }
+    if ($end_date != null) {
+      $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+
+    $arr = [
+      'lead_status' => $leadStatus->title,
+      'lead_sub_status' => $leadSubStatus->sub_status,
+      'lead_status_id' => $leadStatus->id,
+      'lead_sub_status_id' => $leadSubStatus->id,
+      'department_id' => $leadSubStatus->department_id,
+      'status_lead_type_id' => $leadSubStatus->status_lead_type_id,
+    ];
+    $tr = $this->mm->getCount($wd, 'leads');
+    $leads = $this->mm->getAllData7($wd, 'leads');
+    if ($leads) {
+      $tr = 0;
+      $ir = 0;
+      foreach ($leads as $row) {
+        $tr++;
+        $wd2 = [
+          'std_id' => $row->id,
+        ];
+        $arr2 = [
+          'lead_status_id' => null,
+          'lead_sub_status_id' => null,
+          'department_id' => $leadSubStatus->department_id,
+          'status_lead_type_id' => $leadSubStatus->status_lead_type_id,
+        ];
+        $this->mm->updateLeadStatus($wd2, $arr2, 'asigned_leads');
+        $ir++;
+      }
+      $msg = "$ir out of $tr leads asigned.";
+    } else {
+      echo $msg = "Failed ! 0 lead found.";
+    }
+    $afr = $this->mm->updateLeadStatus($wd, $arr, 'leads');
+    echo $msg = "$afr out of $tr leads updated.";
   }
 }

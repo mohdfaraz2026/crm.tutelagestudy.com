@@ -82,16 +82,20 @@
                 <div class="row">
                   <div class="col-md-12">
                     <div style="float:left;" class="mb-3">
-                      <a onclick="showEmpList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" title="Asign all leads to other emp" id="AsignBtn">
+                      <a onclick="toggleList('employee')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" title="Asign all leads to other emp" id="AsignBtn">
                         Asign
                       </a>
 
-                      <a onclick="showEmpList2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning" title="un-asign all leads to other emp" id="AsignBtn">
+                      <a onclick="toggleList('employee2')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning" title="un-asign all leads to other emp" id="UnAsignBtn">
                         Un-Asign
                       </a>
 
-                      <a onclick="showDepartmentList()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" value="move" title="Move" id="AsignBtn">
+                      <a onclick="toggleList('department')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" value="move" title="Move" id="moveBtn">
                         Move
+                      </a>
+
+                      <a onclick="toggleList('status')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" title="Change Status" id="StatusBtn">
+                        Status
                       </a>
 
                       <a onclick="setStatus()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" title="Set Status Fresh" id="setStatusBtn">Set Status Fresh</a>
@@ -156,6 +160,24 @@
                         <br>
                       <?php } ?>
                     </div>
+                    <div class="hidden-btn w100 float-left sbmtBtndiv" id="statusListDiv">
+                      <hr>
+                      <h3 class="text-info">Status : Sub-Status</h3>
+                      <?php
+                      foreach ($statuses as $row) {
+                      ?>
+                        <div>
+                          <a href="javascript:void()" id="statusBtn<?php echo $row->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-info"> <?php echo ucwords($row->title); ?></a> :
+                          <?php
+                          $substatuses = $this->mm->getAllData7(['status_id' => $row->id], 'lead_sub_statuses');
+                          foreach ($substatuses as $ss) {
+                          ?>
+                            <a onclick="updateStatus('<?php echo $row->id; ?>','<?php echo $ss->id; ?>')" href="javascript:void()" id="ssBtn<?php echo $ss->id; ?>" data-toggle="tooltip" class="btn btn-sm btn-outline-umair"> <?php echo ucwords($ss->sub_status); ?></a>
+                          <?php } ?>
+                        </div>
+                        <br>
+                      <?php } ?>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -193,23 +215,28 @@
     $("#leadTypeListDiv" + id).toggle();
   }
 
-  function showDepartmentList() {
-    $("#departmentListDiv").toggle();
-    $("#allEmpList2").hide();
+  function toggleList(listType) {
+    $("#departmentListDiv").hide();
+    $("#statusListDiv").hide();
     $("#allEmpList").hide();
+    $("#allEmpList2").hide();
+
+    switch (listType) {
+      case 'department':
+        $("#departmentListDiv").toggle();
+        break;
+      case 'status':
+        $("#statusListDiv").toggle();
+        break;
+      case 'employee':
+        $("#allEmpList").toggle();
+        break;
+      case 'employee2':
+        $("#allEmpList2").toggle();
+        break;
+    }
   }
 
-  function showEmpList() {
-    $("#allEmpList").toggle();
-    $("#allEmpList2").hide();
-    $("#departmentListDiv").hide();
-  }
-
-  function showEmpList2() {
-    $("#allEmpList2").toggle();
-    $("#allEmpList").hide();
-    $("#departmentListDiv").hide();
-  }
 
   function AsignLeads(to) {
     var start_date = $("#start_date").val();
@@ -471,5 +498,57 @@
 
   function showMessage(data) {
     $("#cAsignLeadCount").html('<div class="alert alert-success alert-outline-coloured alert-dismissible" role="alert"><div class="alert-icon"><i class="far fa-fw fa-bell"></i></div><div class="alert-message"><strong>' + data + '</strong></div><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+  }
+
+  function updateStatus(lead_status_id, lead_sub_status_id) {
+    var start_date = $("#start_date").val();
+    var end_date = $("#end_date").val();
+    var department = $("#department").val();
+    var lead_type = $("#lead_type").val();
+    var source = $("#source").val();
+    var state = $("#state").val();
+    var intrested_course = $("#intrested_course").val();
+    //alert(`${start_date} ${to}`);
+    if ((start_date != '' && end_date != '') || department != '' || source != '' || state != '' || intrested_course != '') {
+      var deleteConfirm = confirm("Are you sure? All leads will be set as Fresh.");
+      if (deleteConfirm == true) {
+        return new Promise(function(resolve, reject) {
+          $("#cAsignLeadCount").text('Processing...');
+          setTimeout(() => {
+            $.ajax({
+              url: "<?php echo base_url('BulkLeadManagementController/updateStatus'); ?>",
+              method: "POST",
+              data: {
+                start_date: start_date,
+                end_date: end_date,
+                department_id: department,
+                status_lead_type_id: lead_type,
+                event: source,
+                state: state,
+                intrested_course: intrested_course,
+                lead_status_id: lead_status_id,
+                lead_sub_status_id: lead_sub_status_id,
+              },
+              success: function(data) {
+                //alert(data);
+                showMessage(data);
+              }
+            }).fail(err => {
+              console('Failed');
+            });
+          }, 2000);
+        });
+      }
+    } else {
+      if (start_date == '') {
+        $("#errsd").text('Please select start date');
+      }
+      if (end_date == '') {
+        $("#erred").text('Please select end date');
+      }
+      if (department == '') {
+        $("#err_department").text('Please select Department');
+      }
+    }
   }
 </script>
