@@ -1,3 +1,10 @@
+<style>
+  .btn.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+</style>
 <main class="content">
   <div class="container-fluid p-0">
     <div class="row">
@@ -41,7 +48,7 @@
                             <option value="">Select</option>
 
                           </select>
-                          <span id="err_lt" class="text-danger"></span>
+                          <span id="err_lead_type" class="text-danger"></span>
                         </div>
                         <div class="form-group col-md-3 col-sm-12">
                           <label class="form-label sr-onl" for="source">Source</label>
@@ -71,7 +78,7 @@
                               <option value="<?php echo $row->intrested_course; ?>"><?php echo $row->intrested_course; ?></option>
                             <?php } ?>
                           </select>
-                          <span id="err_state" class="text-danger"></span>
+                          <span id="err_course" class="text-danger"></span>
                         </div>
                       </div>
                     </form>
@@ -82,28 +89,30 @@
                 <div class="row">
                   <div class="col-md-12">
                     <div style="float:left;" class="mb-3">
-                      <a onclick="toggleList('employee')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" title="Asign all leads to other emp" id="AsignBtn">
+                      <a onclick="highlightButton(this); toggleList('employee')" href="javascript:void(0)" data-toggle="tooltip" class="btn btn-sm btn-outline-danger action-btn" title="Asign all leads to other emp" id="AsignBtn">
                         Asign
                       </a>
 
-                      <a onclick="toggleList('employee2')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-warning" title="un-asign all leads to other emp" id="UnAsignBtn">
+                      <a onclick="highlightButton(this); toggleList('employee2')" href="javascript:void(0)" data-toggle="tooltip" class="btn btn-sm btn-outline-warning action-btn" title="un-asign all leads to other emp" id="UnAsignBtn">
                         Un-Asign
                       </a>
 
-                      <a onclick="toggleList('department')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" value="move" title="Move" id="moveBtn">
+                      <a onclick="highlightButton(this); toggleList('department')" href="javascript:void(0)" data-toggle="tooltip" class="btn btn-sm btn-outline-info action-btn" value="move" title="Move" id="moveBtn">
                         Move
                       </a>
 
-                      <a onclick="toggleList('status')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" title="Change Status" id="StatusBtn">
+                      <a onclick="highlightButton(this); toggleList('status')" href="javascript:void(0)" data-toggle="tooltip" class="btn btn-sm btn-outline-info action-btn" title="Change Status" id="StatusBtn">
                         Status
                       </a>
 
-                      <a onclick="setStatus()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-info" title="Set Status Fresh" id="setStatusBtn">Set Status Fresh</a>
+                      <a onclick="highlightButton(this); setStatus()" href="javascript:void(0)" data-toggle="tooltip" class="btn btn-sm btn-outline-info action-btn" title="Set Status Fresh" id="setStatusBtn">
+                        Set Status Fresh
+                      </a>
 
-                      <a onclick="deleteLeads()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-danger" title="Delete Leads" id="deleteButton">Delete</a>
-
+                      <a onclick="highlightButton(this); deleteLeads()" href="javascript:void(0)" data-toggle="tooltip" class="btn btn-sm btn-outline-danger action-btn" title="Delete Leads" id="deleteButton">
+                        Delete
+                      </a>
                     </div>
-
                     <div class="hidden-btn w100 float-left sbmtBtndiv" id="allEmpList">
                       <hr>
                       <h3 class="text-info">Counsellor</h3>
@@ -193,6 +202,16 @@
 </main>
 
 <script>
+  function highlightButton(button) {
+    // Remove 'active' class from all buttons
+    document.querySelectorAll('.action-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    // Add 'active' class to the clicked button
+    button.classList.add('active');
+  }
+
   $(document).ready(function() {
     $('#department').change(function() {
       var department = $('#department').val();
@@ -257,9 +276,9 @@
     if ((data.start_date == '' || data.end_date == '') &&
       data.intrested_course == '' &&
       data.state == '' &&
-      data.source == '' &&
-      data.lead_type == '' &&
-      data.department == '') {
+      data.event == '' &&
+      data.status_lead_type_id == '' &&
+      data.department_id == '') {
       if (data.start_date == '') {
         $("#errsd").text('Please select start date');
       } else {
@@ -270,7 +289,7 @@
       } else {
         $("#erred").text('');
       }
-      if (data.department == '') {
+      if (data.department_id == '') {
         $("#err_department").text('Please select Department');
       } else {
         $("#err_department").text('');
@@ -285,12 +304,12 @@
       } else {
         $("#err_state").text('');
       }
-      if (data.source == '') {
+      if (data.event == '') {
         $("#err_source").text('Please select source');
       } else {
         $("#err_source").text('');
       }
-      if (data.lead_type == '') {
+      if (data.status_lead_type_id == '') {
         $("#err_lead_type").text('Please select lead type');
       } else {
         $("#err_lead_type").text('');
