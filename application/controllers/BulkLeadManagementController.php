@@ -41,6 +41,26 @@ class BulkLeadManagementController extends CI_Controller
     }
     echo $output;
   }
+  public function getLeadStatus()
+  {
+    $department_id = $this->input->post('department_id');
+    $data = $this->mm->getByWO(['department_id' => $department_id], 'priority', 'ASC', 'lead_statuses');
+    $output = '<option value="">Select</option>';
+    foreach ($data as $row) {
+      $output .= '<option value="' . $row->id . '">' . $row->title . '</option>';
+    }
+    echo $output;
+  }
+  public function getLeadSubStatus()
+  {
+    $status_id = $this->input->post('status_id');
+    $data = $this->mm->getByWO(['status_id' => $status_id], 'id', 'ASC', 'lead_sub_statuses');
+    $output = '<option value="">Select</option><option value="Null">Null</option>';
+    foreach ($data as $row) {
+      $output .= '<option value="' . $row->id . '">' . $row->sub_status . '</option>';
+    }
+    echo $output;
+  }
   public function AsignAllLeadByDate()
   {
     $start_date = $this->input->post('start_date');
@@ -51,6 +71,8 @@ class BulkLeadManagementController extends CI_Controller
     $state = $this->input->post('state');
     $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
+    $old_lead_status = $this->input->post('old_lead_status');
+    $old_lead_sub_status = $this->input->post('old_lead_sub_status');
 
     if ($department_id != null) {
       $wd['department_id'] = $department_id;
@@ -72,6 +94,12 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($end_date != null) {
       $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+    if ($old_lead_status != null) {
+      $wd['lead_status_id'] = $old_lead_status == 'Null' ? null : $old_lead_status;
+    }
+    if ($old_lead_sub_status != null) {
+      $wd['lead_sub_status_id'] = $old_lead_sub_status == 'Null' ? null : $old_lead_sub_status;
     }
 
     $leads = $this->mm->getAllData7($wd, 'leads');
@@ -107,6 +135,8 @@ class BulkLeadManagementController extends CI_Controller
     $state = $this->input->post('state');
     $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
+    $old_lead_status = $this->input->post('old_lead_status');
+    $old_lead_sub_status = $this->input->post('old_lead_sub_status');
 
     if ($department_id != null) {
       $wd['department_id'] = $department_id;
@@ -128,6 +158,12 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($end_date != null) {
       $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+    if ($old_lead_status != null) {
+      $wd['lead_status_id'] = $old_lead_status == 'Null' ? null : $old_lead_status;
+    }
+    if ($old_lead_sub_status != null) {
+      $wd['lead_sub_status_id'] = $old_lead_sub_status == 'Null' ? null : $old_lead_sub_status;
     }
 
     $leads = $this->mm->getAllData7($wd, 'leads');
@@ -161,6 +197,8 @@ class BulkLeadManagementController extends CI_Controller
     $state = $this->input->post('state');
     $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
+    $old_lead_status = $this->input->post('old_lead_status');
+    $old_lead_sub_status = $this->input->post('old_lead_sub_status');
 
     if ($department_id != null) {
       $wd['department_id'] = $department_id;
@@ -182,6 +220,12 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($end_date != null) {
       $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+    if ($old_lead_status != null) {
+      $wd['lead_status_id'] = $old_lead_status == 'Null' ? null : $old_lead_status;
+    }
+    if ($old_lead_sub_status != null) {
+      $wd['lead_sub_status_id'] = $old_lead_sub_status == 'Null' ? null : $old_lead_sub_status;
     }
 
     $arr = [
@@ -225,6 +269,8 @@ class BulkLeadManagementController extends CI_Controller
     $state = $this->input->post('state');
     $intrested_course = $this->input->post('intrested_course');
     $to = $this->input->post('to');
+    $old_lead_status = $this->input->post('old_lead_status');
+    $old_lead_sub_status = $this->input->post('old_lead_sub_status');
 
     if ($department_id != null) {
       $wd['department_id'] = $department_id;
@@ -246,6 +292,12 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($end_date != null) {
       $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+    if ($old_lead_status != null) {
+      $wd['lead_status_id'] = $old_lead_status == 'Null' ? null : $old_lead_status;
+    }
+    if ($old_lead_sub_status != null) {
+      $wd['lead_sub_status_id'] = $old_lead_sub_status == 'Null' ? null : $old_lead_sub_status;
     }
 
     $arr = [
@@ -266,6 +318,8 @@ class BulkLeadManagementController extends CI_Controller
     $intrested_course = $this->input->post('intrested_course');
     $m_department_id = $this->input->post('m_department_id');
     $m_status_lead_type_id = $this->input->post('m_status_lead_type_id');
+    $old_lead_status = $this->input->post('old_lead_status');
+    $old_lead_sub_status = $this->input->post('old_lead_sub_status');
 
     if ($department_id != null) {
       $wd['department_id'] = $department_id;
@@ -287,6 +341,12 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($end_date != null) {
       $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+    if ($old_lead_status != null) {
+      $wd['lead_status_id'] = $old_lead_status == 'Null' ? null : $old_lead_status;
+    }
+    if ($old_lead_sub_status != null) {
+      $wd['lead_sub_status_id'] = $old_lead_sub_status == 'Null' ? null : $old_lead_sub_status;
     }
 
     $arr = [
@@ -331,6 +391,9 @@ class BulkLeadManagementController extends CI_Controller
     $lead_sub_status_id = $this->input->post('lead_sub_status_id');
     $leadSubStatus = $this->mm->getDataById($lead_sub_status_id, 'lead_sub_statuses');
 
+    $old_lead_status = $this->input->post('old_lead_status');
+    $old_lead_sub_status = $this->input->post('old_lead_sub_status');
+
     if ($department_id != null) {
       $wd['department_id'] = $department_id;
     }
@@ -351,6 +414,12 @@ class BulkLeadManagementController extends CI_Controller
     }
     if ($end_date != null) {
       $wd['created_at <'] = date('Y-m-d', strtotime($end_date . '+1 day'));
+    }
+    if ($old_lead_status != null) {
+      $wd['lead_status_id'] = $old_lead_status == 'Null' ? null : $old_lead_status;
+    }
+    if ($old_lead_sub_status != null) {
+      $wd['lead_sub_status_id'] = $old_lead_sub_status == 'Null' ? null : $old_lead_sub_status;
     }
 
     $arr = [

@@ -51,6 +51,24 @@
                           <span id="err_lead_type" class="text-danger"></span>
                         </div>
                         <div class="form-group col-md-3 col-sm-12">
+                          <label class="form-label sr-onl" for="old_lead_status">Lead Status</label>
+                          <select name="old_lead_status" class="form-control select2" id="old_lead_status">
+                            <option value="">Select</option>
+                            <?php foreach ($statuses as $row) { ?>
+                              <option value="<?php echo $row->id; ?>"><?php echo $row->title; ?></option>
+                            <?php } ?>
+                          </select>
+                          <span id="err_old_lead_status" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-3 col-sm-12">
+                          <label class="form-label sr-onl" for="old_lead_sub_status">Lead Sub Status</label>
+                          <select name="old_lead_sub_status" class="form-control select2" id="old_lead_sub_status">
+                            <option value="">Select</option>
+
+                          </select>
+                          <span id="err_old_lead_sub_status" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-3 col-sm-12">
                           <label class="form-label sr-onl" for="source">Source</label>
                           <select name="source" class="form-control select2" id="source">
                             <option value="">Select</option>
@@ -226,6 +244,32 @@
             $('#lead_type').html(data);
           }
         });
+        $.ajax({
+          url: "<?php echo base_url('BulkLeadManagementController/getLeadStatus'); ?>",
+          method: "POST",
+          data: {
+            department_id: department
+          },
+          success: function(data) {
+            $('#old_lead_status').html(data);
+            $('#old_lead_sub_status').html('<option value="">Select</option>');
+          }
+        });
+      }
+    });
+    $('#old_lead_status').change(function() {
+      var old_lead_status = $('#old_lead_status').val();
+      if (old_lead_status != '') {
+        $.ajax({
+          url: "<?php echo base_url('BulkLeadManagementController/getLeadSubStatus'); ?>",
+          method: "POST",
+          data: {
+            status_id: old_lead_status
+          },
+          success: function(data) {
+            $('#old_lead_sub_status').html(data);
+          }
+        });
       }
     });
   });
@@ -265,7 +309,9 @@
       status_lead_type_id: $("#lead_type").val(),
       event: $("#source").val(),
       state: $("#state").val(),
-      intrested_course: $("#intrested_course").val()
+      intrested_course: $("#intrested_course").val(),
+      old_lead_status: $("#old_lead_status").val(),
+      old_lead_sub_status: $("#old_lead_sub_status").val(),
     };
   }
 
@@ -278,7 +324,9 @@
       data.state == '' &&
       data.event == '' &&
       data.status_lead_type_id == '' &&
-      data.department_id == '') {
+      data.department_id == '' &&
+      data.old_lead_status == '' &&
+      data.old_lead_sub_status == '') {
       if (data.start_date == '') {
         $("#errsd").text('Please select start date');
       } else {
@@ -314,6 +362,16 @@
       } else {
         $("#err_lead_type").text('');
       }
+      if (data.old_lead_status == '') {
+        $("#err_old_lead_status").text('Please select this field');
+      } else {
+        $("#err_old_lead_status").text('');
+      }
+      if (data.old_lead_sub_status == '') {
+        $("#err_old_lead_sub_status").text('Please select this field');
+      } else {
+        $("#err_old_lead_sub_status").text('');
+      }
       valid = false;
     } else {
       $("#errsd").text('');
@@ -323,6 +381,8 @@
       $("#err_state").text('');
       $("#err_source").text('');
       $("#err_lead_type").text('');
+      $("#err_old_lead_status").text('');
+      $("#err_old_lead_sub_status").text('');
     }
 
     return valid;

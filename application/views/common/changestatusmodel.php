@@ -24,8 +24,8 @@
                       </select>
                     </div>
                     <div class=" form-group col-md-6">
-                      <label class="form-label sr-onl" for="lead_sub_status">Lead Sub Status</label>
-                      <select name="lead_sub_status" id="lead_sub_status" class="form-control select2">
+                      <label class="form-label sr-onl" for="lead_sub_status">Lead Sub Status <span class="text-danger">*</span></label>
+                      <select name="lead_sub_status" id="lead_sub_status" class="form-control select2" required>
                         <option value="">Select...</option>
                       </select>
                     </div>
