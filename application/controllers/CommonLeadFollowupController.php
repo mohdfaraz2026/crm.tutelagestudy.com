@@ -99,7 +99,6 @@ class CommonLeadFollowupController extends CI_Controller
         $arrr['comment_date'] = date('Y-m-d');
       }
 
-
       unset($arrr['lead_follow_up_status_id']);
       $this->mm->updateDataWhere(['id' => $this->input->post('id')], $arrr, 'leads');
 
