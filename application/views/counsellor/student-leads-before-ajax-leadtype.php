@@ -238,7 +238,7 @@ $baccess = $this->mm->getAsignBranchesByUser($this->session->userdata('userid'))
                             </div>
                           </div>
                           &nbsp;
-                          <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status == 1 ? '' : 'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
+                          <span id="cas<?php echo $row->id; ?>" class="btn btn-outline-danger btn-sm <?php echo $row->call_answered_status == 0 ? '' : 'hide-this'; ?>" title="Call Not Answered" data-toggle="tooltip">
                             <i class="align-middle" data-feather="phone-missed"></i>
                           </span>
                           &nbsp;
