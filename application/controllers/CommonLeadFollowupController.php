@@ -27,10 +27,16 @@ class CommonLeadFollowupController extends CI_Controller
     } else {
       $lastFollowup = $this->mm->get_student_last_followup($id);
     }
-    $leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['id !=' => 0], 'lead_statuses');
-    //$leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $_REQUEST['department_id']], 'lead_statuses');
+    $lastStatus = $this->mm->getDataById($lastFollowup->lead_status_id, 'lead_statuses');
+    if ($lastStatus->department_id != $_REQUEST['department_id']) {
+      $output = '<option value="">Select</option><option value="' . $lastStatus->id . '" selected>' . $lastStatus->title . '</option>';
+    } else {
+      $output = '<option value="">Select</option>';
+    }
+    //$leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['id !=' => 0], 'lead_statuses');
+    $leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $_REQUEST['department_id']], 'lead_statuses');
     //echo json_encode($leadStatuses);
-    $output = '<option value="">Select</option>';
+    //$output = '<option value="">Select</option>';
     foreach ($leadStatuses as $row) {
       $sel = $lastFollowup->lead_status_id == $row->id ? 'Selected' : '';
       $output .= '<option value="' . $row->id . '"' . $sel . '>' . $row->title . '</option>';
