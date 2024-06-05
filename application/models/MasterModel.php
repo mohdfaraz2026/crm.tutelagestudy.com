@@ -2036,6 +2036,8 @@ class MasterModel extends CI_Model
     $this->db->join('lead_sub_statuses lss', 'lss.id = lead_followups.lead_sub_status_id', 'left');
     $this->db->group_start();
     $this->db->where('users.branch_id', $branch_id);
+    $this->db->or_where('users.role', 'admin');
+    $this->db->or_where('users.role', 'sub-admin');
     $this->db->group_end();
     $this->db->group_start();
     $this->db->where('lead_followups.std_id', $id);
