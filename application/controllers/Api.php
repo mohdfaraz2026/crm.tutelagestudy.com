@@ -151,8 +151,8 @@ class Api extends CI_Controller
       'neet_qualified' => $_POST['neet_qualified'],
       'intrested_course' => $_POST['question'],
       'question' => $_POST['question'],
-      'source_url' => $_POST['page_url'],
-      'event' => 'Tutelage Study',
+      'source_url' => $_POST['source_path'],
+      'event' => $_POST['source'] . ' - Tutelage Study',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -184,8 +184,8 @@ class Api extends CI_Controller
       'nationality' => $_POST['nationality'],
       'intrested_course' => $_POST['destination'],
       'preferred_destination' => $_POST['destination'],
-      'source_url' => $_POST['page_url'],
-      'event' => 'Tutelage Study',
+      'source_url' => $_POST['source_path'],
+      'event' => $_POST['source'] . ' - Tutelage Study',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
