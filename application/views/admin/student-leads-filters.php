@@ -174,10 +174,7 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="comment_date">Comment</label>
           <input type="date" name="comment_date" id="comment_date" class="form-control" max="<?php echo date("Y-m-d"); ?>">
         </div>
-        <div class="form-group col-md-2 col-sm-12">
-          <label class="form-label" for="reminder_date">Reminder</label>
-          <input type="date" name="reminder_date" id="reminder_date" class="form-control">
-        </div>
+
 
         <div class="form-group col-md-3 col-sm-12 ">
           <label class="form-label" for="asigned">Asigned</label>
@@ -223,6 +220,13 @@ if (isset($_SESSION['af'])) {
           <label class="form-label sr-onl" for="lead_sub_status">Lead Sub Status</label>
           <select name="lead_sub_status" id="f_lead_sub_status" class="form-control select2">
             <option value="">Select...</option>
+          </select>
+        </div>
+        <div class=" form-group col-md-3">
+          <label class="form-label sr-onl" for="mode">Select Mode</label>
+          <select name="mode" id="mode" class="form-control select2">
+            <option value="Include" select>Include</option>
+            <option value="Exclude">Exclude</option>
           </select>
         </div>
       </div>

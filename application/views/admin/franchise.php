@@ -341,4 +341,62 @@ if ($this->uri->segment(3) == 'update') {
       });
     }
   }
+
+  function onOffAjax(id, val) {
+    //alert(id+' , '+val);
+    var tbl = 'users';
+    var col = 'ub';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          if (val == 0) {
+            $('#bpon' + id).hide();
+            $('#bpoff' + id).show();
+          }
+          if (val == 1) {
+            $('#bpon' + id).show();
+            $('#bpoff' + id).hide();
+          }
+        }
+      });
+    }
+  }
+
+  function onOffAjax3(id, val) {
+    //alert(id+' , '+val);
+    var tbl = 'users';
+    var col = 'automatic_asign_lead';
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/onOffAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl,
+          col: col,
+          val: val
+        },
+        success: function(data) {
+          //location.reload(true);
+          if (val == 0) {
+            $('#aalpon' + id).hide();
+            $('#aalpoff' + id).show();
+          }
+          if (val == 1) {
+            $('#aalpon' + id).show();
+            $('#aalpoff' + id).hide();
+          }
+        }
+      });
+    }
+  }
 </script>

@@ -7,6 +7,7 @@ class AdminLeads extends CI_Controller
   {
     parent::__construct();
     $this->load->model('MasterModel', 'mm');
+    $this->load->model('AdminLeadModel', 'alm');
     $this->load->helper('text');
     $this->load->helper('url');
     $this->load->library('session');
@@ -49,29 +50,34 @@ class AdminLeads extends CI_Controller
     $data['clt'] = $clt;
     //die;
     $clr_id = null;
+    $mode = 'Include';
     $oc = $data['lead_oc'];
     $ov = $data['lead_ov'];
     $page = is_numeric($data['page_number']) ? ($data['page_number'] - 1) : 0;
     $start_from = $page * $data['limit_per_page'];
+    $wd = null;
     if (isset($_GET['search'])) {
       $key = $_GET['search'];
       //$wd = '((name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%") and lead_type != "trash")';
-      $data['rows'] = $this->mm->getLeadsBySearch($oc, $ov, $data['limit_per_page'], $start_from, $data['c_department_id'], $key);
-      $data['count'] = $this->mm->CountLeadsBySearch($data['c_department_id'], $key);
+      $data['rows'] = $this->alm->getLeadsBySearch($oc, $ov, $data['limit_per_page'], $start_from, $data['c_department_id'], $key);
+      $data['count'] = $this->alm->CountLeadsBySearch($data['c_department_id'], $key);
     } else {
       if (isset($_SESSION['ls'])) {
         if (isset($_SESSION['ls']['start_date'])) {
-          $wd['created_at >='] = $_SESSION['ls']['start_date'];
+          $wd2['created_at >='] = $_SESSION['ls']['start_date'];
         }
         if (isset($_SESSION['ls']['end_date'])) {
-          $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+          $wd2['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
         }
         if (isset($_SESSION['ls']['intr_result'])) {
-          $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+          $wd2['intr_result >='] = $_SESSION['ls']['intr_result'];
         }
 
         if (isset($_SESSION['ls']['asigned'])) {
           $clr_id = $_SESSION['ls']['asigned'];
+        }
+        if (isset($_SESSION['ls']['mode'])) {
+          $mode = $_SESSION['ls']['mode'];
         }
 
         $sarr4 = $_SESSION['ls'];
@@ -79,16 +85,17 @@ class AdminLeads extends CI_Controller
         unset($sarr4['end_date']);
         unset($sarr4['asigned']);
         unset($sarr4['intr_result']);
+        unset($sarr4['mode']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;
           }
         }
       }
-      $wd['department_id'] = $data['c_department_id'];
-      $wd['status_lead_type_id'] = $data['c_status_lead_type_id'];
-      $data['rows'] = $this->mm->getLeadsByCondition($oc, $ov, $data['limit_per_page'], $start_from, $wd, $clr_id);
-      $data['count'] = $this->mm->CountLeadsByCondition($wd, $clr_id);
+      $wd2['department_id'] = $data['c_department_id'];
+      $wd2['status_lead_type_id'] = $data['c_status_lead_type_id'];
+      $data['rows'] = $this->alm->getLeadsByCondition($oc, $ov, $data['limit_per_page'], $start_from, $wd2, $mode, $clr_id, $wd);
+      $data['count'] = $this->alm->CountLeadsByCondition($wd2, $mode, $clr_id, $wd);
     }
 
     $pn = $data['page_number'];
@@ -118,6 +125,7 @@ class AdminLeads extends CI_Controller
     $c_department_id = $_POST['c_department_id'];
     $clt = $_POST['clt'];
     $clr_id = null;
+    $mode = 'Include';
     $whrlt = ['department_id' => $c_department_id];
     $leadtype = $this->mm->getDataByOW('position', 'ASC', $whrlt, 'lead_department_leadtypes');
 
@@ -126,23 +134,26 @@ class AdminLeads extends CI_Controller
     } else {
       $clsd = 'btn-outline-warning';
     }
-
+    $wd = null;
     $output = '<a href="' . base_url('ad/leads/' . $c_department_id) . '" data-toggle="tooltip" class="btn btn-sm ' . $clsd . ' "> Default </a>';
     if ($leadtype != false) {
       foreach ($leadtype as $row) {
         if (isset($_SESSION['ls'])) {
           if (isset($_SESSION['ls']['start_date'])) {
-            $wd['created_at >='] = $_SESSION['ls']['start_date'];
+            $wd2['created_at >='] = $_SESSION['ls']['start_date'];
           }
           if (isset($_SESSION['ls']['end_date'])) {
-            $wd['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
+            $wd2['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
           }
           if (isset($_SESSION['ls']['intr_result'])) {
-            $wd['intr_result >='] = $_SESSION['ls']['intr_result'];
+            $wd2['intr_result >='] = $_SESSION['ls']['intr_result'];
           }
 
           if (isset($_SESSION['ls']['asigned'])) {
             $clr_id = $_SESSION['ls']['asigned'];
+          }
+          if (isset($_SESSION['ls']['mode'])) {
+            $mode = $_SESSION['ls']['mode'];
           }
 
           $sarr4 = $_SESSION['ls'];
@@ -150,15 +161,16 @@ class AdminLeads extends CI_Controller
           unset($sarr4['end_date']);
           unset($sarr4['asigned']);
           unset($sarr4['intr_result']);
+          unset($sarr4['mode']);
           if (!empty($sarr4)) {
             foreach ($sarr4 as $key => $value) {
               $wd[$key] = $value;
             }
           }
         }
-        $wd['department_id'] = $c_department_id;
-        $wd['status_lead_type_id'] = $row->id;
-        $numoflead = $this->mm->CountLeadsByCondition($wd, $clr_id);
+        $wd2['department_id'] = $c_department_id;
+        $wd2['status_lead_type_id'] = $row->id;
+        $numoflead = $this->alm->CountLeadsByCondition($wd2, $mode, $clr_id, $wd);
         if ($clt == $row->id) {
           $cls = 'btn-success';
         } else if ($numoflead == 0) {
