@@ -1685,8 +1685,13 @@ class MasterModel extends CI_Model
     //$this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->join('lead_statuses', 'lead_statuses.id = asigned_leads.lead_status_id', 'left');
     $this->db->join('lead_sub_statuses', 'lead_sub_statuses.id = asigned_leads.lead_sub_status_id', 'left');
+    $this->db->group_start();
     $this->db->where('leads.department_id', $department_id);
-    $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
+    $this->db->like('leads.name', $key);
+    $this->db->or_like('leads.email', $key);
+    $this->db->or_like('leads.mobile', $key);
+    $this->db->or_like('leads.id', $key);
+    $this->db->group_end();
     $this->db->order_by('leads.' . $oc, $ov);
 
     $this->db->limit($limit, $start);
@@ -1706,7 +1711,12 @@ class MasterModel extends CI_Model
     //$this->db->join('lead_types', 'lead_types.slug = leads.lead_type');
     $this->db->where('asigned_leads.clr_id', $staff_id);
     //$this->db->where('lead_types.department_id', $department_id);
-    $this->db->where('name like "%' . $key . '%" or email like "%' . $key . '%" or mobile like "%' . $key . '%"');
+    $this->db->group_start();
+    $this->db->like('leads.name', $key);
+    $this->db->or_like('leads.email', $key);
+    $this->db->or_like('leads.mobile', $key);
+    $this->db->or_like('leads.id', $key);
+    $this->db->group_end();
     $this->db->group_by('asigned_leads.std_id');
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
