@@ -1,3 +1,6 @@
+<?php
+$logingUser = $this->mm->getDataById($this->session->userdata('userid'), 'users');
+?>
 <div class="row">
   <div class="col-lg-8 col-xl-8 col-sm-8">
     <div class="card">
@@ -891,44 +894,37 @@
     </div>
   </div>
   <div class="col-md-4">
-    <div class="card">
-      <?php
-      $wcmnt = array('std_id' => $this->uri->segment(3));
-      $oc = 'userid';
-      $ov = 'ASC';
-      $gbycmnt = 'userid';
-      $allCommenor = $this->mm->getDataByGroupOrder($wcmnt, $oc, $ov, 'lead_followups', $gbycmnt);
-      foreach ($allCommenor as $allCommenor) {
-        $usrid = $allCommenor->userid;
-        $cnsl = $this->mm->getDataById($usrid, 'users');
-      ?>
-        <div class="card-header">
-          <h5 class="card-title mb-0">Comments by <?php echo $cnsl->name; ?></h5>
-        </div>
-        <div class="card-body">
-          <ul class="timeline">
-            <?php
-            $wl = ['std_id' => $this->uri->segment(3), 'userid' => $allCommenor->userid];
-            $tbl = 'lead_followups';
-            $sl = $this->mm->getAllData7($wl, $tbl);
-            foreach ($sl as $row) {
-            ?>
-              <li class="timeline-item">
-                <strong><?php echo date('d M , Y', strtotime($row->created_at)); ?></strong>
-                <p><?php echo $row->comment; ?></p>
-              </li>
-            <?php } ?>
-          </ul>
-        </div>
-      <?php } ?>
+    <div id="allcommentsmodelid">
+
     </div>
   </div>
 </div>
 <script>
-  // function editEdD() {
-  //   $('.std-ed-info').attr('readonly', false);
-  //   $('#sbmtBtntr2').show();
-  // }
+  viewAllCommentsList();
+
+  function viewAllCommentsList() {
+    var id = "<?php echo $student->id; ?>";
+    var role = "<?php echo $logingUser->role; ?>";
+    if (role == 'counsellor') {
+      var cfun = 'viewAllCommentsListCounsellor';
+    } else {
+      var cfun = 'viewAllCommentsListAdmin';
+    }
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Common/" + cfun,
+        method: "POST",
+        data: {
+          std_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#allcommentsmodelid').html(data);
+        }
+      });
+    }
+  }
+
   function toggleFormEDUQUL(val) {
     //alert(val);
     if (val == 'add') {

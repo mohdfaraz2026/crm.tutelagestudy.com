@@ -25,7 +25,7 @@ if ($this->uri->segment(4)) {
               <span style="color:#000;font-weight:bold"><?php echo $student->name; ?></span> | <?php echo $student->email; ?> | <?php echo $student->id; ?>
             </div>
             <div style="float:right">
-              <a href="<?php echo base_url($this->uri->segment(1)); ?>">Dashboard</a> / <a href="<?php echo base_url($this->uri->segment(1) . '/StudentLeads/new'); ?>">Students</a> / <?php echo ucwords(str_replace('-', ' ', $emp_page_tab)); ?>
+              <a href="<?php echo base_url($this->uri->segment(1)); ?>">Dashboard</a> / Student / <?php echo ucwords(str_replace('-', ' ', $emp_page_tab)); ?>
             </div>
           </div>
         </div>
@@ -71,11 +71,10 @@ if ($this->uri->segment(4)) {
                   data-toggle="modal" data-target="#commentModel" class="dropdown-ite btn btn-sm btn-outline-nazia"
                   title="Add Comment"><i class="align-middle" data-feather="message-circle"></i></a>
               </span>
-              <span data-toggle="tooltip" title="Add Follow-up">
-                <a onclick="followupModelFunc('<?php echo $this->uri->segment(3); ?>')" href="javascript:void()"
-                  data-toggle="modal" data-target="#followUpModel" class="dropdown-ite btn btn-sm btn-outline-nazia"
-                  title="Add Folow-up"><i class="align-middle" data-feather="trending-up"></i></a>
-              </span> -->
+               -->
+              <a href="javascript:void()" onclick="changeStatusModelFunc('<?php echo $student->id; ?>')" data-toggle="modal" data-target="#studentFollowup" class="btn btn-sm btn-outline-info">
+                Followup
+              </a>
             </div>
           </div>
         </div>
@@ -87,9 +86,7 @@ if ($this->uri->segment(4)) {
 </main>
 
 <?php
-$this->load->view('common/addcommentmodel');
-$this->load->view('common/addremindermodel');
-$this->load->view('common/addfollowupmodel');
+$this->load->view('common/student-follow-up');
 $this->load->view('common/enrollstudent');
 ?>
 <script>

@@ -245,17 +245,6 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
         <div class="navbar-collapse collapse">
           <ul class="navbar-nav ml-auto">
             <?php
-            $flagCount = $this->mm->getCount(array('flag_send' => 1), 'leads');
-            ?>
-            <li class="nav-item dropdown">
-              <a class="nav-icon dropdown-toggle ml-2" href="javascript:void()" onclick="viewFlag()">
-                <div class="position-relative" data-toggle="tooltip" title="Flags">
-                  <i style="color:orange" class="align-middle" data-feather="flag"></i>
-                  <span class="indicator" style="background-color:green"><?php echo $flagCount; ?></span>
-                </div>
-              </a>
-            </li>
-            <?php
             $today = date("Y-m-d");
             $al = $this->mm->getCountWithJoin($this->session->userdata('userid'), $today);
             ?>
@@ -314,7 +303,7 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
               crl: crl
             },
             success: function(data) {
-              window.open('<?php echo base_url(); ?>' + crl + '/StudentLeads/new', '_SELF');
+              window.open('<?php echo base_url(); ?>' + 'franchisee/leads/2', '_SELF');
             }
           });
         }
