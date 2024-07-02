@@ -39,6 +39,8 @@ class LoginModel extends CI_Model
     $res = $this->db->get();
     if ($res->num_rows() > 0) {
       return $res->row();
+    } else {
+      return false;
     }
   }
   public function ccount($username, $password)

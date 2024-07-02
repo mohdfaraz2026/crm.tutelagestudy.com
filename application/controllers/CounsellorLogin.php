@@ -32,13 +32,12 @@ class CounsellorLogin extends CI_Controller
     $username = $this->input->post('username');
     $password = $this->input->post('password');
     $res = $this->LoginModel->validateLogin2($username, $password);
-    $count = $this->LoginModel->ccount($username, $password);
-    if ($count > 0) {
-      $newdata = array(
+    if ($res != false) {
+      $newdata = [
         'loginid'  => $res->loginid,
         'userid'  => $res->id,
         'counsellorLoggedIn' => TRUE
-      );
+      ];
       $this->session->set_userdata($newdata);
       $this->load->library('user_agent');
       $data['browser'] = $this->agent->browser();
