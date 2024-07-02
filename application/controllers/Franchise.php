@@ -1399,7 +1399,7 @@ class Franchise extends CI_Controller
   public function EmailTemplate2()
   {
     $tbl = 'mail_templates';
-    $data['template'] = $this->mm->getAllData7(array('type' => 'type2', 'userid' => $this->session->userdata('userid')), $tbl);
+    $data['template'] = $this->mm->getAllData($tbl);
     if ($this->uri->segment(3) == 'update') {
       $data['rec'] = $this->mm->getDataById($this->uri->segment(4), $tbl);
     }

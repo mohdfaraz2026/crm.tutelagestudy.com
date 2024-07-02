@@ -138,8 +138,6 @@
                 <div class="form-group col-md-6 col-sm-12">
                   <a href="javascript:void()" data-toggle="modal" data-target="#tblModel" class="btn btn-outline-faraz">Attach Brochure
                   </a>
-                  <a href="javascript:void()" data-toggle="modal" data-target="#tblModel2" class="btn btn-outline-faraz">Attach Other File
-                  </a>
                 </div>
                 <div class="form-group col-md-6 col-sm-12">
                   <input type="file" name="upload_Files[]" class="form-control" multiple>
@@ -221,55 +219,6 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-faraz" data-dismiss="modal" aria-label="Close" id="btn_delete1" value="delete" title="Click to delete"><i class="align-middle" data-feather="check"></i> Confirm</button>
-      </div>
-      <!-- </form> -->
-    </div>
-  </div>
-</div>
-<div class="modal fade" id="tblModel2" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Uploaded File</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <!-- <form name="actionForm" action="#" method="post" enctype="multipart/form-data" id="bigForm"/> -->
-      <div class="modal-body m-3">
-        <table id="datatables-basic" class="table table-striped" style="width:100%">
-          <thead>
-            <tr>
-              <th><input type="checkbox" name="check_all" id="check_all" value="" /></th>
-              <th>S.No.</th>
-              <th>Title</th>
-              <th>File type</th>
-              <th>File</th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php
-            $i = 1;
-            $tbl = 'tbl_attachfile';
-            $atf = $this->mm->getAllData($tbl);
-            foreach ($atf as $row) {
-            ?>
-              <tr>
-                <td><input type="checkbox" name="selected_id[]" id="selected_id" class="checkbox" value="<?php echo $row->imgpath; ?>" /></td>
-                <td><?php echo $i;
-                    $i++; ?></td>
-                <td><?php echo $row->title; ?></td>
-                <td><?php echo $row->file_type; ?></td>
-                <td>
-                  <a href="<?php echo $row->imgpath; ?>" target="_blank">view</a> | <a href="<?php echo $row->imgpath; ?>" download>download</a>
-                </td>
-              </tr>
-            <?php } ?>
-          </tbody>
-        </table>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-faraz" data-dismiss="modal" aria-label="Close" id="confirmBtnTwo" value="delete" title="Click to delete"><i class="align-middle" data-feather="check"></i> Confirm</button>
       </div>
       <!-- </form> -->
     </div>

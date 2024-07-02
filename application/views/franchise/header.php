@@ -160,8 +160,6 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
             </a>
             <ul id="Emailtemplate" class="sidebar-dropdown list-unstyled collapse ">
 
-              <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailTemplate2' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Franchise/EmailTemplate2/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailTemplate2' ? '#e62e00' : ''; ?>">Templates</a>
-              </li>
               <li class="sidebar-item <?php echo $this->uri->segment(2) == 'EmailSignature' ? 'active' : ''; ?>"><a class="sidebar-link" href="<?php echo base_url('Franchise/EmailSignature/'); ?>" style="color:<?php echo $this->uri->segment(2) == 'EmailSignature' ? '#e62e00' : ''; ?>">Signature</a>
               </li>
               <li class="sidebar-item <?php echo $this->uri->segment(2) == 'SenderEmail' ? 'active' : ''; ?>">
