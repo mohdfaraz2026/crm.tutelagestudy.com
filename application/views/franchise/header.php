@@ -99,6 +99,18 @@ $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'use
       vertical-align: middle;
     }
   </style>
+  <style>
+    /* Disable text selection */
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+      /* For Safari */
+      -moz-user-select: none;
+      /* For Firefox */
+      -ms-user-select: none;
+      /* For IE/Edge */
+    }
+  </style>
 </head>
 
 <body onload="showButton()">

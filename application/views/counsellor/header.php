@@ -98,6 +98,18 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
       vertical-align: middle;
     }
   </style>
+  <style>
+    /* Disable text selection */
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+      /* For Safari */
+      -moz-user-select: none;
+      /* For Firefox */
+      -ms-user-select: none;
+      /* For IE/Edge */
+    }
+  </style>
 </head>
 
 <body onload="showButton()">
