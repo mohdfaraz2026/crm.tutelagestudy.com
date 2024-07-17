@@ -39,7 +39,7 @@ class CommonLeadFollowupController extends CI_Controller
     //$output = '<option value="">Select</option>';
     foreach ($leadStatuses as $row) {
       $sel = $lastFollowup->lead_status_id == $row->id ? 'Selected' : '';
-      $output .= '<option value="' . $row->id . '"' . $sel . '>' . $row->title . ' (' . $row->id . ')</option>';
+      $output .= '<option value="' . $row->id . '"' . $sel . '>' . $row->title . '</option>';
     }
 
     echo $output;
