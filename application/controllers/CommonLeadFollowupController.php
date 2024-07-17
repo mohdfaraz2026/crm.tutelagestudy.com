@@ -39,7 +39,7 @@ class CommonLeadFollowupController extends CI_Controller
     //$output = '<option value="">Select</option>';
     foreach ($leadStatuses as $row) {
       $sel = $lastFollowup->lead_status_id == $row->id ? 'Selected' : '';
-      $output .= '<option value="' . $row->id . '"' . $sel . '>' . $row->title . '</option>';
+      $output .= '<option value="' . $row->id . '"' . $sel . '>' . $row->title . ' (' . $row->id . ')</option>';
     }
 
     echo $output;
@@ -231,5 +231,18 @@ class CommonLeadFollowupController extends CI_Controller
       $lastFollowup = $this->mm->get_student_last_followup($std_id);
     }
     echo $lastFollowup->comment;
+  }
+
+  public function getLeadSubStatusByStatusForFilter()
+  {
+    if ($this->input->post('lead_status')) {
+      $status_id = $this->input->post('lead_status');
+      $leadss = $this->mm->getAllData7(['status_id' => $status_id], 'lead_sub_statuses');
+      $output = '<option value="">Select</option>';
+      foreach ($leadss as $row) {
+        $output .= '<option value="' . $row->id . '">' . $row->sub_status . '</option>';
+      }
+      echo $output;
+    }
   }
 }

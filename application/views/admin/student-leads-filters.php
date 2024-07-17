@@ -204,21 +204,22 @@ if (isset($_SESSION['af'])) {
         </div>
 
         <div class="form-group col-md-3 col-sm-12">
-          <label class="form-label" for="lead_status">Lead Status</label>
-          <select name="lead_status" class="form-control mb-2 mr-sm-2 select2" id="f_lead_status">
+          <label class="form-label" for="lead_status_id">Lead Status</label>
+          <select name="lead_status_id" class="form-control mb-2 mr-sm-2 select2" id="f_lead_status">
             <option value="">Select</option>
             <option value="Fresh">Fresh</option>
             <?php
-            $ldsts = $this->mm->getAllData7(['department_id' => $c_department_id], 'lead_statuses');
+            //$ldsts = $this->mm->getAllData7(['department_id' => $c_department_id], 'lead_statuses');
+            $ldsts = $this->mm->getAllData('lead_statuses');
             foreach ($ldsts as $row) {
             ?>
-              <option value="<?php echo $row->title; ?>"><?php echo ucwords($row->title); ?></option>
+              <option value="<?php echo $row->id; ?>"><?php echo ucwords($row->title); ?></option>
             <?php } ?>
           </select>
         </div>
         <div class=" form-group col-md-3">
-          <label class="form-label sr-onl" for="lead_sub_status">Lead Sub Status</label>
-          <select name="lead_sub_status" id="f_lead_sub_status" class="form-control select2">
+          <label class="form-label sr-onl" for="lead_sub_status_id">Lead Sub Status</label>
+          <select name="lead_sub_status_id" id="f_lead_sub_status" class="form-control select2">
             <option value="">Select...</option>
           </select>
         </div>
@@ -295,7 +296,7 @@ if (isset($_SESSION['af'])) {
       var lead_status = $('#f_lead_status').val();
       //alert(lead_status);
       $.ajax({
-        url: "<?php echo base_url(); ?>Common/getLeadSubStatus2",
+        url: "<?php echo base_url(); ?>CommonLeadFollowupController/getLeadSubStatusByStatusForFilter",
         method: "POST",
         data: {
           lead_status: lead_status
