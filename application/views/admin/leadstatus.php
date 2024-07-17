@@ -94,7 +94,6 @@
                   <th>S.No.</th>
                   <th>Position</th>
                   <th>Title</th>
-                  <th>Move To</th>
                   <th>Department</th>
                   <th>Action</th>
                 </tr>
@@ -112,7 +111,6 @@
                       <input onchange="updatePriority('<?php echo $row->id; ?>',this.value)" style="width:60px!important;" type="number" value="<?php echo $row->priority; ?>" min="0">
                     </td>
                     <td><?php echo $row->title; ?></td>
-                    <td><?php echo $row->move_to; ?></td>
                     <td>
                       <?php echo $department->name; ?>
                     </td>

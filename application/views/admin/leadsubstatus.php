@@ -93,7 +93,6 @@
               <thead>
                 <tr>
                   <th>S.No.</th>
-                  <th>Status</th>
                   <th>Sub Status</th>
                   <th>Move To (Department)</th>
                   <th>Move To (Lead Type)</th>
@@ -104,12 +103,16 @@
                 <?php
                 $i = 1;
                 foreach ($leadsubstatus as $row) {
+                  $department = $this->mm->getDataById($row->status_department_id, 'lead_departments');
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;
                         $i++; ?></td>
-                    <td><?php echo $row->title; ?></td>
-                    <td><?php echo $row->sub_status; ?></td>
+                    <td>
+                      <?php echo $row->sub_status; ?> <br>
+                      Status : <b><?php echo $row->title; ?></b> <br>
+                      Department : <b><?php echo $department->name; ?></b>
+                    </td>
                     <td><?php echo $row->department_name; ?></td>
                     <td><?php echo $row->lead_type_name; ?></td>
                     <td>
