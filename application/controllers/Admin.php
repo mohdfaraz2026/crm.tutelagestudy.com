@@ -3515,7 +3515,8 @@ class Admin extends CI_Controller
   {
     $data['ud'] = $this->mm->getDataById($this->session->userdata('userid'), 'users');
     $this->load->view('admin/header', $data);
-    $this->load->view('track/comment');
+    $this->load->view('track/admin-track-followup');
+    //$this->load->view('track/comment');
     $this->load->view('admin/footer');
   }
 
