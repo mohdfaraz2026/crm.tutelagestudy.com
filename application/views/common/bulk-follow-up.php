@@ -133,7 +133,8 @@
         cache: false,
         processData: false,
         success: function(result) {
-          //alert(result);
+          $('#bulkFollowUpForm')[0].reset();
+          $("#bulkFollowUp").modal('hide');
           location.reload(true);
         }
       })

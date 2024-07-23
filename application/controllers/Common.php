@@ -1593,14 +1593,15 @@ class Common extends CI_Controller
     unset($_SESSION['ls']);
   }
 
-  public function bulkFollowUp()
+  public function bulkFollowUp__XXX()
   {
     $user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
 
     $ids = $this->input->post('ids');
     $student = explode(',', $ids);
 
-    for ($id = 0; $id < count($student); $id++) {
+    $arrr = [];
+    for ($i = 0; $i < count($student); $i++) {
       // print_r($_POST);die();
       /** UPDATE LEAD STATUS **/
       $sc = 0;
@@ -1622,8 +1623,8 @@ class Common extends CI_Controller
         if ($leadsubsts->department_id != null) {
           $arrr['department_id'] = $leadsubsts->department_id;
         }
-        if ($user->role != 'admin') {
-          $this->mm->updateDataWhere(['std_id' => $student[$id], 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
+        if ($user->role != 'admin' || $user->role != 'sub-admin') {
+          $this->mm->updateDataWhere(['std_id' => $student[$i], 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
         }
 
         $arrr['lead_status'] = $lead_status;
@@ -1640,7 +1641,7 @@ class Common extends CI_Controller
           $arrr['status_lead_type_id'] = $leadsubsts->status_lead_type_id;
         }
         unset($arrr['lead_follow_up_status_id']);
-        $this->mm->updateDataWhere(['id' => $student[$id]], $arrr, 'leads');
+        $this->mm->updateDataWhere(['id' => $student[$i]], $arrr, 'leads');
 
         //$msg = 'success';
         $sc = 1;
@@ -1651,7 +1652,7 @@ class Common extends CI_Controller
           'lead_status_id' => $ls,
           'lead_sub_status_id' => $leadsubsts->id,
           'userid' => $this->session->userdata('userid'),
-          'std_id' => $student[$id],
+          'std_id' => $student[$i],
           'comment' => $this->input->post('comment'),
           'type' => $this->input->post('type'),
           'f_status' => $this->input->post('status'),
@@ -1670,6 +1671,83 @@ class Common extends CI_Controller
     $this->session->set_flashdata('smsg', 'Record Updated.');
     echo $sc > 0 ? 'success' : 'failed';
   }
+  public function bulkFollowUp()
+  {
+    $user = $this->mm->getDataById($this->session->userdata('userid'), 'users');
+
+    $ids = $this->input->post('ids');
+    $student = explode(',', $ids);
+
+    $arrr = [];
+    for ($i = 0; $i < count($student); $i++) {
+      // print_r($_POST);die();
+      /** UPDATE LEAD STATUS **/
+      $sc = 0;
+      if ($this->input->post('lead_status') != '') {
+        $ls = $this->input->post('lead_status');
+        $ldss = $this->mm->getDataById($ls, 'lead_statuses');
+        $lead_status = $ldss->title;
+        $lead_sub_status = $this->input->post('lead_sub_status');
+        $leadsubsts = $this->mm->getRow(['status_id' => $ldss->id, 'sub_status' => $lead_sub_status], 'id', 'ASC', 'lead_sub_statuses');
+
+        $arrr['lead_status_id'] = $ldss->id;
+        $arrr['lead_sub_status_id'] = $leadsubsts->id;
+        $arrr['lead_follow_up_status_id'] = $this->input->post('lead_follow_status');
+        $arrr['call_answered_status'] = $this->input->post('call_answered_status');
+        if ($leadsubsts->move_to != null) {
+          $lt = $this->mm->getDataById($leadsubsts->move_to, 'lead_types');
+          $arrr['lead_type'] = $lt->slug;
+        }
+        if ($leadsubsts->department_id != null) {
+          $arrr['department_id'] = $leadsubsts->department_id;
+        }
+        if ($user->role != 'admin' && $user->role != 'sub-admin') {
+          $this->mm->updateDataWhere(['std_id' => $student[$i], 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
+        }
+
+        $lead_update = [
+          'lead_status_id' => $ldss->id,
+          'lead_sub_status_id' => $leadsubsts->id,
+          'lead_follow_status' => $this->input->post('lead_follow_status'),
+          'call_answered_status' => $this->input->post('call_answered_status'),
+        ];
+        if ($this->input->post('followup_date') != null) {
+          $lead_update['followup_date'] = $this->input->post('followup_date');
+        }
+        if ($this->input->post('comment') != '') {
+          $lead_update['comment_date'] = date('Y-m-d');
+        }
+        if ($leadsubsts->status_lead_type_id != null) {
+          $lead_update['status_lead_type_id'] = $leadsubsts->status_lead_type_id;
+        }
+        $this->mm->updateDataWhere(['id' => $student[$i]], $lead_update, 'leads');
+
+        $sc = 1;
+      }
+      /** ADD COMMENT **/
+      if ($this->input->post('comment') != '') {
+        $comment_arr = array(
+          'lead_status_id' => $ls,
+          'lead_sub_status_id' => $leadsubsts->id,
+          'userid' => $this->session->userdata('userid'),
+          'std_id' => $student[$i],
+          'comment' => $this->input->post('comment'),
+          'type' => $this->input->post('type'),
+          'f_status' => $this->input->post('status'),
+          'followup_date' => $this->input->post('followup_date'),
+          'description' => $this->input->post('description'),
+          'call_answered_status' => $this->input->post('call_answered_status'),
+          'status' => '0',
+          'created_at' => date('Y-m-d H:i:s')
+        );
+        $this->mm->addData($comment_arr, 'lead_followups');
+        $sc = 1;
+      }
+    }
+    $this->session->set_flashdata('smsg', 'Record Updated.');
+    echo $sc > 0 ? 'success' : 'failed';
+  }
+
 
 
   public function updateStudentDetail()
