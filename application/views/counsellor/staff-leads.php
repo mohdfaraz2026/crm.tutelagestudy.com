@@ -83,6 +83,7 @@
               $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
               //$lfs = $this->mm->getDataById($row->lead_follow_status, 'lead_followup_statuses');
               $lastFollowUp = $this->mm->getLastFollowUp($staff->branch_id, $row->id);
+              $callCount = $this->mm->getCount(['std_id' => $row->id], 'lead_followups');
             ?>
               <div class="row row-box" id="row<?php echo $row->id; ?>">
                 <div class="col-md-12 col-sm-12">
@@ -110,6 +111,10 @@
 
                       <?php if ($docd > 0) { ?>
                         <span title="<?php echo $docd; ?> documents uploaded" data-toggle="tooltip"><i style="color:#ff801f;" class="align-middle" data-feather="check-circle"></i></span>
+                      <?php } ?>
+                      <?php if ($callCount > 0) { ?>
+                        <span class="badge badge-success" data-toggle="tooltip" title="Number of Call">
+                          <i class="fa fa-phone" aria-hidden="true"></i> <?php echo $callCount; ?></span>
                       <?php } ?>
 
                       <?php

@@ -96,6 +96,7 @@
                   $pcsr = ($pcs * 100) / $requiredFieldArrCount;
 
                   $docd = $this->mm->getCount(['std_id' => $row->id], 'student_documents');
+                  $callCount = $this->mm->getCount(['std_id' => $row->id], 'lead_followups');
                   $mailsent = $this->mm->getCount(['std_id' => $row->id], 'student_mail_histories');
 
                   $ln = $this->mm->getAllData10(['student_id' => $row->id], 'lead_notes');
@@ -132,6 +133,11 @@
 
                           <?php if ($docd > 0) { ?>
                             <span title="<?php echo $docd; ?> documents uploaded" data-toggle="tooltip"><i style="color:#ff801f;" class="align-middle" data-feather="check-circle"></i></span>
+                          <?php } ?>
+
+                          <?php if ($callCount > 0) { ?>
+                            <span class="badge badge-success" data-toggle="tooltip" title="Number of Call">
+                              <i class="fa fa-phone" aria-hidden="true"></i> <?php echo $callCount; ?></span>
                           <?php } ?>
 
                           <?php

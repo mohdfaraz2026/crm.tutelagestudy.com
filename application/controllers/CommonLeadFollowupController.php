@@ -34,7 +34,11 @@ class CommonLeadFollowupController extends CI_Controller
       $output = '<option value="">Select</option>';
     }
     //$leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['id !=' => 0], 'lead_statuses');
+
     $leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $_REQUEST['department_id']], 'lead_statuses');
+
+    //$leadStatuses = $this->mm->getDataByOW('priority', 'ASC', ['department_id' => $_REQUEST['department_id'], 'priority >=' => $lastStatus->priority], 'lead_statuses');
+
     //echo json_encode($leadStatuses);
     //$output = '<option value="">Select</option>';
     foreach ($leadStatuses as $row) {
