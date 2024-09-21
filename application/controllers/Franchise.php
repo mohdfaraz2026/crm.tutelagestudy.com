@@ -313,15 +313,10 @@ class Franchise extends CI_Controller
     //print_r($_POST);die;
     if (!empty($this->input->post('email'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
-      // send mail
-      $config = array(
-        'mailtype' => 'html',
-        'charset'  => 'utf-8',
-        'priority' => '1'
-      );
 
       $dataMail = $arr3;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
       $this->email->to($this->input->post('email'));
@@ -862,15 +857,10 @@ class Franchise extends CI_Controller
         'pmobile' => $stud->mobile
       );
       if (!empty($stud->email)) {
-        // send mail
-        $config = array(
-          'mailtype' => 'html',
-          'charset'  => 'utf-8',
-          'priority' => '1'
-        );
 
         $dataMail = $arr3;
-
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from($this->input->post('senderemail'), "Aman Ahlawat");
         $this->email->to($stud->email);
@@ -1588,15 +1578,10 @@ class Franchise extends CI_Controller
     );
     $this->mm->addData($arr, $tbl);
     if (!empty($this->input->post('email'))) {
-      // send mail
-      $config = array(
-        'mailtype' => 'html',
-        'charset'  => 'utf-8',
-        'priority' => '1'
-      );
 
       $dataMail = $arr;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from("noreply", "Create Id");
       $this->email->to($this->input->post('email'));

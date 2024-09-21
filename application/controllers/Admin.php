@@ -632,16 +632,11 @@ class Admin extends CI_Controller
     //print_r($_POST);die;
     if (!empty($this->input->post('email'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
-      // send mail
-      $config = [
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      ];
 
       $dataMail = $arr3;
+
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
 
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
@@ -1390,16 +1385,11 @@ class Admin extends CI_Controller
       }
     }
     if (!empty($this->input->post('email'))) {
-      // send mail
-      $config = [
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      ];
 
       $dataMail = $arr;
+
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
 
       $this->email->initialize($config);
       $this->email->from("noreply", "Create Id");
@@ -1538,16 +1528,11 @@ class Admin extends CI_Controller
     $this->mm->addData($arr, $tbl);
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = [
-          'protocol' => 'sendmail',
-          'mailtype' => 'html',
-          'charset' => 'utf-8',
-          'wordwrap' => TRUE,
-          'priority' => '1'
-        ];
 
         $dataMail = $arr;
+
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
 
         $this->email->initialize($config);
         $this->email->from("noreply", "Create Id");
@@ -1969,16 +1954,11 @@ class Admin extends CI_Controller
         'pmobile' => $stud->mobile,
       );
       if (!empty($stud->email)) {
-        // send mail
-        $config = [
-          'protocol' => 'sendmail',
-          'mailtype' => 'html',
-          'charset' => 'utf-8',
-          'wordwrap' => TRUE,
-          'priority' => '1'
-        ];
 
         $dataMail = $arr3;
+
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
 
         $this->email->initialize($config);
         $this->email->from($this->input->post('senderemail'), "Aman Ahlawat");
@@ -2667,16 +2647,11 @@ class Admin extends CI_Controller
     $this->mm->addData($arr, $tbl);
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = [
-          'protocol' => 'sendmail',
-          'mailtype' => 'html',
-          'charset' => 'utf-8',
-          'wordwrap' => TRUE,
-          'priority' => '1'
-        ];
 
         $dataMail = $arr;
+
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
 
         $this->email->initialize($config);
         $this->email->from("noreply", "Create Id");
@@ -2787,15 +2762,9 @@ class Admin extends CI_Controller
     }
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = [
-          'protocol' => 'sendmail',
-          'mailtype' => 'html',
-          'charset' => 'utf-8',
-          'wordwrap' => TRUE,
-          'priority' => '1'
-        ];
         $dataMail = $arr;
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from("noreply", "Create Id");
         $this->email->to($this->input->post('email'));
@@ -2928,17 +2897,10 @@ class Admin extends CI_Controller
     );
     if (!empty($this->input->post('to'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
-      // send mail
-      $config = [
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      ];
 
       $dataMail = $arr3;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
       $this->email->to($this->input->post('to'));
@@ -3180,17 +3142,10 @@ class Admin extends CI_Controller
       }
     }
     if (!empty($this->input->post('email'))) {
-      // send mail
-      $config = [
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      ];
 
       $dataMail = $arr;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from("noreply", "Create Id");
       $this->email->to($this->input->post('email'));

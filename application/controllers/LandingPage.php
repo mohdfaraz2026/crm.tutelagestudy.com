@@ -14,13 +14,6 @@ class LandingPage extends CI_Controller
     date_default_timezone_set('Asia/Kolkata');
   }
 
-  public function index()
-  {
-    $tbl = 'universities';
-    $whr = array('website' => site_var);
-    $data['universities'] = $this->mm->getAllData7($whr, $tbl);
-    $this->load->view('landing/webnar/index', $data);
-  }
   public function Register()
   {
     //print_r($_POST);die;
@@ -41,17 +34,12 @@ class LandingPage extends CI_Controller
       $email = $this->input->post('email');
       $mobile = $this->input->post('mobile');
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = array(
-          'mailtype' => 'html',
-          'charset'  => 'utf-8',
-          'priority' => '1'
-        );
         //$message=$message;
         $bodyMsg = '<p style="font-size:14px;font-weight:normal;margin-bottom:10px;margin-top:0;">New registeration.</p>';
         $delimeter = $name . "<br>" . $email . "<br>" . $mobile;
         $dataMail = array('topMsg' => 'Hi Team', 'bodyMsg' => $bodyMsg, 'thanksMsg' => 'Details,', 'delimeter' => $delimeter);
-
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from($email, $name);
         $this->email->to("amanahlawat1918@gmail.com");
@@ -102,17 +90,11 @@ class LandingPage extends CI_Controller
       $email = $this->input->post('email');
       $mobile = $this->input->post('mobile');
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = array(
-          'mailtype' => 'html',
-          'charset'  => 'utf-8',
-          'priority' => '1'
-        );
-        //$message=$message;
         $bodyMsg = '<p style="font-size:14px;font-weight:normal;margin-bottom:10px;margin-top:0;">New registeration.</p>';
         $delimeter = $name . "<br>" . $email . "<br>" . $mobile;
         $dataMail = array('topMsg' => 'Hi Team', 'bodyMsg' => $bodyMsg, 'thanksMsg' => 'Details,', 'delimeter' => $delimeter);
-
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from($email, $name);
         $this->email->to("amanahlawat1918@gmail.com");
@@ -139,13 +121,7 @@ class LandingPage extends CI_Controller
     }
   }
 
-  public function deligate()
-  {
-    $tbl = 'universities';
-    $whr = array('website' => site_var);
-    $data['universities'] = $this->mm->getAllData7($whr, $tbl);
-    $this->load->view('landing/deligate/index1', $data);
-  }
+
   public function mbbsmalaysia()
   {
     $this->load->view('dynamiclandingpage/index');

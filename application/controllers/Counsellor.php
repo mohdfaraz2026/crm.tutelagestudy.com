@@ -324,17 +324,10 @@ class Counsellor extends CI_Controller
     //print_r($_POST);die;
     if (!empty($this->input->post('email'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
-      // send mail
-      $config = array(
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      );
 
       $dataMail = $arr3;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
       $this->email->to($this->input->post('email'));
@@ -898,15 +891,10 @@ class Counsellor extends CI_Controller
     $this->mm->addData($arr, $tbl);
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = array(
-          'mailtype' => 'html',
-          'charset'  => 'utf-8',
-          'priority' => '1'
-        );
 
         $dataMail = $arr;
-
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from("noreply", "Create Id");
         $this->email->to($this->input->post('email'));
@@ -1022,15 +1010,10 @@ class Counsellor extends CI_Controller
     $this->mm->addData($arr, $tbl);
     if ($this->input->post('sendemail')) {
       if (!empty($this->input->post('email'))) {
-        // send mail
-        $config = array(
-          'mailtype' => 'html',
-          'charset'  => 'utf-8',
-          'priority' => '1'
-        );
 
         $dataMail = $arr;
-
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from("noreply", "Create Id");
         $this->email->to($this->input->post('email'));
@@ -1390,15 +1373,10 @@ class Counsellor extends CI_Controller
         'pmobile' => $stud->mobile
       );
       if (!empty($stud->email)) {
-        // send mail
-        $config = array(
-          'mailtype' => 'html',
-          'charset'  => 'utf-8',
-          'priority' => '1'
-        );
 
         $dataMail = $arr3;
-
+        $this->config->load('email', TRUE);
+        $config = $this->config->item('email');
         $this->email->initialize($config);
         $this->email->from($this->input->post('senderemail'), "Aman Ahlawat");
         $this->email->to($stud->email);
@@ -1925,14 +1903,6 @@ class Counsellor extends CI_Controller
     $emp = $this->mm->getDataById($this->session->userdata('userid'), 'users');
     $reult = $this->mm->addData($arr, $tbl2);
     if ($reult) {
-      // send mail
-      $config = array(
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      );
       $data = [
         'name' => $emp->name,
         'email' => $emp->email,
@@ -1944,7 +1914,8 @@ class Counsellor extends CI_Controller
       ];
       $dataMail = $data;
       $to = 'amanahlawat1918@gmail.com';
-      //$to = 'farazahmad280@gmail.com';
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from('info@tutelagestudy.com', 'Tutelage Study');
       $this->email->to($to);

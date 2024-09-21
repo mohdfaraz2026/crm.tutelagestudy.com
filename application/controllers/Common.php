@@ -928,16 +928,10 @@ class Common extends CI_Controller
     //print_r($_POST);die;
     if (!empty($this->input->post('email'))) {
       $atf = explode(',', $this->input->post('pattachfile'));
-      // send mail
-      $config = [
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE
-      ];
 
       $dataMail = $arr3;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from('info@tutelagestudy.com', $sender_name);
       $this->email->to($this->input->post('email'));
@@ -1122,16 +1116,9 @@ class Common extends CI_Controller
     $sender_email = 'studytutelage@gmail.com';
     $to = $data['std']->email;
     if (!empty($to)) {
-      // send mail
-      $config = array(
-        'mailtype' => 'html',
-        'charset'  => 'utf-8',
-        'newline'  => '\r\n',
-        'validation'  => true,
-        'priority' => '1'
-      );
       $dataMail = $data;
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
       $this->email->to($to);
@@ -1377,28 +1364,10 @@ class Common extends CI_Controller
     //print_r($_POST);die;
     if (!empty($to)) {
 
-      $config = array(
-        'protocol' => 'sendmail',
-        'mailtype' => 'html',
-        'charset' => 'utf-8',
-        'wordwrap' => TRUE,
-        'priority' => '1'
-      );
-
-      // $config = array(
-      // 	'protocol'  => 'smtp',
-      // 	'smtp_host' => 'mail.tutelagestudy.com',
-      // 	'smtp_port' => 587,
-      // 	'smtp_user' => 'info@tutelagestudy.com',
-      // 	'smtp_pass' => 'Admin@tutelage',
-      // 	'mailtype'  => 'html',
-      // 	'charset'   => 'utf-8',
-      // 	'wordwrap' => TRUE,
-      // 	'priority' => '1'
-      // );
       $mailSubject = 'Application - ' . $data['student']->name;
 
-
+      $this->config->load('email', TRUE);
+      $config = $this->config->item('email');
       $this->email->initialize($config);
       $this->email->from($sender_email, $sender_name);
       $this->email->to($to);
