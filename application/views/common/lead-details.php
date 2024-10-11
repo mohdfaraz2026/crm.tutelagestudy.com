@@ -61,14 +61,14 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <th colspan="2" class="text-primary">Tutelage Study</th>
+                      <th colspan="2" class="text-primary"><a href="<?php echo base_url('user/lead-dashboard/tutelagestudy'); ?>">Tutelage Study</a></th>
                       <td id="tutelagestudytoday"></td>
                       <td id="tutelagestudy10"></td>
                       <td id="tutelagestudy30"></td>
                       <td id="tutelagestudytotal"></td>
                     </tr>
                     <tr>
-                      <th colspan="2" class="text-primary">OTHER</th>
+                      <th colspan="2" class="text-primary"><a href="<?php echo base_url('user/lead-dashboard/other'); ?>">Other</a></th>
                       <td id="othertoday"></td>
                       <td id="other10"></td>
                       <td id="other30"></td>
@@ -158,7 +158,7 @@
     return new Promise(function(resolve, reject) {
 
       $.ajax({
-        url: "<?php echo base_url('Common/getTodayLeadCount'); ?>",
+        url: "<?php echo base_url('LeadDashboardController/getTodayLeadCount'); ?>",
         success: function(data) {
           //alert(data);
           $(".today").text(data);
@@ -168,7 +168,7 @@
       });
 
       $.ajax({
-        url: "<?php echo base_url('Common/getLastWeekLeadCount'); ?>",
+        url: "<?php echo base_url('LeadDashboardController/getLastWeekLeadCount'); ?>",
         success: function(data) {
           //alert(data);
           $(".last-week").text(data);
@@ -178,7 +178,7 @@
       });
 
       $.ajax({
-        url: "<?php echo base_url('Common/getLastMonthLeadCount'); ?>",
+        url: "<?php echo base_url('LeadDashboardController/getLastMonthLeadCount'); ?>",
         success: function(data) {
           //alert(data);
           $(".last-month").text(data);
@@ -188,7 +188,7 @@
       });
 
       $.ajax({
-        url: "<?php echo base_url('Common/getTotalLeadCount'); ?>",
+        url: "<?php echo base_url('LeadDashboardController/getTotalLeadCount'); ?>",
         success: function(data) {
           //alert(data);
           $(".total").text(data);
@@ -197,18 +197,18 @@
         $(".total").text('0');
       });
 
-      var arr = ['Tutelage Study', 'other'];
+      var arr = ['tutelagestudy', 'other'];
       $.each(arr, function(index, value) {
 
         $.ajax({
-          url: "<?php echo base_url('Common/getTodayLeadCountByWeb'); ?>",
+          url: "<?php echo base_url('LeadDashboardController/getTodayLeadCountByWeb'); ?>",
           method: "POST",
           data: {
             value: value,
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ','');
+            var classvar = value.toLowerCase().replaceAll(' ', '');
             //alert(classvar);
             $("#" + classvar + "today").text(data);
           }
@@ -217,14 +217,14 @@
         });
 
         $.ajax({
-          url: "<?php echo base_url('Common/getLastWeekLeadCountByWeb'); ?>",
+          url: "<?php echo base_url('LeadDashboardController/getLastWeekLeadCountByWeb'); ?>",
           method: "POST",
           data: {
             value: value,
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ','');
+            var classvar = value.toLowerCase().replaceAll(' ', '');
             $("#" + classvar + "10").text(data);
           }
         }).fail(err => {
@@ -232,14 +232,14 @@
         });
 
         $.ajax({
-          url: "<?php echo base_url('Common/getLastMonthLeadCountByWeb'); ?>",
+          url: "<?php echo base_url('LeadDashboardController/getLastMonthLeadCountByWeb'); ?>",
           method: "POST",
           data: {
             value: value,
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ','');
+            var classvar = value.toLowerCase().replaceAll(' ', '');
             $("#" + classvar + "30").text(data);
           }
         }).fail(err => {
@@ -247,14 +247,14 @@
         });
 
         $.ajax({
-          url: "<?php echo base_url('Common/getTotalLeadCountByWeb'); ?>",
+          url: "<?php echo base_url('LeadDashboardController/getTotalLeadCountByWeb'); ?>",
           method: "POST",
           data: {
             value: value,
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ','');
+            var classvar = value.toLowerCase().replaceAll(' ', '');
             $("#" + classvar + "total").text(data);
           }
         }).fail(err => {
@@ -276,7 +276,7 @@
         setTimeout(() => {
 
           $.ajax({
-            url: "<?php echo base_url('Common/countLeadbyDate'); ?>",
+            url: "<?php echo base_url('LeadDashboardController/countLeadbyDate'); ?>",
             method: "POST",
             data: {
               start_date: start_date,
@@ -291,10 +291,10 @@
             console('Failed');
           });
 
-          var arr = ['Tutelage Study', 'other'];
+          var arr = ['tutelagestudy', 'other'];
           $.each(arr, function(index, value) {
             $.ajax({
-              url: "<?php echo base_url('Common/countLeadbyDateWeb'); ?>",
+              url: "<?php echo base_url('LeadDashboardController/countLeadbyDateWeb'); ?>",
               method: "POST",
               data: {
                 start_date: start_date,
@@ -303,7 +303,7 @@
               },
               success: function(data) {
                 //alert(data);
-                var classvar = value.toLowerCase().replaceAll(' ','');
+                var classvar = value.toLowerCase().replaceAll(' ', '');
                 $("." + classvar).text(data);
               }
             }).fail(err => {

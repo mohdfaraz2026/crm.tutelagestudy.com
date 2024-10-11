@@ -2115,4 +2115,28 @@ class MasterModel extends CI_Model
       return $query->num_rows();
     }
   }
+
+
+
+  public function get_unique_sources()
+  {
+    // Use DISTINCT to get unique values from the event column
+    $this->db->distinct();
+    $this->db->select('event');
+    $query = $this->db->get('leads');
+
+    // Return the result as an array
+    return $query->result();
+  }
+  public function get_unique_sources_web($website)
+  {
+    // Use DISTINCT to get unique values from the event column
+    $this->db->where('website', $website);
+    $this->db->distinct();
+    $this->db->select('event');
+    $query = $this->db->get('leads');
+
+    // Return the result as an array
+    return $query->result();
+  }
 }

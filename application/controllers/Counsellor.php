@@ -2234,8 +2234,20 @@ class Counsellor extends CI_Controller
   }
   public function leadStatics()
   {
+    $data['sources'] = $this->mm->get_unique_sources();
+
     $this->load->view('counsellor/header');
-    $this->load->view('common/lead-details');
+    $this->load->view('common/lead-details', $data); // Passing data to the view
+    $this->load->view('counsellor/footer');
+  }
+  public function leadStaticsDetails($website)
+  {
+    $data['website'] = $this->mm->getUserDetails3(['website' => $website], 'websites');
+    $data['sources'] = $this->mm->get_unique_sources_web($website);
+
+    // Load the views with data
+    $this->load->view('counsellor/header');
+    $this->load->view('common/website-leads-dashboard', $data); // Passing data to the view
     $this->load->view('counsellor/footer');
   }
 }

@@ -1,6 +1,8 @@
 			</div>
 			</div>
 			<script src="<?php echo base_url("assets/admin/") ?>js/app.js"></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+			<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 			<script>
 			  function notifyMe(faraz) {
 			    if (faraz != '') {
@@ -158,18 +160,18 @@
 			  });
 			</script>
 			<script>
-			  document.addEventListener('contextmenu', function(event) {
-			    event.preventDefault();
-			  });
-			  document.addEventListener('copy', function(event) {
-			    event.preventDefault();
-			  });
+			  // document.addEventListener('contextmenu', function(event) {
+			  //   event.preventDefault();
+			  // });
+			  // document.addEventListener('copy', function(event) {
+			  //   event.preventDefault();
+			  // });
 
-			  document.addEventListener('keydown', function(event) {
-			    if (event.ctrlKey && event.key === 'c') {
-			      event.preventDefault();
-			    }
-			  });
+			  // document.addEventListener('keydown', function(event) {
+			  //   if (event.ctrlKey && event.key === 'c') {
+			  //     event.preventDefault();
+			  //   }
+			  // });
 			</script>
 			</body>
 

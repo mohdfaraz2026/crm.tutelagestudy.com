@@ -100,6 +100,7 @@ $route['counsellor-report'] = 'Counsellor/report';
 $route['counsellor-report/(:any)/(:any)'] = 'Counsellor/report/$1/$2';
 
 $route['counsellor/leads-details'] = 'Counsellor/leadStatics';
+$route['user/lead-dashboard/(:any)'] = 'Counsellor/leadStaticsDetails/$1';
 
 // AFTER LEAD TYPE REMOVE
 $route['stafff/leads'] = 'StaffLeads/leads';
