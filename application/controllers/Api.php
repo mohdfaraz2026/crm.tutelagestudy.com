@@ -119,7 +119,8 @@ class Api extends CI_Controller
       'country' => $_POST['nationality'],
       'nationality' => $_POST['nationality'],
       'intrested_course' => $_POST['destination'],
-      'event' => 'Tutelage Study',
+      'event' => $_POST['source'],
+      'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -153,6 +154,7 @@ class Api extends CI_Controller
       'question' => $_POST['question'],
       'source_url' => $_POST['source_path'],
       'event' => $_POST['source'] . ' - Tutelage Study',
+      'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -186,6 +188,7 @@ class Api extends CI_Controller
       'preferred_destination' => $_POST['destination'],
       'source_url' => $_POST['source_path'],
       'event' => $_POST['source'] . ' - Tutelage Study',
+      'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -217,8 +220,9 @@ class Api extends CI_Controller
       'preferred_destination' => $_POST['destination'],
       'intrested_course' => $_POST['destination'],
       'intrested_university' => $_POST['intrested_university'],
-      'source_url' => $_POST['page_url'],
-      'event' => 'Brochure Request',
+      'source_url' => $_POST['source_url'],
+      'event' => $_POST['source'],
+      'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -250,8 +254,9 @@ class Api extends CI_Controller
       'preferred_destination' => $_POST['destination'],
       'intrested_course' => $_POST['destination'],
       'intrested_university' => $_POST['intrested_university'],
-      'source_url' => $_POST['page_url'],
-      'event' => 'Tutelage Brochure',
+      'source_url' => $_POST['source_url'],
+      'event' => 'Brochure',
+      'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -329,7 +334,7 @@ class Api extends CI_Controller
       'neet_qualified' => $_POST['neet_qualified'],
       'intrested_course' => $_POST['question'],
       'question' => $_POST['question'],
-      'source_url' => $_POST['page_url'],
+      'source_url' => $_POST['source_url'],
       'event' => 'Tutelage Study',
     ];
     $done = $this->api_model->submitTSWLead($data);
