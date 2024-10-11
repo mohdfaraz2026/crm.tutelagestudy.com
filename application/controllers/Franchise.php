@@ -1845,8 +1845,10 @@ class Franchise extends CI_Controller
     $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
     $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
 
+    $data['sources'] = $this->mm->get_unique_sources();
+
     $this->load->view('franchise/header');
-    $this->load->view('franchise/add-leads');
+    $this->load->view('franchise/add-leads', $data);
     $this->load->view('franchise/footer');
   }
 

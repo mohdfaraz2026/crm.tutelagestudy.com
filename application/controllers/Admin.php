@@ -3477,8 +3477,9 @@ class Admin extends CI_Controller
 
   public function add_leads()
   {
+    $data['sources'] = $this->mm->get_unique_sources();
     $this->load->view('admin/header');
-    $this->load->view('admin/add_leads');
+    $this->load->view('admin/add_leads', $data);
     $this->load->view('admin/footer');
   }
   public function DeleteAllAsignLead()

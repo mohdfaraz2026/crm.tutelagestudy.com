@@ -130,9 +130,19 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
                   <input type="text" class="form-control mb-2 mr-sm-2" id="intrested_course" name="intrested_course" placeholder="Enter Intrested Course" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->intrested_course : ''; ?>">
                 </div>
                 <div class="form-group col-md-3">
-                  <label class="form-label" for="event">Event</label>
-                  <input type="text" class="form-control mb-2 mr-sm-2" id="event" name="event" placeholder="Enter Source" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->event : ''; ?>">
+                  <label class="form-label" for="event">Source</label>
+                  <input type="text" class="form-control mb-2 mr-sm-2" id="event" name="event" list="sourceList" placeholder="Enter Source"
+                    value="<?php echo $this->uri->segment(3) == 'update' ? $rec->event : ''; ?>">
+                  <!-- Datalist element -->
+                  <datalist id="sourceList">
+                    <?php if (!empty($sources)): ?>
+                      <?php foreach ($sources as $source): ?>
+                        <option value="<?php echo htmlspecialchars($source->event); ?>">
+                        <?php endforeach; ?>
+                      <?php endif; ?>
+                  </datalist>
                 </div>
+
                 <div class="form-group col-md-3">
                   <label class="form-label " for="lead_type">
                     LEAD TYPE</label>

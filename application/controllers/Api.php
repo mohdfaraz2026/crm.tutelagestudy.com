@@ -153,7 +153,7 @@ class Api extends CI_Controller
       'intrested_course' => $_POST['question'],
       'question' => $_POST['question'],
       'source_url' => $_POST['source_path'],
-      'event' => $_POST['source'] . ' - Tutelage Study',
+      'event' => $_POST['source'],
       'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
@@ -187,7 +187,7 @@ class Api extends CI_Controller
       'intrested_course' => $_POST['destination'],
       'preferred_destination' => $_POST['destination'],
       'source_url' => $_POST['source_path'],
-      'event' => $_POST['source'] . ' - Tutelage Study',
+      'event' => $_POST['source'],
       'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);

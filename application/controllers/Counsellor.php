@@ -1962,9 +1962,10 @@ class Counsellor extends CI_Controller
   {
     $consdet = $this->mm->getAllData3('id', $this->session->userdata('userid'), 'users');
     $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
+    $data['sources'] = $this->mm->get_unique_sources();
     if ($leadcount > 0) {
       $this->load->view('counsellor/header');
-      $this->load->view('counsellor/add-leads');
+      $this->load->view('counsellor/add-leads', $data);
       $this->load->view('counsellor/footer');
     } else {
       redirect(base_url('Counsellor/'));
