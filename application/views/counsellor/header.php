@@ -131,7 +131,7 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
             </a>
           </li>
           <li class="sidebar-item active">
-            <a href="<?php echo base_url('counsellor/leads-details'); ?>" style="color:<?php echo $this->uri->segment(1) == 'counsellor/leads-details' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#480dde" class="align-middle" data-feather="user"></i> <span class="align-middle">Lead Details</span>
+            <a href="<?php echo base_url('counsellor/leads-details'); ?>" style="color:<?php echo $this->uri->segment(1) == 'counsellor/leads-details' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#480dde" class="align-middle" data-feather="user"></i> <span class="align-middle">Lead Dashboard</span>
             </a>
           </li>
           <?php if ($leadcount > 0) { ?>

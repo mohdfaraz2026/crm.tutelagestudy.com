@@ -2236,7 +2236,7 @@ class Counsellor extends CI_Controller
   public function leadStatics()
   {
     $data['sources'] = $this->mm->get_unique_sources();
-
+    $data['userController'] = 'user';
     $this->load->view('counsellor/header');
     $this->load->view('common/lead-details', $data); // Passing data to the view
     $this->load->view('counsellor/footer');

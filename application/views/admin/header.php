@@ -119,6 +119,10 @@ $project = $this->mm->getUserDetails($id);
             </a>
           </li>
           <li class="sidebar-item active">
+            <a href="<?php echo base_url('admin/leads-details'); ?>" style="color:<?php echo $this->uri->segment(1) == 'admin/leads-details' ? '#e62e00' : ''; ?>" class="font-weight-bold sidebar-link"><i style="color:#480dde" class="align-middle" data-feather="user"></i> <span class="align-middle">Lead Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar-item active">
             <a href="#student" data-toggle="collapse" class="font-weight-bold sidebar-link collapsed">
               <i style="color:orange" class="align-middle" data-feather="user"></i> <span class="align-middle">Leads</span>
             </a>

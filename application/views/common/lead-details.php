@@ -61,14 +61,14 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <th colspan="2" class="text-primary"><a href="<?php echo base_url('user/lead-dashboard/tutelagestudy'); ?>">Tutelage Study</a></th>
+                      <th colspan="2" class="text-primary"><a href="<?php echo base_url($userController . '/lead-dashboard/tutelagestudy'); ?>">Tutelage Study</a></th>
                       <td id="tutelagestudytoday"></td>
                       <td id="tutelagestudy10"></td>
                       <td id="tutelagestudy30"></td>
                       <td id="tutelagestudytotal"></td>
                     </tr>
                     <tr>
-                      <th colspan="2" class="text-primary"><a href="<?php echo base_url('user/lead-dashboard/other'); ?>">Other</a></th>
+                      <th colspan="2" class="text-primary"><a href="<?php echo base_url($userController . '/lead-dashboard/other'); ?>">Other</a></th>
                       <td id="othertoday"></td>
                       <td id="other10"></td>
                       <td id="other30"></td>

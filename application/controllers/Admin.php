@@ -3734,10 +3734,23 @@ class Admin extends CI_Controller
     $this->load->view('common/studentprofile', $data);
     $this->load->view('admin/footer');
   }
+
   public function leadStatics()
   {
+    $data['sources'] = $this->mm->get_unique_sources();
+    $data['userController'] = 'admin';
     $this->load->view('admin/header');
-    $this->load->view('common/lead-details');
+    $this->load->view('common/lead-details', $data); // Passing data to the view
+    $this->load->view('admin/footer');
+  }
+  public function leadStaticsDetails($website)
+  {
+    $data['website'] = $this->mm->getUserDetails3(['website' => $website], 'websites');
+    $data['sources'] = $this->mm->get_unique_sources_web($website);
+
+    // Load the views with data
+    $this->load->view('admin/header');
+    $this->load->view('common/website-leads-dashboard', $data); // Passing data to the view
     $this->load->view('admin/footer');
   }
   public function Branches()

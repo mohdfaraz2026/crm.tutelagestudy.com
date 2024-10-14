@@ -54,6 +54,7 @@ $route['admin/leads'] = 'AdminStudentLeads/leads';
 $route['admin/leads/(:any)'] = 'AdminStudentLeads/leads/$1';
 $route['admin/leads/(:any)/(:any)'] = 'AdminStudentLeads/leads/$1/$2';
 $route['admin/leads-details'] = 'Admin/leadStatics';
+$route['admin/lead-dashboard/(:any)'] = 'Admin/leadStaticsDetails/$1';
 $route['admin/status/lead-types'] = 'StatusLeadTypes/leadtype';
 $route['admin/status/lead-types/update/(:num)'] = 'StatusLeadTypes/leadtype';
 
