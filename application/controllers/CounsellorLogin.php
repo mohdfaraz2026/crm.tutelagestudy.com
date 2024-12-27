@@ -28,32 +28,46 @@ class CounsellorLogin extends CI_Controller
 
   public function signin()
   {
-    //print_r($_POST);die;
     $username = $this->input->post('username');
     $password = $this->input->post('password');
-    $res = $this->LoginModel->validateLogin2($username, $password);
-    if ($res != false) {
+
+    // Validate login using the model
+    $user = $this->LoginModel->validateLogin2($username);
+
+    if ($user && password_verify($password, $user->password)) {
+      // Set session data
       $newdata = [
-        'loginid'  => $res->loginid,
-        'userid'  => $res->id,
+        'loginid'  => $user->loginid,
+        'userid'   => $user->id,
         'counsellorLoggedIn' => TRUE
       ];
       $this->session->set_userdata($newdata);
+
+      // Fetch user agent and IP details
       $this->load->library('user_agent');
-      $data['browser'] = $this->agent->browser();
-      $data['browser_version'] = $this->agent->version();
-      $data['os'] = $this->agent->platform();
-      $data['ip_address'] = $this->input->ip_address();
-      $data['last_login'] = date('Y-m-d H:i:s');
-      $this->mm->updateData($data, $res->id, 'users');
-      $data['loggerid'] = $res->loginid;
+      $data = [
+        'browser'          => $this->agent->browser(),
+        'browser_version'  => $this->agent->version(),
+        'os'               => $this->agent->platform(),
+        'ip_address'       => $this->input->ip_address(),
+        'last_login'       => date('Y-m-d H:i:s'),
+      ];
+
+      // Update last login details in the users table
+      $this->mm->updateData($data, $user->id, 'users');
+
+      // Insert login details
+      $data['loggerid'] = $user->loginid;
       $this->mm->addData($data, 'login_details');
+
       redirect(base_url('counsellor/index'));
     } else {
+      // Invalid credentials
       $this->session->set_flashdata('error_msg', 'Username or Password is incorrect.');
       redirect(base_url('CounsellorLogin/login'));
     }
   }
+
 
   public function logout()
   {

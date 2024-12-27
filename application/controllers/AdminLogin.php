@@ -26,27 +26,30 @@ class AdminLogin extends CI_Controller
 
   public function signin()
   {
-    //print_r($_POST);die;
     $username = $this->input->post('username');
     $password = $this->input->post('password');
-    $res = $this->LoginModel->validateLogin($username, $password);
-    $where = ['loginid' => $username, 'password' => $password, 'role' => 'admin'];
-    $count = $this->LoginModel->getCount($where, 'users');
-    if ($res != false) {
+
+    // Fetch user details based on username
+    $user = $this->LoginModel->getUserByUsername($username);
+
+    if ($user && password_verify($password, $user->password)) {
+      // Password matched, set session data
       $newdata = [
-        'username'  => $res->loginid,
-        'loginid'  => $res->loginid,
-        'userid'     => $res->id,
-        'role'     => $res->role,
+        'username'  => $user->loginid,
+        'loginid'   => $user->loginid,
+        'userid'    => $user->id,
+        'role'      => $user->role,
         'adminLoggedIn' => TRUE
       ];
       $this->session->set_userdata($newdata);
       redirect(base_url('admin/index'));
     } else {
+      // Invalid credentials
       $this->session->set_flashdata('error_msg', 'Username or Password is incorrect.');
       redirect(base_url('AdminLogin/login'));
     }
   }
+
 
   public function logout()
   {

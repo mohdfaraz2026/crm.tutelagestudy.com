@@ -28,37 +28,47 @@ class FranchiseLogin extends CI_Controller
 
   public function signin()
   {
-    //print_r($_POST);die;
     $username = $this->input->post('username');
     $password = $this->input->post('password');
-    $res = $this->LoginModel->validatefranchiseLogin($username, $password);
-    $count = $this->LoginModel->countFranchise($username, $password);
-    if ($count > 0) {
+
+    // Validate login using the model (only fetch user details)
+    $res = $this->LoginModel->validatefranchiseLogin($username);
+
+    // Check if user exists and verify the password
+    if ($res && password_verify($password, $res->password)) {
+      // Password matched, set session data
       $newdata = array(
         'loginid'  => $res->loginid,
-        'userid'  => $res->id,
+        'userid'   => $res->id,
         'franchiseLoggedIn' => TRUE
       );
       $this->session->set_userdata($newdata);
-      $this->load->library('user_agent');
-      $data['browser'] = $this->agent->browser();
-      $data['browser_version'] = $this->agent->version();
-      $data['os'] = $this->agent->platform();
-      $data['ip_address'] = $this->input->ip_address();
-      $data['last_login'] = date('Y-m-d H:i:s');
 
-      // $MAC = exec('getmac');
-      // $MAC = strtok($MAC, ' ');
-      // $data['mac'] = $MAC;
+      // Fetch user agent and IP details
+      $this->load->library('user_agent');
+      $data = [
+        'browser'          => $this->agent->browser(),
+        'browser_version'  => $this->agent->version(),
+        'os'               => $this->agent->platform(),
+        'ip_address'       => $this->input->ip_address(),
+        'last_login'       => date('Y-m-d H:i:s')
+      ];
+
+      // Update last login details in the users table
       $this->mm->updateData($data, $res->id, 'users');
+
+      // Insert login details
       $data['loggerid'] = $res->loginid;
       $this->mm->addData($data, 'login_details');
+
       redirect(base_url('Franchise'));
     } else {
+      // Invalid credentials
       $this->session->set_flashdata('error_msg', 'Username or Password is incorrect.');
       redirect(base_url('FranchiseLogin/login'));
     }
   }
+
 
   public function logout()
   {
