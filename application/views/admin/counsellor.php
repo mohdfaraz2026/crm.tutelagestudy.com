@@ -175,7 +175,6 @@ if ($this->uri->segment(3) == 'update') {
                         $i++; ?></td>
                     <td>
                       Loging Id : <b><?php echo $row->loginid; ?></b><br>
-                      Password : <b><?php echo $row->password; ?></b><br>
                       Role : <b><?php echo $row->role; ?></b><br>
                       Branch : <b><?php echo $branch->branch_name; ?></b><br>
                     </td>

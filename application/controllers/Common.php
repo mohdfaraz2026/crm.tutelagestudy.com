@@ -2160,4 +2160,37 @@ class Common extends CI_Controller
       echo $output;
     }
   }
+  public function changePassword()
+  {
+    $id = $this->input->post('id');
+    $where = ['id' => $id];
+    $field = $this->mm->getRowByWhere($where, 'users');
+
+    // Validate input
+    $this->form_validation->set_rules('new_password', 'Password', 'required|min_length[8]');
+    $this->form_validation->set_rules('confirm_new_password', 'Confirm Password', 'required|min_length[8]|matches[new_password]');
+
+    if ($field && password_verify($this->input->post('password'), $field->password)) {
+      // Check if form validation passes
+      if ($this->form_validation->run() == TRUE) {
+        $array = [
+          'password' => password_hash($this->input->post('new_password'), PASSWORD_BCRYPT), // Hash the new password
+          'password_copy' => $this->input->post('new_password'), // Hash the new password
+        ];
+        // Update the password in the database
+        $this->mm->updateData($array, $id, 'users');
+        $this->session->set_flashdata('smsg', 'Password changed successfully.');
+      } else {
+        // Handle validation errors
+        $errors = $this->form_validation->error_array();
+        $this->session->set_flashdata('val_err', $errors);
+      }
+    } else {
+      // Password does not match
+      $this->session->set_flashdata('password', 'Current password is incorrect.');
+    }
+
+    // Redirect to the change password page
+    redirect(base_url('Counsellor/Profile'));
+  }
 }
