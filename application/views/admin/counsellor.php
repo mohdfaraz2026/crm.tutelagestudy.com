@@ -82,11 +82,7 @@ if ($this->uri->segment(3) == 'update') {
                     <?php if ($this->uri->segment(3) == 'update') { ?>
                       <div class="form-group col-md-4 col-sm-12">
                         <label class="form-label sr-onl" for="password">Password</label>
-                        <input name="password" placeholder="Enter password" class="form-control" type="password" id="password" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->password : ''; ?>">
-                      </div>
-                      <div class="form-group col-md-4 col-sm-12 hidden-btn hide-this">
-                        <label class="form-label sr-onl" for="loginid">Password</label>
-                        <input name="loginid" placeholder="Enter loginid" class="form-control" type="loginid" id="loginid" value="<?php echo $this->uri->segment(3) == 'update' ? $rec->loginid : ''; ?>">
+                        <input name="password" placeholder="Enter password" class="form-control" type="password" id="password">
                       </div>
                     <?php } ?>
                     <div class="form-group col-md-9 col-sm-12">

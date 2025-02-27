@@ -1407,12 +1407,15 @@ class Admin extends CI_Controller
     $tbl = 'users';
     $arr = [
       'role' => $this->input->post('role'),
-      'password' => $this->input->post('password'),
       'name' => $this->input->post('name'),
       'email' => $this->input->post('email'),
       'mobile' => $this->input->post('mobile'),
       'branch_id' => $this->input->post('branch_id'),
     ];
+    if ($this->input->post('password') != null) {
+      $arr['password'] = password_hash($this->input->post('password'), PASSWORD_BCRYPT);
+      $arr['password_copy'] = $this->input->post('password');
+    }
     if ($this->input->post('franchise') != null) {
       $arr['created_by'] = $this->input->post('franchise');
     }
