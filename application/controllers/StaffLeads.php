@@ -60,6 +60,9 @@ class StaffLeads extends CI_Controller
       $data['count'] = $this->mm->CountStaffLeadsBySearchNew($data['c_department_id'], $key, $data['staff_id']);
     } else {
       if (isset($_SESSION['ls'])) {
+        if (isset($_SESSION['ls']['followup_date'])) {
+          $wd['followup_date <='] = $_SESSION['ls']['followup_date'];
+        }
         if (isset($_SESSION['ls']['start_date'])) {
           $wd['created_at >='] = $_SESSION['ls']['start_date'];
         }
@@ -84,6 +87,7 @@ class StaffLeads extends CI_Controller
         unset($sarr4['intr_result']);
         unset($sarr4['lead_status']);
         unset($sarr4['lead_sub_status']);
+        unset($sarr4['followup_date']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;
@@ -204,6 +208,9 @@ class StaffLeads extends CI_Controller
       //   $numoflead = $this->mm->CountStaffLeadsBySearch($c_department_id, $key, $staff_id);
       // } else {
       if (isset($_SESSION['ls'])) {
+        if (isset($_SESSION['ls']['followup_date'])) {
+          $wd['followup_date <='] = $_SESSION['ls']['followup_date'];
+        }
         if (isset($_SESSION['ls']['start_date'])) {
           $wd['created_at >='] = $_SESSION['ls']['start_date'];
         }
@@ -220,6 +227,7 @@ class StaffLeads extends CI_Controller
         unset($sarr4['end_date']);
         unset($sarr4['asigned']);
         unset($sarr4['intr_result']);
+        unset($sarr4['followup_date']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;
