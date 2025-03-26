@@ -38,8 +38,13 @@ class StaffLeads extends CI_Controller
     $data['c_lead_type'] = $this->mm->getDataById($data['c_status_lead_type_id'], 'lead_department_leadtypes');
 
     $data['limit_per_page'] = isset($_SESSION['limit_per_page']) ? $_SESSION['limit_per_page'] : '10';
-    $data['lead_oc'] = isset($_SESSION['lead_oc']) ? $_SESSION['lead_oc'] : 'id';
-    $data['lead_ov'] = isset($_SESSION['lead_ov']) ? $_SESSION['lead_ov'] : 'DESC';
+    if (isset($_SESSION['ls']['followup_date'])) {
+      $data['lead_oc'] = 'followup_date';
+      $data['lead_ov'] = 'DESC';
+    } else {
+      $data['lead_oc'] = isset($_SESSION['lead_oc']) ? $_SESSION['lead_oc'] : 'id';
+      $data['lead_ov'] = isset($_SESSION['lead_ov']) ? $_SESSION['lead_ov'] : 'DESC';
+    }
     $data['page_number'] = isset($_GET['pn']) ? $_GET['pn'] : '1';
 
     $whrlt = ['department_id' => $data['c_department_id']];

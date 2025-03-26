@@ -57,6 +57,7 @@
             </label>
             <select name="lead_oc" id="lead_oc">
               <option value="id" <?php echo $lead_oc == 'id' ? 'selected' : ''; ?>>Date</option>
+              <option value="followup_date" <?php echo $lead_oc == 'followup_date' ? 'selected' : ''; ?>>Followup Date</option>
               <option value="name" <?php echo $lead_oc == 'name' ? 'selected' : ''; ?>>Name</option>
               <option value="mobile" <?php echo $lead_oc == 'mobile' ? 'selected' : ''; ?>>mobile</option>
               <option value="email" <?php echo $lead_oc == 'email' ? 'selected' : ''; ?>>email</option>
