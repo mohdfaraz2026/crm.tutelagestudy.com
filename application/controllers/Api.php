@@ -12,102 +12,6 @@ class Api extends CI_Controller
     $this->load->library('form_validation');
   }
 
-  function index()
-  {
-    $data = $this->api_model->fetch_all();
-    echo json_encode($data->result_array());
-  }
-
-  function insert()
-  {
-    $this->form_validation->set_rules("first_name", "First Name", "required");
-    $this->form_validation->set_rules("last_name", "Last Name", "required");
-    $array = array();
-    if ($this->form_validation->run()) {
-      $data = array(
-        'first_name' => trim($this->input->post('first_name')),
-        'last_name'  => trim($this->input->post('last_name'))
-      );
-      $this->api_model->insert_api($data);
-      $array = array(
-        'success'  => true
-      );
-    } else {
-      $array = array(
-        'error'    => true,
-        'first_name_error' => form_error('first_name'),
-        'last_name_error' => form_error('last_name')
-      );
-    }
-    echo json_encode($array, true);
-  }
-
-  function fetch_single()
-  {
-    if ($this->input->post('id')) {
-      $data = $this->api_model->fetch_single_user($this->input->post('id'));
-      foreach ($data as $row) {
-        $output['first_name'] = $row["first_name"];
-        $output['last_name'] = $row["last_name"];
-      }
-      echo json_encode($output);
-    }
-  }
-
-  function update()
-  {
-    $this->form_validation->set_rules("first_name", "First Name", "required");
-    $this->form_validation->set_rules("last_name", "Last Name", "required");
-    $array = array();
-    if ($this->form_validation->run()) {
-      $data = array(
-        'first_name' => trim($this->input->post('first_name')),
-        'last_name'  => trim($this->input->post('last_name'))
-      );
-      $this->api_model->update_api($this->input->post('id'), $data);
-      $array = array(
-        'success'  => true
-      );
-    } else {
-      $array = array(
-        'error'    => true,
-        'first_name_error' => form_error('first_name'),
-        'last_name_error' => form_error('last_name')
-      );
-    }
-    echo json_encode($array, true);
-  }
-
-  function delete()
-  {
-    if ($this->input->post('id')) {
-      if ($this->api_model->delete_single_user($this->input->post('id'))) {
-        $array = array(
-          'success' => true
-        );
-      } else {
-        $array = array(
-          'error' => true
-        );
-      }
-      echo json_encode($array);
-    }
-  }
-  function insertLead()
-  {
-    $pd = $_POST;
-    foreach ($pd as $key => $value) {
-      $data[$key] = $value;
-    }
-    //echo json_encode($data, true);
-    $data['created_at'] = date('Y-m-d H:i:s');
-    $this->api_model->insertLead($data);
-    $array = array(
-      'success'  => true
-    );
-
-    echo json_encode($array, true);
-  }
 
   function submitInquiryFromTutelageWeb()
   {
@@ -307,6 +211,57 @@ class Api extends CI_Controller
     }
     echo json_encode($array, true);
   }
+  function signup()
+  {
+    // Get headers
+    $headers = $this->input->request_headers();
+
+    // Load your API key from config or set here
+    $valid_key = $this->config->item('api_keys')['crm_signup'];
+
+    if (!isset($headers['API-KEY']) || $headers['API-KEY'] !== $valid_key) {
+      echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+      http_response_code(401);
+      return;
+    }
+
+    // Sanitize inputs
+    $name = htmlspecialchars(trim($this->input->post('name')));
+    $email = filter_var($this->input->post('email'), FILTER_VALIDATE_EMAIL);
+    $mobile = preg_replace('/\D/', '', $this->input->post('c_code') . $this->input->post('mobile'));
+    $destination = htmlspecialchars(trim($this->input->post('destination')));
+    $source_url = htmlspecialchars(trim($this->input->post('source_url')));
+    $source = htmlspecialchars(trim($this->input->post('source')));
+
+    // Continue with your existing logic
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    $data = [
+      'name' => $name,
+      'email' => $email,
+      'preferred_destination' => $destination,
+      'mobile' => $mobile,
+      'source_url' => $source_url,
+      'event' => $source,
+      'website' => 'tutelagestudy',
+    ];
+
+    $done = $this->api_model->submitTSWLead($data);
+    $last_id = $this->db->insert_id();
+
+    if ($tids) {
+      foreach ($tids as $tid) {
+        $arr = [
+          'std_id' => $last_id,
+          'clr_id' => $tid->id,
+          'status' => '1',
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+      }
+    }
+
+    echo json_encode(['success' => $done ? true : false]);
+  }
+
 
   function createNewUser()
   {

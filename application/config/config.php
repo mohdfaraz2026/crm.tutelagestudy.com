@@ -23,7 +23,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-//$config['base_url'] = 'https://www.tutelagestudy.com/crm/';
+//$config['base_url'] = 'https://www.crm.tutelagestudy.com/';
 $config['base_url'] = 'http://localhost/crm.tutelagestudy.com/';
 
 /*
@@ -527,3 +527,4 @@ $config['proxy_ips'] = '';
 $config['cdn_enabled']  = true;
 $config['cdn_domain']   = 'newtutel.b-cdn.net';
 $config['cdn_protocol'] = 'https';
+$config['api_keys']['crm_signup'] = 'e7a9d4b6c13f2a21ff47e6c4e80c7a2549a8c3b61c9a8b91d6f07a0e4c6f9bcd';
