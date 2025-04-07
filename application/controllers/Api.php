@@ -120,18 +120,45 @@ class Api extends CI_Controller
 
   function fromWeb()
   {
+    // Get headers
+    $headers = $this->input->request_headers();
+
+    // Load your API key from config or set here
+    $valid_key = $this->config->item('api_keys')['crm_signup'];
+
+    if (!isset($headers['API-KEY']) || $headers['API-KEY'] !== $valid_key) {
+      echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+      http_response_code(401);
+      return;
+    }
+
+    // Sanitize inputs
+    $name = htmlspecialchars(trim($this->input->post('name')));
+    $email = filter_var($this->input->post('email'), FILTER_VALIDATE_EMAIL);
+    $mobile = preg_replace('/\D/', '', $this->input->post('c_code') . $this->input->post('mobile'));
+    $destination = htmlspecialchars(trim($this->input->post('destination')));
+    $nationality = htmlspecialchars(trim($this->input->post('nationality')));
+    $intrested_university = htmlspecialchars(trim($this->input->post('intrested_university')));
+    $state = htmlspecialchars(trim($this->input->post('state')));
+    $neet_qualified = htmlspecialchars(trim($this->input->post('neet_qualified')));
+    $question = htmlspecialchars(trim($this->input->post('question')));
+    $source_url = htmlspecialchars(trim($this->input->post('source_url')));
+    $source = htmlspecialchars(trim($this->input->post('source')));
+
     $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
     $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['c_code'] . $_POST['mobile'],
-      'nationality' => $_POST['nationality'],
-      'preferred_destination' => $_POST['destination'],
-      'neet_qualified' => $_POST['neet_qualified'],
-      'intrested_course' => $_POST['question'],
-      'question' => $_POST['question'],
-      'source_url' => $_POST['source_url'],
-      'event' => 'Tutelage Study',
+      'name' => $name,
+      'email' => $email,
+      'mobile' => $mobile,
+      'preferred_destination' => $destination,
+      'nationality' => $nationality,
+      'intrested_university' => $intrested_university,
+      'state' => $state,
+      'neet_qualified' => $neet_qualified,
+      'question' => $question,
+      'source_url' => $source_url,
+      'event' => $source,
+      'website' => 'tutelagestudy',
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
