@@ -12,205 +12,6 @@ class Api extends CI_Controller
     $this->load->library('form_validation');
   }
 
-
-  function submitInquiryFromTutelageWeb()
-  {
-    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-    $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['c_code'] . $_POST['mobile'],
-      'country' => $_POST['nationality'],
-      'nationality' => $_POST['nationality'],
-      'intrested_course' => $_POST['destination'],
-      'event' => $_POST['source'],
-      'website' => 'tutelagestudy',
-    ];
-    $done = $this->api_model->submitTSWLead($data);
-    $last_id = $this->db->insert_id();
-    if ($tids == true) {
-      foreach ($tids as $tid) {
-        $arr = [
-          'std_id' => $last_id,
-          'clr_id' => $tid->id,
-          'status' => '1',
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-      }
-    }
-    if ($done == true) {
-      $array = ['success'  => true];
-    } else {
-      $array = ['success'  => false];
-    }
-    echo json_encode($array, true);
-  }
-  function submitNeetInquiryFromTutelageWeb()
-  {
-    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-    $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['mobile'],
-      'state' => $_POST['state'],
-      'neet_qualified' => $_POST['neet_qualified'],
-      'intrested_course' => $_POST['question'],
-      'question' => $_POST['question'],
-      'source_url' => $_POST['source_path'],
-      'event' => $_POST['source'],
-      'website' => 'tutelagestudy',
-    ];
-    $done = $this->api_model->submitTSWLead($data);
-    $last_id = $this->db->insert_id();
-    if ($tids == true) {
-      foreach ($tids as $tid) {
-        $arr = [
-          'std_id' => $last_id,
-          'clr_id' => $tid->id,
-          'status' => '1',
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-      }
-    }
-    if ($done == true) {
-      $array = ['success'  => true];
-    } else {
-      $array = ['success'  => false];
-    }
-    echo json_encode($array, true);
-  }
-  function submitDestinationInquiryFromTutelageWeb()
-  {
-    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-    $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['c_code'] . $_POST['mobile'],
-      'country' => $_POST['nationality'],
-      'nationality' => $_POST['nationality'],
-      'intrested_course' => $_POST['destination'],
-      'preferred_destination' => $_POST['destination'],
-      'source_url' => $_POST['source_path'],
-      'event' => $_POST['source'],
-      'website' => 'tutelagestudy',
-    ];
-    $done = $this->api_model->submitTSWLead($data);
-    $last_id = $this->db->insert_id();
-    if ($tids == true) {
-      foreach ($tids as $tid) {
-        $arr = [
-          'std_id' => $last_id,
-          'clr_id' => $tid->id,
-          'status' => '1',
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-      }
-    }
-    if ($done == true) {
-      $array = ['success'  => true];
-    } else {
-      $array = ['success'  => false];
-    }
-    echo json_encode($array, true);
-  }
-
-  function submitBrochureInquiryFromTutelageWeb()
-  {
-    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-    $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['c_code'] . $_POST['mobile'],
-      'preferred_destination' => $_POST['destination'],
-      'intrested_course' => $_POST['destination'],
-      'intrested_university' => $_POST['intrested_university'],
-      'source_url' => $_POST['source_url'],
-      'event' => $_POST['source'],
-      'website' => 'tutelagestudy',
-    ];
-    $done = $this->api_model->submitTSWLead($data);
-    $last_id = $this->db->insert_id();
-    if ($tids == true) {
-      foreach ($tids as $tid) {
-        $arr = [
-          'std_id' => $last_id,
-          'clr_id' => $tid->id,
-          'status' => '1',
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-      }
-    }
-    if ($done == true) {
-      $array = ['success'  => true];
-    } else {
-      $array = ['success'  => false];
-    }
-    echo json_encode($array, true);
-  }
-
-  function submitBrochureInquiryFromTutelageWeb2()
-  {
-    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-    $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['c_code'] . $_POST['mobile'],
-      'preferred_destination' => $_POST['destination'],
-      'intrested_course' => $_POST['destination'],
-      'intrested_university' => $_POST['intrested_university'],
-      'source_url' => $_POST['source_url'],
-      'event' => 'Brochure',
-      'website' => 'tutelagestudy',
-    ];
-    $done = $this->api_model->submitTSWLead($data);
-    $last_id = $this->db->insert_id();
-    if ($tids == true) {
-      foreach ($tids as $tid) {
-        $arr = [
-          'std_id' => $last_id,
-          'clr_id' => $tid->id,
-          'status' => '1',
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-      }
-    }
-    if ($done == true) {
-      $array = ['success'  => true];
-    } else {
-      $array = ['success'  => false];
-    }
-    echo json_encode($array, true);
-  }
-  function submitDownloadExamPaperInquiry()
-  {
-    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
-    $data = [
-      'name' => $_POST['name'],
-      'email' => $_POST['email'],
-      'mobile' => $_POST['mobile'],
-      'source_url' => $_POST['source_url'],
-      'event' => 'Download Exam Paper',
-      'website' => 'tutelagestudy',
-    ];
-    $done = $this->api_model->submitTSWLead($data);
-    $last_id = $this->db->insert_id();
-    if ($tids == true) {
-      foreach ($tids as $tid) {
-        $arr = [
-          'std_id' => $last_id,
-          'clr_id' => $tid->id,
-          'status' => '1',
-        ];
-        $this->mm->addData($arr, 'asigned_leads');
-      }
-    }
-    if ($done == true) {
-      $array = ['success'  => true];
-    } else {
-      $array = ['success'  => false];
-    }
-    echo json_encode($array, true);
-  }
   function signup()
   {
     // Get headers
@@ -230,6 +31,11 @@ class Api extends CI_Controller
     $email = filter_var($this->input->post('email'), FILTER_VALIDATE_EMAIL);
     $mobile = preg_replace('/\D/', '', $this->input->post('c_code') . $this->input->post('mobile'));
     $destination = htmlspecialchars(trim($this->input->post('destination')));
+    $nationality = htmlspecialchars(trim($this->input->post('nationality')));
+    $intrested_university = htmlspecialchars(trim($this->input->post('intrested_university')));
+    $state = htmlspecialchars(trim($this->input->post('state')));
+    $neet_qualified = htmlspecialchars(trim($this->input->post('neet_qualified')));
+    $question = htmlspecialchars(trim($this->input->post('question')));
     $source_url = htmlspecialchars(trim($this->input->post('source_url')));
     $source = htmlspecialchars(trim($this->input->post('source')));
 
@@ -238,8 +44,13 @@ class Api extends CI_Controller
     $data = [
       'name' => $name,
       'email' => $email,
-      'preferred_destination' => $destination,
       'mobile' => $mobile,
+      'preferred_destination' => $destination,
+      'nationality' => $nationality,
+      'intrested_university' => $intrested_university,
+      'state' => $state,
+      'neet_qualified' => $neet_qualified,
+      'question' => $question,
       'source_url' => $source_url,
       'event' => $source,
       'website' => 'tutelagestudy',
