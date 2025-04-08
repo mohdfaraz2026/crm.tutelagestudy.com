@@ -227,7 +227,7 @@
                           </td>
 
                           <th>Course</td>
-                          <td><?php echo $row->intrested_course; ?></td>
+                          <td><?php echo $row->intrested_course ?? $row->preferred_destination; ?></td>
                         </tr>
                         <tr>
                           <th>City</th>
