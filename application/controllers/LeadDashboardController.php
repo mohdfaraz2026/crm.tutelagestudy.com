@@ -180,7 +180,7 @@ class LeadDashboardController extends CI_Controller
     $last_day_of_last_year = date('Y', strtotime('-1 year')) . '-12-31';
 
     // Query for each time period
-    $data['today'] = $this->mm->getCount(['event' => $event, 'website' => $website, 'created_at' => $today], 'leads');
+    $data['today'] = $this->mm->getCount(['event' => $event, 'website' => $website, 'DATE(created_at)' => $today], 'leads');
 
     $data['thisWeek'] = $this->mm->getCount(['event' => $event, 'website' => $website, 'created_at >=' => $this_week_start, 'created_at <=' => $today], 'leads');
 
