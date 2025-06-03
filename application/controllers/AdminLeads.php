@@ -68,9 +68,9 @@ class AdminLeads extends CI_Controller
       $data['count'] = $this->alm->CountLeadsBySearch($data['c_department_id'], $key);
     } else {
       if (isset($_SESSION['ls'])) {
-        if (isset($_SESSION['ls']['followup_date'])) {
-          $wd2['followup_date <='] = $_SESSION['ls']['followup_date'];
-        }
+        // if (isset($_SESSION['ls']['followup_date'])) {
+        //   $wd2['followup_date <='] = $_SESSION['ls']['followup_date'];
+        // }
         if (isset($_SESSION['ls']['start_date'])) {
           $wd2['created_at >='] = $_SESSION['ls']['start_date'];
         }
@@ -79,6 +79,9 @@ class AdminLeads extends CI_Controller
         }
         if (isset($_SESSION['ls']['intr_result'])) {
           $wd2['intr_result >='] = $_SESSION['ls']['intr_result'];
+        }
+        if (isset($_SESSION['ls']['lead_status_id'])) {
+          $wd2['lead_status_id'] = $_SESSION['ls']['lead_status_id'] == 'Fresh' ? NULL : $_SESSION['ls']['lead_status_id'];
         }
 
         if (isset($_SESSION['ls']['asigned'])) {
@@ -94,7 +97,8 @@ class AdminLeads extends CI_Controller
         unset($sarr4['asigned']);
         unset($sarr4['intr_result']);
         unset($sarr4['mode']);
-        unset($sarr4['followup_date']);
+        // unset($sarr4['followup_date']);
+        unset($sarr4['lead_status_id']);
         if (!empty($sarr4)) {
           foreach ($sarr4 as $key => $value) {
             $wd[$key] = $value;
@@ -148,9 +152,9 @@ class AdminLeads extends CI_Controller
     if ($leadtype != false) {
       foreach ($leadtype as $row) {
         if (isset($_SESSION['ls'])) {
-          if (isset($_SESSION['ls']['followup_date'])) {
-            $wd2['followup_date <='] = $_SESSION['ls']['followup_date'];
-          }
+          // if (isset($_SESSION['ls']['followup_date'])) {
+          //   $wd2['followup_date <='] = $_SESSION['ls']['followup_date'];
+          // }
           if (isset($_SESSION['ls']['start_date'])) {
             $wd2['created_at >='] = $_SESSION['ls']['start_date'];
           }
@@ -174,7 +178,7 @@ class AdminLeads extends CI_Controller
           unset($sarr4['asigned']);
           unset($sarr4['intr_result']);
           unset($sarr4['mode']);
-          unset($sarr4['followup_date']);
+          // unset($sarr4['followup_date']);
           if (!empty($sarr4)) {
             foreach ($sarr4 as $key => $value) {
               $wd[$key] = $value;
