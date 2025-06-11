@@ -118,7 +118,7 @@ class Api extends CI_Controller
     echo json_encode($array, true);
   }
 
-  function fromWeb()
+  function fromWeb_X()
   {
     // Get headers
     $headers = $this->input->request_headers();
@@ -179,4 +179,77 @@ class Api extends CI_Controller
     }
     echo json_encode($array, true);
   }
+  function fromWeb()
+  {
+    // Get headers
+    $headers = $this->input->request_headers();
+
+    // Load your API key from config or set here
+    $valid_key = $this->config->item('api_keys')['crm_signup'];
+
+    if (!isset($headers['API-KEY']) || $headers['API-KEY'] !== $valid_key) {
+      echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+      http_response_code(401);
+      return;
+    }
+
+    // Sanitize inputs
+    $name = htmlspecialchars(trim($this->input->post('name')));
+    $email = filter_var($this->input->post('email'), FILTER_VALIDATE_EMAIL);
+    $mobile = preg_replace('/\D/', '', $this->input->post('c_code') . $this->input->post('mobile'));
+    $destination = htmlspecialchars(trim($this->input->post('destination')));
+    $nationality = htmlspecialchars(trim($this->input->post('nationality')));
+    $intrested_university = htmlspecialchars(trim($this->input->post('intrested_university')));
+    $state = htmlspecialchars(trim($this->input->post('state')));
+    $neet_qualified = htmlspecialchars(trim($this->input->post('neet_qualified')));
+    $question = htmlspecialchars(trim($this->input->post('question')));
+    $source_url = htmlspecialchars(trim($this->input->post('source_url')));
+    $source = htmlspecialchars(trim($this->input->post('source')));
+
+    // Check for duplicate
+    $existing = $this->db->get_where('leads', [
+      'name' => $name,
+      'email' => $email,
+      'mobile' => $mobile
+    ])->row();
+
+    if ($existing) {
+      echo json_encode(['success' => false, 'message' => 'Duplicate lead']);
+      return;
+    }
+
+    // Insert new lead
+    $data = [
+      'name' => $name,
+      'email' => $email,
+      'mobile' => $mobile,
+      'preferred_destination' => $destination,
+      'nationality' => $nationality,
+      'intrested_university' => $intrested_university,
+      'state' => $state,
+      'neet_qualified' => $neet_qualified,
+      'question' => $question,
+      'source_url' => $source_url,
+      'event' => $source,
+      'website' => 'tutelagestudy',
+    ];
+    $done = $this->api_model->submitTSWLead($data);
+    $last_id = $this->db->insert_id();
+
+    // Assign team leads if applicable
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    if ($tids) {
+      foreach ($tids as $tid) {
+        $arr = [
+          'std_id' => $last_id,
+          'clr_id' => $tid->id,
+          'status' => '1',
+        ];
+        $this->mm->addData($arr, 'asigned_leads');
+      }
+    }
+
+    echo json_encode(['success' => $done ? true : false]);
+  }
+
 }
