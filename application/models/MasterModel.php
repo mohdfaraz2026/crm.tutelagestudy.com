@@ -1576,13 +1576,15 @@ class MasterModel extends CI_Model
   {
     $this->db->select('leads.*,asigned_leads.created_at as asign_at,asigned_leads.called as l_called,asigned_leads.wapp as l_wapp');
     $this->db->from('leads');
+    $this->db->group_start();
     $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
     $this->db->where('asigned_leads.clr_id', $staff_id);
-
+    $this->db->group_end();
+    $this->db->group_start();
     foreach ($wd as $key => $value) {
       $this->db->where('leads.' . $key, $value);
     }
-    //$this->db->group_by('asigned_leads.std_id');
+    $this->db->group_end();
     $query = $this->db->get();
     if ($query->num_rows() > 0) {
       return $query->num_rows();
