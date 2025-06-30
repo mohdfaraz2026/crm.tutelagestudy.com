@@ -205,6 +205,7 @@ class Api extends CI_Controller
     $question = htmlspecialchars(trim($this->input->post('question')));
     $source_url = htmlspecialchars(trim($this->input->post('source_url')));
     $source = htmlspecialchars(trim($this->input->post('source')));
+    $created_at = $this->input->post('created_at');
 
     // Check for duplicate
     $existing = $this->db->get_where('leads', [
@@ -232,6 +233,7 @@ class Api extends CI_Controller
       'source_url' => $source_url,
       'event' => $source,
       'website' => 'tutelagestudy',
+      'created_at' => $created_at,
     ];
     $done = $this->api_model->submitTSWLead($data);
     $last_id = $this->db->insert_id();
@@ -251,5 +253,4 @@ class Api extends CI_Controller
 
     echo json_encode(['success' => $done ? true : false]);
   }
-
 }
