@@ -166,9 +166,17 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="end_date">End Date</label>
           <input type="date" name="end_date" id="end_date" max="<?php echo date('Y-m-d'); ?>" class="form-control">
         </div>
-        <div class="form-group col-md-2 col-sm-12">
+        <!-- <div class="form-group col-md-2 col-sm-12">
           <label class="form-label" for="followup_date">Follow up Date</label>
           <input type="date" name="followup_date" id="followup_date" class="form-control">
+        </div> -->
+        <div class="form-group col-md-2 col-sm-12">
+          <label class="form-label" for="followup_date_from">Follow up Date From</label>
+          <input type="date" name="followup_date_from" id="followup_date_from" class="form-control">
+        </div>
+        <div class="form-group col-md-2 col-sm-12">
+          <label class="form-label" for="followup_date_to">Follow up Date To</label>
+          <input type="date" name="followup_date_to" id="followup_date_to" class="form-control">
         </div>
         <div class="form-group col-md-2 col-sm-12">
           <label class="form-label" for="comment_date">Comment</label>

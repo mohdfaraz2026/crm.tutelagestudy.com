@@ -71,12 +71,12 @@
                   <div class="dropdown-menu dropdown-menu-right">
                     <a class="dropdown-item" href="<?php echo base_url('Admin/export_csv/') ?>">All</a>
 
-                    <a class="dropdown-item" href="<?php echo base_url('AdminLeads/export/?department_id=' . $department->id); ?>">All from <?php echo $department->name; ?></a>
+                    <a class="dropdown-item" href="<?php echo base_url('AdminLeadExport/exportFilteredLeads/?department_id=' . $department->id); ?>">All from <?php echo $department->name; ?></a>
 
                     <?php if ($this->uri->segment(4) == null) { ?>
-                      <a class="dropdown-item" href="<?php echo base_url('AdminLeads/export/?department_id=' . $department->id . '&status_lead_type_id=null'); ?>">All from Default</a>
+                      <a class="dropdown-item" href="<?php echo base_url('AdminLeadExport/exportFilteredLeads/?department_id=' . $department->id . '&status_lead_type_id=null'); ?>">All from Default</a>
                     <?php } else { ?>
-                      <a class="dropdown-item" href="<?php echo base_url('AdminLeads/export/?department_id=' . $department->id . '&status_lead_type_id=' . $c_lead_type->id); ?>">All from <?php echo $c_lead_type->name; ?></a>
+                      <a class="dropdown-item" href="<?php echo base_url('AdminLeadExport/exportFilteredLeads/?department_id=' . $department->id . '&status_lead_type_id=' . $c_lead_type->id); ?>">All from <?php echo $c_lead_type->name; ?></a>
                     <?php } ?>
                   </div>
                 </div>

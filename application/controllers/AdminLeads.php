@@ -77,6 +77,12 @@ class AdminLeads extends CI_Controller
         if (isset($_SESSION['ls']['end_date'])) {
           $wd2['created_at <'] = date('Y-m-d', strtotime($_SESSION['ls']['end_date'] . '+1 day'));
         }
+        if (isset($_SESSION['ls']['followup_date_from'])) {
+          $wd2['followup_date >='] = $_SESSION['ls']['followup_date_from'];
+        }
+        if (isset($_SESSION['ls']['followup_date_to'])) {
+          $wd2['followup_date <'] = date('Y-m-d', strtotime($_SESSION['ls']['followup_date_to'] . '+1 day'));
+        }
         if (isset($_SESSION['ls']['intr_result'])) {
           $wd2['intr_result >='] = $_SESSION['ls']['intr_result'];
         }
@@ -94,6 +100,8 @@ class AdminLeads extends CI_Controller
         $sarr4 = $_SESSION['ls'];
         unset($sarr4['start_date']);
         unset($sarr4['end_date']);
+        unset($sarr4['followup_date_from']);
+        unset($sarr4['followup_date_to']);
         unset($sarr4['asigned']);
         unset($sarr4['intr_result']);
         unset($sarr4['mode']);
@@ -155,6 +163,12 @@ class AdminLeads extends CI_Controller
           // if (isset($_SESSION['ls']['followup_date'])) {
           //   $wd2['followup_date <='] = $_SESSION['ls']['followup_date'];
           // }
+          if (isset($_SESSION['ls']['followup_date_from'])) {
+            $wd2['followup_date >='] = $_SESSION['ls']['followup_date_from'];
+          }
+          if (isset($_SESSION['ls']['followup_date_to'])) {
+            $wd2['followup_date <'] = date('Y-m-d', strtotime($_SESSION['ls']['followup_date_to'] . '+1 day'));
+          }
           if (isset($_SESSION['ls']['start_date'])) {
             $wd2['created_at >='] = $_SESSION['ls']['start_date'];
           }
@@ -173,6 +187,8 @@ class AdminLeads extends CI_Controller
           }
 
           $sarr4 = $_SESSION['ls'];
+          unset($sarr4['followup_date_from']);
+          unset($sarr4['followup_date_to']);
           unset($sarr4['start_date']);
           unset($sarr4['end_date']);
           unset($sarr4['asigned']);

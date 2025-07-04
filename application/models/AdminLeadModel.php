@@ -162,4 +162,42 @@ class AdminLeadModel extends CI_Model
       return $query->num_rows();
     }
   }
+
+  // export leads
+  public function exportLeadByFilter($oc, $ov, $wd2, $mode, $clr_id = null, $wd = null)
+  {
+    $this->db->select('leads.*');
+    $this->db->from('leads');
+    if ($clr_id != null) {
+      $this->db->join('asigned_leads', 'asigned_leads.std_id = leads.id');
+      if ($mode == 'Include') {
+        $this->db->where('asigned_leads.clr_id', $clr_id);
+      } else {
+        $this->db->where('asigned_leads.clr_id !=', $clr_id);
+      }
+    }
+    $this->db->order_by('leads.' . $oc, $ov);
+    $this->db->group_start();
+    foreach ($wd2 as $key => $value) {
+      $this->db->where('leads.' . $key, $value);
+    }
+    $this->db->group_end();
+    if ($wd != null) {
+      $this->db->group_start();
+      foreach ($wd as $key => $value) {
+        if ($mode == 'Include') {
+          $this->db->where('leads.' . $key, $value);
+        } else {
+          $this->db->where('leads.' . $key . ' !=', $value);
+        }
+      }
+      $this->db->group_end();
+    }
+    $this->db->group_start();
+    $this->db->where('leads.trash', 0);
+    $this->db->group_end();
+    $query = $this->db->get();
+    $response = $query->result_array();
+    return $response;
+  }
 }
