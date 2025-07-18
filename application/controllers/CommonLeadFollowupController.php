@@ -96,7 +96,7 @@ class CommonLeadFollowupController extends CI_Controller
       if ($leadSubStatus->status_lead_type_id != null) {
         $arrr['status_lead_type_id'] = $leadSubStatus->status_lead_type_id;
       }
-      if ($user->role != 'admin') {
+      if ($user->role != 'admin' && $user->role != 'sub-admin') {
         $this->mm->updateDataWhere(['std_id' => $this->input->post('id'), 'clr_id' => $this->session->userdata('userid')], $arrr, 'asigned_leads');
       }
 

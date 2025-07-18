@@ -365,9 +365,9 @@
               <?php } ?>
               <div class="card-body">
                 <div class="hidden-btn w100 float-left sbmtBtndiv" id="submitBtn">
-                  <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
-                  <a onclick="moveToBritannica()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Tutelage">Move To Tutelage<i class="align-middle" data-feather="move"></i></a>
-                  <a onclick="moveToCoaching()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Coaching">Move To Coaching<i class="align-middle" data-feather="move"></i></a>
+                  <!-- <a onclick="showLtypeBtnDiv()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Move To" value="moveto">Move To <i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="moveToBritannica()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Tutelage">Move To Britannica<i class="align-middle" data-feather="move"></i></a>
+                  <a onclick="moveToCoaching()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-umair" title="Move To Coaching">Move To Coaching<i class="align-middle" data-feather="move"></i></a> -->
                   <a onclick="showTeam()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Asign" value="moveto"> Asign <i class="align-middle" data-feather="move"></i></a>
                   <a onclick="showCnslrBtnDiv2()" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" title="Un Asign" value="moveto">Un Asign <i class="align-middle" data-feather="move"></i></a>
                   <a onclick="ajaxBulkUpdate('trash','1')" href="javascript:void()" data-toggle="tooltip" class="btn btn-sm btn-outline-faraz" value="delete" title="Click to delete"><i class="align-middle" data-feather="trash-2"></i> Delete</a>
@@ -588,6 +588,10 @@ $this->load->view('common/update-info-model');
       });
     }
   }
+
+  // function showLtypeBtnDiv() {
+  //   $('#ltypeBtnDiv').toggle();
+  // }
 
   function showCnslrBtnDiv2() {
     $('#CnslrBtnDiv2').toggle();
