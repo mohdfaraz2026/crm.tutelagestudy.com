@@ -3895,4 +3895,46 @@ class Admin extends CI_Controller
     $afr = $this->mm->updateLeadStatus($wd, $arr, 'leads');
     echo $msg = "$afr out of $tr leads updated.";
   }
+  public function ChangePassword()
+  {
+    $id = $this->session->userdata('userid');
+    $data['profile'] = $this->mm->getUserDetails($id);
+    $data['error'] = $this->session->flashdata('val_err');
+    $this->load->view('admin/header');
+    $this->load->view('admin/change-password', $data);
+    $this->load->view('admin/footer');
+  }
+  public function updatePassword()
+  {
+    $id = $this->input->post('id');
+    $where = ['id' => $id];
+    $field = $this->mm->getRowByWhere($where, 'users');
+
+    // Validate input
+    $this->form_validation->set_rules('new_password', 'Password', 'required|min_length[8]');
+    $this->form_validation->set_rules('confirm_new_password', 'Confirm Password', 'required|min_length[8]|matches[new_password]');
+
+    if ($field && password_verify($this->input->post('password'), $field->password)) {
+      // Check if form validation passes
+      if ($this->form_validation->run() == TRUE) {
+        $array = [
+          'password' => password_hash($this->input->post('new_password'), PASSWORD_BCRYPT), // Hash the new password
+          'password_copy' => $this->input->post('new_password')
+        ];
+        // Update the password in the database
+        $this->mm->updateData($array, $id, 'users');
+        $this->session->set_flashdata('smsg', 'Password changed successfully.');
+      } else {
+        // Handle validation errors
+        $errors = $this->form_validation->error_array();
+        $this->session->set_flashdata('val_err', $errors);
+      }
+    } else {
+      // Password does not match
+      $this->session->set_flashdata('password', 'Current password is incorrect.');
+    }
+
+    // Redirect to the change password page
+    redirect(base_url('Admin/ChangePassword'));
+  }
 }

@@ -341,7 +341,7 @@ $project = $this->mm->getUserDetails($id);
               </a>
               <div class="dropdown-menu dropdown-menu-right">
                 <a class="dropdown-item" href="<?php echo base_url('Admin/Profile'); ?>"><i class="align-middle" data-feather="user"></i> Profile</a>
-
+                <a class="dropdown-item" href="<?php echo base_url('Admin/ChangePassword'); ?>"><i class="align-middle" data-feather="lock"></i> Security</a>
                 <a class="dropdown-item" href="<?php echo base_url('AdminLogin/logout'); ?>"><i class="align-middle" data-feather="log-out"></i> Logout</a>
               </div>
             </li>
