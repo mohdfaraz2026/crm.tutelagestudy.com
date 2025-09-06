@@ -20,6 +20,7 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="<?php echo base_url('assets/') ?>ckeditor/ckeditor.js"></script>
   <script src="<?php echo base_url("assets/admin/"); ?>jquery-3.0.0.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     @media(min-width:768px) {
       .hidden-lg {
@@ -270,3 +271,58 @@ $leadcount = $this->mm->getCount(['clr_id' => $consdet->id], 'asigned_leads');
           });
         }
       </script>
+      <?php if (date('m-d', strtotime($consdet->dob)) == date('m-d')): ?>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+        <script>
+          // Generate a unique key for today's popup
+          const birthdayKey = "birthday_wish_<?php echo date('Ymd'); ?>";
+
+          // Check if popup was already shown today
+          if (!localStorage.getItem(birthdayKey)) {
+            Swal.fire({
+              title: "🎉 Happy Birthday!",
+              html: "🎂 <b><?php echo $consdet->name; ?></b> 🎈<br><br>Wishing you a wonderful year ahead!<br><b>From Britannica Overseas Education</b>",
+              icon: "success",
+              confirmButtonText: "Thank You 🎁",
+              didOpen: () => {
+                // Start confetti blast when popup opens
+                startConfettiBlast();
+              }
+            }).then(() => {
+              // Set localStorage so it doesn't show again today
+              localStorage.setItem(birthdayKey, "shown");
+            });
+          }
+
+          // Function to create a confetti blast
+          function startConfettiBlast() {
+            const duration = 5 * 1000; // 5 seconds
+            const end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: {
+                  x: 0
+                }
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: {
+                  x: 1
+                }
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            })();
+          }
+        </script>
+      <?php endif; ?>

@@ -50,8 +50,6 @@
               <select name="limit_per_page" id="limit_per_page" class="">
                 <option value="10" <?php echo $limit_per_page == '10' ? 'selected' : ''; ?>>10</option>
                 <option value="25" <?php echo $limit_per_page == '25' ? 'selected' : ''; ?>>25</option>
-                <option value="50" <?php echo $limit_per_page == '50' ? 'selected' : ''; ?>>50</option>
-                <option value="100" <?php echo $limit_per_page == '100' ? 'selected' : ''; ?>>100</option>
               </select>
               entries
             </label>
