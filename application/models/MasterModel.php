@@ -1510,6 +1510,18 @@ class MasterModel extends CI_Model
       return false;
     }
   }
+  public function getUserRoles($user_id)
+  {
+    $this->db->select('*');
+    $this->db->from('user_roles');
+    $this->db->where('user_roles.user_id', $user_id);
+    $query = $this->db->get();
+    if ($query->num_rows() > 0) {
+      return $query->result();
+    } else {
+      return false;
+    }
+  }
 
   public function getAdminLastFollowUp($id)
   {

@@ -15,6 +15,14 @@ if ($this->uri->segment(3) == 'update') {
   }
   //printArray($uba_list);
 }
+$roles_list = [];
+if ($this->uri->segment(3) == 'update') {
+  $asdep = $this->mm->getAllData7(['user_id' => $rec->id], 'user_roles');
+  foreach ($asdep as $role) {
+    $roles_list[] = $role->role;
+  }
+  //printArray($roles_list);
+}
 ?>
 <main class="content">
   <div class="container-fluid p-0">
@@ -116,6 +124,17 @@ if ($this->uri->segment(3) == 'update') {
                         <?php } ?>
                       </select>
                     </div>
+                    <div class="form-group col-md-6 col-sm-12">
+                      <label class="form-label sr-onl" for="user_role">Roles</label>
+                      <select name="user_role[]" id="user_role" class="form-control select2" multiple>
+                        <?php
+                        $roles = ['admin', 'sub-admin', 'franchise', 'counsellor'];
+                        foreach ($roles as $row) {
+                        ?>
+                          <option value="<?php echo $row; ?>" <?php echo $this->uri->segment(3) == 'update' && in_array($row, $roles_list) ? 'selected' : ''; ?>><?php echo ucfirst($row); ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
 
                     <div class="form-group col-md-12 col-sm-12">
                       <button type="submit" class="btn btn-primary mb-2">
@@ -154,6 +173,7 @@ if ($this->uri->segment(3) == 'update') {
                   <th>Permission</th>
                   <th>Department</th>
                   <th>Branch Access</th>
+                  <th>Roles</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -165,6 +185,7 @@ if ($this->uri->segment(3) == 'update') {
                   $createdBy = $this->mm->getDataById($row->created_by, 'users');
                   $branch = $this->mm->getDataById($row->branch_id, 'branches');
                   $userBranches = $this->mm->getUserBranches($row->id);
+                  $userRoles = $this->mm->getUserRoles($row->id);
                 ?>
                   <tr id="row<?php echo $row->id; ?>">
                     <td><?php echo $i;
@@ -243,6 +264,22 @@ if ($this->uri->segment(3) == 'update') {
                               <td><?php echo $ofcbaList->branch_name; ?></td>
                               <td>
                                 <a onclick="deleteBranchAccess('<?php echo $ofcbaList->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
+                                  <i class="align-middle text-danger" data-feather="x"></i>
+                                </a>
+                              </td>
+                            </tr>
+                          <?php } ?>
+                        </tbody>
+                      </table>
+                    </td>
+                    <td>
+                      <table class="table table-sm">
+                        <tbody>
+                          <?php foreach ($userRoles as $urd) { ?>
+                            <tr id="ura<?php echo $urd->id; ?>">
+                              <td><?php echo $urd->role; ?></td>
+                              <td>
+                                <a onclick="deleteUserRole('<?php echo $urd->id; ?>')" href="javascript:void()" data-toggle="tooltip" class="btn  btn-sm" title="Delete">
                                   <i class="align-middle text-danger" data-feather="x"></i>
                                 </a>
                               </td>
@@ -333,6 +370,27 @@ if ($this->uri->segment(3) == 'update') {
         },
         success: function(data) {
           $('#baltr' + id).remove();
+        }
+      });
+    }
+    //}
+  }
+
+  function deleteUserRole(id) {
+    //alert(id);
+    var tbl = 'user_roles';
+    //var deleteConfirm = confirm("Are you sure?");
+    //if (deleteConfirm == true) {
+    if (id != '') {
+      $.ajax({
+        url: "<?php echo base_url(); ?>Admin/DeleteAjax",
+        method: "POST",
+        data: {
+          id: id,
+          tbl: tbl
+        },
+        success: function(data) {
+          $('#ura' + id).remove();
         }
       });
     }

@@ -1384,6 +1384,15 @@ class Admin extends CI_Controller
         }
       }
     }
+    $userRole = $this->input->post('user_role');
+    if ($userRole != null) {
+      for ($i = 0; $i < count($userRole); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'role' => $userRole[$i]], 'user_roles');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'role' => $userRole[$i]], 'user_roles');
+        }
+      }
+    }
     if (!empty($this->input->post('email'))) {
 
       $dataMail = $arr;
@@ -1436,6 +1445,15 @@ class Admin extends CI_Controller
         $chk = $this->mm->getCount(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
         if ($chk == 0) {
           $this->mm->addData(['user_id' => $last_id, 'office_branch_id' => $ofcIds[$i]], 'asign_branches');
+        }
+      }
+    }
+    $userRole = $this->input->post('user_role');
+    if ($userRole != null) {
+      for ($i = 0; $i < count($userRole); $i++) {
+        $chk = $this->mm->getCount(['user_id' => $last_id, 'role' => $userRole[$i]], 'user_roles');
+        if ($chk == 0) {
+          $this->mm->addData(['user_id' => $last_id, 'role' => $userRole[$i]], 'user_roles');
         }
       }
     }
