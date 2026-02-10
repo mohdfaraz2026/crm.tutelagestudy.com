@@ -1,3 +1,36 @@
+<?php
+$websiteEntries = [];
+if (!isset($websites) || !is_array($websites)) {
+  $websites = [];
+}
+foreach ($websites as $row) {
+  if (is_object($row)) {
+    $value = $row->website ?? '';
+  } elseif (is_array($row)) {
+    $value = $row['website'] ?? '';
+  } else {
+    $value = '';
+  }
+  $value = trim((string) $value);
+  if ($value === '') {
+    continue;
+  }
+  $id = strtolower(preg_replace('/[^a-z0-9]+/', '', $value));
+  if ($id === '') {
+    $id = 'site' . count($websiteEntries);
+  }
+  $label = $value;
+  if ($label === strtolower($label)) {
+    $label = ucwords(str_replace(['-', '_'], ' ', $label));
+  }
+  $websiteEntries[] = [
+    'value' => $value,
+    'id' => $id,
+    'label' => $label,
+    'url' => base_url($userController . '/lead-dashboard/' . rawurlencode($value)),
+  ];
+}
+?>
 <style>
   .center {
     text-align: center;
@@ -60,20 +93,17 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <th colspan="2" class="text-primary"><a href="<?php echo base_url($userController . '/lead-dashboard/tutelagestudy'); ?>">Tutelage Study</a></th>
-                      <td id="tutelagestudytoday"></td>
-                      <td id="tutelagestudy10"></td>
-                      <td id="tutelagestudy30"></td>
-                      <td id="tutelagestudytotal"></td>
-                    </tr>
-                    <tr>
-                      <th colspan="2" class="text-primary"><a href="<?php echo base_url($userController . '/lead-dashboard/other'); ?>">Other</a></th>
-                      <td id="othertoday"></td>
-                      <td id="other10"></td>
-                      <td id="other30"></td>
-                      <td id="othertotal"></td>
-                    </tr>
+                    <?php foreach ($websiteEntries as $entry) { ?>
+                      <tr>
+                        <th colspan="2" class="text-primary">
+                          <a href="<?php echo $entry['url']; ?>"><?php echo htmlspecialchars($entry['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+                        </th>
+                        <td id="<?php echo $entry['id']; ?>today"></td>
+                        <td id="<?php echo $entry['id']; ?>10"></td>
+                        <td id="<?php echo $entry['id']; ?>30"></td>
+                        <td id="<?php echo $entry['id']; ?>total"></td>
+                      </tr>
+                    <?php } ?>
                   </tbody>
                   <thead>
                     <tr>
@@ -125,15 +155,13 @@
             <div class="card">
               <div class="card-body">
                 <div class="row">
-                  <div class="col-md-4 center">
-                    <h1 class="tutelagestudy ">?</h1>
-                    <span>Tutelage Study</span>
-                  </div>
-                  <div class="col-md-4 center">
-                    <h1 class="other ">?</h1>
-                    <span>Other</span>
-                  </div>
-                  <div class="col-md-4 center">
+                  <?php foreach ($websiteEntries as $entry) { ?>
+                    <div class="col-md-3 col-sm-6 center">
+                      <h1 class="web-count-<?php echo $entry['id']; ?>">?</h1>
+                      <span><?php echo htmlspecialchars($entry['label'], ENT_QUOTES, 'UTF-8'); ?></span>
+                    </div>
+                  <?php } ?>
+                  <div class="col-md-3 col-sm-6 center">
                     <h1 class="total-by-date ">?</h1>
                     <span>Total</span>
                   </div>
@@ -149,6 +177,8 @@
 </main>
 
 <script>
+  const leadWebsites = <?php echo json_encode($websiteEntries, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
+
   getTodayLeadCount();
   setTimeout(() => {
     getTodayLeadCount();
@@ -197,8 +227,10 @@
         $(".total").text('0');
       });
 
-      var arr = ['tutelagestudy', 'other'];
-      $.each(arr, function(index, value) {
+      var arr = leadWebsites || [];
+      $.each(arr, function(index, site) {
+        var value = site.value;
+        var id = site.id;
 
         $.ajax({
           url: "<?php echo base_url('LeadDashboardController/getTodayLeadCountByWeb'); ?>",
@@ -208,9 +240,7 @@
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ', '');
-            //alert(classvar);
-            $("#" + classvar + "today").text(data);
+            $("#" + id + "today").text(data);
           }
         }).fail(err => {
           $(".today").text('0');
@@ -224,8 +254,7 @@
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ', '');
-            $("#" + classvar + "10").text(data);
+            $("#" + id + "10").text(data);
           }
         }).fail(err => {
           $(".10").text('0');
@@ -239,8 +268,7 @@
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ', '');
-            $("#" + classvar + "30").text(data);
+            $("#" + id + "30").text(data);
           }
         }).fail(err => {
           $(".30").text('0');
@@ -254,8 +282,7 @@
           },
           success: function(data) {
             //alert(data);
-            var classvar = value.toLowerCase().replaceAll(' ', '');
-            $("#" + classvar + "total").text(data);
+            $("#" + id + "total").text(data);
           }
         }).fail(err => {
           $(".total").text('0');
@@ -291,8 +318,10 @@
             console('Failed');
           });
 
-          var arr = ['tutelagestudy', 'other'];
-          $.each(arr, function(index, value) {
+          var arr = leadWebsites || [];
+          $.each(arr, function(index, site) {
+            var value = site.value;
+            var id = site.id;
             $.ajax({
               url: "<?php echo base_url('LeadDashboardController/countLeadbyDateWeb'); ?>",
               method: "POST",
@@ -303,8 +332,7 @@
               },
               success: function(data) {
                 //alert(data);
-                var classvar = value.toLowerCase().replaceAll(' ', '');
-                $("." + classvar).text(data);
+                $(".web-count-" + id).text(data);
               }
             }).fail(err => {
               console('Failed');

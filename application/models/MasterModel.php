@@ -2153,4 +2153,17 @@ class MasterModel extends CI_Model
     // Return the result as an array
     return $query->result();
   }
+
+  public function get_unique_websites()
+  {
+    $this->db->distinct();
+    $this->db->select('website');
+    $this->db->from('leads');
+    $this->db->where('website IS NOT NULL', null, false);
+    $this->db->where('website !=', '');
+    $this->db->order_by('website', 'ASC');
+    $query = $this->db->get();
+
+    return $query->result();
+  }
 }

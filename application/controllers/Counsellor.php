@@ -2236,6 +2236,7 @@ class Counsellor extends CI_Controller
   public function leadStatics()
   {
     $data['sources'] = $this->mm->get_unique_sources();
+    $data['websites'] = $this->mm->get_unique_websites();
     $data['userController'] = 'user';
     $this->load->view('counsellor/header');
     $this->load->view('common/lead-details', $data); // Passing data to the view
@@ -2243,6 +2244,7 @@ class Counsellor extends CI_Controller
   }
   public function leadStaticsDetails($website)
   {
+    $website = urldecode($website);
     $data['website'] = $this->mm->getUserDetails3(['website' => $website], 'websites');
     $data['sources'] = $this->mm->get_unique_sources_web($website);
 
