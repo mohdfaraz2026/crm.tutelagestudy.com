@@ -173,7 +173,10 @@
                       </div>
                       &nbsp;
                       <?php if ($row->event != '' || $row->event != null) { ?>
-                        <span class="badge badge-info" title="Source" data-toggle="tooltip"><?php echo $row->event; ?></span>
+                        <span class="badge badge-info" title="Source : <?php echo $row->source_url; ?>" data-toggle="tooltip"><?php echo $row->event; ?></span>
+                      <?php } ?>
+                      <?php if ($row->website != '' || $row->website != null) { ?>
+                        <span class="badge badge-primary" title="Website" data-toggle="tooltip"><?php echo $row->website; ?></span>
                       <?php } ?>
                       <?php if ($row->country != '' || $row->country != null) { ?>
                         <span class="badge badge-warning" title="Website" data-toggle="tooltip"><?php echo $row->country; ?></span>
