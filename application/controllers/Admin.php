@@ -1087,6 +1087,110 @@ class Admin extends CI_Controller
 
   public function import()
   {
+    set_time_limit(0);
+    ini_set('memory_limit', '512M');
+
+    if (empty($_FILES["csv_file"]["tmp_name"])) {
+      echo json_encode([
+        'status' => 'error',
+        'message' => 'Please choose a CSV file first.',
+      ]);
+      return;
+    }
+
+    $file_data = $this->csvimport->get_array($_FILES["csv_file"]["tmp_name"]);
+    if ($file_data === false || empty($file_data)) {
+      echo json_encode([
+        'status' => 'error',
+        'message' => 'CSV file could not be read or does not contain import data.',
+      ]);
+      return;
+    }
+
+    $insertedLeadIds = [];
+    $insertedLeadTypes = [];
+    $createdAt = date('Y-m-d H:i:s');
+    $userid = $this->session->userdata('userid');
+
+    $this->db->trans_start();
+    foreach ($file_data as $row) {
+      $arr = [
+        'name' => isset($row["name"]) ? $row["name"] : '',
+        'father' => isset($row["father"]) ? $row["father"] : '',
+        'mother' => isset($row["mother"]) ? $row["mother"] : '',
+        'email' => isset($row["email"]) ? $row["email"] : '',
+        'email2' => isset($row["email2"]) ? $row["email2"] : '',
+        'email3' => isset($row["email3"]) ? $row["email3"] : '',
+        'mobile' => isset($row["mobile"]) ? $row["mobile"] : '',
+        'mobile2' => isset($row["mobile2"]) ? $row["mobile2"] : '',
+        'mobile3' => isset($row["mobile3"]) ? $row["mobile3"] : '',
+        'city' => isset($row["city"]) ? $row["city"] : '',
+        'state' => isset($row["state"]) ? $row["state"] : '',
+        'country' => isset($row["country"]) ? $row["country"] : '',
+        'pincode' => isset($row["pincode"]) ? $row["pincode"] : '',
+        'intrested_course' => isset($row["intrested_course"]) ? $row["intrested_course"] : '',
+        'approximate_budget' => isset($row["approximate_budget"]) ? $row["approximate_budget"] : '',
+        'neet_qualified' => isset($row["neet_qualified"]) ? $row["neet_qualified"] : '',
+        'event' => isset($row["source"]) ? $row["source"] : '',
+        'dob' => isset($row["dob"]) ? $row["dob"] : '',
+        'cast_category' => isset($row["cast_category"]) ? $row["cast_category"] : '',
+        'neet_rank' => isset($row["neet_rank"]) ? $row["neet_rank"] : '',
+        'lead_type' => empty($row["lead-type"]) ? 'new' : $row["lead-type"],
+        'created_at' => $createdAt,
+        'asign' => 1,
+      ];
+      $this->mm->addData($arr, 'leads');
+      $std_id = $this->db->insert_id();
+      $insertedLeadIds[] = $std_id;
+      $insertedLeadTypes[$std_id] = $arr['lead_type'];
+      $arr2 = [
+        'std_id' =>  $std_id,
+        'userid' =>  $userid,
+        'comment' =>  isset($row["comment"]) ? $row["comment"] : '',
+      ];
+      if (!empty($arr2['comment'])) {
+        $this->mm->addData($arr2, 'lead_followups');
+      }
+    }
+
+    $tids = $this->mm->getTeamIdsByWhr(['automatic_asign_lead' => 1]);
+    if ($tids == true && !empty($insertedLeadIds)) {
+      foreach ($insertedLeadIds as $leadId) {
+        foreach ($tids as $tid) {
+          $arr = array(
+            'std_id' => $leadId,
+            'clr_id' => $tid->id,
+            'lead_type' => isset($insertedLeadTypes[$leadId]) ? $insertedLeadTypes[$leadId] : 'new',
+            'status' => '1',
+            'created_at' => $createdAt,
+          );
+          $this->mm->addData($arr, 'asigned_leads');
+        }
+      }
+
+      $this->db->where_in('id', $insertedLeadIds);
+      $this->db->update('leads', ['asign' => 0]);
+    }
+
+    $this->db->trans_complete();
+
+    if ($this->db->trans_status() === FALSE) {
+      echo json_encode([
+        'status' => 'error',
+        'message' => 'Import failed while saving data. Please try again.',
+      ]);
+      return;
+    }
+
+    $this->session->set_flashdata('smsg', 'Data import Sucessfully');
+    echo json_encode([
+      'status' => 'success',
+      'message' => count($insertedLeadIds) . ' leads imported successfully.',
+    ]);
+  }
+
+  public function import_bk()
+  {
     $file_data = $this->csvimport->get_array($_FILES["csv_file"]["tmp_name"]);
     foreach ($file_data as $row) {
       $arr = [
@@ -1153,6 +1257,7 @@ class Admin extends CI_Controller
       }
     }
   }
+
 
   public function AddReminder()
   {

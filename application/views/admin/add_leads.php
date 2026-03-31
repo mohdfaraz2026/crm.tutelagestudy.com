@@ -189,10 +189,26 @@ $leadtype = $this->mm->getDataByOW('order_weight', 'ASC', $whrlt, 'lead_types');
           $('#import_csv_btn').html('Importing...');
         },
         success: function(data) {
+          try {
+            var response = JSON.parse(data);
+            if (response.status === 'success') {
+              alert('Success: ' + response.message);
+            } else {
+              alert('Error: ' + response.message);
+            }
+          } catch (e) {
+            // If not JSON, assume old behavior or error
+            alert('Import completed. Reloading page...');
+          }
           $('#import_csv')[0].reset();
           $('#import_csv_btn').attr('disabled', false);
-          $('#import_csv_btn').html('Import Done');
+          $('#import_csv_btn').html('Import CSV');
           location.reload(true);
+        },
+        error: function(xhr, status, error) {
+          alert('AJAX Error: ' + error);
+          $('#import_csv_btn').attr('disabled', false);
+          $('#import_csv_btn').html('Import CSV');
         }
       })
     });

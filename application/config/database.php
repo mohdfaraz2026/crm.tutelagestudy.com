@@ -76,8 +76,11 @@ $query_builder = TRUE;
 $db['default'] = array(
   'dsn'  => '',
   'hostname' => 'localhost',
+  // 'username' => 'gdfgrdlsw_tutelagecrm',  // Username
+  // 'password' => 'ocE{V*$=CTQEcCos',    // Password
+  // 'database' => 'gdfgrdlsw_tutelagecrm', // Database name
   'username' => 'root',  // Username
-  'password' => '',    // Password
+  'password' => 'password',    // Password
   'database' => 'tutelage_crm', // Database name
   'dbdriver' => 'mysqli',
   'dbprefix' => '',

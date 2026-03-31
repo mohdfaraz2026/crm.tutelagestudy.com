@@ -35,8 +35,10 @@ class Csvimport {
      */
     public function get_array($filepath=FALSE, $column_headers=FALSE, $detect_line_endings=FALSE, $initial_line=FALSE, $delimiter=FALSE)
     {
-        // Raise memory limit (for big files)
-        ini_set('memory_limit', '20M');
+        // Leave enough memory headroom for larger CSV uploads.
+        ini_set('memory_limit', '256M');
+        
+        $result = array();
         
         // File path
         if(! $filepath)
@@ -118,14 +120,14 @@ class Csvimport {
                     {
                         foreach ($this->column_headers as $key => $value)
                         {
-                            $column_headers[$key] = trim($value);
+                            $column_headers[$key] = $this->_normalize_header($value);
                         }
                     }
                     else // Parse first row for column_headers to use
                     {
                         foreach ($data as $key => $value)
                         {
-                              $column_headers[$key] = trim($value);
+                              $column_headers[$key] = $this->_normalize_header($value);
                         }                
                     }          
                 }
@@ -134,7 +136,7 @@ class Csvimport {
                     $new_row = $row - $this->initial_line - 1; // needed so that the returned array starts at 0 instead of 1
                     foreach($column_headers as $key => $value) // assumes there are as many columns as their are title columns
                     {
-                    $result[$new_row][$value] = utf8_encode(trim($data[$key]));
+                    $result[$new_row][$value] = $this->_normalize_value(isset($data[$key]) ? $data[$key] : '');
                     }
                 }
             
@@ -146,6 +148,47 @@ class Csvimport {
  
         $this->_close_csv();
         return $result;
+    }
+
+    private function _normalize_header($value)
+    {
+        $value = $this->_normalize_value($value);
+        return preg_replace('/^\xEF\xBB\xBF/', '', $value);
+    }
+
+    private function _normalize_value($value)
+    {
+        $value = trim((string) $value);
+
+        if ($value === '')
+        {
+            return '';
+        }
+
+        if (function_exists('mb_check_encoding') && mb_check_encoding($value, 'UTF-8'))
+        {
+            return $value;
+        }
+
+        if (function_exists('mb_convert_encoding'))
+        {
+            $converted = @mb_convert_encoding($value, 'UTF-8', 'UTF-8, ISO-8859-1, Windows-1252');
+            if ($converted !== FALSE)
+            {
+                return $converted;
+            }
+        }
+
+        if (function_exists('iconv'))
+        {
+            $converted = @iconv('Windows-1252', 'UTF-8//IGNORE', $value);
+            if ($converted !== FALSE)
+            {
+                return $converted;
+            }
+        }
+
+        return $value;
     }
     
     /**
