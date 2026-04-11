@@ -1,160 +1,295 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>Tutelage CRM</title>
-	  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300i,400" rel="stylesheet">
-	  <style type="text/css">
-	  	body {
-			  background-color: #100e17;
-			  font-family: 'Open Sans', sans-serif;
-			}
+<html lang="en">
 
-			.container {
-			  position: absolute;
-			  height: 300px;
-			  width: 600px;
-			  top: 200px;
-			  left: calc(50% - 300px);
-			  display: flex;
-			}
-			.hedn {
-			  top: 50px;
-			}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutelage CRM | Welcome</title>
+  <!-- Modern Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-			.card {
-			  display: flex;
-			  height: 280px;
-			  width: 200px;
-			  background-color: #17141d;
-			  border-radius: 10px;
-			  box-shadow: -1rem 0 3rem #000;
-				margin-left: -50px;
-			  transition: 0.4s ease-out;
-			  position: relative;
-			  left: 0px;
-			  cursor: pointer;
-			}
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg-dark: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
 
-			.card:not(:first-child) {
-		    margin-left: -50px;
-			}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-			.card:hover {
-			  transform: translateY(-20px);
-			  transition: 0.4s ease-out;
-			}
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-			.card:hover ~ .card {
-			  position: relative;
-			  left: 50px;
-			  transition: 0.4s ease-out;
-			}
+    /* Animated Ambient Background */
+    body::before,
+    body::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      z-index: -1;
+      animation: pulse 10s infinite alternate;
+    }
 
-			.title {
-			  color: white;
-			  font-weight: 300;
-			  position: absolute;
-			  left: 20px;
-			  top: 15px;
-			}
+    body::before {
+      top: -100px;
+      left: -100px;
+    }
 
-			.bar {
-			  position: absolute;
-			  top: 100px;
-			  left: 20px;
-			  height: 5px;
-			  width: 135px;
-			}
+    body::after {
+      bottom: -100px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+      animation-delay: -5s;
+    }
 
-			.emptybar {
-			  background-color: #2e3033;
-			  width: 100%;
-			  height: 100%;
-			}
+    @keyframes pulse {
+      0% {
+        transform: scale(1) translate(0, 0);
+      }
 
-			.filledbar {
-			  position: absolute;
-			  top: 0px;
-			  z-index: 3;
-			  width: 0px;
-			  height: 100%;
-			  background: rgb(0,154,217);
-			  background: linear-gradient(90deg, rgba(0,154,217,1) 0%, rgba(217,147,0,1) 65%, rgba(255,186,0,1) 100%);
-			  transition: 0.6s ease-out;
-			}
+      100% {
+        transform: scale(1.2) translate(50px, 50px);
+      }
+    }
 
-			.card:hover .filledbar {
-			  width: 120px;
-			  transition: 0.4s ease-out;
-			}
+    .header {
+      text-align: center;
+      margin-bottom: 4rem;
+      z-index: 10;
+    }
 
-			.circle {
-			  position: absolute;
-			  top: 150px;
-			  left: calc(50% - 60px);
-			}
+    .logo {
+      max-width: 220px;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3));
+    }
 
-			.stroke {
-			  stroke: white;
-			  stroke-dasharray: 360;
-			  stroke-dashoffset: 360;
-			  transition: 0.6s ease-out;
-			}
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.025em;
+    }
 
-			svg {
-			  fill: #17141d;
-			  stroke-width: 2px;
-			}
+    .subtitle {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 300;
+    }
 
-			.card:hover .stroke {
-			  stroke-dashoffset: 100;
-			  transition: 0.6s ease-out;
-			}
-	  </style>
-	</head>
-	<body>
-		<br><br>
-		<div class="hedn">
-			<center><h1 style="color:white!important">Welcome to Tutelage CRM</h1></center>
-		</div>
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 2rem;
+      z-index: 10;
+    }
 
-		<div class="container">
-		  <div class="card" onclick="window.location.href = '<?php echo base_url('admin-login') ?>';">
-		    <h3 class="title">Admin</h3>
-		    <div class="bar">
-		      <div class="emptybar"></div>
-		      <div class="filledbar"></div>
-		    </div>
-		    <div class="circle">
-		      <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
-		      <circle class="stroke" cx="60" cy="60" r="50"/>
-		    </svg>
-		    </div>
-		  </div>
-		  <div class="card" onclick="window.location.href = '<?php echo base_url('counsellor-login') ?>';">
-		    <h3 class="title">Employee</h3>
-		    <div class="bar">
-		      <div class="emptybar"></div>
-		      <div class="filledbar"></div>
-		    </div>
-		    <div class="circle">
-		      <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
-		      	<circle class="stroke" cx="60" cy="60" r="50"/>
-		    	</svg>
-		    </div>
-		  </div>
-		  <div class="card" onclick="window.location.href = '<?php echo base_url('franchise-login') ?>';">
-		    <h3 class="title">Franchise</h3>
-		    <div class="bar">
-		      <div class="emptybar"></div>
-		      <div class="filledbar"></div>
-		    </div>
-		    <div class="circle">
-		      <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
-		      <circle class="stroke" cx="60" cy="60" r="50"/>
-		    </svg>
-		    </div>
-		  </div>
-		</div>
-	</body>
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(99, 102, 241, 0.1);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .icon-box {
+      width: 80px;
+      height: 80px;
+      background: rgba(99, 102, 241, 0.1);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: var(--primary);
+      transition: all 0.4s ease;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .card:hover .icon-box {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .card .btn-arrow {
+      margin-top: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .card:hover .btn-arrow {
+      opacity: 1;
+      transform: translateY(0);
+      background: var(--primary);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .header {
+        margin-bottom: 2rem;
+        padding: 2rem;
+      }
+
+      body {
+        padding: 2rem 0;
+        justify-content: flex-start;
+      }
+    }
+
+    footer {
+      margin-top: 4rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <br>
+    <img src="https://tutelagestudy6aprilaman.b-cdn.net/storage/front//img/logo_light.png" alt="Tutelage Logo"
+      class="logo">
+    <h1>Welcome to Tutelage CRM</h1>
+    <p class="subtitle">Please select your portal to continue</p>
+  </div>
+
+  <div class="container">
+    <!-- Admin Card -->
+    <a href="<?php echo base_url('admin-login') ?>" class="card">
+      <div class="icon-box">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h3>Administrator</h3>
+      <p>Full system access and management tools for administrators.</p>
+      <div class="btn-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- Counsellor Card -->
+    <a href="<?php echo base_url('counsellor-login') ?>" class="card">
+      <div class="icon-box">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h3>Counsellor</h3>
+      <p>Manage student leads, follow-ups, and academic consultations.</p>
+      <div class="btn-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- Franchise Card -->
+    <a href="<?php echo base_url('franchise-login') ?>" class="card">
+      <div class="icon-box">
+        <i class="fas fa-handshake"></i>
+      </div>
+      <h3>Franchise</h3>
+      <p>Partner portal for franchise management and lead tracking.</p>
+      <div class="btn-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    &copy; <?php echo date('Y'); ?> Tutelage Study. All rights reserved.
+  </footer>
+
+</body>
+
 </html>
