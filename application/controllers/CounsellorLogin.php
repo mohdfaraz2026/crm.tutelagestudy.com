@@ -38,8 +38,8 @@ class CounsellorLogin extends CI_Controller
     if ($user && password_verify($password, $user->password)) {
       // Set session data
       $newdata = [
-        'loginid'  => $user->loginid,
-        'userid'   => $user->id,
+        'loginid' => $user->loginid,
+        'userid' => $user->id,
         'counsellorLoggedIn' => TRUE
       ];
       $this->session->set_userdata($newdata);
@@ -47,11 +47,11 @@ class CounsellorLogin extends CI_Controller
       // Fetch user agent and IP details
       $this->load->library('user_agent');
       $data = [
-        'browser'          => $this->agent->browser(),
-        'browser_version'  => $this->agent->version(),
-        'os'               => $this->agent->platform(),
-        'ip_address'       => $this->input->ip_address(),
-        'last_login'       => date('Y-m-d H:i:s'),
+        'browser' => $this->agent->browser(),
+        'browser_version' => $this->agent->version(),
+        'os' => $this->agent->platform(),
+        'ip_address' => $this->input->ip_address(),
+        'last_login' => date('Y-m-d H:i:s'),
       ];
 
       // Update last login details in the users table
@@ -78,9 +78,9 @@ class CounsellorLogin extends CI_Controller
   public function sendResetLink()
   {
     $email = $this->input->post('email');
-    
+
     $user = $this->PasswordResetModel->findUserByEmail($email, 'counsellor');
-    
+
     if (!$user) {
       $this->session->set_flashdata('error_msg', 'Email address not found in our system.');
       redirect(base_url('CounsellorLogin/forgotPassword'));
@@ -89,56 +89,57 @@ class CounsellorLogin extends CI_Controller
 
     $this->PasswordResetModel->invalidateUserTokens($email);
     $token = $this->PasswordResetModel->createResetToken($email, 'counsellor');
-    
-    // Generate clean reset link - try hardcoded URL to isolate issue
-    $baseUrl = 'http://localhost/crm.tutelagestudy.com/'; // Hardcoded to avoid base_url issues
+
+    // Generate clean reset link - use base_url() for live server compatibility
+    $baseUrl = base_url();
     $controllerName = 'CounsellorLogin'; // Explicitly define to avoid any hidden characters
     $resetLink = $baseUrl . $controllerName . '/resetPassword/' . $token;
-    
+
     // Debug: Show exactly what URL is generated
     error_log("Generated reset link: " . $resetLink);
     error_log("Token: " . $token);
     error_log("Base URL: " . base_url());
     error_log("Controller name: CounsellorLogin");
-    
+
     // Try sending email with SMTP first
     $this->load->library('email');
-    
+
     // Load email config properly
     $email_config = [
-        'protocol'  => 'smtp',
-        'smtp_host' => 'vector.herosite.pro',
-        'smtp_port' => 465,
-        'smtp_user' => 'contact@tutelagestudy.com',
-        'smtp_pass' => '4hm3df4r42!@#$',
-        'mailtype'  => 'html',
-        'charset'   => 'utf-8',
-        'wordwrap'  => FALSE,
-        'newline'   => "\r\n",
-        'smtp_crypto' => 'ssl'
+      'protocol' => 'smtp',
+      'smtp_host' => 'vector.herosite.pro',
+      'smtp_port' => 465,
+      'smtp_user' => 'contact@tutelagestudy.com',
+      'smtp_pass' => '4hm3df4r42!@#$',
+      'mailtype' => 'html',
+      'charset' => 'utf-8',
+      'wordwrap' => FALSE,
+      'crlf' => "\r\n",
+      'newline' => "\r\n",
+      'smtp_crypto' => 'ssl'
     ];
-    
+
     $this->email->initialize($email_config);
     $this->email->from('contact@tutelagestudy.com', 'Tutelage CRM');
     $this->email->to($email);
     $this->email->subject('Password Reset Request - Counsellor Dashboard');
-    
-    $message = "Hello {$user->loginid},<br><br>";
-    $message .= "You requested a password reset for your Counsellor Dashboard account.<br><br>";
-    $message .= "Click the link below to reset your password:<br>";
-    $message .= "<a href='{$resetLink}'>{$resetLink}</a><br><br>";
-    $message .= "This link will expire in 1 hour.<br><br>";
-    $message .= "If you didn't request this, please ignore this email.<br><br>";
-    $message .= "Thank you,<br>Tutelage CRM Team";
-    
+
+    $viewData = [
+      'loginid' => $user->loginid,
+      'name' => $user->name,
+      'dashboardType' => 'Counsellor',
+      'resetLink' => $resetLink
+    ];
+    $message = $this->load->view('mailTemplate/forgot_password', $viewData, TRUE);
+
     // Debug: Log the exact message content
     error_log("Email message content: " . $message);
     error_log("Reset link in message: " . $resetLink);
     error_log("Reset link length: " . strlen($resetLink));
     error_log("Reset link hex: " . bin2hex($resetLink));
-    
+
     $this->email->message($message);
-    
+
     if ($this->email->send()) {
       $this->session->set_flashdata('success_msg', 'Password reset link has been sent to your email.');
     } else {
@@ -146,54 +147,37 @@ class CounsellorLogin extends CI_Controller
       $subject = 'Password Reset Request - Counsellor Dashboard';
       $headers = "MIME-Version: 1.0" . "\r\n";
       $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+      $headers .= "Content-Transfer-Encoding: base64" . "\r\n";
       $headers .= "From: Tutelage CRM <contact@tutelagestudy.com>" . "\r\n";
-      
-      if (mail($email, $subject, $message, $headers)) {
+
+      $encoded_message = rtrim(chunk_split(base64_encode($message)));
+
+      if (mail($email, $subject, $encoded_message, $headers)) {
         $this->session->set_flashdata('success_msg', 'Password reset link has been sent to your email.');
       } else {
         error_log("Email sending failed with both SMTP and PHP mail");
         $this->session->set_flashdata('error_msg', 'Failed to send reset email. Please contact administrator.');
       }
     }
-    
+
     redirect(base_url('CounsellorLogin/forgotPassword'));
   }
 
   public function resetPassword($token = null)
   {
-    // Debug - show basic info first
-    echo "<h2>Reset Password Debug</h2>";
-    echo "<p>Token: " . ($token ?? 'No token') . "</p>";
-    echo "<p>Controller: CounsellorLogin</p>";
-    echo "<p>Method: resetPassword</p>";
-    
-    if (!$token) {
-      echo "<p style='color: red;'>No token provided</p>";
-      $this->session->set_flashdata('error_msg', 'Invalid reset token.');
-      redirect(base_url('CounsellorLogin/login'));
-      return;
-    }
 
-    echo "<p>Loading PasswordResetModel...</p>";
-    
     try {
       $resetData = $this->PasswordResetModel->findValidToken($token);
-      
+
       if (!$resetData) {
         echo "<p style='color: red;'>Invalid or expired token</p>";
         $this->session->set_flashdata('error_msg', 'Invalid or expired reset token.');
         redirect(base_url('CounsellorLogin/login'));
         return;
       }
-      
-      echo "<p style='color: green;'>Token is valid!</p>";
-      echo "<p>Email: " . $resetData->email . "</p>";
-      echo "<p>User Type: " . $resetData->user_type . "</p>";
-      
+
       $data['token'] = $token;
-      echo "<p>Loading view...</p>";
       $this->load->view('counsellor/reset_password', $data);
-      
     } catch (Exception $e) {
       echo "<p style='color: red;'>Error: " . $e->getMessage() . "</p>";
     }
@@ -212,7 +196,7 @@ class CounsellorLogin extends CI_Controller
     }
 
     $resetData = $this->PasswordResetModel->findValidToken($token);
-    
+
     if (!$resetData) {
       $this->session->set_flashdata('error_msg', 'Invalid or expired reset token.');
       redirect(base_url('CounsellorLogin/login'));
@@ -220,7 +204,7 @@ class CounsellorLogin extends CI_Controller
     }
 
     $user = $this->PasswordResetModel->findUserByEmail($resetData->email, 'counsellor');
-    
+
     if ($this->PasswordResetModel->updateUserPassword($user->id, $password)) {
       $this->PasswordResetModel->markTokenAsUsed($token);
       $this->session->set_flashdata('success_msg', 'Password has been reset successfully. Please login with your new password.');
