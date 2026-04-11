@@ -79,6 +79,9 @@ if ($number % 2 == 0) {
 											<button type="submit" class="btn btn-lg btn-primary">Sign in</button>
 										</div>
 										<div class="text-center mt-3">
+											<a href="<?php echo base_url('FranchiseLogin/forgotPassword'); ?>">Forgot Password?</a>
+										</div>
+										<div class="text-center mt-3">
 											<h5><a href="<?php echo base_url(); ?>">Home</a></h5>
 										</div>
 									</form>
