@@ -162,6 +162,9 @@ $route['employees/(:any)/(:any)'] = 'Admin/Employees/$1/$2';
 $route['employee/(:any)'] = 'Admin/Employee/$1';
 $route['employee'] = 'Admin/Employee';
 
+// API
+$route['api/my-mbbs'] = 'MyMbbsApi/index';
+
 
 $route['default_controller'] = 'Welcome';
 $route['404_override'] = '';

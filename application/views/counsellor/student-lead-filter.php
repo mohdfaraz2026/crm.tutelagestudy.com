@@ -125,14 +125,26 @@ if (isset($_SESSION['af'])) {
           <label class="form-label" for="followup_date">Follow up Date</label>
           <input type="date" name="followup_date" id="followup_date" class="form-control">
         </div>
-        <!-- <div class="form-group col-md-2 col-sm-12">
-          <label class="form-label" for="comment_date">Comment</label>
-          <input type="date" name="comment_date" id="comment_date" class="form-control" max="<?php echo date("Y-m-d"); ?>">
+
+        <div class="form-group col-md-3 col-sm-12 hide-this">
+          <label class="form-label" for="asigned">Assigned</label>
+          <select name="asigned" class="form-control mb-2 mr-sm-2 select2" id="asigned">
+            <option value="">Select Users</option>
+
+            <optgroup label="Counselor">
+              <?php
+              $where = '(role = "counsellor"  and status = "1")';
+              $program = $this->mm->getAllData7($where, 'users');
+              foreach ($program as $row) {
+                $cb = $this->mm->getAllData3('id', $row->created_by, 'users');
+              ?>
+                <option value="<?php echo $row->id; ?>"><?php echo $row->name; ?> <b>(<?php echo $cb->name; ?>)</b>
+                </option>
+              <?php } ?>
+            </optgroup>
+          </select>
         </div>
-        <div class="form-group col-md-2 col-sm-12">
-          <label class="form-label" for="reminder_date">Reminder</label>
-          <input type="date" name="reminder_date" id="reminder_date" class="form-control">
-        </div> -->
+
 
         <div class="form-group col-md-3 col-sm-12">
           <label class="form-label" for="lead_status">Lead Status</label>
